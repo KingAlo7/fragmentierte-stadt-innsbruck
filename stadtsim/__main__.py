@@ -35,6 +35,19 @@ def schritte(P):
     if P['gebiet'].get('grenzen'):   # Grenzen aus OSM; sonst gilt die Datei im Repo
         out += [('grenzen', ['grenzen'], [pbf], [d('boundaries.geojson')], 'rechnen'),
                 ('statistik', ['statistik'], [d('boundaries.geojson')], [d('gemeinden_statistik.json')], 'rechnen')]
+    # Bevölkerung: nationale Grunddaten der Länder, die im Gebiet liegen (staedte/_national/<land>/, Aufbereitung mit
+    # python -m stadtsim.national_at bzw. national_de)
+    laender = {P.cfg.get('land')}
+    if P.daten('boundaries.geojson').exists():
+        for f in P.json('daten', 'boundaries.geojson')['features']:
+            k = f['properties'].get('gkz') or ''
+            laender.add({5: 'AT', 8: 'DE'}.get(len(k)))
+    nat = {'AT': ['bevoelkerung_100m.parquet', 'alter_geschlecht.parquet', 'haushalte_bundesland.parquet', 'statistik_austria_gemtab.csv'],
+           'DE': ['gitter_' + m + '.parquet' for m in ('einwohner', 'alter', 'haushalte', 'gebaeude_wohnungen', 'wohnungen_typ', 'miete', 'wohnflaeche')]
+                 + ['gemeinden.parquet']}
+    nat_ein = [str(STAEDTE / '_national' / l / n) for l in sorted(x for x in laender if x in nat) for n in nat[l]]
+    out += [('bevoelkerung', ['bevoelkerung'], [d('boundaries.geojson'), '?' + q['gemeinden_statistik']] + nat_ein,
+             [d('bevoelkerung_raster.parquet'), d('bevoelkerung_gemeinden.json')], 'rechnen')]
     nl, ng = 'roh/norm/landnutzung.geojson', 'roh/norm/gebaeude.geojson'
     tir = P.cfg.get('region') == 'AT-7'
     out += [

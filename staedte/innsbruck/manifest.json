@@ -375,6 +375,27 @@
    "commit": "fca61df+lokal",
    "sekunden": 18.7,
    "zeit": "2026-12-15T19:53:31+00:00"
+  },
+  "bevoelkerung": {
+   "eingaben": {
+    "daten/gemeinden_statistik.json": "f12633f6d6edf59c8528f4786f417f5e48719ad241b82ab81b3d3ff592dde3c7",
+    "daten/boundaries.geojson": "f4515350ee151855a437ee66f0efdba637a4a4ccb73846e61efd6921b33b9cab",
+    "/staedte/_national/AT/bevoelkerung_100m.parquet": "a95a1c785dd8997ec461b5525bb41c156d72f45f740607f397f3555139cf22b9",
+    "/staedte/_national/AT/alter_geschlecht.parquet": "9472838f9205557b9e711318fc6d9f48efcf26f6d359c69828ac5013f97bd6f7",
+    "/staedte/_national/AT/haushalte_bundesland.parquet": "6e112a0decbe02add4b0d3d88e3634bdd1f086630d4460ea902606c9c1258de5",
+    "/staedte/_national/AT/statistik_austria_gemtab.csv": "3b90ef01aa8a4c11f360a9237d9d7f6c9182d457db68dc926fc1627ca13da191",
+    "stadt.toml": "95bd5c4bb024b732d80e7a921d50e4c18bdf40e395810d49007cb05c948102bd",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/bevoelkerung.py": "3fb342f090c954d16d38fc06bf0bb5e79bc6b28680e00d20b10bef6f74e4608f"
+   },
+   "ausgaben": {
+    "daten/bevoelkerung_raster.parquet": "4caaebaa791878aa3f8b772823fc7d1e0ed044b5775cd00ebd272c5ed04d5d45",
+    "daten/bevoelkerung_gemeinden.json": "518d48ec17a6f270b49e65d7dc3ec779bd137f843a207cc88ec8557e63b715f0"
+   },
+   "commit": "00a9d54+lokal",
+   "sekunden": 0.7,
+   "zeit": "2026-12-15T20:11:17+00:00"
   }
  }
 }

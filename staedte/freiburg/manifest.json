@@ -312,6 +312,31 @@
    "commit": "fca61df+lokal",
    "sekunden": 50.5,
    "zeit": "2026-12-15T19:54:42+00:00"
+  },
+  "bevoelkerung": {
+   "eingaben": {
+    "daten/gemeinden_statistik.json": "c04475f2e8eac719c23f73d8a2186db2a9fc14f05a994c595092d7f4a4f31a6f",
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752",
+    "/staedte/_national/DE/gitter_einwohner.parquet": "0089f7a7a596b8eeb61874622d451a4a9baecfb066fa7be195750c47df7ea44d",
+    "/staedte/_national/DE/gitter_alter.parquet": "93237ffeae0dd10fbf3d74b63fe7e2ecb4ea9c13711b8002bec2e3113444407b",
+    "/staedte/_national/DE/gitter_haushalte.parquet": "f4f145bc844e7c2d27772e4b56ee1dce05e47455e027f0f935c260647290946e",
+    "/staedte/_national/DE/gitter_gebaeude_wohnungen.parquet": "2a6851eca838e1170bc02389f1761cc24f64a8aa880087b8a51ef590b701ebdf",
+    "/staedte/_national/DE/gitter_wohnungen_typ.parquet": "98ba0997542dbc2ed3042c4a6371f76b223733a54c3f06d6f27f2163ef29f64e",
+    "/staedte/_national/DE/gitter_miete.parquet": "3b2e5dcad5ac967a514623799358992ace5f59baaf643fbc64370095ddeaa628",
+    "/staedte/_national/DE/gitter_wohnflaeche.parquet": "d2f972401ce244b0f3a55d7a039085fd717d2b9bcc9c730e0af8cf3040932126",
+    "/staedte/_national/DE/gemeinden.parquet": "4021911320cae392ec69c2127bb10ef8fb8a44cf4cf2711e1f0ebc4113b6d214",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/bevoelkerung.py": "3fb342f090c954d16d38fc06bf0bb5e79bc6b28680e00d20b10bef6f74e4608f"
+   },
+   "ausgaben": {
+    "daten/bevoelkerung_raster.parquet": "12630922c49ee319e2f66dad7c9cc0875f7e258ebdb2eeedc76e6f5d10cfa685",
+    "daten/bevoelkerung_gemeinden.json": "f5f2055711b3750027f1cc877474ef03c282abf9f4219a349c5f2d66ddd38a8d"
+   },
+   "commit": "00a9d54+lokal",
+   "sekunden": 0.9,
+   "zeit": "2026-12-15T20:11:19+00:00"
   }
  }
 }

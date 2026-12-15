@@ -312,6 +312,35 @@
    "commit": "fca61df+lokal",
    "sekunden": 20.2,
    "zeit": "2026-12-15T19:53:51+00:00"
+  },
+  "bevoelkerung": {
+   "eingaben": {
+    "daten/gemeinden_statistik.json": "dbc38aa47e47cee0b9fb179e525f924f035b8ccf9a7f0e7959fa5baa47245cdb",
+    "daten/boundaries.geojson": "57240aad7a86a7d5979b0ca721b5b20361ad68aa7a4d234ad6c78713e9adda22",
+    "/staedte/_national/AT/bevoelkerung_100m.parquet": "a95a1c785dd8997ec461b5525bb41c156d72f45f740607f397f3555139cf22b9",
+    "/staedte/_national/AT/alter_geschlecht.parquet": "9472838f9205557b9e711318fc6d9f48efcf26f6d359c69828ac5013f97bd6f7",
+    "/staedte/_national/AT/haushalte_bundesland.parquet": "6e112a0decbe02add4b0d3d88e3634bdd1f086630d4460ea902606c9c1258de5",
+    "/staedte/_national/AT/statistik_austria_gemtab.csv": "3b90ef01aa8a4c11f360a9237d9d7f6c9182d457db68dc926fc1627ca13da191",
+    "/staedte/_national/DE/gitter_einwohner.parquet": "0089f7a7a596b8eeb61874622d451a4a9baecfb066fa7be195750c47df7ea44d",
+    "/staedte/_national/DE/gitter_alter.parquet": "93237ffeae0dd10fbf3d74b63fe7e2ecb4ea9c13711b8002bec2e3113444407b",
+    "/staedte/_national/DE/gitter_haushalte.parquet": "f4f145bc844e7c2d27772e4b56ee1dce05e47455e027f0f935c260647290946e",
+    "/staedte/_national/DE/gitter_gebaeude_wohnungen.parquet": "2a6851eca838e1170bc02389f1761cc24f64a8aa880087b8a51ef590b701ebdf",
+    "/staedte/_national/DE/gitter_wohnungen_typ.parquet": "98ba0997542dbc2ed3042c4a6371f76b223733a54c3f06d6f27f2163ef29f64e",
+    "/staedte/_national/DE/gitter_miete.parquet": "3b2e5dcad5ac967a514623799358992ace5f59baaf643fbc64370095ddeaa628",
+    "/staedte/_national/DE/gitter_wohnflaeche.parquet": "d2f972401ce244b0f3a55d7a039085fd717d2b9bcc9c730e0af8cf3040932126",
+    "/staedte/_national/DE/gemeinden.parquet": "4021911320cae392ec69c2127bb10ef8fb8a44cf4cf2711e1f0ebc4113b6d214",
+    "stadt.toml": "360ee60494ed472753febffeb661ea4b0880d62062d8cd9762b98e8a9e5fb812",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/bevoelkerung.py": "3fb342f090c954d16d38fc06bf0bb5e79bc6b28680e00d20b10bef6f74e4608f"
+   },
+   "ausgaben": {
+    "daten/bevoelkerung_raster.parquet": "f42768fef45086286b4aff04ed1615e671a662cdaaac607673460c1bd7d2e3be",
+    "daten/bevoelkerung_gemeinden.json": "d2d4cbba662c5e9eb0c87a9e450350c92cd3338def2c55ed51d3b08d174b52c3"
+   },
+   "commit": "00a9d54+lokal",
+   "sekunden": 0.9,
+   "zeit": "2026-12-15T20:11:18+00:00"
   }
  }
 }
