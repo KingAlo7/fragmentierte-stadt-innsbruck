@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "id": "innsbruck",
+ "name": "Innsbruck",
+ "kernstadt": "Innsbruck",
+ "land": "AT",
+ "bbox": [
+  11.235,
+  47.17,
+  11.545,
+  47.34
+ ],
+ "mitte": [
+  11.39,
+  47.255
+ ],
+ "epsg": 32632,
+ "erstellt": "2026-12-15",
+ "commit": "8e223b6",
+ "ebenen": [
+  {
+   "id": "inseln",
+   "datei": "inseln.geojson",
+   "art": "geojson",
+   "titel": "Inseln der fragmentierten Stadt",
+   "anzahl": 321,
+   "quelle": "tiris Realnutzungskartierung (Land Tirol, amtlich, M 1:1000)",
+   "stufe": "A"
+  },
+  {
+   "id": "wohnen",
+   "datei": "wohnen.geojson",
+   "art": "geojson",
+   "titel": "Bauformen des Wohnens",
+   "anzahl": 425,
+   "quelle": "tiris Gebäude (Land Tirol, Höhe aus Laserscan)",
+   "stufe": "A"
+  },
+  {
+   "id": "gebaeude",
+   "datei": "gebaeude.pmtiles",
+   "art": "pmtiles",
+   "layer": "gebaeude",
+   "titel": "Gebäude",
+   "anzahl": 62862,
+   "quelle": "tiris Gebäude (Land Tirol, Höhe aus Laserscan)",
+   "stufe": "A"
+  },
+  {
+   "id": "grenzen",
+   "datei": "grenzen.geojson",
+   "art": "geojson",
+   "titel": "Gemeinde- und Stadtteilgrenzen",
+   "quelle": "Datei im Repo (amtlich/OSM, von Hand geprüft)",
+   "stufe": "A"
+  },
+  {
+   "id": "barrieren",
+   "datei": "barrieren.geojson",
+   "art": "geojson",
+   "titel": "Barrieren (Autobahn, Bahn, Fluss)",
+   "quelle": "OSM",
+   "stufe": "C"
+  },
+  {
+   "id": "heatmap",
+   "datei": "heat.json",
+   "art": "raster-json",
+   "titel": "Dichte je Kategorie",
+   "quelle": "OSM, Widmung",
+   "stufe": "C"
+  },
+  {
+   "id": "verkehr",
+   "datei": "netz.json",
+   "art": "netz-json",
+   "titel": "Kfz-Verkehr (Gravitationsmodell)",
+   "quelle": "Gravitationsmodell auf dem OSM-Netz",
+   "stufe": "A"
+  },
+  {
+   "id": "widmung",
+   "datei": "widmung.pmtiles",
+   "art": "pmtiles",
+   "layer": "widmung",
+   "titel": "Flächenwidmung",
+   "quelle": "amtlich",
+   "stufe": "A"
+  },
+  {
+   "id": "zaehlstellen",
+   "datei": "zaehlstellen.json",
+   "art": "json",
+   "titel": "Verkehrszählstellen",
+   "quelle": "Land Tirol, ASFINAG",
+   "stufe": "A"
+  },
+  {
+   "id": "erreichbarkeit",
+   "datei": "erreichbarkeit.json",
+   "art": "erreichbarkeit-json",
+   "titel": "Erreichbarkeit der Inseln",
+   "quelle": "R5 auf OSM-Netz + Fahrplan vvt.zip, bahn.zip",
+   "stufe": "A"
+  }
+ ],
+ "guete": [
+  {
+   "ebene": "Grenzen",
+   "quelle": "Datei im Repo (amtlich/OSM, von Hand geprüft)",
+   "stufe": "A",
+   "guete": "14 Gemeinden, 9 Stadtteile"
+  },
+  {
+   "ebene": "Landnutzung (Inseln)",
+   "quelle": "tiris Realnutzungskartierung (Land Tirol, amtlich, M 1:1000)",
+   "stufe": "A",
+   "guete": "8581 Flächen"
+  },
+  {
+   "ebene": "Gebäude und Höhen",
+   "quelle": "tiris Gebäude (Land Tirol, Höhe aus Laserscan)",
+   "stufe": "A",
+   "guete": "69247 Gebäude, Höhe bekannt bei 99% (Rest aus der Grundfläche geschätzt)"
+  },
+  {
+   "ebene": "Flächenwidmung",
+   "quelle": "amtlich",
+   "stufe": "A",
+   "guete": "5635 Flächen"
+  },
+  {
+   "ebene": "Einwohner, Beschäftigte",
+   "quelle": "Statistik Austria",
+   "stufe": "B",
+   "guete": "14 von 14 Gemeinden"
+  },
+  {
+   "ebene": "Verkehrsmodell (Kfz)",
+   "quelle": "Gravitationsmodell auf dem OSM-Netz",
+   "stufe": "A",
+   "guete": "kalibriert an 39 Zählwerten, R² 0.782, mittlere Abweichung 40.9 %"
+  },
+  {
+   "ebene": "Erreichbarkeit",
+   "quelle": "R5 auf OSM-Netz + Fahrplan vvt.zip, bahn.zip",
+   "stufe": "A",
+   "guete": "410 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR, TRANSIT"
+  },
+  {
+   "ebene": "Prüfung Öffi-Reisezeiten",
+   "quelle": "eigene Auswertung von stop_times.txt gegen R5",
+   "stufe": "–",
+   "guete": "20 von 20 innerhalb ±2 min"
+  }
+ ],
+ "herkunft": {
+  "gebaeude": {
+   "anteil_hoehe_bekannt": 0.991,
+   "gebaeude": 69247,
+   "hoehe": {
+    "fehlt": 621,
+    "gemessen": 68626
+   },
+   "quelle": "tiris Gebäude (Land Tirol, Höhe aus Laserscan)",
+   "stufe": "A (lokal, amtlich)"
+  },
+  "landnutzung": {
+   "flaechen": 8581,
+   "quelle": "tiris Realnutzungskartierung (Land Tirol, amtlich, M 1:1000)",
+   "stufe": "A (lokal, amtlich)",
+   "unbekannte_klassen": {}
+  }
+ },
+ "kennzahlen": {
+  "gebaeude": 62862,
+  "inseln": 321,
+  "wohn_teilflaechen": 425,
+  "bgf_m2": 35038947,
+  "anteil_hoehe_gemessen": 0.993
+ }
+}

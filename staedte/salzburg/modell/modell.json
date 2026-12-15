@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "id": "salzburg",
+ "name": "Salzburg",
+ "kernstadt": "Salzburg",
+ "land": "AT",
+ "bbox": [
+  12.9227,
+  47.7024,
+  13.199,
+  47.8851
+ ],
+ "mitte": [
+  13.06085,
+  47.79375
+ ],
+ "epsg": 32633,
+ "erstellt": "2026-12-15",
+ "commit": "8e223b6",
+ "ebenen": [
+  {
+   "id": "inseln",
+   "datei": "inseln.geojson",
+   "art": "geojson",
+   "titel": "Inseln der fragmentierten Stadt",
+   "anzahl": 457,
+   "quelle": "OpenStreetMap: Baublöcke aus dem Straßennetz, Nutzung aus landuse/leisure/Gebäuden",
+   "stufe": "C"
+  },
+  {
+   "id": "wohnen",
+   "datei": "wohnen.geojson",
+   "art": "geojson",
+   "titel": "Bauformen des Wohnens",
+   "anzahl": 535,
+   "quelle": "Overture Maps Buildings, Release 2026-11-18.0",
+   "stufe": "C"
+  },
+  {
+   "id": "gebaeude",
+   "datei": "gebaeude.pmtiles",
+   "art": "pmtiles",
+   "layer": "gebaeude",
+   "titel": "Gebäude",
+   "anzahl": 78845,
+   "quelle": "Overture Maps Buildings, Release 2026-11-18.0",
+   "stufe": "C"
+  },
+  {
+   "id": "grenzen",
+   "datei": "grenzen.geojson",
+   "art": "geojson",
+   "titel": "Gemeinde- und Stadtteilgrenzen",
+   "quelle": "OSM",
+   "stufe": "C"
+  },
+  {
+   "id": "barrieren",
+   "datei": "barrieren.geojson",
+   "art": "geojson",
+   "titel": "Barrieren (Autobahn, Bahn, Fluss)",
+   "quelle": "OSM",
+   "stufe": "C"
+  },
+  {
+   "id": "heatmap",
+   "datei": "heat.json",
+   "art": "raster-json",
+   "titel": "Dichte je Kategorie",
+   "quelle": "OSM, Widmung",
+   "stufe": "C"
+  },
+  {
+   "id": "verkehr",
+   "datei": "netz.json",
+   "art": "netz-json",
+   "titel": "Kfz-Verkehr (Gravitationsmodell)",
+   "quelle": "Gravitationsmodell auf dem OSM-Netz",
+   "stufe": "C"
+  },
+  {
+   "id": "erreichbarkeit",
+   "datei": "erreichbarkeit.json",
+   "art": "erreichbarkeit-json",
+   "titel": "Erreichbarkeit der Inseln",
+   "quelle": "R5 auf OSM-Netz",
+   "stufe": "C"
+  }
+ ],
+ "guete": [
+  {
+   "ebene": "Grenzen",
+   "quelle": "OSM",
+   "stufe": "C",
+   "guete": "9 Gemeinden, 27 Stadtteile"
+  },
+  {
+   "ebene": "Landnutzung (Inseln)",
+   "quelle": "OpenStreetMap: Baublöcke aus dem Straßennetz, Nutzung aus landuse/leisure/Gebäuden",
+   "stufe": "C",
+   "guete": "Rückfall in Innsbruck gegen amtliche Daten geprüft: 76% der Fläche gleich; IoU wohnen 0.77, gewerbe 0.56, konsum 0.53, bildung 0.29, erholung 0.43, barriere 0.95"
+  },
+  {
+   "ebene": "Gebäude und Höhen",
+   "quelle": "Overture Maps Buildings, Release 2026-11-18.0",
+   "stufe": "C",
+   "guete": "82706 Gebäude, Höhe bekannt bei 55% (Rest aus der Grundfläche geschätzt)"
+  },
+  {
+   "ebene": "Flächenwidmung",
+   "quelle": "–",
+   "stufe": "–",
+   "guete": "keine; Konsum nur über die Geschäftsdichte erkannt"
+  },
+  {
+   "ebene": "Einwohner, Beschäftigte",
+   "quelle": "OSM population=*, Statistik Austria",
+   "stufe": "B",
+   "guete": "9 von 9 Gemeinden"
+  },
+  {
+   "ebene": "Verkehrsmodell (Kfz)",
+   "quelle": "Gravitationsmodell auf dem OSM-Netz",
+   "stufe": "C",
+   "guete": "nicht kalibriert: keine Zählstellen; Faktoren aus Innsbruck übertragen (nur Größenordnung)"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "OSM-Rückfall",
+   "stufe": "–",
+   "guete": "15 Konsuminseln: Ortszentren und Fachmärkte (in OSM oft als Gewerbe erfasst) fehlen häufig, die Wege zum nächsten Konsum sind deshalb eher zu lang"
+  },
+  {
+   "ebene": "Erreichbarkeit",
+   "quelle": "R5 auf OSM-Netz",
+   "stufe": "C",
+   "guete": "753 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR; ohne Öffis (kein Fahrplan)"
+  }
+ ],
+ "herkunft": {
+  "gebaeude": {
+   "anteil_hoehe_bekannt": 0.549,
+   "gebaeude": 82706,
+   "hoehe": {
+    "gemessen": 40517,
+    "geschaetzt": 37286,
+    "geschosse": 4903
+   },
+   "quelle": "Overture Maps Buildings, Release 2026-11-18.0",
+   "stufe": "C (global)"
+  },
+  "landnutzung": {
+   "aus_gebaeuden": 139,
+   "aus_nutzungsflaechen": 1876,
+   "flaechen": 2015,
+   "kategorien_ha": {
+    "erholung": 330,
+    "gewerbe": 704,
+    "konsum": 77,
+    "sonst": 86,
+    "wohnen": 3580
+   },
+   "offenes_land_verworfen": 883,
+   "quelle": "OpenStreetMap: Baublöcke aus dem Straßennetz, Nutzung aus landuse/leisure/Gebäuden",
+   "stufe": "C (global)"
+  }
+ },
+ "kennzahlen": {
+  "gebaeude": 78845,
+  "inseln": 457,
+  "wohn_teilflaechen": 535,
+  "bgf_m2": 38177495,
+  "anteil_hoehe_gemessen": 0.51
+ }
+}

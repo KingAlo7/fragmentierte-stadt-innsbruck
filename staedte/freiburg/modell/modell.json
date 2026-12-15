@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "id": "freiburg",
+ "name": "Freiburg",
+ "kernstadt": "Freiburg im Breisgau",
+ "land": "DE",
+ "bbox": [
+  7.5637,
+  47.7963,
+  8.0448,
+  48.0961
+ ],
+ "mitte": [
+  7.80425,
+  47.946200000000005
+ ],
+ "epsg": 32632,
+ "erstellt": "2026-12-15",
+ "commit": "8e223b6",
+ "ebenen": [
+  {
+   "id": "inseln",
+   "datei": "inseln.geojson",
+   "art": "geojson",
+   "titel": "Inseln der fragmentierten Stadt",
+   "anzahl": 640,
+   "quelle": "OpenStreetMap: Baublöcke aus dem Straßennetz, Nutzung aus landuse/leisure/Gebäuden",
+   "stufe": "C"
+  },
+  {
+   "id": "wohnen",
+   "datei": "wohnen.geojson",
+   "art": "geojson",
+   "titel": "Bauformen des Wohnens",
+   "anzahl": 585,
+   "quelle": "Overture Maps Buildings, Release 2026-11-18.0",
+   "stufe": "C"
+  },
+  {
+   "id": "gebaeude",
+   "datei": "gebaeude.pmtiles",
+   "art": "pmtiles",
+   "layer": "gebaeude",
+   "titel": "Gebäude",
+   "anzahl": 193965,
+   "quelle": "Overture Maps Buildings, Release 2026-11-18.0",
+   "stufe": "C"
+  },
+  {
+   "id": "grenzen",
+   "datei": "grenzen.geojson",
+   "art": "geojson",
+   "titel": "Gemeinde- und Stadtteilgrenzen",
+   "quelle": "OSM",
+   "stufe": "C"
+  },
+  {
+   "id": "barrieren",
+   "datei": "barrieren.geojson",
+   "art": "geojson",
+   "titel": "Barrieren (Autobahn, Bahn, Fluss)",
+   "quelle": "OSM",
+   "stufe": "C"
+  },
+  {
+   "id": "heatmap",
+   "datei": "heat.json",
+   "art": "raster-json",
+   "titel": "Dichte je Kategorie",
+   "quelle": "OSM, Widmung",
+   "stufe": "C"
+  },
+  {
+   "id": "verkehr",
+   "datei": "netz.json",
+   "art": "netz-json",
+   "titel": "Kfz-Verkehr (Gravitationsmodell)",
+   "quelle": "Gravitationsmodell auf dem OSM-Netz",
+   "stufe": "C"
+  },
+  {
+   "id": "erreichbarkeit",
+   "datei": "erreichbarkeit.json",
+   "art": "erreichbarkeit-json",
+   "titel": "Erreichbarkeit der Inseln",
+   "quelle": "R5 auf OSM-Netz",
+   "stufe": "C"
+  }
+ ],
+ "guete": [
+  {
+   "ebene": "Grenzen",
+   "quelle": "OSM",
+   "stufe": "C",
+   "guete": "20 Gemeinden, 20 Stadtteile"
+  },
+  {
+   "ebene": "Landnutzung (Inseln)",
+   "quelle": "OpenStreetMap: Baublöcke aus dem Straßennetz, Nutzung aus landuse/leisure/Gebäuden",
+   "stufe": "C",
+   "guete": "Rückfall in Innsbruck gegen amtliche Daten geprüft: 76% der Fläche gleich; IoU wohnen 0.77, gewerbe 0.56, konsum 0.53, bildung 0.29, erholung 0.43, barriere 0.95"
+  },
+  {
+   "ebene": "Gebäude und Höhen",
+   "quelle": "Overture Maps Buildings, Release 2026-11-18.0",
+   "stufe": "C",
+   "guete": "208805 Gebäude, Höhe bekannt bei 20% (Rest aus der Grundfläche geschätzt)"
+  },
+  {
+   "ebene": "Flächenwidmung",
+   "quelle": "–",
+   "stufe": "–",
+   "guete": "keine; Konsum nur über die Geschäftsdichte erkannt"
+  },
+  {
+   "ebene": "Einwohner, Beschäftigte",
+   "quelle": "OSM population=*",
+   "stufe": "C",
+   "guete": "5 von 20 Gemeinden (ohne Breisach am Rhein, Merdingen, Glottertal, Münstertal/Schwarzwald, Oberried, Schallstadt, Bollschweil, Ebringen, Au, Merzhausen, Horben, Gottenheim, Bad Krozingen, Gundelfingen, Vörstetten)"
+  },
+  {
+   "ebene": "Verkehrsmodell (Kfz)",
+   "quelle": "Gravitationsmodell auf dem OSM-Netz",
+   "stufe": "C",
+   "guete": "nicht kalibriert: keine Zählstellen; Faktoren aus Innsbruck übertragen (nur Größenordnung)"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "OSM-Rückfall",
+   "stufe": "–",
+   "guete": "5 Konsuminseln: Ortszentren und Fachmärkte (in OSM oft als Gewerbe erfasst) fehlen häufig, die Wege zum nächsten Konsum sind deshalb eher zu lang"
+  },
+  {
+   "ebene": "Erreichbarkeit",
+   "quelle": "R5 auf OSM-Netz",
+   "stufe": "C",
+   "guete": "828 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR; ohne Öffis (kein Fahrplan)"
+  }
+ ],
+ "herkunft": {
+  "gebaeude": {
+   "anteil_hoehe_bekannt": 0.205,
+   "gebaeude": 208805,
+   "hoehe": {
+    "gemessen": 28372,
+    "geschaetzt": 165918,
+    "geschosse": 14515
+   },
+   "quelle": "Overture Maps Buildings, Release 2026-11-18.0",
+   "stufe": "C (global)"
+  },
+  "landnutzung": {
+   "aus_gebaeuden": 84,
+   "aus_nutzungsflaechen": 2856,
+   "flaechen": 2940,
+   "kategorien_ha": {
+    "erholung": 1371,
+    "gewerbe": 1193,
+    "konsum": 53,
+    "sonst": 181,
+    "wohnen": 4067
+   },
+   "offenes_land_verworfen": 1141,
+   "quelle": "OpenStreetMap: Baublöcke aus dem Straßennetz, Nutzung aus landuse/leisure/Gebäuden",
+   "stufe": "C (global)"
+  }
+ },
+ "kennzahlen": {
+  "gebaeude": 193965,
+  "inseln": 640,
+  "wohn_teilflaechen": 585,
+  "bgf_m2": 57681079,
+  "anteil_hoehe_gemessen": 0.144
+ }
+}
