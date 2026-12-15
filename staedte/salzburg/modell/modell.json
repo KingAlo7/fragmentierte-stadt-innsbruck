@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "salzburg",
  "name": "Salzburg",
  "kernstadt": "Salzburg",
@@ -16,7 +16,7 @@
  ],
  "epsg": 32633,
  "erstellt": "2026-12-15",
- "commit": "fca61df",
+ "commit": "86fdb4b",
  "ebenen": [
   {
    "id": "inseln",
@@ -79,6 +79,29 @@
    "stufe": "C"
   },
   {
+   "id": "bevoelkerung",
+   "datei": "bevoelkerung.json",
+   "art": "bevoelkerung-json",
+   "titel": "Synthetische Bevölkerung",
+   "anzahl": 220382,
+   "quelle": "iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, Seed 1",
+   "stufe": "L"
+  },
+  {
+   "id": "personen",
+   "datei": "personen.parquet",
+   "art": "parquet",
+   "titel": "Personen (Startzustand)",
+   "anzahl": 220382
+  },
+  {
+   "id": "haushalte",
+   "datei": "haushalte.parquet",
+   "art": "parquet",
+   "titel": "Haushalte (Startzustand)",
+   "anzahl": 105640
+  },
+  {
    "id": "erreichbarkeit",
    "datei": "erreichbarkeit.json",
    "art": "erreichbarkeit-json",
@@ -117,6 +140,54 @@
    "quelle": "OSM population=*, Statistik Austria",
    "stufe": "B",
    "guete": "9 von 9 Gemeinden"
+  },
+  {
+   "ebene": "Bevölkerung 100-m-Raster",
+   "quelle": "Statistik Austria (2026-01-01); Statistisches Bundesamt (Destatis) (2022-05-15)",
+   "stufe": "A",
+   "guete": "220318 Einwohner im Raster, -0.03 % gegen die Gemeindezahlen"
+  },
+  {
+   "ebene": "Alter × Geschlecht",
+   "quelle": "Statistik Austria, Einzelaltersjahre je Gemeinde",
+   "stufe": "A",
+   "guete": "8 Gemeinden"
+  },
+  {
+   "ebene": "Alter, Geschlecht",
+   "quelle": "Zensus 2022, Gemeinde (getrennt) und 100-m-Gitter (5er-Gruppen)",
+   "stufe": "A",
+   "guete": "1 Gemeinden"
+  },
+  {
+   "ebene": "Haushalte (AT)",
+   "quelle": "Statistik Austria: Zahl je Gemeinde, Größen aus der Bundesland-Prognose auf die Gemeinde geneigt",
+   "stufe": "B",
+   "guete": "Methode am Zensus 2022 (3 198 Gemeinden) geprüft: im Median 3,6 % der Haushalte in falscher Größenklasse, Großstädte 5–7 %"
+  },
+  {
+   "ebene": "Haushalte (DE)",
+   "quelle": "Zensus 2022, Größe und Typ je Gemeinde, Größe je 100-m-Zelle",
+   "stufe": "A",
+   "guete": "1 Gemeinden"
+  },
+  {
+   "ebene": "Wohnungen und Einwohner je Gebäude",
+   "quelle": "Raster dasymetrisch nach Wohn-BGF verteilt (OSM-Typ, Adressen, Inselnutzung), Zensus-Gebäudeklassen je Zelle",
+   "stufe": "A/L",
+   "guete": "124459 Wohnungen (Soll 124266) in 30222 Gebäuden; Kernstadt Gebäude mit 1/2/3+ Wohnungen 8525/2015/6950, Register 8574/2449/7468; Gebäude 1/2/3+ 15673/4279/10270, Zensus 1746/340/872"
+  },
+  {
+   "ebene": "Synthetische Bevölkerung",
+   "quelle": "iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, Seed 1",
+   "stufe": "L",
+   "guete": "220382 Personen, 105640 Haushalte, 5481 in Anstalten; Abweichung Alter×Geschlecht 0.00 %, Haushaltsgrößen 0.02 %, Personen je Gebäude 3.9 %, je 100-m-Zelle 2.6 %"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Haushaltstypen",
+   "stufe": "–",
+   "guete": "Wohngemeinschaften sind in Universitätsstädten unterschätzt (P(Typ | Größe) bundesweit geschätzt; Berlin: 1,7 % statt 4,3 % der Haushalte); Anstaltsbewohner sind bis Phase G nach dem Restbedarf des Rasters auf Wohngebäude verteilt, nicht auf Heime"
   },
   {
    "ebene": "Verkehrsmodell (Kfz)",
@@ -170,6 +241,11 @@
   "inseln": 457,
   "wohn_teilflaechen": 535,
   "bgf_m2": 38177495,
-  "anteil_hoehe_gemessen": 0.51
+  "anteil_hoehe_gemessen": 0.51,
+  "wohnungen": 124459,
+  "einwohner": 220318,
+  "wohngebaeude": 30222,
+  "personen": 220382,
+  "haushalte": 105640
  }
 }
