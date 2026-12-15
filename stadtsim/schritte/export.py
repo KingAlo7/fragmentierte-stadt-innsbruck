@@ -65,7 +65,9 @@ for datei, spalte in (('inseln.geojson', 'nutzung'), ('wohnen.geojson', 'bauform
     g[spalte] = j[~j.index.duplicated()]['cat'].reindex(g.index).fillna('').to_numpy()
 g = g.reset_index(drop=True); g.insert(0, 'id', np.arange(len(g), dtype='int64'))
 g['geometry'] = shapely.set_precision(shapely.make_valid(g.geometry.values), 1e-6, mode='pointwise')   # Koordinaten auf ~10 cm
-spalten = ['id', 'flaeche_m2', 'hoehe_m', 'geschosse', 'bgf_m2', 'nutzung', 'bauform', 'hoehe_quelle', 'quelle', 'geometry']
+rp = g.geometry.representative_point()   # Bezugspunkt im Gebäude, für den Kern ohne Geometrie-Bibliothek
+g['lon'], g['lat'] = rp.x.round(6), rp.y.round(6)
+spalten = ['id', 'lon', 'lat', 'flaeche_m2', 'hoehe_m', 'geschosse', 'bgf_m2', 'nutzung', 'bauform', 'hoehe_quelle', 'quelle', 'geometry']
 g[spalten].to_parquet(Z / 'gebaeude.parquet', compression='zstd', index=False)
 
 

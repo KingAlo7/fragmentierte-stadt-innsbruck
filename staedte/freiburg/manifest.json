@@ -302,16 +302,16 @@
     "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
     "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
-    "/stadtsim/schritte/export.py": "953f06cb869052cc282ff9b2cc701263aaed7ecfb2faf41462656843e8e7799d"
+    "/stadtsim/schritte/export.py": "0e9a401212445f53d65c56ffce451f9d0cf557df4639e5f28e1e74d32fe9203b"
    },
    "ausgaben": {
-    "modell/modell.json": "30aaa7092d877fa1701335b03d257acce54b63dc8774006a5602d2ed0c7920ff",
-    "modell/gebaeude.parquet": "368cd10bb6c1812c0e7106ab356bfba39bca6d9f7e8f424e1e4dfdfafbc4399e",
+    "modell/modell.json": "37368b0e39fa05cde86a40004b8ecff9ca4bb91943f61410361dac71c4bd67b6",
+    "modell/gebaeude.parquet": "a18783340695968ec60da5a2a65b01330193ad5c74502d41cbbcc707bf11bf4d",
     "modell/gebaeude.pmtiles": "7c5edaf702d814472f6ea15561fa9e382b073f98d08f177a5ea7e04acade9500"
    },
-   "commit": "8e223b6+lokal",
-   "sekunden": 50.6,
-   "zeit": "2026-12-15T19:37:51+00:00"
+   "commit": "5e4edc6+lokal",
+   "sekunden": 53.0,
+   "zeit": "2026-12-15T19:40:01+00:00"
   }
  }
 }
