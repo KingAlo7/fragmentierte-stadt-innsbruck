@@ -9,7 +9,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0,
-   "personen_je_gebaeude_abweichung": 0.0835,
+   "personen_je_gebaeude_abweichung": 0.0738,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 0
   },
@@ -22,7 +22,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0,
-   "personen_je_gebaeude_abweichung": 0.0823,
+   "personen_je_gebaeude_abweichung": 0.0769,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 4
   },
@@ -35,7 +35,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0008,
-   "personen_je_gebaeude_abweichung": 0.0722,
+   "personen_je_gebaeude_abweichung": 0.0885,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 7
   },
@@ -48,7 +48,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0001,
-   "personen_je_gebaeude_abweichung": 0.0201,
+   "personen_je_gebaeude_abweichung": 0.0265,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 714
   },
@@ -61,7 +61,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0,
-   "personen_je_gebaeude_abweichung": 0.0648,
+   "personen_je_gebaeude_abweichung": 0.0632,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 0
   },
@@ -74,7 +74,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0026,
-   "personen_je_gebaeude_abweichung": 0.1156,
+   "personen_je_gebaeude_abweichung": 0.1087,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 1
   },
@@ -87,7 +87,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0,
-   "personen_je_gebaeude_abweichung": 0.0789,
+   "personen_je_gebaeude_abweichung": 0.0807,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 8
   },
@@ -113,7 +113,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0002,
-   "personen_je_gebaeude_abweichung": 0.015,
+   "personen_je_gebaeude_abweichung": 0.02,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 7
   },
@@ -126,7 +126,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0023,
-   "personen_je_gebaeude_abweichung": 0.1,
+   "personen_je_gebaeude_abweichung": 0.0945,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 5
   },
@@ -139,7 +139,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0,
-   "personen_je_gebaeude_abweichung": 0.0889,
+   "personen_je_gebaeude_abweichung": 0.0939,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 4
   },
@@ -152,7 +152,7 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0,
-   "personen_je_gebaeude_abweichung": 0.0308,
+   "personen_je_gebaeude_abweichung": 0.0381,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 1
   },
@@ -165,19 +165,19 @@
    "alter_geschlecht_abweichung": 0.0,
    "alter_5j_abweichung": 0.0,
    "groessen_abweichung": 0.0002,
-   "personen_je_gebaeude_abweichung": 0.0901,
+   "personen_je_gebaeude_abweichung": 0.0781,
    "ohne_gebaeude": 0,
    "ziehungen_ausserhalb_bereich": 16
   }
  },
- "zellen_abweichung": 0.0131,
+ "zellen_abweichung": 0.0126,
  "personen": 178258,
  "haushalte": 86041,
  "anstalt": 6199,
  "alter_geschlecht_abweichung": 0.0,
  "alter_5j_abweichung": 0.0,
  "groessen_abweichung": 0.0002,
- "personen_je_gebaeude_abweichung": 0.0309,
+ "personen_je_gebaeude_abweichung": 0.0359,
  "typen": {
   "allein": 37780,
   "paar": 22125,

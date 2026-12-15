@@ -217,19 +217,37 @@ def setzen(hh, geb, rng):
         return eimer[g].pop()
 
     frei = {}
-    reihenfolge = np.concatenate([np.flatnonzero(geb['wohnungen'].to_numpy() == 1), np.flatnonzero(geb['wohnungen'].to_numpy() > 1)])
+    # erst alle Einfamilienhäuser (brauchen passende Familiengrößen), dann die übrigen; Über- und Unterdeckung eines
+    # Gebäudes wird an das nächste Mehrfamilienhaus derselben Rasterzelle weitergegeben, damit die Zellsumme dem Raster folgt
+    zelle = (geb['zelle_n'].to_numpy().astype(np.int64) * 10_000_000 + geb['zelle_e'].to_numpy())
+    w = geb['wohnungen'].to_numpy()
+    reihenfolge = np.concatenate([np.flatnonzero(w == 1), np.flatnonzero(w > 1)])
     mittel = sum(h[1] for h in hh) / max(len(hh), 1)
+    uebertrag = {}
     for j in reihenfolge:
         gid, d, p = int(geb['id'].iat[j]), int(geb['wohnungen'].iat[j]), int(geb['einwohner'].iat[j])
-        slots = min(d, max(1 if p > 0 else 0, round(p / mittel)))
-        bedarf = p
+        bedarf = p + (uebertrag.get(zelle[j], 0) if d > 1 else 0)   # Mehrfamilienhäuser gleichen die Zelle aus
+        slots = min(d, max(1 if bedarf > 0 else 0, round(bedarf / mittel)))
+        n = 0
         for k in range(slots):
             if bedarf <= 0: break
             i = nimm(max(1, round(bedarf / (slots - k))))
             if i is None: break
-            ziel[i] = gid; bedarf -= hh[i][1]
-        frei[gid] = d - (ziel == gid).sum() if slots else d
-    # übrige Haushalte: in Gebäude mit freien Wohnungen, die meisten freien zuerst
+            ziel[i] = gid; bedarf -= hh[i][1]; n += 1
+        uebertrag[zelle[j]] = bedarf
+        frei[gid] = d - n
+    # übrige Haushalte: zuerst in Zellen, denen noch Einwohner fehlen (größter Fehlbetrag zuerst), in Gebäude mit
+    # freien Wohnungen; was dann noch übrig ist, in die Gebäude mit den meisten freien Wohnungen
+    geb_zelle = dict(zip(geb['id'].astype(int), zelle))
+    frei_je_zelle = {}
+    for gid, v in frei.items():
+        if v > 0: frei_je_zelle.setdefault(geb_zelle[gid], []).append(gid)
+    for z, fehlt in sorted(uebertrag.items(), key=lambda x: -x[1]):
+        for gid in frei_je_zelle.get(z, []):
+            while fehlt > 0 and frei[gid] > 0:
+                i = nimm(fehlt)
+                if i is None: break
+                ziel[i] = gid; frei[gid] -= 1; fehlt -= hh[i][1]
     rest = [i for g in groessen for i in eimer.get(g, [])]
     if rest:
         f = sorted(((v, k) for k, v in frei.items() if v > 0), reverse=True)

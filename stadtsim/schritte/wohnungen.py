@@ -12,7 +12,8 @@ Verfahren (Plan 4.2, "dasymetrische Verteilung"):
 2. Wohnungen je 100-m-Zelle: DE aus dem Zensus-Gitter (Stufe A); AT aus den Einwohnern der Zelle über
    Haushalte/Einwohner der Gemeinde und Wohnungen/Wohnungen mit Hauptwohnsitz des Bezirks (Stufe B).
 3. In der Zelle werden Wohnungen und Einwohner nach Wohn-BGF auf die Gebäude verteilt (größter Rest, ganzzahlig).
-   Zellen ohne Wohngebäude geben an die Gebäude der Zelle ab, sonst an das nächste Wohngebäude.
+   Zellen ohne Wohngebäude geben an die übrigen Gebäude der Zelle ab (außer Nebengebäuden), sonst an das nächste
+   Wohngebäude im Umkreis von [wohnen].nachbar_max_m.
 """
 import json
 import numpy as np, pandas as pd, pyarrow.parquet as pq
@@ -31,6 +32,7 @@ typ = g['osm_typ'].fillna('')
 anteil = g['nutzung'].map(W['wohnanteil_nach_nutzung']).fillna(W['wohnanteil_nach_nutzung'].get('', 0.8)).to_numpy(float).copy()
 ist_wohn = typ.isin(W['typen_wohnen']).to_numpy()
 ist_nicht = typ.isin(W['typen_nicht_wohnen'] + W['typen_neben']).to_numpy()
+ist_neben = typ.isin(W['typen_neben']).to_numpy()
 anteil[ist_wohn] = 1.0
 anteil[ist_nicht] = 0.0
 gemischt = g['nutzung'].isin(W['erdgeschoss_gewerbe_in']).to_numpy() & (g['geschosse'].to_numpy() >= 2)
@@ -150,8 +152,9 @@ for zi, (key, soll, ew, nm) in enumerate(zip(r['key'], r['wohnungen_soll'], r['e
     sicher = (gew > 0) & (ist_wohn[ids] | (g['adressen'].to_numpy()[ids] > 0))   # Wohn-Tag oder Hausnummer
     if sicher.any() and soll > 0 and gew[sicher].sum() / soll >= W['min_wohn_bgf_je_wohnung_m2']:
         gew = np.where(sicher, gew, 0)   # Gebäude ohne Adresse und Wohn-Tag (Nebengebäude, Teile) bleiben leer
-    if gew.sum() <= 0 and len(ids):   # Zelle ohne Wohngebäude: alle brauchbaren Gebäude der Zelle
-        gew = np.where(ist_nicht[ids] | (g['flaeche_m2'].to_numpy()[ids] < W['min_grundriss_m2']), 0, g['bgf_m2'].to_numpy()[ids]); a = 'zelle_ersatz'
+    if gew.sum() <= 0 and len(ids):   # Zelle ohne Wohngebäude: alle brauchbaren Gebäude der Zelle, auch solche, die OSM
+        # nach dem Erdgeschoß als Geschäft, Büro oder öffentlich führt (Wohnungen darüber); Nebengebäude nicht
+        gew = np.where(ist_neben[ids] | (g['flaeche_m2'].to_numpy()[ids] < W['min_grundriss_m2']), 0, g['bgf_m2'].to_numpy()[ids]); a = 'zelle_ersatz'
     if gew.sum() <= 0:   # nächstes Wohngebäude
         dist, k = baum.query([(key % 10_000_000) + 50, (key // 10_000_000) + 50])
         if dist > W['nachbar_max_m']: verloren += ew; continue   # keine Gebäudedaten in der Nähe

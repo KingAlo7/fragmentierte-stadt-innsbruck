@@ -4,28 +4,28 @@
  "einwohner": 178220,
  "einwohner_raster": 178220,
  "einwohner_ohne_gebaeude": 0,
- "gebaeude_mit_wohnungen": 19435,
- "zellen_an_nachbarn": 47,
+ "gebaeude_mit_wohnungen": 19441,
+ "zellen_an_nachbarn": 36,
  "herkunft_zellen": {
   "at:einwohner*hh*gwz": 3383
  },
  "gebaeude_1_2_3plus": [
-  6572,
-  2993,
-  9870
+  6575,
+  2994,
+  9872
  ],
  "kernstadt": {
   "gebaeude_1_2_3plus": [
-   3225,
-   1110,
-   7202
+   3230,
+   1112,
+   7205
   ],
   "register_1_2_3plus": [
    3053,
    1188,
    6456
   ],
-  "wohnungen": 80192
+  "wohnungen": 80206
  },
  "gemeinden": {
   "Aldrans": {
