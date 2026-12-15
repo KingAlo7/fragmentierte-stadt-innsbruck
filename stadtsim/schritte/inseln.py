@@ -21,10 +21,11 @@ from stadtsim.profil import aus_argv
 P = aus_argv()
 
 fb, flu, fpoi, fcont, fout = P.daten('bloecke.geojson'), P.osm('lu'), P.osm('poi'), P.pfad('inhalte.json'), str(P.daten('flaechen.json'))
-KX, KY = P.proj.kx, P.proj.ky
+M, LL = P.proj.zu_m, P.proj.zu_ll   # Geometrie in Länge/Breite <-> Meter (Bezugssystem der Stadt)
 KERN, KERN_ST = P['kernstadt'], P['kernstadt_stadtteil']
 LNQ = P['quellen']['landnutzung_text']   # z. B. „amtlicher Realnutzung (Land Tirol)“
-ha_of = lambda g: g.area * KX * KY / 1e4
+ha_of = lambda g: M(g).area / 1e4
+puffer = lambda g, m: LL(M(g).buffer(m))   # Puffer in Metern um eine Geometrie in Länge/Breite
 
 B = json.load(open(fb, encoding='utf8'))['features']
 lu = json.load(open(flu, encoding='utf8'))['elements']
@@ -32,6 +33,7 @@ poi = json.load(open(fpoi, encoding='utf8'))['elements']
 content = json.load(open(fcont, encoding='utf8'))
 ORTE = [o for o in P.json('daten', 'orte.json') if 3 <= o['rank'] <= 6]
 OPT = [Point(o['lon'], o['lat']) for o in ORTE]
+OPTM = [M(q) for q in OPT]
 BND = P.json('daten', 'boundaries.geojson')['features']
 STT = [(shape(f['geometry']).buffer(0), KERN_ST if f['properties']['name'] == KERN else f['properties']['name'])
        for f in BND if f['properties']['kind'] == 'stadtteil']
@@ -45,11 +47,11 @@ for e in P.json('daten', 'netz.json')['edges']:
     if len(pts) > 1: SL.append(LineString(pts)); SN.append(e['n']); SK.append(e['k'])
 STREE = STRtree(SL)
 def strassen(p):
-    ring = p.exterior.buffer(30 / KY)
+    ring = puffer(p.exterior, 30)
     c, kk = Counter(), {}
     for i in STREE.query(ring):
         if SL[i].intersects(ring):
-            c[SN[i]] += SL[i].intersection(ring).length * KX; kk[SN[i]] = max(kk.get(SN[i], 0), SK[i])
+            c[SN[i]] += M(SL[i].intersection(ring)).length; kk[SN[i]] = max(kk.get(SN[i], 0), SK[i])
     import re
     L = [n for n, v in c.items() if v >= 60]
     if sum(1 for n in L if not re.fullmatch(r'[A-Z]\d+[a-z]?', n)) >= 2: L = [n for n in L if not re.fullmatch(r'[A-Z]\d+[a-z]?', n)]
@@ -79,8 +81,9 @@ for el in poi:
         MALLS.append((Point(c['lon'], c['lat']), t['name']))
 def eigenname(p, cat):
     names = []
-    if cat == 'gewerbe':   # Ortsteile wie „Gewerbegebiet Roßau“
-        names += [ORTE[i]['name'] for i, q in enumerate(OPT) if p.buffer(0.0005).contains(q) and 'gewerbe' in ORTE[i]['name'].lower()]
+    if cat == 'gewerbe':   # Ortsteile wie „Gewerbegebiet Roßau“ (bis 45 m außerhalb der Insel)
+        pb = puffer(p, 45)
+        names += [ORTE[i]['name'] for i, q in enumerate(OPT) if pb.contains(q) and 'gewerbe' in ORTE[i]['name'].lower()]
     if cat == 'konsum':
         names += [n if any(w in n.lower() for w in ('center', 'zentrum', 'galerie', 'kaufhaus', 'ekz', 'markthalle', 'shopping'))
                   else 'Einkaufszentrum ' + n for q, n in MALLS if p.contains(q)]
@@ -99,14 +102,15 @@ def eigenname(p, cat):
     return out[:2]
 
 def ort(p, gem):
-    inside = [(ORTE[i]['rank'], ORTE[i]['name']) for i, q in enumerate(OPT) if p.buffer(30 / KY).contains(q)
+    p30 = puffer(p, 30)
+    inside = [(ORTE[i]['rank'], ORTE[i]['name']) for i, q in enumerate(OPT) if p30.contains(q)
               and 'gewerbe' not in ORTE[i]['name'].lower() and ORTE[i]['name'] != gem]
     inside = [n for _, n in sorted(set(inside))]
     st = sorted(((s.intersection(p).area, n) for s, n in STT if gem == KERN and s.intersects(p)), reverse=True)
     stn = [n for a, n in st if a > 0.1 * p.area] or [n for _, n in st[:1]]
     if not inside:
-        c = p.representative_point()
-        near = sorted((c.distance(q) * KY, ORTE[i]['name']) for i, q in enumerate(OPT)
+        c = M(p.representative_point())
+        near = sorted((c.distance(OPTM[i]), ORTE[i]['name']) for i, q in enumerate(OPT)
                       if ORTE[i]['name'] != gem and 'gewerbe' not in ORTE[i]['name'].lower())
         if near and near[0][0] <= 300: inside = [near[0][1]]
     if gem == KERN:

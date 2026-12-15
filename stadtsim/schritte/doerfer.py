@@ -12,9 +12,8 @@ from shapely.ops import unary_union
 from stadtsim.profil import aus_argv
 P = aus_argv()
 
-KX, KY = P.proj.kx, P.proj.ky
-P_ = lambda lat, lon: (lon * KX, lat * KY)
-U = lambda x, y: (round(y / KY, 5), round(x / KX, 5))
+P_ = lambda lat, lon: P.proj.xy(lon, lat)                       # -> Meter
+U = lambda x, y: tuple(round(v, 5) for v in P.proj.ll(x, y)[::-1])  # -> (Breite, Länge)
 
 # Kategorie der Wohnfläche + Texte (Lage, Beschreibung, Bezug zum Modell); None = keine eigenen Flächen
 DORF = {k: None if v.get('flaechen') is False else (v['kategorie'], v['lage'], v['text'], v['modell'])

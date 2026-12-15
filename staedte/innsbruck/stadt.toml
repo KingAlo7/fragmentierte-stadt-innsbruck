@@ -16,7 +16,9 @@ zeitzone = "Europe/Vienna"
 [gebiet]
 # Untersuchungsgebiet für alle Rohdaten (OSM, tiris, Verkehrsnetz): Süd, West, Nord, Ost
 bbox = [47.170, 11.235, 47.340, 11.545]
-# Breite für die metrische Näherung (x = Länge · 111320 · cos(breite0), y = Breite · 111320)
+# Metrisches Bezugssystem: "utm" (UTM-Zone der Gebietsmitte, hier 32N = EPSG:32632) oder "lokal"
+# (Näherung um breite0, so wurde bis Dezember 2026 gerechnet; nur noch für Vergleiche).
+projektion = "utm"
 breite0 = 47.26
 
 [heatmap]
@@ -34,11 +36,8 @@ widmung = "tiris_widmung"
 widmung_roh = []
 # Einwohner und Beschäftigte je Gemeinde (Statistik Austria, Abgestimmte Erwerbsstatistik 2024)
 gemeinden_statistik = "daten/gemeinden_statistik.json"
-# Zählstellen: Stundenwerte des Landes Tirol (XLSX) und Overpass-Export der Hauptstraßen
+# Zählstellen: Stundenwerte des Landes Tirol (XLSX); Straßen mit Nummer und Barrieren kommen aus dem OSM-Auszug
 zaehl_xlsx = "roh/zaehlstellen.xlsx"
-strassen_overpass = "roh/strassen.json"
-# Barrieren (Autobahn, Bahn, Inn) als Overpass-Export, daraus lines.py
-barrieren_overpass = "roh/barrieren.json"
 # Nachbargemeinden (Overpass: rel(4835169); way(r); rel(bw)[admin_level=8]; out geom;)
 nachbarn_overpass = "daten/nachbarn_osm.json"
 
@@ -70,6 +69,11 @@ nachbarn_overpass = "daten/nachbarn_osm.json"
 "Sport und Erholung: Golfplatz" = "Golfplatz"
 "Anlagen: Camping" = "Campingplatz"
 "Anlagen: Erholung, Freizeit" = "Freizeitanlage"
+
+# Linien, die die Inseln trennen und auf der Karte als Barrieren erscheinen (neben verkehr.autobahnen)
+[barrieren]
+fluesse = ["Inn"]
+bahn_usage = ["main"]          # OSM usage=* der Bahnstrecken
 
 [barriere]
 name = "Flughafen Innsbruck"

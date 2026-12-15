@@ -2,7 +2,7 @@
 
 Aufruf: python -m stadtsim.schritte.zaehlstellen <stadt>   ->  daten/traffic.json
  - Zählstellen: zaehlstellen.toml im Stadtordner
- - quellen.strassen_overpass: Overpass-Export der Hauptstraßen (out geom)
+ - roh/strassen.json: Straßen mit Nummer aus dem OSM-Auszug (osm_linien.py)
  - daten/profiles.json: mittlere Stundenwerte je Zählstelle und Richtung (tagesgang.py)
 Jede Straße (Filter nach ref/Name) wird auf die nächstgelegene Zählstelle derselben Straße aufgeteilt.
 """
@@ -10,7 +10,7 @@ import json, sys, math
 
 from stadtsim.profil import aus_argv
 P = aus_argv()
-KX, KY = P.proj.kx, P.proj.ky
+XY = lambda p: P.proj.xy(p[1], p[0])   # (Breite, Länge) -> (x, y) in Metern
 ZIELE = {k: tuple(v) for k, v in P.zaehl['ziele'].items()}
 # id, Name, Straße, KFZ/24h (JDTV), LkwÄ/24h, Jahr, Filter(ref, Namen oder None), Anker (lat,lon), Radius m, Ziel Richtung 1
 ST = [(z['id'], z['name'], z['strasse'], z['jdtv'], z['lkw'], z['jahr'],
@@ -19,22 +19,23 @@ ST = [(z['id'], z['name'], z['strasse'], z['jdtv'], z['lkw'], z['jahr'],
       for z in P.zaehl['stelle']]
 
 def dist(a, b):
-    return math.hypot((a[0] - b[0]) * KY, (a[1] - b[1]) * KX)
+    (ax, ay), (bx, by) = XY(a), XY(b)
+    return math.hypot(ax - bx, ay - by)
 
 def dp(pts, tol):
     if len(pts) < 3: return pts
     a, b = pts[0], pts[-1]
-    ax, ay, bx, by = a[1] * KX, a[0] * KY, b[1] * KX, b[0] * KY
+    (ax, ay), (bx, by) = XY(a), XY(b)
     L = math.hypot(bx - ax, by - ay) or 1e-9
     mi, md = 0, 0
     for i in range(1, len(pts) - 1):
-        px, py = pts[i][1] * KX, pts[i][0] * KY
+        px, py = XY(pts[i])
         d = abs((bx - ax) * (ay - py) - (ax - px) * (by - ay)) / L
         if d > md: mi, md = i, d
     if md <= tol: return [a, b]
     return dp(pts[:mi + 1], tol)[:-1] + dp(pts[mi:], tol)
 
-roads = json.load(open(P.pfad(P['quellen']['strassen_overpass']), encoding='utf8'))['elements']
+roads = P.json('roh', 'strassen.json')['elements']
 prof = P.json('daten', 'profiles.json')
 
 def match(t, flt):

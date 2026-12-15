@@ -1,5 +1,6 @@
 """Stadtprofil laden: staedte/_vorgaben.toml, darüber staedte/<stadt>/stadt.toml, dazu texte.toml und zaehlstellen.toml."""
 import json, math, sys, tomllib
+import numpy as np
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
@@ -18,14 +19,57 @@ def _toml(p):
 
 
 class Projektion:
-    """Metrische Näherung um eine feste Breite: x = Länge · kx, y = Breite · ky (Meter).
+    """Metrisches Bezugssystem der Stadt. Alle Längen, Flächen und Abstände werden in Metern gerechnet.
 
-    Für ein Gebiet von 20–30 km ist der Fehler kleiner als 0,1 %. Ein echtes UTM-Bezugssystem folgt
-    als eigener Schritt, weil es die Prüfwerte leicht verschiebt (Plan, Phase 0)."""
-    def __init__(self, breite0):
-        self.breite0 = breite0
-        self.ky = 111320.0
-        self.kx = 111320 * math.cos(math.radians(breite0))
+    projektion = "utm"   (Vorgabe) UTM-Zone der Gebietsmitte (WGS 84, EPSG 326xx/327xx) oder gebiet.epsg
+    projektion = "lokal" Näherung um eine feste Breite: x = Länge · 111320 · cos(breite0), y = Breite · 111320.
+                         So hat das Werkzeug bis Dezember 2026 gerechnet; bleibt für Vergleiche erhalten.
+    kx, ky: Meter je Grad Länge bzw. Breite in der Gebietsmitte (nur für grobe Suchradien)."""
+    def __init__(self, gebiet):
+        s, w, n, e = gebiet['bbox']
+        lat_c, lon_c = (s + n) / 2, (w + e) / 2
+        self.art = gebiet.get('projektion', 'utm')
+        if self.art == 'lokal':
+            self.breite0 = gebiet.get('breite0', lat_c)
+            self.ky = 111320.0
+            self.kx = 111320 * math.cos(math.radians(self.breite0))
+            self.epsg = None
+        elif self.art == 'utm':
+            from pyproj import Transformer
+            zone = int((lon_c + 180) // 6) + 1
+            self.epsg = gebiet.get('epsg') or (32600 if lat_c >= 0 else 32700) + zone
+            self._hin = Transformer.from_crs(4326, self.epsg, always_xy=True)
+            self._rueck = Transformer.from_crs(self.epsg, 4326, always_xy=True)
+            x0, y0 = self.xy(lon_c, lat_c)
+            self.kx = math.hypot(*(np.subtract(self.xy(lon_c + 0.01, lat_c), (x0, y0)))) / 0.01
+            self.ky = math.hypot(*(np.subtract(self.xy(lon_c, lat_c + 0.01), (x0, y0)))) / 0.01
+        else:
+            raise SystemExit(f'unbekannte projektion: {self.art}')
+
+    def xy(self, lon, lat):
+        """Länge, Breite (Zahlen oder Arrays) -> x, y in Metern."""
+        if self.art == 'lokal': return lon * self.kx, lat * self.ky
+        return self._hin.transform(lon, lat)
+
+    def ll(self, x, y):
+        """x, y in Metern -> Länge, Breite."""
+        if self.art == 'lokal': return x / self.kx, y / self.ky
+        return self._rueck.transform(x, y)
+
+    def _geo(self, g, f):
+        import shapely
+        def t(c):
+            a, b = f(c[:, 0], c[:, 1])
+            return np.column_stack([a, b])
+        return shapely.transform(g, t)
+
+    def zu_m(self, g): return self._geo(g, self.xy)
+    def zu_ll(self, g): return self._geo(g, self.ll)
+
+    def punkte_m(self, latlon):
+        """Liste von (Breite, Länge) -> Array (n, 2) mit x, y."""
+        a = np.asarray(latlon, float).reshape(-1, 2)
+        return np.column_stack(self.xy(a[:, 1], a[:, 0]))
 
 
 class Profil:
@@ -37,7 +81,7 @@ class Profil:
         self.zaehl = _toml(self.ordner / 'zaehlstellen.toml')
         g = self.cfg['gebiet']
         self.bbox = tuple(g['bbox'])                      # Süd, West, Nord, Ost
-        self.proj = Projektion(g['breite0'])
+        self.proj = Projektion(g)
         self.par = self.cfg.get('parameter', {})
 
     def __getitem__(self, k):

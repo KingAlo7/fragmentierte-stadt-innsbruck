@@ -29,7 +29,9 @@ VK = P['verkehr']
 T0 = time.time()
 def log(*a): print(f'[{time.time()-T0:5.0f}s]', *a, flush=True)
 S, W, N, E = P.bbox
-KX, KY = P.proj.kx, P.proj.ky
+PROJ = P.proj
+PM = PROJ.punkte_m          # [(Breite, Länge), …] -> Array (n, 2) mit x, y in Metern (Bezugssystem der Stadt)
+XY = lambda la, lo: np.array(PROJ.xy(lo, la), float)
 CLS = {k: tuple(v) for k, v in VK['klassen'].items()}  # Klasse: (km/h, Kapazität Kfz/h je Richtung, Rang für die Darstellung)
 AB = tuple(VK['autobahnen'])
 pbf, bldf, poif = str(P.osm_pbf), P.osm('bld'), P.osm('poi')
@@ -60,7 +62,7 @@ nid, ncoord = {}, []
 def node(r, la, lo):
     if r not in nid: nid[r] = len(ncoord); ncoord.append((la, lo))
     return nid[r]
-def seglen(g): return sum(math.hypot((g[i][0] - g[i-1][0]) * KY, (g[i][1] - g[i-1][1]) * KX) for i in range(1, len(g)))
+def seglen(g): return float(np.hypot(*np.diff(PM(g), axis=0).T).sum())
 EF, ET, EL, EC, EG, EO, EN, ER, ES = [], [], [], [], [], [], [], [], []
 for hw, t, nd in ways:
     ow = t.get('oneway') in ('yes', '1', 'true') or t.get('junction') in ('roundabout', 'circular') or hw in ('motorway', 'motorway_link')
@@ -121,14 +123,16 @@ nonmw = np.zeros(NN, bool)
 for e in range(NE):
     if not EC[e].startswith(('motorway', 'trunk')): nonmw[EF[e]] = nonmw[ET[e]] = True
 cand = np.where(ok & nonmw)[0]
-tree = cKDTree(np.c_[ncoord[cand, 0] * KY, ncoord[cand, 1] * KX])
+NXY = PM(ncoord)
+tree = cKDTree(NXY[cand])
 home = np.zeros(NN); work = np.zeros(NN); shop = np.zeros(NN)
 HOUSE = {'house', 'detached', 'semidetached_house', 'villa', 'bungalow', 'terrace', 'farm'}
 APT = {'apartments', 'residential', 'dormitory'}
 WORK = {'commercial', 'office', 'industrial', 'warehouse', 'manufacture', 'retail', 'supermarket', 'school', 'university',
         'college', 'hospital', 'public', 'government', 'civic', 'kindergarten', 'hotel', 'service'}
 def area(g):
-    return abs(sum((g[i]['lon'] * KX) * (g[i+1]['lat'] * KY) - (g[i+1]['lon'] * KX) * (g[i]['lat'] * KY) for i in range(len(g) - 1))) / 2
+    x, y = PM([(p['lat'], p['lon']) for p in g]).T
+    return abs(float(np.sum(x[:-1] * y[1:] - x[1:] * y[:-1]))) / 2
 pts, wh, ww = [], [], []
 for el in json.load(open(bldf, encoding='utf8'))['elements']:
     g = el['geometry']; a = area(g)
@@ -141,14 +145,14 @@ for el in json.load(open(bldf, encoding='utf8'))['elements']:
     elif b in WORK: fh, fw, L = 0, 1, lev or 2
     elif b == 'yes': fh, fw, L = .6, .4, lev or (2 if a < 300 else 4)
     else: continue
-    pts.append((sum(p['lat'] for p in g) / len(g) * KY, sum(p['lon'] for p in g) / len(g) * KX)); wh.append(a * L * fh); ww.append(a * L * fw)
+    pts.append(XY(sum(p['lat'] for p in g) / len(g), sum(p['lon'] for p in g) / len(g))); wh.append(a * L * fh); ww.append(a * L * fw)
 _, ix = tree.query(np.array(pts)); np.add.at(home, cand[ix], wh); np.add.at(work, cand[ix], ww)
 pp, pw = [], []
 for el in json.load(open(poif, encoding='utf8'))['elements']:
     c = el.get('center') or el
     if 'lat' not in c: continue
     s_ = el['tags'].get('shop')
-    pp.append((c['lat'] * KY, c['lon'] * KX)); pw.append(2500 if s_ in ('mall', 'department_store') else 800 if s_ == 'supermarket' else 200)
+    pp.append(XY(c['lat'], c['lon'])); pw.append(2500 if s_ in ('mall', 'department_store') else 800 if s_ == 'supermarket' else 200)
 _, ix = tree.query(np.array(pp)); np.add.at(shop, cand[ix], pw)
 work += 0.5 * shop
 # Echte Größenordnung je Gemeinde (Statistik Austria, Abgestimmte Erwerbsstatistik 2024):
@@ -177,14 +181,15 @@ log(f'Massen: Wohnen {home.sum()/1e6:.1f} Mio m², Arbeit {work.sum()/1e6:.1f} M
 
 # Zonen (300 m) für die Wohnseite
 ZS = 300.0
-zk = ((ncoord[:, 0] - S) * KY // ZS).astype(int) * 1000 + ((ncoord[:, 1] - W) * KX // ZS).astype(int)
+x0, y0 = XY(S, W)
+zk = ((NXY[:, 1] - y0) // ZS).astype(int) * 1000 + ((NXY[:, 0] - x0) // ZS).astype(int)
 zones = {}
 for n in np.where((home > 0) & ok)[0]: zones.setdefault(zk[n], []).append(n)
 ZN, ZM = [], []
 for ns in zones.values():
     ns = np.array(ns); m = home[ns]
-    cy, cx = (ncoord[ns, 0] * m).sum() / m.sum(), (ncoord[ns, 1] * m).sum() / m.sum()
-    ZN.append(ns[np.argmin((ncoord[ns, 0] - cy) ** 2 + (ncoord[ns, 1] - cx) ** 2)]); ZM.append(m.sum())
+    cxy = (NXY[ns] * m[:, None]).sum(0) / m.sum()           # Schwerpunkt der Wohnmasse (Meter)
+    ZN.append(ns[np.argmin(((NXY[ns] - cxy) ** 2).sum(1))]); ZM.append(m.sum())
 ZN, ZM = np.array(ZN), np.array(ZM) / np.sum(ZM)
 log('Einfallstraßen:', ', '.join(GW))
 
@@ -245,30 +250,32 @@ def run_all(times):
 
 # ---------------- 5. Kalibrierung ----------------
 TR = json.load(open(trf, encoding='utf8')); PR = json.load(open(prf, encoding='utf8'))
-def edge_dist(e, la, lo):
-    g = EG[e]; return min(math.hypot((a - la) * KY, (b - lo) * KX) for a, b in g)
-def heading(g, la, lo):
-    i = min(range(len(g) - 1), key=lambda i: math.hypot(((g[i][0] + g[i+1][0]) / 2 - la) * KY, ((g[i][1] + g[i+1][1]) / 2 - lo) * KX))
-    return ((g[i+1][0] - g[i][0]) * KY, (g[i+1][1] - g[i][1]) * KX)
-eidx = cKDTree(np.array([(np.mean([p[0] for p in g]) * KY, np.mean([p[1] for p in g]) * KX) for g in EG]))
+EGM = [PM(g) for g in EG]
+def dist_m(gm, p): return float(np.hypot(*(gm - p).T).min())
+def edge_dist(e, p): return dist_m(EGM[e], p)
+def heading(gm, p):
+    i = int(np.argmin(np.hypot(*((gm[:-1] + gm[1:]) / 2 - p).T)))
+    return tuple(gm[i + 1] - gm[i])
+emid = np.array([g.mean(0) for g in EGM])
+eidx = cKDTree(emid)
 OBS = []   # (Station, Richtung 0/1, Arc, Tageswert, Stundenwerte werktag/wochenende)
 for s in TR:
     ref = s['road'].split(' ')[0] + s['road'].split(' ')[1] if s['road'][1] == ' ' else ''
-    la, lo = s['pos']
+    sp_ = XY(*s['pos'])
     # Richtung 1 = Vorwärtsrichtung des Korridors aus traffic.json (zur Zielrichtung orientiert)
-    best = min((p for p in s['paths']), key=lambda p: min(math.hypot((a - la) * KY, (b - lo) * KX) for a, b in p['c']))
-    h1 = heading(best['c'], la, lo)
-    near = eidx.query_ball_point((la * KY, lo * KX), 400)
-    near = [e for e in near if ER[e].replace(' ', '').split(';')[0] == ref and edge_dist(e, la, lo) < (220 if ref[0] == 'A' else 120)]
+    best = min((PM(p['c']) for p in s['paths']), key=lambda gm: dist_m(gm, sp_))
+    h1 = heading(best, sp_)
+    near = eidx.query_ball_point(sp_, 400)
+    near = [e for e in near if ER[e].replace(' ', '').split(';')[0] == ref and edge_dist(e, sp_) < (220 if ref[0] == 'A' else 120)]
     if not near: log('  keine Kante für', s['name']); continue
     tot = [sum(d['werktag']) for d in s['dirs']]
     for di in range(len(s['dirs'])):
         cands = []
         for e in near:
             for a in np.where(AE == e)[0]:
-                he = heading(EG[e], la, lo) if AD[a] == 0 else tuple(-x for x in heading(EG[e], la, lo))
+                he = heading(EGM[e], sp_) if AD[a] == 0 else tuple(-x for x in heading(EGM[e], sp_))
                 dot = he[0] * h1[0] + he[1] * h1[1]
-                if (dot > 0) == (di == 0): cands.append((edge_dist(e, la, lo), a))
+                if (dot > 0) == (di == 0): cands.append((edge_dist(e, sp_), a))
         if not cands: continue
         a = min(cands)[1]
         share = tot[di] / sum(tot) if len(s['dirs']) > 1 else 1.0
@@ -350,15 +357,13 @@ for key, kk in (('werktag', 4), ('wochenende', 5)):
 # ---------------- 7. Anpassung an die Zählstellen ----------------
 # Verhältnis gemessen/Modell je Zählstelle; auf derselben Straße (gleiche Nummer) mit Abstand abklingend übertragen.
 raw = COMP.sum(0).copy()
-emid = np.array([(np.mean([p[0] for p in g]), np.mean([p[1] for p in g])) for g in EG])
 num = np.zeros(NE); den = np.zeros(NE) + 0.35          # Grundgewicht -> weit weg: Faktor 1 (reines Modell)
 exact = {}
 for o in OBS:
     s_, di, a, yv = o[0], o[1], o[2], o[3]
     mv = max(raw[a], 1.0); r = float(np.clip(yv / mv, 0.2, 5.0)); exact[a] = r
     ref = ER[AE[a]].replace(' ', '').split(';')[0]
-    la, lo = s_['pos']
-    d = np.hypot((emid[:, 0] - la) * KY, (emid[:, 1] - lo) * KX)
+    d = np.hypot(*(emid - XY(*s_['pos'])).T)
     same = np.array([ER[e].replace(' ', '').split(';')[0] == ref for e in range(NE)])
     w = np.where(same, np.exp(-d / 1800), np.exp(-d / 350) * 0.5)   # gleiche Straße weit, andere nur sehr nah
     num += w * math.log(r); den += w
@@ -373,12 +378,10 @@ log(f'nach Anpassung: mittlere Abweichung {np.mean(np.abs(pred2 - y) / y) * 100:
 def dp(pts, tol=3.0):
     if len(pts) < 3: return pts
     a, b = pts[0], pts[-1]
-    ax, ay, bx, by = a[1] * KX, a[0] * KY, b[1] * KX, b[0] * KY
+    m = PM(pts); (ax, ay), (bx, by) = m[0], m[-1]
     L = math.hypot(bx - ax, by - ay) or 1e-9
-    mi, md = 0, 0
-    for i in range(1, len(pts) - 1):
-        d = abs((bx - ax) * (ay - pts[i][0] * KY) - (ax - pts[i][1] * KX) * (by - ay)) / L
-        if d > md: mi, md = i, d
+    d = np.abs((bx - ax) * (ay - m[1:-1, 1]) - (ax - m[1:-1, 0]) * (by - ay)) / L
+    mi = int(np.argmax(d)) + 1; md = d[mi - 1]
     return [a, b] if md <= tol else dp(pts[:mi + 1], tol)[:-1] + dp(pts[mi:], tol)
 edges = []
 tot_e = np.zeros(NE)

@@ -7,3 +7,4 @@ contourpy
 osmium
 openpyxl
 pillow
+pyproj

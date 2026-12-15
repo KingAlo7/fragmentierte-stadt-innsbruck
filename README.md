@@ -131,6 +131,8 @@ Die Werkzeuge sind das Python-Paket `stadtsim/`. Alles, was an einer Stadt beson
 
 Allgemeine Vorgaben (Bauform-Schwellen, Straßenklassen) stehen in `staedte/_vorgaben.toml`. Das Stadtprofil kann jeden Wert überschreiben.
 
+Alle Längen, Flächen und Abstände werden in Metern im UTM-System der Stadt gerechnet (Innsbruck: Zone 32N, EPSG:32632). Ausgegeben wird in Länge/Breite (WGS 84). Nur das Heatmap-Raster liegt im Gradnetz, weil die Karte es so darüberlegt.
+
 ```bash
 pip install -r requirements.txt               # Python ≥ 3.11
 python -m stadtsim bauen innsbruck            # lädt fehlende Rohdaten, rechnet alle Schritte mit geänderten Eingaben
@@ -140,7 +142,7 @@ python -m stadtsim bauen innsbruck --nur seite  # nur die Karte (z. B. nach Änd
 python -m pytest tests                        # Regressionstests (ohne Rohdaten)
 ```
 
-Ein Schritt läuft nur, wenn sich eine Eingabe, das Stadtprofil oder sein Code geändert hat (Prüfsummen im Manifest). Fehlen Rohdaten, die sich nicht automatisch laden lassen, bleibt die vorhandene Ausgabe stehen. Das betrifft die Zähl-XLSX, die Overpass-Exporte und die Rohdateien der Widmung.
+Ein Schritt läuft nur, wenn sich eine Eingabe, das Stadtprofil oder sein Code geändert hat (Prüfsummen im Manifest). Fehlen Rohdaten, die sich nicht automatisch laden lassen, bleibt die vorhandene Ausgabe stehen. Das betrifft die Zähl-XLSX und die Rohdateien der Widmung.
 
 | Schritt | Eingaben | Ausgabe |
 |---|---|---|
@@ -148,11 +150,12 @@ Ein Schritt läuft nur, wenn sich eine Eingabe, das Stadtprofil oder sein Code g
 | `osm` | OSM-Auszug | `roh/osm/bld.json`, `poi.json`, `lu.json` |
 | `orte` | OSM-Auszug | `daten/orte.json` |
 | `widmung` | tiris-Flächenwidmung | `daten/widmung.geojson` |
-| `tagesgang`, `zaehlstellen` | Zähl-XLSX, Overpass-Hauptstraßen | `daten/profiles.json`, `traffic.json` |
-| `lines` | Overpass-Barrieren | `daten/lines.geojson` |
+| `osm_strassen`, `osm_barrieren` | OSM-Auszug | `roh/strassen.json`, `roh/barrieren.json` |
+| `tagesgang`, `zaehlstellen` | Zähl-XLSX, Straßen mit Nummer | `daten/profiles.json`, `traffic.json` |
+| `lines` | Autobahnen, Bahn (ohne Tunnel) und Inn, auf die Gemeinden zugeschnitten | `daten/lines.geojson` |
 | `heat` | OSM, Widmung | `daten/heat.json` |
 | `verkehr` | OSM, Zählstellen, Gemeindestatistik | `daten/netz.json` |
-| `doerfer` | Overpass-Nachbargemeinden, OSM | `daten/doerfer.json` |
+| `doerfer` | Nachbargemeinden (Overpass-Export, im Repo), OSM | `daten/doerfer.json` |
 | `bloecke`, `inseln` | tiris, OSM, Widmung, Netz | `daten/bloecke.geojson`, `flaechen.json`, `flaechen_wohnen.json` |
 | `seite` | alle `daten/`, `stadtsim/vorlage.html` | `index.html` |
 
