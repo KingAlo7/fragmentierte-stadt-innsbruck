@@ -1,6 +1,6 @@
-// Zugriff auf die Stadtmodelle (staedte/<id>/modell/, Schema 1). Alle Pfade relativ: gleich für lokalen Server und GitHub Pages.
+// Zugriff auf die Stadtmodelle (staedte/<id>/modell/, Schema 2). Alle Pfade relativ: gleich für lokalen Server und GitHub Pages.
 
-export const SCHEMA = 1;
+export const SCHEMA = 2;
 
 export interface Ebene { id: string; datei: string; art: string; titel: string; quelle?: string; stufe?: string; layer?: string; anzahl?: number }
 export interface GueteZeile { ebene: string; quelle: string; stufe: string; guete: string }
@@ -32,7 +32,20 @@ export const ebene = (m: ModellMeta, id: string) => m.ebenen.find((e) => e.id ==
 export const laden = <T>(m: ModellMeta, datei: string) => json<T>(modellPfad(m.id, datei));
 
 /** Läuft ein stadtsim-server (Live-Simulation), oder ist das eine statische Veröffentlichung? */
-export async function serverDa(): Promise<boolean> {
-  try { const r = await fetch('api/status', { signal: AbortSignal.timeout(1500) }); return r.ok && (await r.json()).schema === SCHEMA; }
-  catch { return false; }
+let serverStatus: Promise<boolean> | null = null;
+export function serverDa(): Promise<boolean> {
+  serverStatus ??= (async () => {
+    try { const r = await fetch('api/status', { signal: AbortSignal.timeout(1500) }); return r.ok && (await r.json()).schema === SCHEMA; }
+    catch { return false; }
+  })();
+  return serverStatus;
+}
+
+export interface PersonInfo { id: number; alter: number; geschlecht: number; rolle: string }
+export interface HaushaltInfo { id: number; typ: string; groesse: number; personen: PersonInfo[] }
+/** Haushalte und Personen eines Gebäudes (nur mit lokalem Server). */
+export async function gebaeudeDetail(stadt: string, id: number): Promise<HaushaltInfo[] | null> {
+  if (!(await serverDa())) return null;
+  const r = await fetch(`api/gebaeude/${encodeURIComponent(stadt)}/${id}`);
+  return r.ok ? ((await r.json()).haushalte as HaushaltInfo[]) : null;
 }

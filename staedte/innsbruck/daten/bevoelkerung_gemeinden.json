@@ -13,6 +13,7 @@
 "stand": "2026-01-01",
 "einwohner": 7357,
 "einwohner_raster": 7366,
+"einwohner_im_gebiet": 7366,
 "alter": {
 "gruppen": [
 0,
@@ -349,6 +350,7 @@
 "stand": "2026-01-01",
 "einwohner": 4150,
 "einwohner_raster": 4077,
+"einwohner_im_gebiet": 4077,
 "alter": {
 "gruppen": [
 0,
@@ -685,6 +687,7 @@
 "stand": "2026-01-01",
 "einwohner": 9571,
 "einwohner_raster": 9493,
+"einwohner_im_gebiet": 9493,
 "alter": {
 "gruppen": [
 0,
@@ -1021,6 +1024,7 @@
 "stand": "2026-01-01",
 "einwohner": 132820,
 "einwohner_raster": 132851,
+"einwohner_im_gebiet": 132851,
 "alter": {
 "gruppen": [
 0,
@@ -1357,6 +1361,7 @@
 "stand": "2026-01-01",
 "einwohner": 1108,
 "einwohner_raster": 1108,
+"einwohner_im_gebiet": 1104,
 "alter": {
 "gruppen": [
 0,
@@ -1693,6 +1698,7 @@
 "stand": "2026-01-01",
 "einwohner": 1153,
 "einwohner_raster": 1164,
+"einwohner_im_gebiet": 1164,
 "alter": {
 "gruppen": [
 0,
@@ -2029,6 +2035,7 @@
 "stand": "2026-01-01",
 "einwohner": 1211,
 "einwohner_raster": 1206,
+"einwohner_im_gebiet": 1206,
 "alter": {
 "gruppen": [
 0,
@@ -2365,6 +2372,7 @@
 "stand": "2026-01-01",
 "einwohner": 2808,
 "einwohner_raster": 2779,
+"einwohner_im_gebiet": 2779,
 "alter": {
 "gruppen": [
 0,
@@ -2701,6 +2709,7 @@
 "stand": "2026-01-01",
 "einwohner": 8291,
 "einwohner_raster": 8304,
+"einwohner_im_gebiet": 7351,
 "alter": {
 "gruppen": [
 0,
@@ -3037,6 +3046,7 @@
 "stand": "2026-01-01",
 "einwohner": 1436,
 "einwohner_raster": 1436,
+"einwohner_im_gebiet": 0,
 "alter": {
 "gruppen": [
 0,
@@ -3373,6 +3383,7 @@
 "stand": "2026-01-01",
 "einwohner": 2190,
 "einwohner_raster": 2193,
+"einwohner_im_gebiet": 2193,
 "alter": {
 "gruppen": [
 0,
@@ -3709,6 +3720,7 @@
 "stand": "2026-01-01",
 "einwohner": 2322,
 "einwohner_raster": 2333,
+"einwohner_im_gebiet": 2333,
 "alter": {
 "gruppen": [
 0,
@@ -4045,6 +4057,7 @@
 "stand": "2026-01-01",
 "einwohner": 4374,
 "einwohner_raster": 4443,
+"einwohner_im_gebiet": 4443,
 "alter": {
 "gruppen": [
 0,
@@ -4381,6 +4394,7 @@
 "stand": "2026-01-01",
 "einwohner": 1859,
 "einwohner_raster": 1860,
+"einwohner_im_gebiet": 1860,
 "alter": {
 "gruppen": [
 0,

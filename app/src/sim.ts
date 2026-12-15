@@ -9,7 +9,7 @@ export function simPanel(el: HTMLElement, stadt: string) {
   el.innerHTML = `<div class="zeit" id="sim-zeit">–</div>
     <div class="seg"><button type="button" data-a="start">▶ Start</button><button type="button" data-a="pause">❚❚</button><button type="button" data-a="schritt">+15 min</button></div>
     <table class="tab" id="sim-werte"></table>
-    <p class="klein">Rechenkern (Rust) mit festem Seed. Noch ohne Agenten: Bevölkerung und Betriebe folgen in Phase B/C.</p>`;
+    <p class="klein">Rechenkern (Rust) mit festem Seed. Die synthetische Bevölkerung ist geladen; Tagesabläufe, Betriebe und Verkehr folgen ab Phase C/D.</p>`;
   const url = new URL(`api/sim/${stadt}?seed=1&dt=15`, document.baseURI); url.protocol = url.protocol.replace('http', 'ws');
   ws = new WebSocket(url);
   ws.onmessage = (e) => {

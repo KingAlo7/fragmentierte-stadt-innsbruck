@@ -1,6 +1,6 @@
 //! Die Welt: Zustand aller Agenten, Zeitschleife und Teilsysteme.
 
-use crate::modell::{Gebaeude, Modell, ModellMeta};
+use crate::modell::{Gebaeude, Haushalt, Modell, ModellMeta, Person};
 use crate::zeit::Zeit;
 use rand::SeedableRng;
 use rand_chacha::ChaCha8Rng;
@@ -11,6 +11,8 @@ use std::collections::BTreeMap;
 pub struct WeltZustand {
     pub zeit: Zeit,
     pub gebaeude: Vec<Gebaeude>,
+    pub haushalte: Vec<Haushalt>,
+    pub personen: Vec<Person>,
 }
 
 /// Ein Teilsystem der Simulation (Bevölkerung, Betriebe, Verkehr …). Es bekommt in jedem Schritt den Zustand,
@@ -45,7 +47,7 @@ impl Welt {
     pub fn neu(modell: Modell, seed: u64) -> Welt {
         Welt {
             meta: modell.meta,
-            zustand: WeltZustand { zeit: Zeit::default(), gebaeude: modell.gebaeude },
+            zustand: WeltZustand { zeit: Zeit::default(), gebaeude: modell.gebaeude, haushalte: modell.haushalte, personen: modell.personen },
             seed,
             rng: ChaCha8Rng::seed_from_u64(seed),
             systeme: Vec::new(),
@@ -69,6 +71,12 @@ impl Welt {
         let mut werte = BTreeMap::new();
         werte.insert("gebaeude".into(), z.gebaeude.len() as f64);
         werte.insert("bgf_m2".into(), z.gebaeude.iter().map(|g| g.bgf_m2).sum());
+        werte.insert("wohnungen".into(), z.gebaeude.iter().map(|g| g.wohnungen as f64).sum());
+        werte.insert("haushalte".into(), z.haushalte.len() as f64);
+        werte.insert("personen".into(), z.personen.len() as f64);
+        if !z.personen.is_empty() {
+            werte.insert("alter_mittel".into(), z.personen.iter().map(|p| p.alter as f64).sum::<f64>() / z.personen.len() as f64);
+        }
         for s in &self.systeme {
             for (k, v) in s.kennzahlen(z) {
                 werte.insert(format!("{}.{}", s.name(), k), v);

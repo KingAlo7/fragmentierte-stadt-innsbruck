@@ -174,7 +174,7 @@ Die App wächst mit jeder Phase mit, statt am Ende in einem Block zu kommen.
 
 ## 6. Phasen (neu)
 
-Fertig sind Phase 0 (Umbau), 1 (Datenadapter, Teststädte) und 2 (echte Reisezeiten; Echtzeit fehlt, kein offener Feed).
+Fertig sind Phase 0 (Umbau), 1 (Datenadapter, Teststädte) und 2 (echte Reisezeiten; Echtzeit fehlt, kein offener Feed), dazu Phase A (Architektur, 15.12.2026) und Phase B (Bevölkerung, 15.12.2026; Ergebnis im README, Abschnitt „Synthetische Bevölkerung“).
 
 | Phase | Inhalt | Fertig, wenn … | Aufwand (grob) |
 |---|---|---|---|

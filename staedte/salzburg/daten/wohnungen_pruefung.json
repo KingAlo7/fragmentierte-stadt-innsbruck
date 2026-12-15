@@ -1,0 +1,76 @@
+{
+ "wohnungen": 124459,
+ "wohnungen_soll": 124266,
+ "einwohner": 220318,
+ "einwohner_raster": 220318,
+ "einwohner_ohne_gebaeude": 0,
+ "gebaeude_mit_wohnungen": 30222,
+ "zellen_an_nachbarn": 167,
+ "herkunft_zellen": {
+  "at:einwohner*hh*gwz": 5427,
+  "zensus:whg_typ_insgesamt": 407,
+  "ersatz:einwohner": 40,
+  "zensus:geb_whg_insgesamt": 1
+ },
+ "gebaeude_1_2_3plus": [
+  15673,
+  4279,
+  10270
+ ],
+ "zensus_gebaeude_1_2_3plus": [
+  1746,
+  340,
+  872
+ ],
+ "kernstadt": {
+  "gebaeude_1_2_3plus": [
+   8525,
+   2015,
+   6950
+  ],
+  "register_1_2_3plus": [
+   8574,
+   2449,
+   7468
+  ],
+  "wohnungen": 91073
+ },
+ "gemeinden": {
+  "Anif": {
+   "wohnungen_soll": 2287,
+   "einwohner": 4448
+  },
+  "Bergheim": {
+   "wohnungen_soll": 2912,
+   "einwohner": 5751
+  },
+  "Elsbethen": {
+   "wohnungen_soll": 3024,
+   "einwohner": 5381
+  },
+  "Freilassing": {
+   "wohnungen_soll": 9118,
+   "einwohner": 16962
+  },
+  "Grödig": {
+   "wohnungen_soll": 4067,
+   "einwohner": 7348
+  },
+  "Hallwang": {
+   "wohnungen_soll": 2255,
+   "einwohner": 4396
+  },
+  "Koppl": {
+   "wohnungen_soll": 1807,
+   "einwohner": 3748
+  },
+  "Salzburg": {
+   "wohnungen_soll": 91158,
+   "einwohner": 157743
+  },
+  "Wals-Siezenheim": {
+   "wohnungen_soll": 7639,
+   "einwohner": 14541
+  }
+ }
+}

@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-15",
- "commit": "fca61df",
+ "commit": "e21adce",
  "ebenen": [
   {
    "id": "inseln",
@@ -177,6 +177,9 @@
   "inseln": 321,
   "wohn_teilflaechen": 425,
   "bgf_m2": 35038947,
-  "anteil_hoehe_gemessen": 0.993
+  "anteil_hoehe_gemessen": 0.993,
+  "wohnungen": 105818,
+  "einwohner": 180613,
+  "wohngebaeude": 19513
  }
 }

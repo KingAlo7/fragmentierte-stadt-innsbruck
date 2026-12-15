@@ -9,10 +9,11 @@ import { inseln, wohnen } from './ansichten/inseln';
 import { heatmap } from './ansichten/heatmap';
 import { verkehr } from './ansichten/verkehr';
 import { erreichbarkeit } from './ansichten/erreichbarkeit';
+import { bevoelkerung } from './ansichten/bevoelkerung';
 import { OVERLAYS } from './ansichten/ebenen';
 import { simPanel } from './sim';
 
-const ANSICHTEN: Ansicht[] = [inseln, wohnen, heatmap, verkehr, erreichbarkeit];
+const ANSICHTEN: Ansicht[] = [bevoelkerung, inseln, wohnen, heatmap, verkehr, erreichbarkeit];
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 
 maplibregl.addProtocol('pmtiles', new Protocol().tile);

@@ -8,6 +8,9 @@ raster     Wohnbevölkerung im 100-m-Raster ETRS89-LAEA (INSPIRE), Stand 1.1. ->
            n/e = Ecke unten links in EPSG:3035)
 alter      Bevölkerung am Jahresanfang nach Gemeinde, Geschlecht und Einzelaltersjahr (OGD BevStand) -> alter_geschlecht.parquet
            (gkz, geschlecht 1=m 2=w, alter 0..100 [100 = 100+], n)
+wohnungen  Gebäude- und Wohnungszählung (Registerzählung), Bezirke: Wohnungen mit/ohne Hauptwohnsitz -> wohnungen_bezirk.parquet
+           (bezirk, jahr, gesamt, mit_hws); Gebäude nach Typ -> gebaeude_bezirk.parquet (bezirk, jahr, typ, n;
+           typ 1 = eine Wohnung, 2 = zwei, 3 = drei und mehr, 4 = Gemeinschaften, 5 = Nicht-Wohngebäude)
 haushalte  Privathaushalte nach Größe je Bundesland, Haushaltsprognose (OGD HH_Proj) -> haushalte_bundesland.parquet
            (bundesland, jahr, groesse 1..6 [6 = 6+], n)
 """
@@ -21,6 +24,8 @@ OGD = 'https://data.statistik.gv.at/data/'
 RASTER_URL = 'https://www.statistik.at/gs-inspire/www/inspire2/download/daten/pd_popreg_100m_7767c33f-302c-11e3-beb4-0000c1ab0db6.zip'
 BEVSTAND = 'OGD_bevstandjbab2002_BevStand_2026'
 HHPROJ = 'OGD_f1741_HH_Proj_202301'
+GWZ_WHG = 'OGD_rzgwz_gwz_zr_whg_GWZ_WHG_1'
+GWZ_GEB = 'OGD_rzgwz_gwz_zr_geb_GWZ_GEB_1'
 
 
 def holen(roh, url):
@@ -90,7 +95,31 @@ def haushalte(roh):
                                                'bundesland': '1 B, 2 K, 3 NÖ, 4 OÖ, 5 S, 6 St, 7 T, 8 V, 9 W (= erste Ziffer der GKZ)'})
 
 
+def wohnungen(roh):
+    w = {}
+    with open(holen(roh, OGD + GWZ_WHG + '.csv'), encoding='utf8') as f:
+        for z in csv.DictReader(f, delimiter=';'):
+            r = z['C-RZGEONAT2-0']
+            if not r.startswith('FA20GEONAT2-'): continue
+            k = (r.split('-')[1], int(z['C-ZRJAHR1-0']))
+            w.setdefault(k, {})[z['C-GWZWSA2-0']] = int(z['F-GWZ_ZR_WHG'])
+    k = sorted(w)
+    schreiben({'bezirk': [x[0] for x in k], 'jahr': pa.array([x[1] for x in k], pa.int16()),
+               'gesamt': pa.array([w[x].get('Total') for x in k], pa.int32()), 'mit_hws': pa.array([w[x].get('WSA2-1') for x in k], pa.int32())},
+              'wohnungen_bezirk.parquet', {'quelle': 'Statistik Austria, Gebäude- und Wohnungszählung, Wohnungen nach Hauptwohnsitzangabe, Bezirke (OGD), CC BY 4.0',
+                                           'url': OGD + GWZ_WHG + '.csv', 'bezirk': 'politischer Bezirk = erste drei Ziffern der GKZ (Wien: 901..923)'})
+    bz, jahr, typ, anz = [], [], [], []
+    with open(holen(roh, OGD + GWZ_GEB + '.csv'), encoding='utf8') as f:
+        for z in csv.DictReader(f, delimiter=';'):
+            r, t = z['C-RZGEONAT2-0'], z['C-GWZOBJTYP2-0']
+            if not r.startswith('FA20GEONAT2-') or t == 'Total': continue
+            bz.append(r.split('-')[1]); jahr.append(int(z['C-ZRJAHR1-0'])); typ.append(int(t.split('-')[1])); anz.append(int(z['F-GWZ_ZR_GEB']))
+    schreiben({'bezirk': bz, 'jahr': pa.array(jahr, pa.int16()), 'typ': pa.array(typ, pa.int8()), 'n': pa.array(anz, pa.int32())},
+              'gebaeude_bezirk.parquet', {'quelle': 'Statistik Austria, Gebäude- und Wohnungszählung, Gebäude nach Objekttyp, Bezirke (OGD), CC BY 4.0',
+                                          'url': OGD + GWZ_GEB + '.csv', 'typ': '1 eine Wohnung, 2 zwei Wohnungen, 3 drei und mehr, 4 Gemeinschaften, 5 Nicht-Wohngebäude'})
+
+
 if __name__ == '__main__':
     roh = Path(sys.argv[1]); roh.mkdir(parents=True, exist_ok=True)
-    was = sys.argv[2:] or ['raster', 'alter', 'haushalte']
+    was = sys.argv[2:] or ['raster', 'alter', 'haushalte', 'wohnungen']
     for w in was: globals()[w](roh)

@@ -1,0 +1,84 @@
+{
+ "wohnungen": 104531,
+ "wohnungen_soll": 104509,
+ "einwohner": 178220,
+ "einwohner_raster": 178220,
+ "einwohner_ohne_gebaeude": 0,
+ "gebaeude_mit_wohnungen": 19435,
+ "zellen_an_nachbarn": 47,
+ "herkunft_zellen": {
+  "at:einwohner*hh*gwz": 3383
+ },
+ "gebaeude_1_2_3plus": [
+  6572,
+  2993,
+  9870
+ ],
+ "kernstadt": {
+  "gebaeude_1_2_3plus": [
+   3225,
+   1110,
+   7202
+  ],
+  "register_1_2_3plus": [
+   3053,
+   1188,
+   6456
+  ],
+  "wohnungen": 80192
+ },
+ "gemeinden": {
+  "Aldrans": {
+   "wohnungen_soll": 1416,
+   "einwohner": 2779
+  },
+  "Ampass": {
+   "wohnungen_soll": 967,
+   "einwohner": 1860
+  },
+  "Götzens": {
+   "wohnungen_soll": 2219,
+   "einwohner": 4077
+  },
+  "Innsbruck": {
+   "wohnungen_soll": 80241,
+   "einwohner": 132851
+  },
+  "Lans": {
+   "wohnungen_soll": 646,
+   "einwohner": 1206
+  },
+  "Mutters": {
+   "wohnungen_soll": 1192,
+   "einwohner": 2333
+  },
+  "Natters": {
+   "wohnungen_soll": 1187,
+   "einwohner": 2193
+  },
+  "Patsch": {
+   "wohnungen_soll": 604,
+   "einwohner": 1164
+  },
+  "Rum": {
+   "wohnungen_soll": 5296,
+   "einwohner": 9493
+  },
+  "Schönberg im Stubaital": {
+   "wohnungen_soll": 534,
+   "einwohner": 1104
+  },
+  "Thaur": {
+   "wohnungen_soll": 2265,
+   "einwohner": 4443
+  },
+  "Völs": {
+   "wohnungen_soll": 4086,
+   "einwohner": 7366
+  },
+  "Zirl": {
+   "wohnungen_soll": 3855,
+   "einwohner": 7351
+  }
+ }
+}
