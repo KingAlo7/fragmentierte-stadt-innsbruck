@@ -1,0 +1,26 @@
+# Stadtprofil Salzburg: Teststadt für Phase 1 (keine tiris-Daten, nur nationale und globale Quellen)
+
+name = "Salzburg"
+kernstadt = "Salzburg"
+land = "AT"
+region = "AT-5"
+zeitzone = "Europe/Vienna"
+
+[gebiet.grenzen]
+kernstadt_osm = 86538      # Statutarstadt Salzburg
+stadtteil_ebene = 10       # Stadtteile
+nachbarn = true
+
+[quellen]
+osm_pbf = "roh/Salzburg.osm.pbf"
+osm_url = "https://download.bbbike.org/osm/bbbike/Salzburg/Salzburg.osm.pbf"
+osm_name = "BBBike-Auszug Salzburg"
+
+[barrieren]
+fluesse = ["Salzach"]
+
+[seite]
+titel = "Fragmentierte Stadt Salzburg"
+
+[verkehr]
+autobahnen = ["A1", "A10"]

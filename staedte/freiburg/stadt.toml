@@ -1,0 +1,26 @@
+# Stadtprofil Freiburg im Breisgau: Teststadt für Phase 1 (Deutschland, nur globale Quellen und OSM-Einwohnerzahlen)
+
+name = "Freiburg"
+kernstadt = "Freiburg im Breisgau"
+land = "DE"
+region = "DE-BW"
+zeitzone = "Europe/Berlin"
+
+[gebiet.grenzen]
+kernstadt_osm = 62768      # Stadtkreis Freiburg im Breisgau
+stadtteil_ebene = 10
+nachbarn = true
+
+[quellen]
+osm_pbf = "roh/Freiburg.osm.pbf"
+osm_url = "https://download.bbbike.org/osm/bbbike/Freiburg/Freiburg.osm.pbf"
+osm_name = "BBBike-Auszug Freiburg"
+
+[barrieren]
+fluesse = ["Dreisam", "Rhein"]
+
+[verkehr]
+autobahnen = ["A5"]
+
+[seite]
+titel = "Fragmentierte Stadt Freiburg"
