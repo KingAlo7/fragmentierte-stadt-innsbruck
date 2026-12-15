@@ -28,9 +28,13 @@ def schritte(P):
     d = lambda n: 'daten/' + n
     out = [('osm_laden', None, [], [pbf], 'laden')]
     out += [('gtfs_laden:' + Path(g).stem, None, [], [g], 'laden') for g in q.get('gtfs', [])]
-    if P['region'] == 'AT-7':
+    if P.cfg.get('region') == 'AT-7':
         out += [('tiris_landnutzung', ['tiris', 'landnutzung'], [], [ln], 'laden'),
                 ('tiris_gebaeude', ['tiris', 'gebaeude'], [], [geb], 'laden')]
+    if P['gebiet'].get('grenzen'):   # Grenzen aus OSM; sonst gilt die Datei im Repo
+        out += [('grenzen', ['grenzen'], [pbf], [d('boundaries.geojson')], 'rechnen')]
+    nl, ng = 'roh/norm/landnutzung.geojson', 'roh/norm/gebaeude.geojson'
+    tir = P.cfg.get('region') == 'AT-7'
     out += [
         ('osm', ['osm'], [pbf], [bld, poi, lu], 'rechnen'),
         ('orte', ['orte'], [pbf], [d('orte.json')], 'rechnen'),
@@ -44,7 +48,9 @@ def schritte(P):
         ('verkehr', ['verkehr'], [pbf, bld, poi, d('traffic.json'), d('profiles.json'), q['gemeinden_statistik'], d('boundaries.geojson')],
          [d('netz.json')], 'rechnen'),
         ('doerfer', ['doerfer'], [q['nachbarn_overpass'], lu, d('boundaries.geojson'), 'inhalte.json', 'texte.toml'], [d('doerfer.json')], 'rechnen'),
-        ('bloecke', ['bloecke'], [ln, geb, d('widmung.geojson'), lu, poi, d('netz.json'), d('lines.geojson'), d('boundaries.geojson')],
+        ('normieren_landnutzung', ['normieren', 'landnutzung'], ([ln] if tir else [pbf, bld, d('boundaries.geojson')]), [nl], 'rechnen'),
+        ('normieren_gebaeude', ['normieren', 'gebaeude'], ([geb] if tir else [bld, d('boundaries.geojson')]), [ng], 'rechnen'),
+        ('bloecke', ['bloecke'], [nl, ng, '?' + d('widmung.geojson'), lu, poi, d('netz.json'), d('lines.geojson'), d('boundaries.geojson')],
          [d('bloecke.geojson')], 'rechnen'),
         ('inseln', ['inseln'], [d('bloecke.geojson'), lu, poi, 'inhalte.json', d('orte.json'), d('netz.json'), d('heat.json'), d('boundaries.geojson')],
          [d('flaechen.json'), d('flaechen_wohnen.json')], 'rechnen'),

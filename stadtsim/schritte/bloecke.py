@@ -29,7 +29,7 @@ from stadtsim.profil import aus_argv
 P = aus_argv()
 PAR = P.par
 
-fln, fgeb, fwid = P.tiris('landnutzung'), P.tiris('gebaeude'), P.daten('widmung.geojson')
+fln, fgeb, fwid = P.pfad('roh', 'norm', 'landnutzung.geojson'), P.pfad('roh', 'norm', 'gebaeude.geojson'), P.daten('widmung.geojson')   # normieren.py
 flu, fpoi, fnet, flines, fout = P.osm('lu'), P.osm('poi'), P.daten('netz.json'), P.daten('lines.geojson'), P.daten('bloecke.geojson')
 to_m, to_ll = P.proj.zu_m, P.proj.zu_ll    # metrisches Bezugssystem der Stadt (stadt.toml: gebiet.projektion)
 
@@ -44,15 +44,11 @@ def geom(f):
         return None
 
 # --- Blöcke ---
-KL = {k: (v or None) for k, v in P['landnutzung']['klassen'].items()}   # Klasse -> Kategorie, None = weglassen
 blocks = []
 unk = Counter()
-for f in load(fln):
-    k = f['properties'].get('KLASSE')
-    if k not in KL: unk[k] += 1; continue
-    if KL[k] is None: continue
+for f in load(fln):   # einheitliches Format aus normieren.py: kat (Kategorie), klasse (Originalklasse), quelle
     g = geom(f)
-    if g is not None: blocks.append({'g': g, 'ln': KL[k], 'klasse': k})
+    if g is not None: blocks.append({'g': g, 'ln': f['properties']['kat'], 'klasse': f['properties']['klasse']})
 # Flughafen: in der Landnutzung nur Gebäude/Vorfeld (~25 ha) als Flugverkehr; Rollfeld aus OSM aeroway=aerodrome ergänzen
 for el in json.load(open(flu, encoding='utf8'))['elements']:
     if el.get('tags', {}).get('aeroway') == 'aerodrome':
@@ -61,7 +57,8 @@ for el in json.load(open(flu, encoding='utf8'))['elements']:
 print(len(blocks), 'Blöcke', Counter(b['ln'] for b in blocks), 'unbekannt:', dict(unk))
 
 # --- Widmung ---
-wid = [(geom(f), f['properties']['kat']) for f in load(fwid)]
+wid = [(geom(f), f['properties']['kat']) for f in load(fwid)] if fwid.exists() else []   # Widmung gibt es nicht überall
+HAT_WIDMUNG = bool(wid)
 wid = [(g, k) for g, k in wid if g is not None]
 wtree = STRtree([g for g, _ in wid])
 def wshare(g):
@@ -93,7 +90,7 @@ geb = []
 for f in load(fgeb):
     g = geom(f)
     if g is None or g.area < 40: continue
-    h = f['properties'].get('GEB_HOEHE_MEDIAN') or f['properties'].get('GEB_HOEHE_MAX') or 0
+    h = f['properties'].get('hoehe_m') or 0
     geb.append((g.representative_point(), g.area, float(h)))
 gtree = STRtree([p for p, _, _ in geb])
 def bauform(a, h):
@@ -110,7 +107,9 @@ for b in blocks:
     eo = sum(edu[i].intersection(g).area for i in etree.query(g) if edu[i].intersects(g)) / (g.area or 1)
     ns = sum(1 for i in stree.query(g) if g.contains(shops[i]))
     cat = b['ln']
-    if cat == 'misch':
+    if not HAT_WIDMUNG and cat in ('wohnen', 'misch') and ha >= 0.3 and ns / ha >= PAR['konsum_geschaefte_je_ha_ohne_widmung']:
+        cat = 'konsum'   # ohne Widmung: Geschäftsgebiet allein an der Geschäftsdichte erkennen
+    elif cat == 'misch':
         kern = ws.get('kern', 0) + ws.get('handel', 0)
         cat = 'konsum' if (kern >= 0.5 and ns / max(ha, 0.3) >= PAR['konsum_geschaefte_je_ha']) or ws.get('handel', 0) >= 0.5 else 'wohnen'
     elif cat == 'gewerbe' and ws.get('handel', 0) >= 0.5:

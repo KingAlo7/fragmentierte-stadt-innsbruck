@@ -9,6 +9,19 @@ gross_min_geschosse = 7        # Großwohnbau ab so vielen Geschoßen …
 gross_min_m2 = 1100            # … oder ab dieser Grundfläche …
 gross_min_geschosse_flaeche = 4  # … mit mindestens so vielen Geschoßen (amtliche Gebäude mit Höhe)
 konsum_geschaefte_je_ha = 6    # gemischter Block mit Kern-/Handelswidmung wird ab dieser Geschäftsdichte Konsum
+konsum_geschaefte_je_ha_ohne_widmung = 15   # ohne Widmungsdaten: Wohn-/Mischblock ab dieser Geschäftsdichte Konsum (ungeprüft)
+
+[quellen]
+# Datenquellen in Vorrang-Reihenfolge; die erste verfügbare gilt (stadtsim/schritte/normieren.py)
+landnutzung = ["osm"]
+gebaeude = ["overture", "osm"]
+overture_release = "2026-11-18.0"   # fest, damit Läufe wiederholbar sind
+landnutzung_text = "OpenStreetMap-Landnutzung"
+
+[gebaeude]
+# Geschoße ohne bekannte Höhe, nach Grundfläche: [bis m², Geschoße]. Median der tiris-Gebäude Innsbruck
+# (48 113 Gebäude mit Laserscan-Höhe): bis 100 m² 1 Geschoß, bis 400 m² 2, darüber 3.
+geschosse_schaetzung = [[100, 1], [400, 2], [1e12, 3]]
 
 [verkehr]
 einfall_vorgabe = 2000         # Kfz/Tag einer Einfallstraße ohne Vorwissen

@@ -35,7 +35,7 @@ rep = {'__TITEL__': S['titel'], '__STADT__': J(stadt),
        '__SIGMA__': str(heat['sigma_m']), '__OSMDATE__': heat.get('date', ''),
        '__R2__': str(P.json('daten', 'netz.json')['meta']['r2']).replace('.', ',')}
 # Flächenwidmung für die Karte (ohne allgemeine Sonderflächen wie Parkplätze/Grünanlagen) + Einkaufszentren-Zonen
-Z = P.json('daten', 'widmung.geojson')
+Z = P.json('daten', 'widmung.geojson') if P.daten('widmung.geojson').exists() else {'features': []}
 GEMN = {v['gkz']: k for k, v in json.load(open(P.pfad(P['quellen']['gemeinden_statistik']), encoding='utf8')).items()}
 zf = [f for f in Z['features'] if f['properties']['kat'] != 'sonder']
 for f in zf: f['properties']['gname'] = GEMN.get(str(f['properties']['gem']), '')

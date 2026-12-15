@@ -1,0 +1,79 @@
+{
+ "haupt": {
+  "uebereinstimmung": 0.753,
+  "nur_referenz_ha": 342,
+  "nur_test_ha": 267,
+  "kategorien": {
+   "wohnen": {
+    "iou": 0.77,
+    "recall": 0.895,
+    "precision": 0.847,
+    "ha_referenz": 2552,
+    "ha_test": 2696
+   },
+   "gewerbe": {
+    "iou": 0.554,
+    "recall": 0.733,
+    "precision": 0.694,
+    "ha_referenz": 350,
+    "ha_test": 370
+   },
+   "konsum": {
+    "iou": 0.432,
+    "recall": 0.539,
+    "precision": 0.685,
+    "ha_referenz": 114,
+    "ha_test": 90
+   },
+   "bildung": {
+    "iou": 0.289,
+    "recall": 0.321,
+    "precision": 0.74,
+    "ha_referenz": 101,
+    "ha_test": 44
+   },
+   "erholung": {
+    "iou": 0.428,
+    "recall": 0.498,
+    "precision": 0.753,
+    "ha_referenz": 448,
+    "ha_test": 296
+   },
+   "barriere": {
+    "iou": 0.949,
+    "recall": 0.954,
+    "precision": 0.994,
+    "ha_referenz": 135,
+    "ha_test": 130
+   }
+  }
+ },
+ "wohnen": {
+  "uebereinstimmung": 0.519,
+  "nur_referenz_ha": 294,
+  "nur_test_ha": 417,
+  "kategorien": {
+   "gehoben": {
+    "iou": 0.386,
+    "recall": 0.479,
+    "precision": 0.668,
+    "ha_referenz": 1153,
+    "ha_test": 827
+   },
+   "gemischt": {
+    "iou": 0.449,
+    "recall": 0.737,
+    "precision": 0.535,
+    "ha_referenz": 1287,
+    "ha_test": 1772
+   },
+   "gross": {
+    "iou": 0.3,
+    "recall": 0.404,
+    "precision": 0.537,
+    "ha_referenz": 143,
+    "ha_test": 108
+   }
+  }
+ }
+}
