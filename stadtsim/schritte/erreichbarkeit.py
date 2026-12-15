@@ -3,6 +3,7 @@
 Aufruf: python -m stadtsim.schritte.erreichbarkeit <stadt>   ->  daten/erreichbarkeit.json
 
 Gerechnet wird mit R5 (r5py) auf dem OSM-Netz und, falls vorhanden, auf den echten Fahrplänen (GTFS, quellen.gtfs).
+Geprüft wird die R5-Rechnung mit oev_stichprobe.py gegen den Fahrplan selbst.
 - Wohnorte: Mittelpunkte eines Rasters (erreichbarkeit.raster_m) innerhalb der Wohninseln (daten/flaechen.json).
 - Ziele: Rasterpunkte (erreichbarkeit.ziele_raster_m) innerhalb jeder Insel der Zielkategorien, dazu ein Punkt je Insel,
   damit auch kleine Inseln vorkommen. Erreicht ist eine Insel, sobald einer ihrer Punkte erreicht ist.
@@ -89,10 +90,11 @@ O, D = zu_gdf(herk), zu_gdf(ziele)
 ziel_kat = np.array(ziel_kat)
 
 # --- Netz ---
-from r5py import TransportNetwork, TravelTimeMatrix, TransportMode
+from r5py import TravelTimeMatrix, TransportMode
+from stadtsim.r5 import netz
 feeds = gtfs_dateien()
 tage = stichtage(feeds)
-net = TransportNetwork(str(P.osm_pbf), [str(f) for f in feeds])
+net = netz(P, feeds)
 print('Netz:', 'OSM' + (' + GTFS ' + ', '.join(f.name for f in feeds) if feeds else ' (ohne Fahrplan)'), '| Stichtage', tage)
 
 

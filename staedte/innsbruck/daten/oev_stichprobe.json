@@ -1,0 +1,208 @@
+{
+ "stichtag": "2027-01-19",
+ "toleranz_min": 2,
+ "paare": [
+  {
+   "von": "Innsbruck Richard-Berger-Straße",
+   "nach": "Hall in Tirol Unterer Stadtplatz",
+   "linie": "504",
+   "ab": "16:54",
+   "fahrt_ab": "16:56",
+   "fahrplan_min": 15.0,
+   "r5_min": 15,
+   "ok": true
+  },
+  {
+   "von": "Tulfes Kirche",
+   "nach": "Tulfes Pfuner",
+   "linie": "540",
+   "ab": "07:18",
+   "fahrt_ab": "07:20",
+   "fahrplan_min": 4.0,
+   "r5_min": 4,
+   "ok": true
+  },
+  {
+   "von": "Völs Cyta Nord",
+   "nach": "Zirl Gh Schwarzer Adler",
+   "linie": "456",
+   "ab": "12:17",
+   "fahrt_ab": "12:19",
+   "fahrplan_min": 10.0,
+   "r5_min": 10,
+   "ok": true
+  },
+  {
+   "von": "Innsbruck Lohbachsiedlung Ost",
+   "nach": "Mils Vinzenzweg",
+   "linie": "469",
+   "ab": "07:12",
+   "fahrt_ab": "07:14",
+   "fahrplan_min": 39.0,
+   "r5_min": 39,
+   "ok": true
+  },
+  {
+   "von": "Unterperfuss Mühlbrückl",
+   "nach": "Oberperfuss Rangger Köpfl Lift",
+   "linie": "462",
+   "ab": "09:16",
+   "fahrt_ab": "09:18",
+   "fahrplan_min": 10.0,
+   "r5_min": 10,
+   "ok": true
+  },
+  {
+   "von": "Neu-Rum Steinbockallee",
+   "nach": "Rum Lärchenstraße",
+   "linie": "509",
+   "ab": "08:03",
+   "fahrt_ab": "08:05",
+   "fahrplan_min": 25.0,
+   "r5_min": 25,
+   "ok": true
+  },
+  {
+   "von": "Innsbruck Bernhard-Höfel-Straße",
+   "nach": "Innsbruck Kranebitten Süd",
+   "linie": "T",
+   "ab": "12:33",
+   "fahrt_ab": "12:35",
+   "fahrplan_min": 35.5,
+   "r5_min": 35,
+   "ok": true
+  },
+  {
+   "von": "Innsbruck Freibad Tivoli",
+   "nach": "Lans Sennerei",
+   "linie": "M",
+   "ab": "18:26",
+   "fahrt_ab": "18:28",
+   "fahrplan_min": 14.5,
+   "r5_min": 14,
+   "ok": true
+  },
+  {
+   "von": "Oberperfuss Muchn",
+   "nach": "Innsbruck Schidlachstraße",
+   "linie": "461",
+   "ab": "16:28",
+   "fahrt_ab": "16:30",
+   "fahrplan_min": 45.0,
+   "r5_min": 45,
+   "ok": true
+  },
+  {
+   "von": "Innsbruck Igls Altes Rathaus",
+   "nach": "Innsbruck Sillpark",
+   "linie": "J",
+   "ab": "10:15",
+   "fahrt_ab": "10:17",
+   "fahrplan_min": 14.0,
+   "r5_min": 14,
+   "ok": true
+  },
+  {
+   "von": "Oberperfuss Paulusbrunnen",
+   "nach": "Oberperfuss Rangger Köpfl Lift",
+   "linie": "461",
+   "ab": "13:52",
+   "fahrt_ab": "13:54",
+   "fahrplan_min": 6.0,
+   "r5_min": 6,
+   "ok": true
+  },
+  {
+   "von": "Innsbruck Mariahilfpark",
+   "nach": "Innsbruck Mühlau",
+   "linie": "A",
+   "ab": "15:44",
+   "fahrt_ab": "15:46",
+   "fahrplan_min": 17.1,
+   "r5_min": 17,
+   "ok": true
+  },
+  {
+   "von": "Innsbruck Fürstenweg",
+   "nach": "Mils Dorfstraße",
+   "linie": "469",
+   "ab": "11:52",
+   "fahrt_ab": "11:54",
+   "fahrplan_min": 31.0,
+   "r5_min": 31,
+   "ok": true
+  },
+  {
+   "von": "Innsbruck Tivoli Stadion",
+   "nach": "Innsbruck Innrain/Campus WIFI",
+   "linie": "M",
+   "ab": "18:09",
+   "fahrt_ab": "18:11",
+   "fahrplan_min": 18.8,
+   "r5_min": 19,
+   "ok": true
+  },
+  {
+   "von": "Innsbruck Grenobler Brücke",
+   "nach": "Innsbruck Terminal Marktplatz",
+   "linie": "2",
+   "ab": "09:17",
+   "fahrt_ab": "09:19",
+   "fahrplan_min": 21.5,
+   "r5_min": 22,
+   "ok": true
+  },
+  {
+   "von": "Innsbruck Schobergasse",
+   "nach": "Innsbruck Kalkofenweg",
+   "linie": "D",
+   "ab": "16:15",
+   "fahrt_ab": "16:17",
+   "fahrplan_min": 6.5,
+   "r5_min": 6,
+   "ok": true
+  },
+  {
+   "von": "Aldrans Aste",
+   "nach": "Innsbruck Michael-Gaismair-Straße",
+   "linie": "540",
+   "ab": "18:42",
+   "fahrt_ab": "18:44",
+   "fahrplan_min": 16.0,
+   "r5_min": 16,
+   "ok": true
+  },
+  {
+   "von": "Völs Friedensiedlung",
+   "nach": "Oberperfuss Paulusbrunnen",
+   "linie": "461",
+   "ab": "10:39",
+   "fahrt_ab": "10:41",
+   "fahrplan_min": 15.0,
+   "r5_min": 15,
+   "ok": true
+  },
+  {
+   "von": "Aldrans Felseneck",
+   "nach": "Hall in Tirol Milser Straße",
+   "linie": "540",
+   "ab": "18:51",
+   "fahrt_ab": "18:53",
+   "fahrplan_min": 39.0,
+   "r5_min": 39,
+   "ok": true
+  },
+  {
+   "von": "Innsbruck Fischerhäuslweg",
+   "nach": "Innsbruck Triumphpforte/Casino",
+   "linie": "F",
+   "ab": "09:37",
+   "fahrt_ab": "09:39",
+   "fahrplan_min": 12.5,
+   "r5_min": 12,
+   "ok": true
+  }
+ ],
+ "ok": 20,
+ "n": 20
+}

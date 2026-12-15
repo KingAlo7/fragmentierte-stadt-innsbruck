@@ -837,7 +837,10 @@
  "orte": 715,
  "erreichbarkeit": {
   "wohnorte": 410,
-  "gtfs": [],
+  "gtfs": [
+   "vvt.zip",
+   "bahn.zip"
+  ],
   "median_min": {
    "WALK immer": {
     "konsum": 25.5,
@@ -856,8 +859,55 @@
     "gewerbe": 2.0,
     "bildung": 6.0,
     "erholung": 1.0
+   },
+   "TRANSIT werktag 06:30": {
+    "konsum": 19.0,
+    "gewerbe": 10.0,
+    "bildung": 19.5,
+    "erholung": 5.0
+   },
+   "TRANSIT werktag 07:30": {
+    "konsum": 19.0,
+    "gewerbe": 10.0,
+    "bildung": 20.0,
+    "erholung": 5.0
+   },
+   "TRANSIT werktag 12:00": {
+    "konsum": 20.0,
+    "gewerbe": 10.5,
+    "bildung": 20.0,
+    "erholung": 5.0
+   },
+   "TRANSIT werktag 17:00": {
+    "konsum": 20.0,
+    "gewerbe": 10.0,
+    "bildung": 21.0,
+    "erholung": 5.0
+   },
+   "TRANSIT werktag 21:00": {
+    "konsum": 22.0,
+    "gewerbe": 11.0,
+    "bildung": 24.5,
+    "erholung": 5.0
+   },
+   "TRANSIT sonntag 10:00": {
+    "konsum": 22.0,
+    "gewerbe": 11.0,
+    "bildung": 23.5,
+    "erholung": 5.0
+   },
+   "TRANSIT sonntag 21:00": {
+    "konsum": 22.0,
+    "gewerbe": 11.0,
+    "bildung": 24.5,
+    "erholung": 5.0
    }
   }
+ },
+ "oev_stichprobe": {
+  "ok": 20,
+  "n": 20,
+  "toleranz_min": 2
  },
  "zaehlstellen": 20,
  "rohdaten": {
@@ -868,6 +918,8 @@
   "roh/tiris/landnutzung.geojson": "3d7d79eb2c5c8e5ed2a1a8237a9e39c8770c66935c7bda65ce7247ce9ea974c5",
   "roh/tiris/gebaeude.geojson": "7a874c38e0f12b783e37daba523c1dc4cf2429e21e1063742914c562a3fe5c5c",
   "roh/strassen.json": "d87ba090acf0c2e3e13cf766fc1839223073eb020f5673c80b3fc72b0e74cfeb",
-  "roh/barrieren.json": "07b0add5e2d541cd823f20123324ff62121cc2bf12a3cada0f2eb535ec0d18a9"
+  "roh/barrieren.json": "07b0add5e2d541cd823f20123324ff62121cc2bf12a3cada0f2eb535ec0d18a9",
+  "roh/gtfs/vvt.zip": "81112ebb6d6a2159235c0b3df9d432d50ee675211bf6209a3603016dd2d298b8",
+  "roh/gtfs/bahn.zip": "693c05d175887232efc6cadfd82c45e52e953662edee31b4580d81e7527f164a"
  }
 }

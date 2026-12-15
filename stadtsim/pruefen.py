@@ -35,6 +35,8 @@ def werte(P):
         w['erreichbarkeit'] = {'wohnorte': len(er['zellen']), 'gtfs': er['gtfs'], 'median_min': {
             f'{m} {z}': {k: float(np.median([x if x is not None else mx for x in v])) for k, v in kk.items()}
             for m, zz in er['werte'].items() for z, kk in zz.items()}}
+    if P.daten('oev_stichprobe.json').exists():
+        s = D('oev_stichprobe.json'); w['oev_stichprobe'] = {'ok': s['ok'], 'n': s['n'], 'toleranz_min': s['toleranz_min']}
     w['zaehlstellen'] = len(D('traffic.json'))
     man = P.pfad('manifest.json')
     if man.exists():

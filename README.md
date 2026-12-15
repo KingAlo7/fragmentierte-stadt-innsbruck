@@ -13,7 +13,7 @@ Die Karte ist eine einzige Datei, [`index.html`](index.html), in der alle Daten 
 | **Karte** | Inseln der fragmentierten Stadt: Konsum, Gewerbe & Produktion, Wohnen, Bildung & Wissen, Erholung & Freizeit, dazu Barrieren (Autobahn, Bahn, Inn, Flughafen) |
 | **Wohnen im Detail** | Heatmap der drei Bauformen des Wohnens: Einfamilienhäuser, Mehrfamilienhäuser und Großwohnanlagen. Mischfarben zeigen gemischte Bebauung |
 | **Heatmap** | Dichteoberflächen aller Kategorien: entweder gemischt oder je eine Kategorie einzeln |
-| **Erreichbarkeit** | Minuten von jeder Wohnlage zur nächsten Insel einer Kategorie, zu Fuß, mit Rad, Auto und (sobald der Fahrplan eingebunden ist) Öffis nach Uhrzeit |
+| **Erreichbarkeit** | Minuten von jeder Wohnlage zur nächsten Insel einer Kategorie, zu Fuß, mit Rad, Auto und Öffis nach echtem Fahrplan und Uhrzeit |
 
 Zusätzliche Ebenen:
 - **Verkehr:** Belastung jeder Straße über den Tag (Werktag und Wochenende), als Animation
@@ -107,7 +107,8 @@ Zusätzliche Ebenen:
 - **Router:** [R5](https://github.com/conveyal/r5) über `r5py`, auf dem OSM-Wegenetz und den echten Fahrplänen (GTFS)
 - **Wohnlagen:** Mittelpunkte eines 250-m-Rasters in den Wohninseln (410 Punkte)
 - **Ziele:** Punkte im Abstand von 150 m in jeder Insel von Konsum, Gewerbe, Bildung und Erholung, dazu ein Punkt je Insel. Eine Insel gilt als erreicht, sobald einer ihrer Punkte erreicht ist.
-- **Öffis:** Median der Reisezeit über alle Abfahrten in 30 Minuten ab der gewählten Uhrzeit, mit Fußwegen und Wartezeit. Werktag ist ein Dienstag, eine Woche nach Beginn des Fahrplans; dazu der folgende Sonntag.
+- **Öffis:** VVT-Fahrplan (Bus, Tram, Stubaitalbahn) und Eisenbahn-Fahrplan (S-Bahn, Fernverkehr), Stand Dezember 2026. Median der Reisezeit über alle Abfahrten in 30 Minuten ab der gewählten Uhrzeit, mit Fußwegen und Wartezeit. Stichtage: Dienstag 19.1.2027 und Sonntag 24.1.2027 (außerhalb der Ferien).
+- **Stichprobe (`oev_stichprobe.py`):** 20 zufällige Haltestellenpaare mit direkter Verbindung. Die Ankunftszeit liest ein eigenes Skript aus `stop_times.txt`, R5 rechnet dieselbe Fahrt. Ergebnis: 20 von 20 innerhalb von ±2 min, die meisten auf die Minute. Die Tabelle steht in `daten/oev_stichprobe.json` und lässt sich in der Fahrplanauskunft nachschlagen.
 - **Auto:** freie Fahrt nach Straßenklasse und Tempolimit, ohne Stau und Parkplatzsuche. Damit sind die Autozeiten eine Untergrenze.
 - **Grenze:** Was nicht in 90 Minuten erreichbar ist, wird grau dargestellt.
 
@@ -119,7 +120,7 @@ Zusätzliche Ebenen:
 | Realnutzung (Landnutzung), Gebäude mit Höhen, Flächenwidmung, Einkaufszentren | Land Tirol – tiris | CC BY 4.0 |
 | Verkehrszählung | Land Tirol, ASFINAG | öffentliche Zähldaten |
 | Einwohner, Beschäftigte je Gemeinde | Statistik Austria, Abgestimmte Erwerbsstatistik 2024 | CC BY 4.0 |
-| Fahrpläne (GTFS), sobald eingebunden | Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at | laut Anbieter Weitergabe mit Quellenangabe |
+| Fahrpläne (GTFS): VVT (Datensatz 57) und Eisenbahn (Datensatz 66), Stand 12./15.12.2026 | Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at | Datenlizenz Mobilitätsverbünde Österreich (Konto nötig); die Zip-Dateien liegen nicht im Repo, ihre Prüfsummen im Manifest |
 | Grundkarten | Esri, OpenStreetMap | Nutzungsbedingungen der Anbieter |
 
 Hinweis: Die Widmung ist nicht rechtsverbindlich, verbindlich ist der Plan der Gemeinde. Die Position einiger Zählstellen ist nur ungefähr bekannt.

@@ -4,7 +4,7 @@
   "osm": {
    "eingaben": {
     "roh/Innsbruck.osm.pbf": "9f434f62b2d96d26739eba17486c86048725608490dc94ac8613f1634c2da969",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/osm.py": "49740141497aa0354f8641f61bb11ba861c05d293d79fc347402d3173b0da643"
@@ -14,14 +14,14 @@
     "roh/osm/poi.json": "dbacd0bd8d5075829ca37901e76f9b3d4f76d4c7222b916a06741f6f7a585fd8",
     "roh/osm/lu.json": "06832da4c1bab5834c6d9df36cc1d79365d455910e12c3cce94cc7996850a174"
    },
-   "commit": "76d0aa5",
-   "sekunden": 21.3,
-   "zeit": "2026-12-15T15:08:43+00:00"
+   "commit": "abd8c64+lokal",
+   "sekunden": 21.5,
+   "zeit": "2026-12-15T15:26:40+00:00"
   },
   "orte": {
    "eingaben": {
     "roh/Innsbruck.osm.pbf": "9f434f62b2d96d26739eba17486c86048725608490dc94ac8613f1634c2da969",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/orte.py": "c38e9d39f86373e59b960a6931546d7e20a06653f3d4a7d3284188c498d04a31"
@@ -29,9 +29,9 @@
    "ausgaben": {
     "daten/orte.json": "81164d944d03fa54a39625d6694f0a7d7ba2586340a7ce917b3086ff90690e91"
    },
-   "commit": "76d0aa5",
+   "commit": "abd8c64+lokal",
    "sekunden": 2.7,
-   "zeit": "2026-12-15T15:08:46+00:00"
+   "zeit": "2026-12-15T15:26:43+00:00"
   },
   "heat": {
    "eingaben": {
@@ -39,7 +39,7 @@
     "roh/osm/poi.json": "dbacd0bd8d5075829ca37901e76f9b3d4f76d4c7222b916a06741f6f7a585fd8",
     "roh/osm/lu.json": "06832da4c1bab5834c6d9df36cc1d79365d455910e12c3cce94cc7996850a174",
     "daten/widmung.geojson": "8176be8f23f780d03dab735a5f0d3e0f5b5bbdcd50b1e40245f39e3951a6f49c",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/heat.py": "11326387caf781ed3e2af4ded36a09d18d6c33c3e64ff5a60a06a51d9a1a9fe2"
@@ -47,9 +47,9 @@
    "ausgaben": {
     "daten/heat.json": "189ef83b81af7847e75c55f96e30cbc51b8912dcdaac53000b4e84658fb928c0"
    },
-   "commit": "76d0aa5",
-   "sekunden": 1.9,
-   "zeit": "2026-12-15T15:08:54+00:00"
+   "commit": "abd8c64+lokal",
+   "sekunden": 1.6,
+   "zeit": "2026-12-15T15:26:50+00:00"
   },
   "verkehr": {
    "eingaben": {
@@ -60,7 +60,7 @@
     "daten/profiles.json": "b66128db6a92fe03a581f016b829ffc24e550a5989e8a67f73645218946d1eae",
     "daten/gemeinden_statistik.json": "f12633f6d6edf59c8528f4786f417f5e48719ad241b82ab81b3d3ff592dde3c7",
     "daten/boundaries.geojson": "f4515350ee151855a437ee66f0efdba637a4a4ccb73846e61efd6921b33b9cab",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/verkehr.py": "17936d8823876309e2679fd013b074701ccf5bf2780959e8dd8f1a1e0d9f828f"
@@ -68,9 +68,9 @@
    "ausgaben": {
     "daten/netz.json": "5c39085e5f384e47261b0be78c1691a243288b8f74ab07ccd44936693d895dcf"
    },
-   "commit": "76d0aa5",
-   "sekunden": 14.5,
-   "zeit": "2026-12-15T15:09:09+00:00"
+   "commit": "abd8c64+lokal",
+   "sekunden": 14.9,
+   "zeit": "2026-12-15T15:27:05+00:00"
   },
   "doerfer": {
    "eingaben": {
@@ -79,7 +79,7 @@
     "daten/boundaries.geojson": "f4515350ee151855a437ee66f0efdba637a4a4ccb73846e61efd6921b33b9cab",
     "inhalte.json": "737c3b85e1a76855617afe58ca8673e8cbb163eaf1d6859e90f96e496995e9bd",
     "texte.toml": "7985ac9f75709bcefdaa0615c13bdb1701dcd10cfe57029313e2b9f2a2d4db40",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/doerfer.py": "83b641af4491147f3392a6b2084f73b3ea19d40688e5ac99d9e20570f607e465"
@@ -87,9 +87,9 @@
    "ausgaben": {
     "daten/doerfer.json": "5aeefdf0a23504fe266fb601d452c7aedee31b06bdf4976f578f62a20ae32ede"
    },
-   "commit": "76d0aa5",
+   "commit": "abd8c64+lokal",
    "sekunden": 0.3,
-   "zeit": "2026-12-15T15:09:09+00:00"
+   "zeit": "2026-12-15T15:27:06+00:00"
   },
   "bloecke": {
    "eingaben": {
@@ -101,7 +101,7 @@
     "daten/netz.json": "5c39085e5f384e47261b0be78c1691a243288b8f74ab07ccd44936693d895dcf",
     "daten/lines.geojson": "55b88741a61e4de68483db7d380efd4eac768919422ba43bdb7f6dbbec4098ff",
     "daten/boundaries.geojson": "f4515350ee151855a437ee66f0efdba637a4a4ccb73846e61efd6921b33b9cab",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/bloecke.py": "02e507534d412e0c94ca3af044f68484d19920e7b24378e47041b97681410887"
@@ -109,9 +109,9 @@
    "ausgaben": {
     "daten/bloecke.geojson": "b9bb1974519e563cf760503fcf862b6d4fbeb7ecdd5cddda2efcedc414e3f3b0"
    },
-   "commit": "76d0aa5",
-   "sekunden": 24.2,
-   "zeit": "2026-12-15T15:09:33+00:00"
+   "commit": "abd8c64+lokal",
+   "sekunden": 23.5,
+   "zeit": "2026-12-15T15:27:29+00:00"
   },
   "inseln": {
    "eingaben": {
@@ -123,7 +123,7 @@
     "daten/netz.json": "5c39085e5f384e47261b0be78c1691a243288b8f74ab07ccd44936693d895dcf",
     "daten/heat.json": "189ef83b81af7847e75c55f96e30cbc51b8912dcdaac53000b4e84658fb928c0",
     "daten/boundaries.geojson": "f4515350ee151855a437ee66f0efdba637a4a4ccb73846e61efd6921b33b9cab",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/inseln.py": "c40664b7643792418b2e95205cb5a5b969047ef742c86838110f2eb8d5d65f27"
@@ -132,13 +132,13 @@
     "daten/flaechen.json": "4e07da3fcc4cf72842bf26dcb7e06d439c87fd369baa5818ec7c4f32ace6cef3",
     "daten/flaechen_wohnen.json": "66566be486c1a0e517c1e04aa66855d9c82a1f8099daeaf9c30c5df14005273f"
    },
-   "commit": "76d0aa5",
-   "sekunden": 2.2,
-   "zeit": "2026-12-15T15:09:35+00:00"
+   "commit": "abd8c64+lokal",
+   "sekunden": 2.1,
+   "zeit": "2026-12-15T15:27:31+00:00"
   },
   "seite": {
    "eingaben": {
-    "daten/erreichbarkeit.json": "5e5507ba83b61909c406557a301302c1ea9dca06b9715cb020a2739058b71c4d",
+    "daten/erreichbarkeit.json": "cf5e4eeb48da61679be3add1f5b9a93c43f6fb7ac21e7e49fc2e454bb3b6963d",
     "daten/boundaries.geojson": "f4515350ee151855a437ee66f0efdba637a4a4ccb73846e61efd6921b33b9cab",
     "daten/lines.geojson": "55b88741a61e4de68483db7d380efd4eac768919422ba43bdb7f6dbbec4098ff",
     "daten/heat.json": "189ef83b81af7847e75c55f96e30cbc51b8912dcdaac53000b4e84658fb928c0",
@@ -151,18 +151,18 @@
     "daten/gemeinden_statistik.json": "f12633f6d6edf59c8528f4786f417f5e48719ad241b82ab81b3d3ff592dde3c7",
     "inhalte.json": "737c3b85e1a76855617afe58ca8673e8cbb163eaf1d6859e90f96e496995e9bd",
     "texte.toml": "7985ac9f75709bcefdaa0615c13bdb1701dcd10cfe57029313e2b9f2a2d4db40",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/seite.py": "e3ea351c320a7f5aaac26a8d31a692ed40ccf24a774c5bff77deac5f9cc9f3a7",
     "/stadtsim/vorlage.html": "1632034c8b3a78bad18db5760295eceb4bcff053d1e4b4875515f11a15694df8"
    },
    "ausgaben": {
-    "/index.html": "2151ecbda0f603d0fd151efd5c9df217f0b7c94c6ae361d176ffeace74348524"
+    "/index.html": "1adc3412a2376289e11f5ee3e5416688094e2876f7c0fc06d03839b2339aced9"
    },
-   "commit": "76d0aa5",
+   "commit": "abd8c64+lokal",
    "sekunden": 0.5,
-   "zeit": "2026-12-15T15:11:09+00:00"
+   "zeit": "2026-12-15T15:32:24+00:00"
   },
   "osm_laden": {
    "ausgaben": {
@@ -188,7 +188,7 @@
   "osm_strassen": {
    "eingaben": {
     "roh/Innsbruck.osm.pbf": "9f434f62b2d96d26739eba17486c86048725608490dc94ac8613f1634c2da969",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/osm_linien.py": "48d50bfcb73de0edae944c345974d6cb8d1d7c24020974bac4e975b3417c768c"
@@ -196,14 +196,14 @@
    "ausgaben": {
     "roh/strassen.json": "d87ba090acf0c2e3e13cf766fc1839223073eb020f5673c80b3fc72b0e74cfeb"
    },
-   "commit": "76d0aa5",
-   "sekunden": 3.0,
-   "zeit": "2026-12-15T15:08:49+00:00"
+   "commit": "abd8c64+lokal",
+   "sekunden": 2.9,
+   "zeit": "2026-12-15T15:26:46+00:00"
   },
   "osm_barrieren": {
    "eingaben": {
     "roh/Innsbruck.osm.pbf": "9f434f62b2d96d26739eba17486c86048725608490dc94ac8613f1634c2da969",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/osm_linien.py": "48d50bfcb73de0edae944c345974d6cb8d1d7c24020974bac4e975b3417c768c"
@@ -211,16 +211,16 @@
    "ausgaben": {
     "roh/barrieren.json": "07b0add5e2d541cd823f20123324ff62121cc2bf12a3cada0f2eb535ec0d18a9"
    },
-   "commit": "76d0aa5",
+   "commit": "abd8c64+lokal",
    "sekunden": 2.8,
-   "zeit": "2026-12-15T15:08:52+00:00"
+   "zeit": "2026-12-15T15:26:48+00:00"
   },
   "zaehlstellen": {
    "eingaben": {
     "roh/strassen.json": "d87ba090acf0c2e3e13cf766fc1839223073eb020f5673c80b3fc72b0e74cfeb",
     "daten/profiles.json": "b66128db6a92fe03a581f016b829ffc24e550a5989e8a67f73645218946d1eae",
     "zaehlstellen.toml": "a20cd8c4ac8f7bbb9324d010f548f1057515b4f9c03bd1cf1ce0f31ea7deb81c",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/zaehlstellen.py": "80c380ad11da77d99b5e9d1767ff62802a16e07768954f2fafdccd8c17a05492"
@@ -228,15 +228,15 @@
    "ausgaben": {
     "daten/traffic.json": "807f62634c41610395df945ef84efc67f3ba4dfc2b6e713759f4725dc933a1e3"
    },
-   "commit": "76d0aa5",
+   "commit": "abd8c64+lokal",
    "sekunden": 0.2,
-   "zeit": "2026-12-15T15:08:52+00:00"
+   "zeit": "2026-12-15T15:26:49+00:00"
   },
   "lines": {
    "eingaben": {
     "roh/barrieren.json": "07b0add5e2d541cd823f20123324ff62121cc2bf12a3cada0f2eb535ec0d18a9",
     "daten/boundaries.geojson": "f4515350ee151855a437ee66f0efdba637a4a4ccb73846e61efd6921b33b9cab",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
     "/stadtsim/schritte/lines.py": "22f3e6f1d73b6301ef1c2989e1f7bd2e88a985f6d7e3c2e7914f50c85a147ae3"
@@ -244,25 +244,58 @@
    "ausgaben": {
     "daten/lines.geojson": "55b88741a61e4de68483db7d380efd4eac768919422ba43bdb7f6dbbec4098ff"
    },
-   "commit": "76d0aa5",
+   "commit": "abd8c64+lokal",
    "sekunden": 0.2,
-   "zeit": "2026-12-15T15:08:52+00:00"
+   "zeit": "2026-12-15T15:26:49+00:00"
   },
   "erreichbarkeit": {
    "eingaben": {
+    "roh/gtfs/vvt.zip": "81112ebb6d6a2159235c0b3df9d432d50ee675211bf6209a3603016dd2d298b8",
+    "roh/gtfs/bahn.zip": "693c05d175887232efc6cadfd82c45e52e953662edee31b4580d81e7527f164a",
     "roh/Innsbruck.osm.pbf": "9f434f62b2d96d26739eba17486c86048725608490dc94ac8613f1634c2da969",
     "daten/flaechen.json": "4e07da3fcc4cf72842bf26dcb7e06d439c87fd369baa5818ec7c4f32ace6cef3",
-    "stadt.toml": "3c4530fb91736815ef696e9b7909a7a6b9d6d528f2a378800367e3c598500f76",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
     "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
     "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
-    "/stadtsim/schritte/erreichbarkeit.py": "51a24bf81729683d90f523fe8e73143e5db650851e93f9b95a013f930a0d8358"
+    "/stadtsim/schritte/erreichbarkeit.py": "ff87b64477b3520fbd3c547325b5a101397b0700ea973322524dccfced2ba77f"
    },
    "ausgaben": {
-    "daten/erreichbarkeit.json": "5e5507ba83b61909c406557a301302c1ea9dca06b9715cb020a2739058b71c4d"
+    "daten/erreichbarkeit.json": "cf5e4eeb48da61679be3add1f5b9a93c43f6fb7ac21e7e49fc2e454bb3b6963d"
    },
-   "commit": "76d0aa5",
-   "sekunden": 93.0,
-   "zeit": "2026-12-15T15:11:08+00:00"
+   "commit": "abd8c64+lokal",
+   "sekunden": 282.5,
+   "zeit": "2026-12-15T15:32:14+00:00"
+  },
+  "gtfs_laden:vvt": {
+   "ausgaben": {
+    "roh/gtfs/vvt.zip": "81112ebb6d6a2159235c0b3df9d432d50ee675211bf6209a3603016dd2d298b8"
+   },
+   "abgerufen": "2026-12-15T15:17:36+00:00",
+   "hinweis": "vorgefunden, nicht von stadtsim geladen"
+  },
+  "gtfs_laden:bahn": {
+   "ausgaben": {
+    "roh/gtfs/bahn.zip": "693c05d175887232efc6cadfd82c45e52e953662edee31b4580d81e7527f164a"
+   },
+   "abgerufen": "2026-12-15T15:17:36+00:00",
+   "hinweis": "vorgefunden, nicht von stadtsim geladen"
+  },
+  "oev_stichprobe": {
+   "eingaben": {
+    "roh/Innsbruck.osm.pbf": "9f434f62b2d96d26739eba17486c86048725608490dc94ac8613f1634c2da969",
+    "roh/gtfs/vvt.zip": "81112ebb6d6a2159235c0b3df9d432d50ee675211bf6209a3603016dd2d298b8",
+    "roh/gtfs/bahn.zip": "693c05d175887232efc6cadfd82c45e52e953662edee31b4580d81e7527f164a",
+    "stadt.toml": "d38551d367b130bad324005d19a450cc763f30133c8282a31d67f0ba03723668",
+    "/staedte/_vorgaben.toml": "3373fdaa3dc26853b466f71a8269ed484192163ad94d7ceb7868c0d9dce79ac3",
+    "/stadtsim/profil.py": "bedcc4ec3a6c0a415edd500e2b3d053c2de52b38c578b54a468e06d07950bb95",
+    "/stadtsim/schritte/oev_stichprobe.py": "b6dbb030aeceb4166d9e28255483f6b005f84e26522f647b64130c39bfe72ec7"
+   },
+   "ausgaben": {
+    "daten/oev_stichprobe.json": "596b11f47218c1e1d020b4a88a159f042be7b32d6c920bf7b5e682c4d7f7218f"
+   },
+   "commit": "abd8c64+lokal",
+   "sekunden": 9.5,
+   "zeit": "2026-12-15T15:32:23+00:00"
   }
  }
 }

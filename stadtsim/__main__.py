@@ -20,7 +20,8 @@ CODE = Path(__file__).resolve().parent
 
 def schritte(P):
     """(Name, Modul-Argumente, Eingaben, Ausgaben, Art). Pfade relativ zum Stadtordner.
-    Art: 'laden' = nur wenn die Ausgabe fehlt (Download), 'rechnen' = wenn sich Eingaben ändern."""
+    Art: 'laden' = nur wenn die Ausgabe fehlt (Download), 'rechnen' = wenn sich Eingaben ändern,
+    'wenn_vorhanden' = wie 'rechnen', aber ohne Eingaben still übersprungen (z. B. ohne Fahrplan)."""
     q = P['quellen']
     pbf, bld, poi, lu = q['osm_pbf'], 'roh/osm/bld.json', 'roh/osm/poi.json', 'roh/osm/lu.json'
     ln, geb = 'roh/tiris/landnutzung.geojson', 'roh/tiris/gebaeude.geojson'
@@ -48,6 +49,7 @@ def schritte(P):
         ('inseln', ['inseln'], [d('bloecke.geojson'), lu, poi, 'inhalte.json', d('orte.json'), d('netz.json'), d('heat.json'), d('boundaries.geojson')],
          [d('flaechen.json'), d('flaechen_wohnen.json')], 'rechnen'),
         ('erreichbarkeit', ['erreichbarkeit'], [pbf, d('flaechen.json')] + ['?' + g for g in q.get('gtfs', [])], [d('erreichbarkeit.json')], 'rechnen'),
+        ('oev_stichprobe', ['oev_stichprobe'], [pbf] + list(q.get('gtfs', [])), [d('oev_stichprobe.json')], 'wenn_vorhanden'),
         ('seite', ['seite'], [d(n) for n in ('boundaries.geojson', 'lines.geojson', 'heat.json', 'traffic.json', 'netz.json', 'flaechen.json',
                                              'flaechen_wohnen.json', 'doerfer.json', 'widmung.geojson')] + ['?daten/erreichbarkeit.json', q['gemeinden_statistik'], 'inhalte.json', 'texte.toml'],
          [P['seite']['ausgabe']], 'rechnen'),
@@ -127,6 +129,8 @@ def bauen(P, nur=None, neu=False):
             continue
         eing = [e[1:] for e in eing if e.startswith('?') and P.pfad(e[1:]).exists()] + [e for e in eing if not e.startswith('?')]   # ?pfad = optional
         fehl_ein = [e for e in eing if '*' in e or not P.pfad(e).exists()]
+        if fehl_ein and art == 'wenn_vorhanden':
+            print(f'– {name}: übersprungen, Eingaben fehlen ({", ".join(fehl_ein)})'); continue
         if fehl_ein:
             if fehl_aus:
                 raise SystemExit(f'✗ {name}: Eingaben fehlen ({", ".join(fehl_ein)}) und es gibt keine Ausgabe {", ".join(fehl_aus)}')

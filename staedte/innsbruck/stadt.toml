@@ -118,3 +118,7 @@ ausgabe = "../../index.html"            # relativ zu diesem Ordner; GitHub Pages
 max_bounds = [[47.12, 11.10], [47.40, 11.68]]
 start_bounds = [[47.205, 11.27], [47.315, 11.51]]
 start_mitte = [47.262, 11.39]
+
+[erreichbarkeit]
+# Werktag außerhalb der Ferien (Fahrplan gültig 13.12.2026 bis 11.12.2027; Weihnachtsferien in Tirol bis 6.1.2027)
+stichtag = "2027-01-19"
