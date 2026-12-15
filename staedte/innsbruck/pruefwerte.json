@@ -1,18 +1,18 @@
 {
  "verkehr": {
-  "r2": 0.792,
-  "mape": 41.5,
+  "r2": 0.782,
+  "mape": 41.1,
   "zaehlwerte": 39,
   "faktoren": {
-   "Binnenverkehr": 29551.4422,
-   "A13-S": 12008.4759,
-   "A12-O": 21615.717,
-   "A12-W": 22309.1375,
-   "Einfallstraßen (Landes-/Bundesstraßen)": 4009.8623,
-   "Durchgang": 10649.6469
+   "Binnenverkehr": 29547.5858,
+   "A13-S": 11685.7031,
+   "A12-O": 22114.9375,
+   "A12-W": 21848.5895,
+   "Einfallstraßen (Landes-/Bundesstraßen)": 3698.2136,
+   "Durchgang": 13685.8561
   },
-  "abschnitte": 5667,
-  "kfz_summe": 31251406
+  "abschnitte": 5722,
+  "kfz_summe": 31158569
  },
  "heatmap": {
   "raster": [
@@ -22,23 +22,23 @@
   "sigma_m": 195,
   "zellen_ueber_30": {
    "konsum": 625,
-   "gewerbe": 966,
-   "gehoben": 5271,
-   "gemischt": 2022,
-   "gross": 1654,
-   "bildung": 516,
-   "erholung": 1535,
-   "wohnen": 2859
+   "gewerbe": 969,
+   "gehoben": 5276,
+   "gemischt": 2029,
+   "gross": 1655,
+   "bildung": 514,
+   "erholung": 1536,
+   "wohnen": 2880
   },
   "mittel": {
-   "konsum": 2.9084,
-   "gewerbe": 4.4193,
-   "gehoben": 18.4261,
-   "gemischt": 9.7642,
-   "gross": 6.1655,
-   "bildung": 2.9446,
-   "erholung": 8.0317,
-   "wohnen": 11.7781
+   "konsum": 2.9111,
+   "gewerbe": 4.4266,
+   "gehoben": 18.452,
+   "gemischt": 9.7807,
+   "gross": 6.1889,
+   "bildung": 2.9477,
+   "erholung": 8.026,
+   "wohnen": 11.8171
   }
  },
  "bloecke": {
@@ -62,10 +62,10 @@
    "erholung": 70
   },
   "ha": {
-   "wohnen": 2533.3,
+   "wohnen": 2537.0,
    "barriere": 134.6,
-   "gewerbe": 360.7,
-   "konsum": 115.3,
+   "gewerbe": 360.8,
+   "konsum": 111.7,
    "bildung": 94.4,
    "erholung": 429.5
   },
@@ -393,9 +393,9 @@
    "gross": 29
   },
   "ha": {
-   "gemischt": 1233.6,
+   "gemischt": 1233.5,
    "gehoben": 1172.1,
-   "gross": 124.5
+   "gross": 128.3
   },
   "mit_handtext": 10,
   "namen": [
@@ -812,6 +812,14 @@
    "Mehrfamilienhausgebiet Zirl"
   ]
  },
- "orte": 730,
- "zaehlstellen": 20
+ "orte": 715,
+ "zaehlstellen": 20,
+ "rohdaten": {
+  "roh/osm/bld.json": "f56e06012de987aa54017d19a99831710623e46019d16e47ef1e0a914f66aba5",
+  "roh/osm/poi.json": "dbacd0bd8d5075829ca37901e76f9b3d4f76d4c7222b916a06741f6f7a585fd8",
+  "roh/osm/lu.json": "06832da4c1bab5834c6d9df36cc1d79365d455910e12c3cce94cc7996850a174",
+  "roh/Innsbruck.osm.pbf": "9f434f62b2d96d26739eba17486c86048725608490dc94ac8613f1634c2da969",
+  "roh/tiris/landnutzung.geojson": "3d7d79eb2c5c8e5ed2a1a8237a9e39c8770c66935c7bda65ce7247ce9ea974c5",
+  "roh/tiris/gebaeude.geojson": "7a874c38e0f12b783e37daba523c1dc4cf2429e21e1063742914c562a3fe5c5c"
+ }
 }

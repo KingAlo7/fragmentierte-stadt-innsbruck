@@ -113,6 +113,11 @@ def bauen(P, nur=None, neu=False):
                 man['schritte'][name] = {'ausgaben': {_rel(P, P.pfad(a)): sha(P.pfad(a)) for a in ausg},
                                          'abgerufen': datetime.datetime.now().astimezone().isoformat(timespec='seconds')}
                 if name == 'osm_laden': man['schritte'][name]['quelle'] = P['quellen'].get('osm_url')
+            elif not fehl_aus and name not in man['schritte']:
+                # schon vorhandene Rohdaten: Prüfsumme und Dateidatum festhalten
+                man['schritte'][name] = {'ausgaben': {_rel(P, P.pfad(a)): sha(P.pfad(a)) for a in ausg},
+                                         'abgerufen': datetime.datetime.fromtimestamp(P.pfad(ausg[0]).stat().st_mtime).astimezone().isoformat(timespec='seconds'),
+                                         'hinweis': 'vorgefunden, nicht von stadtsim geladen'}
             continue
         fehl_ein = [e for e in eing if '*' in e or not P.pfad(e).exists()]
         if fehl_ein:

@@ -92,7 +92,7 @@ Zusätzliche Ebenen:
   - Dazu kommen Einfallstraßen und Autobahn-Anschlüsse als Quellen und Ziele.
   - **Umlegung:** auf kürzeste Wege (Dijkstra) mit Kapazitätsbeschränkung (BPR, 2 Iterationen)
 - **Kalibrierung:**
-  - Robuste nicht-negative Kleinste-Quadrate-Anpassung (NNLS) an 39 Zählwerte, Rohmodell R² ≈ 0,79
+  - Robuste nicht-negative Kleinste-Quadrate-Anpassung (NNLS) an 39 Zählwerte, Rohmodell R² ≈ 0,78
   - Danach eine lokale Korrektur entlang derselben Straße
   - Die Tagesganglinien je Verkehrskomponente (Hinweg, Rückweg, Sonstiges, Durchgang) werden an die gemessenen Stundenwerte angepasst und über 3 Stunden geglättet.
 - **Animation:** Die Dichte der Partikel ist proportional zur Verkehrsmenge.
@@ -106,7 +106,7 @@ Zusätzliche Ebenen:
 
 | Daten | Quelle | Lizenz |
 |---|---|---|
-| Gebäude, POIs, Landnutzung, Straßen, Grenzen | © OpenStreetMap-Mitwirkende (BBBike-Auszug Innsbruck, 14.11.2026) | ODbL |
+| Gebäude, POIs, Landnutzung, Straßen, Grenzen | © OpenStreetMap-Mitwirkende (BBBike-Auszug Innsbruck, 12.12.2026) | ODbL |
 | Realnutzung (Landnutzung), Gebäude mit Höhen, Flächenwidmung, Einkaufszentren | Land Tirol – tiris | CC BY 4.0 |
 | Verkehrszählung | Land Tirol, ASFINAG | öffentliche Zähldaten |
 | Einwohner, Beschäftigte je Gemeinde | Statistik Austria, Abgestimmte Erwerbsstatistik 2024 | CC BY 4.0 |
