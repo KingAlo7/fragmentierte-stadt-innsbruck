@@ -44,8 +44,8 @@ zaehl_xlsx = "roh/zaehlstellen.xlsx"
 # - Datensatz 66 "Fahrplandaten Eisenbahn (GTFS) - aktuell": Züge (S-Bahn Tirol, Fernverkehr)
 # Damit jeder Lauf denselben Fahrplan nutzt, liegen die Zip-Dateien als Release-Assets im Repo (gtfs_url).
 gtfs = ["roh/gtfs/vvt.zip", "roh/gtfs/bahn.zip"]
-# Download-Adresse je Datei, z. B. https://github.com/KingAlo7/fragmentierte-stadt-innsbruck/releases/download/gtfs-2026-12/vvt.zip
-gtfs_url = { "roh/gtfs/vvt.zip" = "", "roh/gtfs/bahn.zip" = "" }
+# Download-Adresse je Datei: Release gtfs-2026-12 (unveränderte Originaldateien, Stand 12./15.12.2026)
+gtfs_url = { "roh/gtfs/vvt.zip" = "https://github.com/KingAlo7/fragmentierte-stadt-innsbruck/releases/download/gtfs-2026-12/vvt.zip", "roh/gtfs/bahn.zip" = "https://github.com/KingAlo7/fragmentierte-stadt-innsbruck/releases/download/gtfs-2026-12/bahn.zip" }
 # Nachbargemeinden (Overpass: rel(4835169); way(r); rel(bw)[admin_level=8]; out geom;)
 nachbarn_overpass = "daten/nachbarn_osm.json"
 
