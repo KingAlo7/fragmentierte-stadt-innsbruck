@@ -1,0 +1,28 @@
+{
+ "gebaeude": {
+  "anteil_hoehe_bekannt": 0.205,
+  "gebaeude": 208805,
+  "hoehe": {
+   "gemessen": 28372,
+   "geschaetzt": 165918,
+   "geschosse": 14515
+  },
+  "quelle": "Overture Maps Buildings, Release 2026-11-18.0",
+  "stufe": "C (global)"
+ },
+ "landnutzung": {
+  "aus_gebaeuden": 84,
+  "aus_nutzungsflaechen": 2856,
+  "flaechen": 2940,
+  "kategorien_ha": {
+   "erholung": 1371,
+   "gewerbe": 1193,
+   "konsum": 53,
+   "sonst": 181,
+   "wohnen": 4067
+  },
+  "offenes_land_verworfen": 1141,
+  "quelle": "OpenStreetMap: Baublöcke aus dem Straßennetz, Nutzung aus landuse/leisure/Gebäuden",
+  "stufe": "C (global)"
+ }
+}

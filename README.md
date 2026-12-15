@@ -142,6 +142,23 @@ Die Werkzeuge sind das Python-Paket `stadtsim/`. Alles, was an einer Stadt beson
 
 Allgemeine Vorgaben (Bauform-Schwellen, Straßenklassen) stehen in `staedte/_vorgaben.toml`. Das Stadtprofil kann jeden Wert überschreiben.
 
+### Weitere Städte
+
+Eine neue Stadt braucht nur ein kurzes Profil: Name, die OSM-Relation der Kernstadt und den OSM-Auszug. Beispiele sind `staedte/salzburg/stadt.toml` und `staedte/freiburg/stadt.toml`. Alles Übrige kommt aus Datenadaptern, die in fester Reihenfolge die beste verfügbare Quelle wählen. Jede Quelle trägt eine Stufe: A = lokal/amtlich, B = national, C = global.
+
+| Ebene | Quellen in Vorrang-Reihenfolge |
+|---|---|
+| Grenzen | Datei im Repo → OSM-Verwaltungsgrenzen (Kernstadt, Nachbargemeinden, Stadtteile) |
+| Landnutzung | tiris-Realnutzung (Tirol) → Baublöcke aus dem OSM-Straßennetz mit OSM-Nutzung |
+| Gebäude und Höhen | tiris (Laserscan) → Overture Maps → OSM; fehlende Höhen aus der Grundfläche geschätzt |
+| Einwohner, Beschäftigte | Statistik Austria (AT) → OSM `population` |
+| Verkehrsmodell | kalibriert an Zählstellen → sonst Faktoren aus Innsbruck übertragen (nur Größenordnung) |
+
+`python -m stadtsim guete <stadt>` schreibt die Gütetabelle `staedte/<stadt>/GUETE.md`: Quelle, Stufe und Güte jeder Ebene. Wie gut der globale Rückfall ist, zeigt ein Test in Innsbruck. Dort wurde nur mit OSM, Overture und ohne Widmung gerechnet und mit den amtlichen tiris-Daten verglichen (`python -m stadtsim.vergleich`, Ergebnis in `staedte/innsbruck/daten/vergleich_osm_rueckfall.json`):
+- 75 % der Fläche gleich eingeordnet
+- Wohnen IoU 0,77, Gewerbe 0,55, Konsum 0,43, Erholung 0,43, Bildung 0,29
+- Bauform 52 %
+
 Alle Längen, Flächen und Abstände werden in Metern im UTM-System der Stadt gerechnet (Innsbruck: Zone 32N, EPSG:32632). Ausgegeben wird in Länge/Breite (WGS 84). Nur das Heatmap-Raster liegt im Gradnetz, weil die Karte es so darüberlegt.
 
 ```bash

@@ -1,0 +1,32 @@
+{
+"Freiburg im Breisgau": {
+"gkz": "08311000",
+"bev": 230219,
+"besch": null,
+"quelle": "OSM population=* (https://www.statistik-bw.de/BevoelkGebiet/Bevoelk_I_D_A_vj.csv)"
+},
+"Stegen": {
+"gkz": "08315109",
+"bev": 4398,
+"besch": null,
+"quelle": "OSM population=*"
+},
+"Kirchzarten": {
+"gkz": "08315064",
+"bev": 10030,
+"besch": null,
+"quelle": "OSM population=*"
+},
+"March": {
+"gkz": "08315132",
+"bev": 9000,
+"besch": null,
+"quelle": "OSM population=*"
+},
+"Umkirch": {
+"gkz": "08315115",
+"bev": 5271,
+"besch": null,
+"quelle": "OSM population=*"
+}
+}

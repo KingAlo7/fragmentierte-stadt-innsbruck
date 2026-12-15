@@ -1,6 +1,13 @@
 # Allgemeine Vorgaben für jede Stadt. Ein Stadtprofil (staedte/<stadt>/stadt.toml) kann jeden Wert überschreiben.
 # Die Werte wurden für Innsbruck abgestimmt und gegen OSM geprüft. Für andere Städte sind sie ungeprüft (Plan, Abschnitt 5).
 
+kernstadt_stadtteil = "Innenstadt"   # Name des Stadtteils, der in den Grenzen wie die Kernstadt heißt
+
+# Referenzstadt mit amtlichen Daten: Herkunft der übertragenen Faktoren und Prüfung des OSM-Rückfalls (Gütetabelle)
+[referenzstadt]
+name = "Innsbruck"
+ordner = "innsbruck"
+
 [parameter]
 geschosshoehe_m = 3.1          # Geschoße = Gebäudehöhe / geschosshoehe_m
 efh_max_m2 = 260               # Einfamilienhaus: Grundfläche höchstens …
@@ -9,10 +16,46 @@ gross_min_geschosse = 7        # Großwohnbau ab so vielen Geschoßen …
 gross_min_m2 = 1100            # … oder ab dieser Grundfläche …
 gross_min_geschosse_flaeche = 4  # … mit mindestens so vielen Geschoßen (amtliche Gebäude mit Höhe)
 konsum_geschaefte_je_ha = 6    # gemischter Block mit Kern-/Handelswidmung wird ab dieser Geschäftsdichte Konsum
+konsum_geschaefte_je_ha_ohne_widmung = 6   # ohne Widmung: Wohnblock wird Konsum ab dieser Geschäftsdichte im Umkreis (Block + 100 m). Kalibriert in Innsbruck (OSM-Rückfall gegen tiris): Konsum-IoU 0,53 bei 6/ha; 3/ha 0,44, 10/ha 0,43, 15/ha 0,34
+
+[quellen]
+# Datenquellen in Vorrang-Reihenfolge; die erste verfügbare gilt (stadtsim/schritte/normieren.py)
+landnutzung = ["osm"]
+gebaeude = ["overture", "osm"]
+overture_release = "2026-11-18.0"   # fest, damit Läufe wiederholbar sind
+landnutzung_text = "OpenStreetMap-Landnutzung"
+gemeinden_statistik = "daten/gemeinden_statistik.json"   # statistik.py (AT: Statistik Austria)
+gtfs = []
+gtfs_url = {}
+
+[barrieren]
+fluesse = []
+bahn_usage = ["main"]
+
+[barriere]
+name = "Flughafen"
+text = "Flughafengelände mit Rollfeld (aus OSM): eine große, nicht durchquerbare Fläche."
+
+[seite]
+ausgabe = "karte.html"
+
+[gebaeude]
+# Geschoße ohne bekannte Höhe, nach Grundfläche: [bis m², Geschoße]. Median der tiris-Gebäude Innsbruck
+# (48 113 Gebäude mit Laserscan-Höhe): bis 100 m² 1 Geschoß, bis 400 m² 2, darüber 3.
+geschosse_schaetzung = [[100, 1], [400, 2], [1e12, 3]]
 
 [verkehr]
+autobahnen = []
 einfall_vorgabe = 2000         # Kfz/Tag einer Einfallstraße ohne Vorwissen
-landstrasse_durchgang = 0.15   # Gewicht einer Landes-/Bundesstraße als Quelle von Durchgangsverkehr (Autobahn = 1)
+landstrasse_durchgang = 0.15
+# Ohne Zählstellen kann das Modell nicht kalibriert werden. Dann gelten die Faktoren aus Innsbruck (dort an 39 Zählwerten
+# kalibriert, Dezember 2026), umgerechnet je Einwohner bzw. je Zufahrt. Ergebnis ist eine Größenordnung, keine Messung.
+geschossflaeche_je_einwohner = 55       # m² Wohn-Geschoßfläche je Einwohner (Schätzung ohne Gemeindezahlen)
+geschossflaeche_je_arbeitsplatz = 45    # m² je Arbeitsplatz
+uebertragen_binnen_je_einwohner = 0.164   # 29 493 / 179 875 Einwohner
+uebertragen_autobahn_je_zufahrt = 18560   # Mittel A12-O, A12-W, A13-S
+uebertragen_einfall = 3687
+uebertragen_durchgang = 13844   # Gewicht einer Landes-/Bundesstraße als Quelle von Durchgangsverkehr (Autobahn = 1)
 
 # Straßenklasse (OSM highway): Geschwindigkeit km/h, Kapazität Kfz/h je Richtung, Rang für die Darstellung
 [verkehr.klassen]
@@ -44,3 +87,19 @@ stichtag_ohne_gtfs = "2026-12-15"
 [erreichbarkeit.zeiten]        # ÖV-Abfahrtszeiten je Tagestyp
 werktag = ["06:30", "07:30", "12:00", "17:00", "21:00"]
 sonntag = ["10:00", "21:00"]
+
+# Bezeichnung der Erholungsflächen nach ihrer Klasse (OSM-Rückfall; amtliche Klassen stehen im Stadtprofil)
+[landnutzung.erholung_namen]
+"OSM leisure=park" = "Park/Grünanlage"
+"OSM leisure=garden" = "Park/Grünanlage"
+"OSM leisure=pitch" = "Sportplatz"
+"OSM leisure=sports_centre" = "Sportanlage"
+"OSM leisure=stadium" = "Stadion"
+"OSM leisure=golf_course" = "Golfplatz"
+"OSM leisure=swimming_pool" = "Bad"
+"OSM leisure=water_park" = "Bad"
+"OSM leisure=playground" = "Spielplatz"
+"OSM landuse=allotments" = "Kleingärten"
+"OSM landuse=recreation_ground" = "Freizeitanlage"
+"OSM tourism=camp_site" = "Campingplatz"
+"OSM tourism=zoo" = "Zoo"

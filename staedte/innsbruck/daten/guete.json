@@ -1,0 +1,50 @@
+[
+ {
+  "ebene": "Grenzen",
+  "quelle": "Datei im Repo (amtlich/OSM, von Hand geprüft)",
+  "stufe": "A",
+  "guete": "14 Gemeinden, 9 Stadtteile"
+ },
+ {
+  "ebene": "Landnutzung (Inseln)",
+  "quelle": "tiris Realnutzungskartierung (Land Tirol, amtlich, M 1:1000)",
+  "stufe": "A",
+  "guete": "8581 Flächen"
+ },
+ {
+  "ebene": "Gebäude und Höhen",
+  "quelle": "tiris Gebäude (Land Tirol, Höhe aus Laserscan)",
+  "stufe": "A",
+  "guete": "69247 Gebäude, Höhe bekannt bei 99% (Rest aus der Grundfläche geschätzt)"
+ },
+ {
+  "ebene": "Flächenwidmung",
+  "quelle": "amtlich",
+  "stufe": "A",
+  "guete": "5635 Flächen"
+ },
+ {
+  "ebene": "Einwohner, Beschäftigte",
+  "quelle": "Statistik Austria",
+  "stufe": "B",
+  "guete": "14 von 14 Gemeinden"
+ },
+ {
+  "ebene": "Verkehrsmodell (Kfz)",
+  "quelle": "Gravitationsmodell auf dem OSM-Netz",
+  "stufe": "A",
+  "guete": "kalibriert an 39 Zählwerten, R² 0.782, mittlere Abweichung 40.9 %"
+ },
+ {
+  "ebene": "Erreichbarkeit",
+  "quelle": "R5 auf OSM-Netz + Fahrplan vvt.zip, bahn.zip",
+  "stufe": "A",
+  "guete": "410 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR, TRANSIT"
+ },
+ {
+  "ebene": "Prüfung Öffi-Reisezeiten",
+  "quelle": "eigene Auswertung von stop_times.txt gegen R5",
+  "stufe": "–",
+  "guete": "20 von 20 innerhalb ±2 min"
+ }
+]

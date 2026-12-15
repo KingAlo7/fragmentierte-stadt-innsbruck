@@ -1,0 +1,18 @@
+{
+ "gebaeude": {
+  "anteil_hoehe_bekannt": 0.991,
+  "gebaeude": 69247,
+  "hoehe": {
+   "fehlt": 621,
+   "gemessen": 68626
+  },
+  "quelle": "tiris Gebäude (Land Tirol, Höhe aus Laserscan)",
+  "stufe": "A (lokal, amtlich)"
+ },
+ "landnutzung": {
+  "flaechen": 8581,
+  "quelle": "tiris Realnutzungskartierung (Land Tirol, amtlich, M 1:1000)",
+  "stufe": "A (lokal, amtlich)",
+  "unbekannte_klassen": {}
+ }
+}

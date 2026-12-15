@@ -53,3 +53,13 @@ def test_projektion():
     assert 75_000 < p.kx < 76_500 and 111_000 < p.ky < 111_400        # Meter je Grad in Innsbruck
     q = Projektion({'bbox': [47.17, 11.235, 47.34, 11.545], 'projektion': 'lokal', 'breite0': 47.26})
     assert q.xy(11.0, 47.0) == (11.0 * q.kx, 47.0 * 111320.0)
+
+
+def test_weitere_staedte_profile():
+    """Salzburg und Freiburg kommen mit einem kurzen Profil aus (Phase 1): Grenzen aus OSM, Rest aus den Adaptern."""
+    from stadtsim.profil import lade
+    for stadt, rel, land in (('salzburg', 86538, 'AT'), ('freiburg', 62768, 'DE')):
+        P = lade(stadt)
+        assert P['gebiet']['grenzen']['kernstadt_osm'] == rel and P['land'] == land
+        assert P['quellen']['landnutzung'] == ['osm'] and P['quellen']['gebaeude'][0] == 'overture'
+        assert P.daten('boundaries.geojson').exists() and P.pfad('GUETE.md').exists()

@@ -12,7 +12,7 @@ from stadtsim.profil import aus_argv
 P = aus_argv()
 PAR = P.par
 
-S, W, N, E = P['heatmap']['bbox']
+S, W, N, E = P.cfg.get('heatmap', {}).get('bbox') or P.bbox
 CELL = 75.0                                   # Zellgröße in m
 LAT0 = (S + N) / 2
 # Darstellungsraster im Gradnetz (die Karte legt es als Bild über Länge/Breite); Zellen etwa CELL Meter groß

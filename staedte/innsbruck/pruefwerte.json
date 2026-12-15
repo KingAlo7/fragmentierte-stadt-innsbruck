@@ -843,64 +843,64 @@
   ],
   "median_min": {
    "WALK immer": {
-    "konsum": 25.5,
-    "gewerbe": 11.0,
-    "bildung": 26.0,
-    "erholung": 5.0
+    "konsum": 35.0,
+    "gewerbe": 21.0,
+    "bildung": 31.0,
+    "erholung": 13.0
    },
    "BICYCLE immer": {
-    "konsum": 13.0,
-    "gewerbe": 6.0,
-    "bildung": 14.5,
-    "erholung": 2.0
+    "konsum": 17.0,
+    "gewerbe": 11.0,
+    "bildung": 16.0,
+    "erholung": 7.0
    },
    "CAR immer": {
-    "konsum": 6.0,
-    "gewerbe": 2.0,
-    "bildung": 6.0,
-    "erholung": 1.0
+    "konsum": 7.0,
+    "gewerbe": 4.0,
+    "bildung": 7.0,
+    "erholung": 3.0
    },
    "TRANSIT werktag 06:30": {
-    "konsum": 19.0,
-    "gewerbe": 10.0,
-    "bildung": 19.5,
-    "erholung": 5.0
+    "konsum": 22.0,
+    "gewerbe": 18.0,
+    "bildung": 21.0,
+    "erholung": 13.0
    },
    "TRANSIT werktag 07:30": {
-    "konsum": 19.0,
-    "gewerbe": 10.0,
-    "bildung": 20.0,
-    "erholung": 5.0
+    "konsum": 21.0,
+    "gewerbe": 17.5,
+    "bildung": 21.0,
+    "erholung": 12.0
    },
    "TRANSIT werktag 12:00": {
-    "konsum": 20.0,
-    "gewerbe": 10.5,
-    "bildung": 20.0,
-    "erholung": 5.0
+    "konsum": 22.0,
+    "gewerbe": 18.0,
+    "bildung": 22.0,
+    "erholung": 13.0
    },
    "TRANSIT werktag 17:00": {
-    "konsum": 20.0,
-    "gewerbe": 10.0,
-    "bildung": 21.0,
-    "erholung": 5.0
+    "konsum": 22.0,
+    "gewerbe": 18.0,
+    "bildung": 22.5,
+    "erholung": 13.0
    },
    "TRANSIT werktag 21:00": {
-    "konsum": 22.0,
-    "gewerbe": 11.0,
-    "bildung": 24.5,
-    "erholung": 5.0
+    "konsum": 27.0,
+    "gewerbe": 20.0,
+    "bildung": 27.0,
+    "erholung": 13.0
    },
    "TRANSIT sonntag 10:00": {
-    "konsum": 22.0,
-    "gewerbe": 11.0,
-    "bildung": 23.5,
-    "erholung": 5.0
+    "konsum": 25.0,
+    "gewerbe": 20.0,
+    "bildung": 27.0,
+    "erholung": 13.0
    },
    "TRANSIT sonntag 21:00": {
-    "konsum": 22.0,
-    "gewerbe": 11.0,
-    "bildung": 24.5,
-    "erholung": 5.0
+    "konsum": 27.0,
+    "gewerbe": 21.0,
+    "bildung": 27.0,
+    "erholung": 13.0
    }
   }
  },
@@ -920,6 +920,8 @@
   "roh/strassen.json": "d87ba090acf0c2e3e13cf766fc1839223073eb020f5673c80b3fc72b0e74cfeb",
   "roh/barrieren.json": "07b0add5e2d541cd823f20123324ff62121cc2bf12a3cada0f2eb535ec0d18a9",
   "roh/gtfs/vvt.zip": "81112ebb6d6a2159235c0b3df9d432d50ee675211bf6209a3603016dd2d298b8",
-  "roh/gtfs/bahn.zip": "693c05d175887232efc6cadfd82c45e52e953662edee31b4580d81e7527f164a"
+  "roh/gtfs/bahn.zip": "693c05d175887232efc6cadfd82c45e52e953662edee31b4580d81e7527f164a",
+  "roh/norm/landnutzung.geojson": "67e82e38576b89d9b01a5389475de5a8203306de9818ccb2c23d2db8fd1c9053",
+  "roh/norm/gebaeude.geojson": "7d7f4dadb6608608520bd1728bd3490d405c4c82bb62c86606f821df0859acee"
  }
 }

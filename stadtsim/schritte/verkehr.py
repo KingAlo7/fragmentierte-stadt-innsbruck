@@ -32,6 +32,7 @@ S, W, N, E = P.bbox
 PROJ = P.proj
 PM = PROJ.punkte_m          # [(Breite, Länge), …] -> Array (n, 2) mit x, y in Metern (Bezugssystem der Stadt)
 XY = lambda la, lo: np.array(PROJ.xy(lo, la), float)
+MITTE = XY((P.bbox[0] + P.bbox[2]) / 2, (P.bbox[1] + P.bbox[3]) / 2)   # Gebietsmitte (Meter)
 CLS = {k: tuple(v) for k, v in VK['klassen'].items()}  # Klasse: (km/h, Kapazität Kfz/h je Richtung, Rang für die Darstellung)
 AB = tuple(VK['autobahnen'])
 pbf, bldf, poif = str(P.osm_pbf), P.osm('bld'), P.osm('poi')
@@ -94,7 +95,11 @@ for e in range(NE):
         if deg[n] == 1:
             ref = (ER[e].split(';')[0].replace(' ', '') or EN[e] or EC[e])
             la, lo = ncoord[n]
-            side = 'W' if lo < VK['einfall_west_lon'] else 'O' if lo > VK['einfall_ost_lon'] else ('S' if la < VK['einfall_sued_lat'] else 'N')
+            if 'einfall_west_lon' in VK:
+                side = 'W' if lo < VK['einfall_west_lon'] else 'O' if lo > VK['einfall_ost_lon'] else ('S' if la < VK['einfall_sued_lat'] else 'N')
+            else:   # Himmelsrichtung vom Gebietsmittelpunkt aus
+                dx, dy = XY(la, lo) - MITTE
+                side = ('O' if dx > 0 else 'W') if abs(dx) > abs(dy) else ('N' if dy > 0 else 'S')
             GWn.setdefault(ref + '-' + side, set()).add(n)
 # je Einfallstraße ein virtueller Knoten, verbunden mit allen Fahrbahnenden (beide Richtungen)
 GW = {}
@@ -155,9 +160,12 @@ for el in json.load(open(poif, encoding='utf8'))['elements']:
     pp.append(XY(c['lat'], c['lon'])); pw.append(2500 if s_ in ('mall', 'department_store') else 800 if s_ == 'supermarket' else 200)
 _, ix = tree.query(np.array(pp)); np.add.at(shop, cand[ix], pw)
 work += 0.5 * shop
+# Massen in Personen umrechnen (Geschoßfläche je Einwohner bzw. Arbeitsplatz). Gemeinden mit amtlichen Zahlen werden
+# danach exakt auf diese skaliert; ohne Zahlen (z. B. jenseits der Grenze) bleibt diese Schätzung.
+home /= VK['geschossflaeche_je_einwohner']; work /= VK['geschossflaeche_je_arbeitsplatz']
 # Echte Größenordnung je Gemeinde (Statistik Austria, Abgestimmte Erwerbsstatistik 2024):
 # Wohnmasse -> Einwohner, Arbeitsmasse -> Beschäftigte am Arbeitsort
-if P['quellen'].get('gemeinden_statistik'):
+if P['quellen'].get('gemeinden_statistik') and P.pfad(P['quellen']['gemeinden_statistik']).exists():
     from shapely.prepared import prep
     GS = json.load(open(P.pfad(P['quellen']['gemeinden_statistik']), encoding='utf8'))
     gems = [(f['properties']['name'], prep(shape(f['geometry']).buffer(0)))
@@ -171,7 +179,7 @@ if P['quellen'].get('gemeinden_statistik'):
         if nm not in GS: continue
         m = gidx == i
         if home[m].sum() > 0: home[m] *= GS[nm]['bev'] / home[m].sum()
-        if work[m].sum() > 0: work[m] *= GS[nm]['besch'] / work[m].sum()
+        if work[m].sum() > 0 and GS[nm].get('besch'): work[m] *= GS[nm]['besch'] / work[m].sum()
         log(f"   {nm}: {GS[nm]['bev']} Einwohner, {GS[nm]['besch']} Beschäftigte, Knoten {m.sum()}")
     log('   ohne Gemeinde:', int(((gidx < 0) & ((home > 0) | (work > 0))).sum()), 'Knoten')
     # Knoten außerhalb der Gemeinden (Randstreifen): deren Verkehr läuft über die Einfallstraßen
@@ -249,7 +257,7 @@ def run_all(times):
     return C
 
 # ---------------- 5. Kalibrierung ----------------
-TR = json.load(open(trf, encoding='utf8')); PR = json.load(open(prf, encoding='utf8'))
+TR = json.load(open(trf, encoding='utf8')) if trf.exists() else []   # ohne Zählstellen: übertragene Faktoren (s. u.)
 EGM = [PM(g) for g in EG]
 def dist_m(gm, p): return float(np.hypot(*(gm - p).T).min())
 def edge_dist(e, p): return dist_m(EGM[e], p)
@@ -312,10 +320,23 @@ def calibrate(C):
     pred = X[:, ai].T @ x
     return x, names, pred, y
 
+KALIBRIERT = bool(OBS)
+def uebertragen(C):
+    """Ohne Zählwerte: Faktoren aus Innsbruck, je Einwohner bzw. je Zufahrt umgerechnet (siehe _vorgaben.toml)."""
+    X, names = design(C)
+    x = np.array([home.sum() * VK['uebertragen_binnen_je_einwohner'] if n_ == 'Binnenverkehr' else
+                  VK['uebertragen_einfall'] if n_.startswith('Einfallstraßen') else VK['uebertragen_durchgang'] if n_ == 'Durchgang' else
+                  VK['uebertragen_autobahn_je_zufahrt'] for n_ in names])
+    return x, names, np.zeros(0), np.zeros(0)
 times = tfree.copy()
 for it in range(2):
     C = run_all(times)
-    x, names, pred, y = calibrate(C)
+    x, names, pred, y = calibrate(C) if KALIBRIERT else uebertragen(C)
+    if not KALIBRIERT:
+        X, _ = design(C); F = x @ X
+        log(f'Durchgang {it+1}: ohne Zählstellen, Faktoren übertragen')
+        times = np.minimum(tfree * (1 + 0.15 * (0.09 * F / cap) ** 4), tfree * 6)
+        continue
     X, _ = design(C)
     F = x @ X
     err = np.abs(pred - y) / y
@@ -336,7 +357,10 @@ for k, v in C.items():
     mor += 0.6 * f_ * v[0]; oth += 0.4 * f_ * (v[0] + v[1]); eve += 0.6 * f_ * v[1]
 COMP = np.array([mor, eve, oth, thr])
 prof = {}
-for key, kk in (('werktag', 4), ('wochenende', 5)):
+if not KALIBRIERT:   # Tagesgang aus Innsbruck übernehmen
+    import pathlib
+    prof = json.load(open(pathlib.Path(__file__).resolve().parent.parent / 'vorgaben' / 'tagesgang_innsbruck.json'))['prof']
+for key, kk in ((('werktag', 4), ('wochenende', 5)) if KALIBRIERT else ()):
     P = np.zeros((4, 24))
     Xo = np.array([COMP[:, o[2]] for o in OBS])
     for hh in range(24):
@@ -371,8 +395,9 @@ fac_e = np.exp(num / den)
 fac_a = np.ones(NA); m_ = AE >= 0; fac_a[m_] = fac_e[AE[m_]]
 for a, r in exact.items(): fac_a[a] = r
 COMP = COMP * fac_a
-pred2 = np.array([COMP[:, o[2]].sum() for o in OBS])
-log(f'nach Anpassung: mittlere Abweichung {np.mean(np.abs(pred2 - y) / y) * 100:.0f} % (an den Zählstellen selbst exakt)')
+if KALIBRIERT:
+    pred2 = np.array([COMP[:, o[2]].sum() for o in OBS])
+    log(f'nach Anpassung: mittlere Abweichung {np.mean(np.abs(pred2 - y) / y) * 100:.0f} % (an den Zählstellen selbst exakt)')
 
 # ---------------- Ausgabe ----------------
 def dp(pts, tol=3.0):
@@ -404,9 +429,9 @@ stations = []
 for o in OBS:
     s, di, a = o[0], o[1], o[2]
     stations.append({'id': s['id'], 'dir': di, 'mess': round(o[3]), 'roh': int(round(raw[a]))})
-meta = {'r2': round(float(1 - np.sum((pred - y) ** 2) / np.sum((y - y.mean()) ** 2)), 3),
-        'mape': round(float(np.mean(np.abs(pred - y) / y)) * 100, 1), 'n': len(OBS),
-        'faktoren': {n_: round(float(v), 4) for n_, v in zip(names, x)}}
+meta = {'r2': round(float(1 - np.sum((pred - y) ** 2) / np.sum((y - y.mean()) ** 2)), 3) if KALIBRIERT else None,
+        'mape': round(float(np.mean(np.abs(pred - y) / y)) * 100, 1) if KALIBRIERT else None, 'n': len(OBS),
+        'kalibriert': KALIBRIERT, 'faktoren': {n_: round(float(v), 4) for n_, v in zip(names, x)}}
 json.dump({'edges': edges, 'prof': prof, 'stations': stations, 'meta': meta}, open(outf, 'w', encoding='utf8'),
           ensure_ascii=False, separators=(',', ':'))
 log(f'{len(edges)} Straßenabschnitte geschrieben; Abweichung an Zählstellen im Mittel {meta["mape"]} %, R² {meta["r2"]}')

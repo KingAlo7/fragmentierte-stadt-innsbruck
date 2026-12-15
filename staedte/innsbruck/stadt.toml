@@ -28,9 +28,9 @@ bbox = [47.180, 11.250, 47.322, 11.530]
 osm_pbf = "roh/Innsbruck.osm.pbf"
 osm_url = "https://download.bbbike.org/osm/bbbike/Innsbruck/Innsbruck.osm.pbf"
 osm_name = "BBBike-Auszug Innsbruck"
-landnutzung = "tiris_realnutzung"
+landnutzung = ["tiris_realnutzung", "osm"]
 landnutzung_text = "amtlicher Realnutzung (Land Tirol)"
-gebaeude = "tiris_gebaeude"
+gebaeude = ["tiris_gebaeude", "overture", "osm"]
 widmung = "tiris_widmung"
 # Flächenwidmung: Rohdateien aus dem tiris-Dienst FLW_Flaechenwidmung (optional, sonst bleibt daten/widmung.geojson)
 widmung_roh = []
