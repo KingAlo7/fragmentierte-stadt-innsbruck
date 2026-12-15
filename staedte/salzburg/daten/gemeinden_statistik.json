@@ -1,0 +1,88 @@
+{
+"Salzburg": {
+"gkz": "50101",
+"bev": 157533,
+"unt": 14558,
+"ast": 17267,
+"besch": 122730,
+"auspendler": "30,7",
+"jahr": 2024,
+"quelle": "Statistik Austria"
+},
+"Grödig": {
+"gkz": "50314",
+"bev": 7386,
+"unt": 544,
+"ast": 611,
+"besch": 3875,
+"auspendler": "75,0",
+"jahr": 2024,
+"quelle": "Statistik Austria"
+},
+"Bergheim": {
+"gkz": "50303",
+"bev": 5674,
+"unt": 582,
+"ast": 730,
+"besch": 5165,
+"auspendler": "75,5",
+"jahr": 2024,
+"quelle": "Statistik Austria"
+},
+"Wals-Siezenheim": {
+"gkz": "50338",
+"bev": 14419,
+"unt": 1285,
+"ast": 1592,
+"besch": 15472,
+"auspendler": "68,0",
+"jahr": 2024,
+"quelle": "Statistik Austria"
+},
+"Anif": {
+"gkz": "50301",
+"bev": 4427,
+"unt": 487,
+"ast": 553,
+"besch": 3160,
+"auspendler": "74,8",
+"jahr": 2024,
+"quelle": "Statistik Austria"
+},
+"Elsbethen": {
+"gkz": "50309",
+"bev": 5470,
+"unt": 463,
+"ast": 524,
+"besch": 3149,
+"auspendler": "79,3",
+"jahr": 2024,
+"quelle": "Statistik Austria"
+},
+"Koppl": {
+"gkz": "50321",
+"bev": 3698,
+"unt": 365,
+"ast": 400,
+"besch": 1112,
+"auspendler": "79,7",
+"jahr": 2024,
+"quelle": "Statistik Austria"
+},
+"Hallwang": {
+"gkz": "50316",
+"bev": 4278,
+"unt": 450,
+"ast": 499,
+"besch": 2287,
+"auspendler": "78,7",
+"jahr": 2024,
+"quelle": "Statistik Austria"
+},
+"Freilassing": {
+"gkz": "09172118",
+"bev": 18233,
+"besch": null,
+"quelle": "OSM population=*"
+}
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "ebene": "Grenzen",
+  "quelle": "OSM",
+  "stufe": "C",
+  "guete": "9 Gemeinden, 27 Stadtteile"
+ },
+ {
+  "ebene": "Landnutzung (Inseln)",
+  "quelle": "OpenStreetMap: Baublöcke aus dem Straßennetz, Nutzung aus landuse/leisure/Gebäuden",
+  "stufe": "C",
+  "guete": "Rückfall in Innsbruck gegen amtliche Daten geprüft: 75% der Fläche gleich; IoU wohnen 0.77, gewerbe 0.55, konsum 0.43, bildung 0.29, erholung 0.43, barriere 0.95"
+ },
+ {
+  "ebene": "Gebäude und Höhen",
+  "quelle": "Overture Maps Buildings, Release 2026-11-18.0",
+  "stufe": "C",
+  "guete": "82706 Gebäude, Höhe bekannt bei 55% (Rest aus der Grundfläche geschätzt)"
+ },
+ {
+  "ebene": "Flächenwidmung",
+  "quelle": "–",
+  "stufe": "–",
+  "guete": "keine; Konsum nur über die Geschäftsdichte erkannt"
+ },
+ {
+  "ebene": "Einwohner, Beschäftigte",
+  "quelle": "Statistik Austria",
+  "stufe": "B",
+  "guete": "9 von 9 Gemeinden"
+ },
+ {
+  "ebene": "Verkehrsmodell (Kfz)",
+  "quelle": "Gravitationsmodell auf dem OSM-Netz",
+  "stufe": "C",
+  "guete": "nicht kalibriert: keine Zählstellen; Faktoren aus Innsbruck übertragen (nur Größenordnung)"
+ },
+ {
+  "ebene": "Erreichbarkeit",
+  "quelle": "R5 auf OSM-Netz",
+  "stufe": "C",
+  "guete": "758 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR; ohne Öffis (kein Fahrplan)"
+ }
+]
