@@ -15,6 +15,7 @@ PAR = P.par
 S, W, N, E = P['heatmap']['bbox']
 CELL = 75.0                                   # Zellgröße in m
 LAT0 = (S + N) / 2
+# Darstellungsraster im Gradnetz (die Karte legt es als Bild über Länge/Breite); Zellen etwa CELL Meter groß
 MY = 111320.0
 MX = 111320.0 * math.cos(math.radians(LAT0))
 DLAT, DLON = CELL / MY, CELL / MX
@@ -32,8 +33,11 @@ def add(cat, lat, lon, w):
     rc = cell(lat, lon)
     if rc: G[cat][rc] += w
 
+X0, Y0 = P.proj.xy(W, S)
 def ring_area_centroid(pts):
-    xs = [(p['lon'] - W) * MX for p in pts]; ys = [(p['lat'] - S) * MY for p in pts]
+    """Fläche (m², im Bezugssystem der Stadt) und Schwerpunkt (Breite, Länge) eines Rings."""
+    xs, ys = P.proj.xy(np.array([p['lon'] for p in pts]), np.array([p['lat'] for p in pts]))
+    xs = (np.asarray(xs) - X0).tolist(); ys = (np.asarray(ys) - Y0).tolist()
     a = cx = cy = 0.0
     for i in range(len(xs) - 1):
         f = xs[i] * ys[i + 1] - xs[i + 1] * ys[i]
@@ -41,7 +45,8 @@ def ring_area_centroid(pts):
     if abs(a) < 1e-9:
         return 0.0, pts[0]['lat'], pts[0]['lon']
     a *= 0.5
-    return abs(a), S + cy / (6 * a) / MY, W + cx / (6 * a) / MX
+    lo, la = P.proj.ll(X0 + cx / (6 * a), Y0 + cy / (6 * a))
+    return abs(a), float(la), float(lo)
 
 # Zellmittelpunkte für Flächen-Rasterung
 rr, cc = np.mgrid[0:H, 0:WD]

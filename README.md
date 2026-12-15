@@ -13,6 +13,7 @@ Die Karte ist eine einzige Datei, [`index.html`](index.html), in der alle Daten 
 | **Karte** | Inseln der fragmentierten Stadt: Konsum, Gewerbe & Produktion, Wohnen, Bildung & Wissen, Erholung & Freizeit, dazu Barrieren (Autobahn, Bahn, Inn, Flughafen) |
 | **Wohnen im Detail** | Heatmap der drei Bauformen des Wohnens: Einfamilienhäuser, Mehrfamilienhäuser und Großwohnanlagen. Mischfarben zeigen gemischte Bebauung |
 | **Heatmap** | Dichteoberflächen aller Kategorien: entweder gemischt oder je eine Kategorie einzeln |
+| **Erreichbarkeit** | Minuten von jeder Wohnlage zur nächsten Insel einer Kategorie, zu Fuß, mit Rad, Auto und Öffis nach echtem Fahrplan und Uhrzeit |
 
 Zusätzliche Ebenen:
 - **Verkehr:** Belastung jeder Straße über den Tag (Werktag und Wochenende), als Animation
@@ -102,6 +103,15 @@ Zusätzliche Ebenen:
 - Freizeit umfasst Grünanlagen, Sport- und Spielplätze, Kleingärten und Golfplätze.
 - Sie fließt in Heatmap und Inseln ein und ist auch als eigene Ebene sichtbar. Dazu kommen die EKZ-Zonen der Raumordnung.
 
+### 5. Erreichbarkeit (`erreichbarkeit.py`)
+- **Router:** [R5](https://github.com/conveyal/r5) über `r5py`, auf dem OSM-Wegenetz und den echten Fahrplänen (GTFS)
+- **Wohnlagen:** Mittelpunkte eines 250-m-Rasters in den Wohninseln (410 Punkte)
+- **Ziele:** Punkte im Abstand von 150 m in jeder Insel von Konsum, Gewerbe, Bildung und Erholung, dazu ein Punkt je Insel. Eine Insel gilt als erreicht, sobald einer ihrer Punkte erreicht ist.
+- **Öffis:** VVT-Fahrplan (Bus, Tram, Stubaitalbahn) und Eisenbahn-Fahrplan (S-Bahn, Fernverkehr), Stand Dezember 2026. Median der Reisezeit über alle Abfahrten in 30 Minuten ab der gewählten Uhrzeit, mit Fußwegen und Wartezeit. Stichtage: Dienstag 19.1.2027 und Sonntag 24.1.2027 (außerhalb der Ferien).
+- **Stichprobe (`oev_stichprobe.py`):** 20 zufällige Haltestellenpaare mit direkter Verbindung. Die Ankunftszeit liest ein eigenes Skript aus `stop_times.txt`, R5 rechnet dieselbe Fahrt. Ergebnis: 20 von 20 innerhalb von ±2 min, die meisten auf die Minute. Die Tabelle steht in `daten/oev_stichprobe.json` und lässt sich in der Fahrplanauskunft nachschlagen.
+- **Auto:** freie Fahrt nach Straßenklasse und Tempolimit, ohne Stau und Parkplatzsuche. Damit sind die Autozeiten eine Untergrenze.
+- **Grenze:** Was nicht in 90 Minuten erreichbar ist, wird grau dargestellt.
+
 ## Datenquellen
 
 | Daten | Quelle | Lizenz |
@@ -110,6 +120,7 @@ Zusätzliche Ebenen:
 | Realnutzung (Landnutzung), Gebäude mit Höhen, Flächenwidmung, Einkaufszentren | Land Tirol – tiris | CC BY 4.0 |
 | Verkehrszählung | Land Tirol, ASFINAG | öffentliche Zähldaten |
 | Einwohner, Beschäftigte je Gemeinde | Statistik Austria, Abgestimmte Erwerbsstatistik 2024 | CC BY 4.0 |
+| Fahrpläne (GTFS): VVT (Datensatz 57) und Eisenbahn (Datensatz 66), Stand 12./15.12.2026 | Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at | Datenlizenz Mobilitätsverbünde Österreich (Konto nötig); die Zip-Dateien liegen nicht im Repo, ihre Prüfsummen im Manifest |
 | Grundkarten | Esri, OpenStreetMap | Nutzungsbedingungen der Anbieter |
 
 Hinweis: Die Widmung ist nicht rechtsverbindlich, verbindlich ist der Plan der Gemeinde. Die Position einiger Zählstellen ist nur ungefähr bekannt.
@@ -131,8 +142,10 @@ Die Werkzeuge sind das Python-Paket `stadtsim/`. Alles, was an einer Stadt beson
 
 Allgemeine Vorgaben (Bauform-Schwellen, Straßenklassen) stehen in `staedte/_vorgaben.toml`. Das Stadtprofil kann jeden Wert überschreiben.
 
+Alle Längen, Flächen und Abstände werden in Metern im UTM-System der Stadt gerechnet (Innsbruck: Zone 32N, EPSG:32632). Ausgegeben wird in Länge/Breite (WGS 84). Nur das Heatmap-Raster liegt im Gradnetz, weil die Karte es so darüberlegt.
+
 ```bash
-pip install -r requirements.txt               # Python ≥ 3.11
+pip install -r requirements.txt               # Python ≥ 3.11; für die Erreichbarkeit zusätzlich Java 21
 python -m stadtsim bauen innsbruck            # lädt fehlende Rohdaten, rechnet alle Schritte mit geänderten Eingaben
 python -m stadtsim pruefen innsbruck          # Prüfwerte gegen pruefwerte.json
 python -m stadtsim schritte innsbruck         # Schritte mit Ein- und Ausgaben
@@ -140,7 +153,7 @@ python -m stadtsim bauen innsbruck --nur seite  # nur die Karte (z. B. nach Änd
 python -m pytest tests                        # Regressionstests (ohne Rohdaten)
 ```
 
-Ein Schritt läuft nur, wenn sich eine Eingabe, das Stadtprofil oder sein Code geändert hat (Prüfsummen im Manifest). Fehlen Rohdaten, die sich nicht automatisch laden lassen, bleibt die vorhandene Ausgabe stehen. Das betrifft die Zähl-XLSX, die Overpass-Exporte und die Rohdateien der Widmung.
+Ein Schritt läuft nur, wenn sich eine Eingabe, das Stadtprofil oder sein Code geändert hat (Prüfsummen im Manifest). Fehlen Rohdaten, die sich nicht automatisch laden lassen, bleibt die vorhandene Ausgabe stehen. Das betrifft die Zähl-XLSX und die Rohdateien der Widmung.
 
 | Schritt | Eingaben | Ausgabe |
 |---|---|---|
@@ -148,12 +161,15 @@ Ein Schritt läuft nur, wenn sich eine Eingabe, das Stadtprofil oder sein Code g
 | `osm` | OSM-Auszug | `roh/osm/bld.json`, `poi.json`, `lu.json` |
 | `orte` | OSM-Auszug | `daten/orte.json` |
 | `widmung` | tiris-Flächenwidmung | `daten/widmung.geojson` |
-| `tagesgang`, `zaehlstellen` | Zähl-XLSX, Overpass-Hauptstraßen | `daten/profiles.json`, `traffic.json` |
-| `lines` | Overpass-Barrieren | `daten/lines.geojson` |
+| `osm_strassen`, `osm_barrieren` | OSM-Auszug | `roh/strassen.json`, `roh/barrieren.json` |
+| `tagesgang`, `zaehlstellen` | Zähl-XLSX, Straßen mit Nummer | `daten/profiles.json`, `traffic.json` |
+| `lines` | Autobahnen, Bahn (ohne Tunnel) und Inn, auf die Gemeinden zugeschnitten | `daten/lines.geojson` |
 | `heat` | OSM, Widmung | `daten/heat.json` |
 | `verkehr` | OSM, Zählstellen, Gemeindestatistik | `daten/netz.json` |
-| `doerfer` | Overpass-Nachbargemeinden, OSM | `daten/doerfer.json` |
+| `doerfer` | Nachbargemeinden (Overpass-Export, im Repo), OSM | `daten/doerfer.json` |
 | `bloecke`, `inseln` | tiris, OSM, Widmung, Netz | `daten/bloecke.geojson`, `flaechen.json`, `flaechen_wohnen.json` |
+| `gtfs_laden:vvt` | `quellen.gtfs_url` (Release-Asset) | `roh/gtfs/vvt.zip` |
+| `erreichbarkeit` | OSM-Auszug, Inseln, Fahrpläne (falls vorhanden) | `daten/erreichbarkeit.json` |
 | `seite` | alle `daten/`, `stadtsim/vorlage.html` | `index.html` |
 
 ## Deployment

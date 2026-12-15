@@ -1,14 +1,14 @@
-"""Barrieren (Autobahnen, Fluss, Bahn) aus einem Overpass-Export.  Aufruf: python -m stadtsim.schritte.lines <stadt>
+"""Barrieren (Autobahnen, Fluss, Bahn) aus dem OSM-Auszug (roh/barrieren.json, osm_linien.py).  Aufruf: python -m stadtsim.schritte.lines <stadt>
 
-Eingabe: quellen.barrieren_overpass (out geom)   Ausgabe: daten/lines.geojson
+Ausgabe: daten/lines.geojson
 Hinweis: Die eingecheckte lines.geojson für Innsbruck stammt aus einer früheren, teils händischen Fassung dieses
-Schritts. Neu berechnet ist sie ähnlich, aber nicht gleich (andere Vereinfachung, Bahn ohne Auswahl der Strecken).
+Schritts (Ausschnitt von Hand). Neu berechnet reicht sie über alle Gemeinden des Untersuchungsgebiets, ohne Tunnel.
 """
 import json,sys,math,collections
 from stadtsim.profil import aus_argv
 P=aus_argv()
 AB=tuple(P['verkehr']['autobahnen'])
-d=json.load(open(P.pfad(P['quellen']['barrieren_overpass']),encoding='utf8'))
+d=P.json('roh','barrieren.json')
 def dp(pts,eps):
     if len(pts)<3: return pts
     a,b=pts[0],pts[-1]; dm=0; idx=0
@@ -47,12 +47,20 @@ for e in d['elements']:
         c=e.get('center') or {'lat':e.get('lat'),'lon':e.get('lon')}
         pois.append((t.get('name'),{k:v for k,v in t.items() if k in('shop','amenity','office','aerial','aerialway','railway','aeroway','building','addr:street')},c))
 print({k:len(v) for k,v in groups.items()})
-EPS=0.0004   # Vereinfachung in Grad (~30-45 m): die Linien sind nur Kartenzeichen und Trennlinien der Inseln
+EPS=6.0      # Vereinfachung in Metern: die Linien sind nur Kartenzeichen und Trennlinien der Inseln
+from shapely.geometry import shape, LineString, MultiLineString
+from shapely.ops import unary_union, linemerge
+# nur innerhalb der Gemeinden des Untersuchungsgebiets (dort entstehen die Inseln)
+GEB=P.proj.zu_m(unary_union([shape(f['geometry']).buffer(0) for f in P.json('daten','boundaries.geojson')['features'] if f['properties']['kind']=='gemeinde'])).buffer(150)   # Puffer schließt Spalten zwischen den (vereinfachten) Gemeindegrenzen; der Inn ist oft selbst die Grenze
 feats=[]
 for gid,kind in [(r,'motorway') for r in AB]+[('bahn','rail'),('inn','river')]:
     ws=[w for k,v in groups.items() if k==gid or (gid=='bahn' and k.startswith('rail:')) for w in v]
     if not ws: continue
-    co=[[list(p) for p in dp(r,EPS)] for r in merge(ws) if len(r)>1]
+    m=linemerge(unary_union([P.proj.zu_m(LineString(w)) for w in ws if len(w)>1])).intersection(GEB)
+    ls=[g for g in getattr(m,'geoms',[m]) if g.geom_type=='LineString' and g.length>=50]
+    if not ls: continue
+    g=P.proj.zu_ll(MultiLineString([x.simplify(EPS) for x in ls]))
+    co=[[[round(x,5),round(y,5)] for x,y in l.coords] for l in g.geoms]
     feats.append({'type':'Feature','properties':{'id':gid.lower(),'kind':kind},'geometry':{'type':'MultiLineString','coordinates':co}})
 json.dump({'type':'FeatureCollection','features':feats},open(P.daten('lines.geojson'),'w',encoding='utf8'),separators=(',',':'))
 print(len(feats),'Linien')

@@ -81,6 +81,8 @@ footer p{margin:0 0 4px}
 .heat-legend .mix{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 0}
 .heat-legend .mix span{display:inline-flex;align-items:center;gap:5px}
 .heat-legend .mix i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+#erModus button:disabled{opacity:.4;cursor:not-allowed}
+.er-note{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.4}
 .note{font-size:12px;color:var(--muted);margin-top:8px}
 
 /* Grenzen-Beschriftung */
@@ -153,6 +155,14 @@ footer p{margin:0 0 4px}
         <button type="button" data-view="map" aria-pressed="true">Karte</button>
         <button type="button" data-view="wohn">Wohnen im Detail</button>
         <button type="button" data-view="heat">Heatmap</button>
+        <button type="button" data-view="erreich">Erreichbarkeit</button>
+      </div>
+      <div id="erOpts" class="hidden">
+        <div class="field" style="margin-top:10px"><label for="erKat">Ziel: nächste Insel</label><select id="erKat"></select></div>
+        <div class="seg" role="group" aria-label="Verkehrsmittel" id="erModus" style="margin-top:8px"></div>
+        <div class="field hidden" id="erZeitField"><label for="erZeit">Abfahrt (Fahrplan)</label><select id="erZeit"></select></div>
+        <div class="heat-legend" id="erLegend"></div>
+        <p class="er-note" id="erNote"></p>
       </div>
       <div id="wohnNote" class="hidden" style="margin-top:10px">
         <p style="font-size:12.5px;margin:0 0 8px;color:var(--muted)">Dichte der drei Bauformen des Wohnens als Heatmap. Gestrichelt: die daraus abgeleiteten Teilflächen (anklickbar).</p>
@@ -223,6 +233,7 @@ const HEAT = __HEAT__;
 const TRAFFIC = __TRAFFIC__;
 const NET = __NET__;
 const ZONING = __ZONING__;
+const ERREICH = __ERREICH__;
 __DATA__
 </script>
 <script>
@@ -242,7 +253,8 @@ const CATS = {
 const SUBK = ['gehoben','gemischt','gross'];
 const VIEW_K = {map:['konsum','gewerbe','wohnen','bildung','erholung','barriere'],
   wohn:['gehoben','gemischt','gross','barriere'],
-  heat:['konsum','gewerbe','wohnen','bildung','erholung']};
+  heat:['konsum','gewerbe','wohnen','bildung','erholung'],
+  erreich:['konsum','barriere']};   // Erreichbarkeit: Ziel-Kategorie + Barrieren (siehe refresh)
 const HEAT_DEF = {
   wohnen:"Alle Wohngebäude zusammen: Grundfläche der Ein‑ und Zweifamilienhäuser plus Geschoßfläche der Mehrfamilienhäuser und Wohnanlagen; Wohnwidmungen grenzen ein, welche Gebäude ohne genaue Angabe als Wohngebäude zählen.",
   erholung:"Widmung als Grünanlage, Park, Sport‑ oder Spielplatz, Kleingarten, Golfplatz o. Ä.; OSM‑Parks, Sport‑ und Spielplätze, Bäder, Sportzentren, Kleingärten, Alpenzoo und Campingplätze.",
@@ -771,10 +783,53 @@ function zoneLegend(){
   document.getElementById('zoneLegend').innerHTML='<div class="mix">'+Object.entries(ZK).filter(([k])=>used.has(k)).map(([k,v])=>`<span style="--c:${v[1]}"><i></i>${v[0]}</span>`).join('')+'</div><div class="note">Amtliche Flächenwidmung, Land Tirol (tiris, CC BY 4.0).</div>';
 }
 
+/* ---- Erreichbarkeit (R5: OSM-Netz + Fahrplan) ---- */
+const ER_BINS=[10,20,30,45,90];
+const ER_COL=['#84b9f3','#519ced','#257de0','#1b64be','#0e3d7e'];   // eine Farbe, hell = schnell (geprüft: 5 Stufen, sichtbare Abstände)
+const ER_NA='#c9c9c9';
+const ER_MODI={WALK:'Zu Fuß',BICYCLE:'Rad',CAR:'Auto',TRANSIT:'Öffis'};
+const erLayer=L.layerGroup();
+let erKat='konsum', erModus='WALK', erZeit=null;
+function erFarbe(v){ if(v===null||v===undefined) return ER_NA; for(let i=0;i<ER_BINS.length;i++) if(v<=ER_BINS[i]) return ER_COL[i]; return ER_NA; }
+function renderErreich(){
+  erLayer.clearLayers(); if(!ERREICH) return;
+  const z = erModus==='TRANSIT' ? erZeit : 'immer';
+  const werte = ((ERREICH.werte[erModus]||{})[z]||{})[erKat]; if(!werte) return;
+  const h=ERREICH.raster_m/2*0.94, dy=h/111320;
+  ERREICH.zellen.forEach((c,i)=>{
+    const dx=h/(111320*Math.cos(c[0]*Math.PI/180)), v=werte[i];
+    L.rectangle([[c[0]-dy,c[1]-dx],[c[0]+dy,c[1]+dx]],{pane:'heatPane',stroke:false,fillColor:erFarbe(v),fillOpacity:.82})
+      .bindTooltip(v===null?`nicht in ${ERREICH.max_min} min erreichbar`:`${v} min zur nächsten Insel „${CATS[erKat].label}“ (${ER_MODI[erModus]})`,{sticky:true})
+      .addTo(erLayer);
+  });
+  erLayer.addTo(map);
+}
+(function(){
+  const opts=document.getElementById('erOpts');
+  if(!ERREICH){ document.querySelector('#viewSeg [data-view="erreich"]').remove(); return; }
+  const ks=document.getElementById('erKat');
+  ERREICH.kategorien.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=CATS[k].label;ks.appendChild(o);});
+  ks.addEventListener('change',()=>{erKat=ks.value; refresh();});
+  const seg=document.getElementById('erModus'), zf=document.getElementById('erZeitField'), zs=document.getElementById('erZeit');
+  Object.entries(ER_MODI).forEach(([m,t])=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=t; b.dataset.m=m;
+    if(!ERREICH.werte[m]){ b.disabled=true; b.title='Fahrplan (GTFS) fehlt noch'; }
+    b.setAttribute('aria-pressed', m===erModus);
+    b.addEventListener('click',()=>{ erModus=m; seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); zf.classList.toggle('hidden',m!=='TRANSIT'); renderErreich(); });
+    seg.appendChild(b);
+  });
+  Object.keys(ERREICH.werte.TRANSIT||{}).forEach(z=>{const o=document.createElement('option');o.value=z;o.textContent=z.replace('werktag','Werktag').replace('sonntag','Sonntag');zs.appendChild(o);});
+  erZeit=zs.value||null; zs.addEventListener('change',()=>{erZeit=zs.value; renderErreich();});
+  const lab=['bis 10','bis 20','bis 30','bis 45','bis 90'];
+  document.getElementById('erLegend').innerHTML='<div class="mix">'+ER_COL.map((c,i)=>`<span style="--c:${c}"><i></i>${lab[i]}</span>`).join('')+`<span style="--c:${ER_NA}"><i></i>nicht in 90 min</span></div><div class="note">Minuten von der Wohnung (Raster ${ERREICH.raster_m} m) bis zur nächsten Insel</div>`;
+  document.getElementById('erNote').textContent='Gerechnet mit R5 auf dem OSM-Wegenetz'+(ERREICH.gtfs.length?` und dem Fahrplan (${ERREICH.gtfs.join(', ')}, Stichtage ${ERREICH.stichtage.werktag} / ${ERREICH.stichtage.sonntag}; Median über 30 min Abfahrtsfenster)`:'; Öffis folgen, sobald der Fahrplan (GTFS) eingebunden ist')+'. Auto: freie Fahrt ohne Stau und Parkplatzsuche.';
+})();
+
 /* ---- Steuerung ---- */
 let view='map';
 const catState={}; Object.keys(CATS).forEach(k=>catState[k]=true);
 function refresh(){
+  VIEW_K.erreich=[erKat,'barriere'];
   Object.keys(CATS).forEach(k=>{
     const on=catState[k]&&(VIEW_K[view]||[]).concat(view==='heat'?['barriere']:[]).includes(k), L_=catLayers[k], mapView=view!=='heat';
     (on&&mapView)? L_.areas.addTo(map) : L_.areas.remove();
@@ -784,6 +839,8 @@ function refresh(){
   if(view==='heat'||view==='wohn'){ renderHeat(); heatOverlay.addTo(map); probe.addTo(map); }
   else { heatOverlay&&heatOverlay.remove(); probe.remove(); }
   document.getElementById('heatOpts').classList.toggle('hidden', view!=='heat');
+  document.getElementById('erOpts').classList.toggle('hidden', view!=='erreich');
+  if(view==='erreich') renderErreich(); else erLayer.remove();
   document.getElementById('wohnNote').classList.toggle('hidden', view!=='wohn');
   document.querySelectorAll('#cats .cat').forEach(el=>el.classList.toggle('hidden',!VIEW_K[view==='heat'?'map':view].includes(el.dataset.k)));
   document.getElementById('app').classList.toggle('heat-mode', view==='heat');

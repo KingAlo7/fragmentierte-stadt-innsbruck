@@ -7,3 +7,6 @@ contourpy
 osmium
 openpyxl
 pillow
+pyproj
+geopandas
+r5py        # braucht Java 21

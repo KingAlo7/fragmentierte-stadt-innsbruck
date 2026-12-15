@@ -171,6 +171,7 @@ Phase 2 bringt schon nach Phase 0 echte Daten in die Karte und kann vor Phase 1 
 - **Schwellenwerte:** Die Regeln der Inseln sind für Innsbruck gewählt. Für andere Städte braucht es Vorgaben je Stadttyp, geprüft gegen OSM wie heute.
 - **Borsdorfs Modell:** Es beschreibt europäische und lateinamerikanische Städte. Für US-Städte braucht es eventuell andere Kategorien oder zumindest eine andere Lesart.
 - **Rechenaufwand:** MATSim mit ÖV für eine Großstadt dauert Stunden. Deshalb Stichproben (1–10 %) und vorberechnete Ergebnisse statt Rechnen im Browser.
+- **Echtzeitdaten ÖV (Stand 15.12.2026):** Für Tirol gibt es keinen offenen GTFS-RT-Feed. data.mobilitaetsverbuende.at bietet nur Soll-Fahrpläne an. Die Apps (IVB Scout, SmartRide) nutzen interne EFA- bzw. HAFAS-Schnittstellen mit App-Schlüsseln. Diese sind nicht offiziell freigegeben, können jederzeit wechseln und sind für ein Forschungswerkzeug mit veröffentlichten Daten ungeeignet. Weg: Forschungszugang anfragen, bei MVO (services@mobilitaetsverbuende.at), IVB oder VAO (support@verkehrsauskunft.at, ReST-API mit Angeboten für Studierende). Bis dahin rechnet Phase 2 mit Soll-Fahrzeiten.
 - **Kommerzielle Verkehrsdaten:** TomTom, HERE und Google Routes wären „echt“, sind aber kostenpflichtig, und gespeicherte Werte dürfen meist nicht weitergegeben werden. Vorschlag: nur zur internen Prüfung, nicht in der öffentlichen Karte.
 
 ## 6. Entscheidungen

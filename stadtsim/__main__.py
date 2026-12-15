@@ -20,12 +20,14 @@ CODE = Path(__file__).resolve().parent
 
 def schritte(P):
     """(Name, Modul-Argumente, Eingaben, Ausgaben, Art). Pfade relativ zum Stadtordner.
-    Art: 'laden' = nur wenn die Ausgabe fehlt (Download), 'rechnen' = wenn sich Eingaben ändern."""
+    Art: 'laden' = nur wenn die Ausgabe fehlt (Download), 'rechnen' = wenn sich Eingaben ändern,
+    'wenn_vorhanden' = wie 'rechnen', aber ohne Eingaben still übersprungen (z. B. ohne Fahrplan)."""
     q = P['quellen']
     pbf, bld, poi, lu = q['osm_pbf'], 'roh/osm/bld.json', 'roh/osm/poi.json', 'roh/osm/lu.json'
     ln, geb = 'roh/tiris/landnutzung.geojson', 'roh/tiris/gebaeude.geojson'
     d = lambda n: 'daten/' + n
     out = [('osm_laden', None, [], [pbf], 'laden')]
+    out += [('gtfs_laden:' + Path(g).stem, None, [], [g], 'laden') for g in q.get('gtfs', [])]
     if P['region'] == 'AT-7':
         out += [('tiris_landnutzung', ['tiris', 'landnutzung'], [], [ln], 'laden'),
                 ('tiris_gebaeude', ['tiris', 'gebaeude'], [], [geb], 'laden')]
@@ -34,8 +36,10 @@ def schritte(P):
         ('orte', ['orte'], [pbf], [d('orte.json')], 'rechnen'),
         ('widmung', ['widmung'], list(q.get('widmung_roh', [])) or ['roh/widmung/*'], [d('widmung.geojson')], 'rechnen'),
         ('tagesgang', ['tagesgang'], [q['zaehl_xlsx'], 'zaehlstellen.toml'], [d('profiles.json')], 'rechnen'),
-        ('zaehlstellen', ['zaehlstellen'], [q['strassen_overpass'], d('profiles.json'), 'zaehlstellen.toml'], [d('traffic.json')], 'rechnen'),
-        ('lines', ['lines'], [q['barrieren_overpass']], [d('lines.geojson')], 'rechnen'),
+        ('osm_strassen', ['osm_linien', 'strassen'], [pbf], ['roh/strassen.json'], 'rechnen'),
+        ('osm_barrieren', ['osm_linien', 'barrieren'], [pbf], ['roh/barrieren.json'], 'rechnen'),
+        ('zaehlstellen', ['zaehlstellen'], ['roh/strassen.json', d('profiles.json'), 'zaehlstellen.toml'], [d('traffic.json')], 'rechnen'),
+        ('lines', ['lines'], ['roh/barrieren.json', d('boundaries.geojson')], [d('lines.geojson')], 'rechnen'),
         ('heat', ['heat'], [bld, poi, lu, d('widmung.geojson')], [d('heat.json')], 'rechnen'),
         ('verkehr', ['verkehr'], [pbf, bld, poi, d('traffic.json'), d('profiles.json'), q['gemeinden_statistik'], d('boundaries.geojson')],
          [d('netz.json')], 'rechnen'),
@@ -44,8 +48,10 @@ def schritte(P):
          [d('bloecke.geojson')], 'rechnen'),
         ('inseln', ['inseln'], [d('bloecke.geojson'), lu, poi, 'inhalte.json', d('orte.json'), d('netz.json'), d('heat.json'), d('boundaries.geojson')],
          [d('flaechen.json'), d('flaechen_wohnen.json')], 'rechnen'),
+        ('erreichbarkeit', ['erreichbarkeit'], [pbf, d('flaechen.json')] + ['?' + g for g in q.get('gtfs', [])], [d('erreichbarkeit.json')], 'rechnen'),
+        ('oev_stichprobe', ['oev_stichprobe'], [pbf] + list(q.get('gtfs', [])), [d('oev_stichprobe.json')], 'wenn_vorhanden'),
         ('seite', ['seite'], [d(n) for n in ('boundaries.geojson', 'lines.geojson', 'heat.json', 'traffic.json', 'netz.json', 'flaechen.json',
-                                             'flaechen_wohnen.json', 'doerfer.json', 'widmung.geojson')] + [q['gemeinden_statistik'], 'inhalte.json', 'texte.toml'],
+                                             'flaechen_wohnen.json', 'doerfer.json', 'widmung.geojson')] + ['?daten/erreichbarkeit.json', q['gemeinden_statistik'], 'inhalte.json', 'texte.toml'],
          [P['seite']['ausgabe']], 'rechnen'),
     ]
     return out
@@ -101,9 +107,10 @@ def bauen(P, nur=None, neu=False):
         fehl_aus = [a for a in ausg if not P.pfad(a).exists()]
         if art == 'laden':
             if fehl_aus or (neu and nur):
-                if name == 'osm_laden':
-                    url = P['quellen'].get('osm_url')
-                    if not url: print(f'– {name}: keine osm_url im Stadtprofil'); continue
+                if name == 'osm_laden' or name.startswith('gtfs_laden'):
+                    url = P['quellen'].get('osm_url') if name == 'osm_laden' else P['quellen'].get('gtfs_url', {}).get(ausg[0])
+                    if not url:
+                        print(f'– {name}: keine Download-Adresse im Stadtprofil ({ausg[0]} fehlt)'); continue
                     P.pfad(ausg[0]).parent.mkdir(parents=True, exist_ok=True)
                     print(f'▶ {name}: {url}', flush=True)
                     urllib.request.urlretrieve(url, P.pfad(ausg[0]))
@@ -113,13 +120,17 @@ def bauen(P, nur=None, neu=False):
                 man['schritte'][name] = {'ausgaben': {_rel(P, P.pfad(a)): sha(P.pfad(a)) for a in ausg},
                                          'abgerufen': datetime.datetime.now().astimezone().isoformat(timespec='seconds')}
                 if name == 'osm_laden': man['schritte'][name]['quelle'] = P['quellen'].get('osm_url')
+                if name.startswith('gtfs_laden'): man['schritte'][name]['quelle'] = P['quellen']['gtfs_url'][ausg[0]]
             elif not fehl_aus and name not in man['schritte']:
                 # schon vorhandene Rohdaten: Prüfsumme und Dateidatum festhalten
                 man['schritte'][name] = {'ausgaben': {_rel(P, P.pfad(a)): sha(P.pfad(a)) for a in ausg},
                                          'abgerufen': datetime.datetime.fromtimestamp(P.pfad(ausg[0]).stat().st_mtime).astimezone().isoformat(timespec='seconds'),
                                          'hinweis': 'vorgefunden, nicht von stadtsim geladen'}
             continue
+        eing = [e[1:] for e in eing if e.startswith('?') and P.pfad(e[1:]).exists()] + [e for e in eing if not e.startswith('?')]   # ?pfad = optional
         fehl_ein = [e for e in eing if '*' in e or not P.pfad(e).exists()]
+        if fehl_ein and art == 'wenn_vorhanden':
+            print(f'– {name}: übersprungen, Eingaben fehlen ({", ".join(fehl_ein)})'); continue
         if fehl_ein:
             if fehl_aus:
                 raise SystemExit(f'✗ {name}: Eingaben fehlen ({", ".join(fehl_ein)}) und es gibt keine Ausgabe {", ".join(fehl_aus)}')

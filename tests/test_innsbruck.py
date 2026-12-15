@@ -40,3 +40,16 @@ def test_seite_gleich(tmp_path):
 def test_pruefwerte():
     r = subprocess.run([sys.executable, '-m', 'stadtsim', 'pruefen', 'innsbruck'], cwd=W, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_projektion():
+    """UTM-Zone wird aus der Gebietsmitte gewählt; hin und zurück ergibt denselben Punkt; „lokal“ rechnet wie bisher."""
+    from stadtsim.profil import Projektion
+    p = Projektion({'bbox': [47.17, 11.235, 47.34, 11.545]})
+    assert p.art == 'utm' and p.epsg == 32632
+    x, y = p.xy(11.3955, 47.2672)
+    lo, la = p.ll(x, y)
+    assert abs(lo - 11.3955) < 1e-9 and abs(la - 47.2672) < 1e-9
+    assert 75_000 < p.kx < 76_500 and 111_000 < p.ky < 111_400        # Meter je Grad in Innsbruck
+    q = Projektion({'bbox': [47.17, 11.235, 47.34, 11.545], 'projektion': 'lokal', 'breite0': 47.26})
+    assert q.xy(11.0, 47.0) == (11.0 * q.kx, 47.0 * 111320.0)

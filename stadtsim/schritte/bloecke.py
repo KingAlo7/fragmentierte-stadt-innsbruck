@@ -23,7 +23,7 @@ Benachbarte Blöcke derselben Kategorie werden zu Inseln verschmolzen; Straßen 
 import json, sys, math
 from collections import Counter, defaultdict
 from shapely.geometry import shape, mapping, Point, Polygon
-from shapely.ops import unary_union, transform
+from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from stadtsim.profil import aus_argv
 P = aus_argv()
@@ -31,9 +31,7 @@ PAR = P.par
 
 fln, fgeb, fwid = P.tiris('landnutzung'), P.tiris('gebaeude'), P.daten('widmung.geojson')
 flu, fpoi, fnet, flines, fout = P.osm('lu'), P.osm('poi'), P.daten('netz.json'), P.daten('lines.geojson'), P.daten('bloecke.geojson')
-KX, KY = P.proj.kx, P.proj.ky
-to_m = lambda g: transform(lambda x, y, z=None: (x * KX, y * KY), g)
-to_ll = lambda g: transform(lambda x, y, z=None: (x / KX, y / KY), g)
+to_m, to_ll = P.proj.zu_m, P.proj.zu_ll    # metrisches Bezugssystem der Stadt (stadt.toml: gebiet.projektion)
 
 def load(fn):
     return json.load(open(fn, encoding='utf8'))['features']
@@ -214,7 +212,7 @@ for e in json.load(open(fnet, encoding='utf8'))['edges']:
     if e['k'] < 4: continue
     g = e['g']; pts = []; la, lo = 0, 0
     for i in range(0, len(g), 2):
-        la += g[i]; lo += g[i + 1]; pts.append((lo / 1e5 * KX, la / 1e5 * KY))
+        la += g[i]; lo += g[i + 1]; pts.append(P.proj.xy(lo / 1e5, la / 1e5))
     if len(pts) > 1: cuts.append(LineString(pts))
 for f in json.load(open(flines, encoding='utf8'))['features']:
     cuts.append(to_m(shape(f['geometry'])))

@@ -45,6 +45,7 @@ if P.daten('einkaufszentren.geojson').exists():
         if p.get('OBJEKT') in ('EKZKZ', 'EKZSR'):
             zf.append({'type': 'Feature', 'geometry': f['geometry'], 'properties': {'kat': 'ekz', 'w': p.get('OBJEKTBEZEICHNUNG'), 'f': '', 'gname': GEMN.get(str(p.get('GEMNR')), '')}})
 rep['__ZONING__'] = J({'type': 'FeatureCollection', 'features': zf})
+rep['__ERREICH__'] = D('erreichbarkeit.json') if P.daten('erreichbarkeit.json').exists() else 'null'
 s = rd(H / 'vorlage.html')
 for k, v in rep.items(): s = s.replace(k, v)
 ziel = (P.ordner / S['ausgabe']).resolve()
