@@ -1,0 +1,169 @@
+"""Kommandozeile.
+
+    python -m stadtsim bauen <stadt> [--nur SCHRITT ...] [--neu]   Schritte ausführen, deren Eingaben sich geändert haben
+    python -m stadtsim pruefen <stadt> [--speichern]             Prüfwerte mit pruefwerte.json vergleichen
+    python -m stadtsim schritte <stadt>                          Schritte, Eingaben, Ausgaben und Stand anzeigen
+
+<stadt> ist der Name eines Ordners unter staedte/ oder ein Pfad zu einem Stadtordner.
+
+Jeder Schritt läuft nur, wenn sich eine Eingabe, das Stadtprofil oder sein Code geändert hat (Prüfsummen,
+festgehalten in manifest.json). Fehlen Rohdaten, die nicht im Repo liegen, bleibt die vorhandene Ausgabe stehen.
+Das Manifest nennt für jede Ausgabe die Prüfsummen aller Eingaben, auch der Rohdaten. So lässt sich jeder
+Datenstand nachvollziehen (Plan, Abschnitt 7).
+"""
+import argparse, datetime, hashlib, json, subprocess, sys, time, urllib.request
+from pathlib import Path
+from stadtsim.profil import lade, WURZEL, STAEDTE
+
+CODE = Path(__file__).resolve().parent
+
+
+def schritte(P):
+    """(Name, Modul-Argumente, Eingaben, Ausgaben, Art). Pfade relativ zum Stadtordner.
+    Art: 'laden' = nur wenn die Ausgabe fehlt (Download), 'rechnen' = wenn sich Eingaben ändern."""
+    q = P['quellen']
+    pbf, bld, poi, lu = q['osm_pbf'], 'roh/osm/bld.json', 'roh/osm/poi.json', 'roh/osm/lu.json'
+    ln, geb = 'roh/tiris/landnutzung.geojson', 'roh/tiris/gebaeude.geojson'
+    d = lambda n: 'daten/' + n
+    out = [('osm_laden', None, [], [pbf], 'laden')]
+    if P['region'] == 'AT-7':
+        out += [('tiris_landnutzung', ['tiris', 'landnutzung'], [], [ln], 'laden'),
+                ('tiris_gebaeude', ['tiris', 'gebaeude'], [], [geb], 'laden')]
+    out += [
+        ('osm', ['osm'], [pbf], [bld, poi, lu], 'rechnen'),
+        ('orte', ['orte'], [pbf], [d('orte.json')], 'rechnen'),
+        ('widmung', ['widmung'], list(q.get('widmung_roh', [])) or ['roh/widmung/*'], [d('widmung.geojson')], 'rechnen'),
+        ('tagesgang', ['tagesgang'], [q['zaehl_xlsx'], 'zaehlstellen.toml'], [d('profiles.json')], 'rechnen'),
+        ('zaehlstellen', ['zaehlstellen'], [q['strassen_overpass'], d('profiles.json'), 'zaehlstellen.toml'], [d('traffic.json')], 'rechnen'),
+        ('lines', ['lines'], [q['barrieren_overpass']], [d('lines.geojson')], 'rechnen'),
+        ('heat', ['heat'], [bld, poi, lu, d('widmung.geojson')], [d('heat.json')], 'rechnen'),
+        ('verkehr', ['verkehr'], [pbf, bld, poi, d('traffic.json'), d('profiles.json'), q['gemeinden_statistik'], d('boundaries.geojson')],
+         [d('netz.json')], 'rechnen'),
+        ('doerfer', ['doerfer'], [q['nachbarn_overpass'], lu, d('boundaries.geojson'), 'inhalte.json', 'texte.toml'], [d('doerfer.json')], 'rechnen'),
+        ('bloecke', ['bloecke'], [ln, geb, d('widmung.geojson'), lu, poi, d('netz.json'), d('lines.geojson'), d('boundaries.geojson')],
+         [d('bloecke.geojson')], 'rechnen'),
+        ('inseln', ['inseln'], [d('bloecke.geojson'), lu, poi, 'inhalte.json', d('orte.json'), d('netz.json'), d('heat.json'), d('boundaries.geojson')],
+         [d('flaechen.json'), d('flaechen_wohnen.json')], 'rechnen'),
+        ('seite', ['seite'], [d(n) for n in ('boundaries.geojson', 'lines.geojson', 'heat.json', 'traffic.json', 'netz.json', 'flaechen.json',
+                                             'flaechen_wohnen.json', 'doerfer.json', 'widmung.geojson')] + [q['gemeinden_statistik'], 'inhalte.json', 'texte.toml'],
+         [P['seite']['ausgabe']], 'rechnen'),
+    ]
+    return out
+
+
+def sha(p, _cache={}):
+    p = Path(p); k = (p, p.stat().st_mtime_ns, p.stat().st_size)
+    if k not in _cache:
+        h = hashlib.sha256()
+        with open(p, 'rb') as f:
+            for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+        _cache[k] = h.hexdigest()
+    return _cache[k]
+
+
+def commit():
+    try:
+        r = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=WURZEL, capture_output=True, text=True)
+        d = subprocess.run(['git', 'status', '--porcelain', '--', 'stadtsim', 'staedte/_vorgaben.toml'], cwd=WURZEL, capture_output=True, text=True)
+        return r.stdout.strip() + ('+lokal' if d.stdout.strip() else '')
+    except OSError:
+        return ''
+
+
+def _lade_manifest(P):
+    p = P.pfad('manifest.json')
+    return json.load(open(p, encoding='utf8')) if p.exists() else {'stadt': P.id, 'schritte': {}}
+
+
+def _rel(P, p):
+    p = Path(p).resolve()
+    for basis, vor in ((P.ordner, ''), (WURZEL, '/')):
+        try: return vor + p.relative_to(basis).as_posix()
+        except ValueError: pass
+    return str(p)
+
+
+def _schluessel(P, modul, eing):
+    """Prüfsummen von Eingaben, Stadtprofil und Code eines Schritts."""
+    s = {_rel(P, P.pfad(e)): sha(P.pfad(e)) for e in eing}
+    for f in (P.pfad('stadt.toml'), STAEDTE / '_vorgaben.toml', CODE / 'profil.py'):
+        s[_rel(P, f)] = sha(f)
+    if modul:
+        s[_rel(P, CODE / 'schritte' / (modul[0] + '.py'))] = sha(CODE / 'schritte' / (modul[0] + '.py'))
+        if modul[0] == 'seite': s[_rel(P, CODE / 'vorlage.html')] = sha(CODE / 'vorlage.html')
+    return s
+
+
+def bauen(P, nur=None, neu=False):
+    man = _lade_manifest(P)
+    for name, modul, eing, ausg, art in schritte(P):
+        if nur and name not in nur: continue
+        fehl_aus = [a for a in ausg if not P.pfad(a).exists()]
+        if art == 'laden':
+            if fehl_aus or (neu and nur):
+                if name == 'osm_laden':
+                    url = P['quellen'].get('osm_url')
+                    if not url: print(f'– {name}: keine osm_url im Stadtprofil'); continue
+                    P.pfad(ausg[0]).parent.mkdir(parents=True, exist_ok=True)
+                    print(f'▶ {name}: {url}', flush=True)
+                    urllib.request.urlretrieve(url, P.pfad(ausg[0]))
+                else:
+                    print(f'▶ {name}', flush=True)
+                    subprocess.run([sys.executable, '-m', 'stadtsim.schritte.' + modul[0], str(P.ordner)] + modul[1:], cwd=WURZEL, check=True)
+                man['schritte'][name] = {'ausgaben': {_rel(P, P.pfad(a)): sha(P.pfad(a)) for a in ausg},
+                                         'abgerufen': datetime.datetime.now().astimezone().isoformat(timespec='seconds')}
+                if name == 'osm_laden': man['schritte'][name]['quelle'] = P['quellen'].get('osm_url')
+            elif not fehl_aus and name not in man['schritte']:
+                # schon vorhandene Rohdaten: Prüfsumme und Dateidatum festhalten
+                man['schritte'][name] = {'ausgaben': {_rel(P, P.pfad(a)): sha(P.pfad(a)) for a in ausg},
+                                         'abgerufen': datetime.datetime.fromtimestamp(P.pfad(ausg[0]).stat().st_mtime).astimezone().isoformat(timespec='seconds'),
+                                         'hinweis': 'vorgefunden, nicht von stadtsim geladen'}
+            continue
+        fehl_ein = [e for e in eing if '*' in e or not P.pfad(e).exists()]
+        if fehl_ein:
+            if fehl_aus:
+                raise SystemExit(f'✗ {name}: Eingaben fehlen ({", ".join(fehl_ein)}) und es gibt keine Ausgabe {", ".join(fehl_aus)}')
+            print(f'– {name}: Eingaben fehlen ({", ".join(fehl_ein)}), vorhandene Ausgabe bleibt')
+            continue
+        key = _schluessel(P, modul, eing)
+        alt = man['schritte'].get(name, {})
+        aktuell = (not fehl_aus and alt.get('eingaben') == key
+                   and all(alt.get('ausgaben', {}).get(_rel(P, P.pfad(a))) == sha(P.pfad(a)) for a in ausg))
+        if aktuell and not neu:
+            print(f'✓ {name}: aktuell'); continue
+        print(f'▶ {name}', flush=True); t0 = time.time()
+        subprocess.run([sys.executable, '-m', 'stadtsim.schritte.' + modul[0], str(P.ordner)] + modul[1:], cwd=WURZEL, check=True)
+        man['schritte'][name] = {'eingaben': key, 'ausgaben': {_rel(P, P.pfad(a)): sha(P.pfad(a)) for a in ausg},
+                                 'commit': commit(), 'sekunden': round(time.time() - t0, 1),
+                                 'zeit': datetime.datetime.now().astimezone().isoformat(timespec='seconds')}
+        json.dump(man, open(P.pfad('manifest.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    json.dump(man, open(P.pfad('manifest.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+
+
+def zeigen(P):
+    man = _lade_manifest(P)
+    for name, modul, eing, ausg, art in schritte(P):
+        st = 'fehlt' if any(not P.pfad(a).exists() for a in ausg) else (man['schritte'].get(name, {}).get('zeit') or man['schritte'].get(name, {}).get('abgerufen') or 'ohne Manifest')
+        print(f'{name:18} {art:8} {st}')
+        for e in eing: print(f'    ← {e}{"" if "*" not in e and P.pfad(e).exists() else "  (fehlt)"}')
+        for a in ausg: print(f'    → {a}')
+
+
+def main():
+    ap = argparse.ArgumentParser(prog='stadtsim', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('befehl', choices=['bauen', 'pruefen', 'schritte'])
+    ap.add_argument('stadt')
+    ap.add_argument('--nur', nargs='+', help='nur diese Schritte')
+    ap.add_argument('--neu', action='store_true', help='auch aktuelle Schritte neu rechnen')
+    ap.add_argument('--speichern', action='store_true', help='pruefen: aktuelle Werte als neue Referenz speichern')
+    a = ap.parse_args()
+    P = lade(a.stadt)
+    if a.befehl == 'bauen': bauen(P, a.nur, a.neu)
+    elif a.befehl == 'schritte': zeigen(P)
+    else:
+        from stadtsim.pruefen import pruefen
+        sys.exit(0 if pruefen(P, a.speichern) else 1)
+
+
+if __name__ == '__main__':
+    main()

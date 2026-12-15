@@ -1,0 +1,31 @@
+# Allgemeine Vorgaben für jede Stadt. Ein Stadtprofil (staedte/<stadt>/stadt.toml) kann jeden Wert überschreiben.
+# Die Werte wurden für Innsbruck abgestimmt und gegen OSM geprüft. Für andere Städte sind sie ungeprüft (Plan, Abschnitt 5).
+
+[parameter]
+geschosshoehe_m = 3.1          # Geschoße = Gebäudehöhe / geschosshoehe_m
+efh_max_m2 = 260               # Einfamilienhaus: Grundfläche höchstens …
+efh_max_geschosse = 3          # … und höchstens so viele Geschoße
+gross_min_geschosse = 7        # Großwohnbau ab so vielen Geschoßen …
+gross_min_m2 = 1100            # … oder ab dieser Grundfläche …
+gross_min_geschosse_flaeche = 4  # … mit mindestens so vielen Geschoßen (amtliche Gebäude mit Höhe)
+konsum_geschaefte_je_ha = 6    # gemischter Block mit Kern-/Handelswidmung wird ab dieser Geschäftsdichte Konsum
+
+[verkehr]
+einfall_vorgabe = 2000         # Kfz/Tag einer Einfallstraße ohne Vorwissen
+landstrasse_durchgang = 0.15   # Gewicht einer Landes-/Bundesstraße als Quelle von Durchgangsverkehr (Autobahn = 1)
+
+# Straßenklasse (OSM highway): Geschwindigkeit km/h, Kapazität Kfz/h je Richtung, Rang für die Darstellung
+[verkehr.klassen]
+motorway = [100, 3600, 7]
+trunk = [70, 2000, 6]
+primary = [50, 1600, 5]
+secondary = [45, 1100, 4]
+tertiary = [40, 800, 3]
+unclassified = [30, 500, 2]
+residential = [25, 400, 1]
+living_street = [10, 200, 0]
+motorway_link = [50, 1500, 6]
+trunk_link = [40, 1200, 5]
+primary_link = [35, 1000, 5]
+secondary_link = [35, 900, 4]
+tertiary_link = [30, 700, 3]

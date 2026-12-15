@@ -1,0 +1,9 @@
+# Python 3.11 oder neuer (tomllib)
+numpy
+scipy
+shapely>=2
+matplotlib
+contourpy
+osmium
+openpyxl
+pillow

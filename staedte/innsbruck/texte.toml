@@ -1,0 +1,102 @@
+# Texte und Beschriftungen für Innsbruck (handgeschrieben).
+
+# Nachbargemeinden (doerfer.py): Kategorie der Wohnfläche, Lage, Beschreibung, Bezug zum Modell.
+# Eine Gemeinde ohne Eintrag bekommt keine eigenen Flächen. gewerbe = true: zusätzlich eine Gewerbeinsel im Talboden.
+
+[dorf."Natters"]
+kategorie = "gehoben"
+lage = "Mittelgebirgsterrasse südwestlich von Innsbruck, oberhalb der Sillschlucht"
+text = "Früheres Bauerndorf, heute überwiegend Einfamilien‑ und kleine Mehrfamilienhäuser im Grünen. Die Stubaitalbahn und die Natterer Straße verbinden das Dorf mit der Stadt."
+modell = "Suburbane Wohninsel: Wohnen im Grünen, Arbeit, Schule und Einkauf großteils in Innsbruck. Die Zählstelle Natters zeigt den täglichen Pendelrhythmus."
+
+[dorf."Mutters"]
+kategorie = "gehoben"
+lage = "Mittelgebirge südlich von Innsbruck, am Fuß der Mutterer Alm"
+text = "Wohndorf mit lockerer Bebauung und vielen Einfamilienhäusern. Über die Mutterer Straße und die Stubaitalbahn ist die Innenstadt in rund 20 Minuten erreichbar."
+modell = "Typischer Suburbanisierungsraum: Zuzug aus der Stadt, hohe Bodenpreise, wenig eigene Arbeitsplätze – Pendeln verbindet die Wohninsel mit der Stadt."
+
+[dorf."Aldrans"]
+kategorie = "gehoben"
+lage = "Südöstliches Mittelgebirge, oberhalb von Amras"
+text = "Ruhiges Wohndorf auf der Mittelgebirgsterrasse, eng verflochten mit Innsbruck. Die Aldranser Straße führt über Schloss Ambras in die Stadt."
+modell = "Gehobenes suburbanes Wohnen am Stadtrand. Die Zählstelle Schloss Ambras misst den Verkehr von und nach Aldrans."
+
+[dorf."Lans"]
+kategorie = "gehoben"
+lage = "Südöstliches Mittelgebirge, zwischen Igls und Sistrans"
+text = "Kleines Dorf mit Lanser See und Golfplatz in der Nähe, geprägt von Einfamilienhäusern und Freizeitnutzung."
+modell = "Exklusive Wohn‑ und Freizeitinsel im Grünen – ein Beispiel für die bevorzugten, gut erreichbaren Wohnlagen der Oberschicht am Stadtrand."
+
+[dorf."Patsch"]
+kategorie = "gehoben"
+lage = "Mittelgebirge am Hang des Patscherkofels, oberhalb der Europabrücke"
+text = "Kleines Dorf über dem Wipptal, nahe der Brennerautobahn. Überwiegend Wohnen, kaum Arbeitsplätze im Ort."
+modell = "Suburbane Wohninsel; die Autobahn A13 trennt den Raum, bindet ihn aber zugleich an die Stadt an."
+
+[dorf."Ampass"]
+kategorie = "gehoben"
+lage = "Östlich von Innsbruck, auf der Terrasse über der A12"
+text = "Dorf zwischen Innsbruck und Hall. Neue Wohngebiete sind in den letzten Jahrzehnten stark gewachsen."
+modell = "Wohnen im Umland mit schneller Autobahnanbindung – die Grenze zwischen Stadt und Land verschwimmt."
+gewerbe = true
+
+[dorf."Schönberg im Stubaital"]
+kategorie = "gehoben"
+lage = "Eingang des Stubaitals, an der Brennerautobahn"
+text = "Dorf am Talausgang des Stubaitals. Unterhalb liegt die Mautstelle Schönberg der A13 – laut Jahreswerten 2025 rund 37.000 Kfz pro Tag."
+modell = "Die Brennerautobahn wirkt als Barriere und zugleich als Verkehrsachse: Durchgangsverkehr und Pendeln treffen hier aufeinander."
+
+[dorf."Zirl"]
+kategorie = "gemischt"
+lage = "Westlich von Innsbruck, am Fuß des Zirler Bergs"
+text = "Marktgemeinde mit eigenem Ortszentrum, Wohnbauten verschiedener Größe und Betrieben im Talboden."
+modell = "Teilweise eigenständiger Ort, aber über A12 und B171 eng mit Innsbruck verflochten – die Stadtregion wächst entlang der Verkehrsachsen."
+gewerbe = true
+
+[dorf."Thaur"]
+kategorie = "gemischt"
+lage = "Östlich von Rum, am Fuß des Karwendels"
+text = "Altes Haufendorf am Hang; im Talboden zur Autobahn hin Gewerbe‑ und Handelsflächen, die an jene von Rum anschließen."
+modell = "Zeigt die Trennung: Wohnen am Hang, Gewerbe‑ und Konsuminseln im Tal an der Autobahn."
+gewerbe = true
+
+[dorf."Rum"]
+flaechen = false
+
+[dorf."Völs"]
+flaechen = false
+
+[dorf."Scharnitz"]
+flaechen = false
+
+# Kartenbeschriftung: feste Lage für Gemeindenamen (sonst Flächenmitte)
+[beschriftung.gemeinden]
+"Innsbruck" = [47.2905, 11.4235]
+"Völs" = [47.2455, 11.3215]
+"Götzens" = [47.2265, 11.3]
+"Rum" = [47.293, 11.447]
+
+# Lage der Dorfnamen knapp über der Hauptfläche, wo die Automatik nicht passt (seite.py)
+[beschriftung.doerfer]
+"Scharnitz" = [47.333, 11.4]
+"Zirl" = [47.2835, 11.247]
+"Thaur" = [47.3005, 11.484]
+"Mutters" = [47.2265, 11.379]
+
+[beschriftung.stadtteile]
+"Hötting" = [47.2775, 11.364]
+"Arzl" = [47.28, 11.43]
+"Mühlau" = [47.285, 11.412]
+"Igls" = [47.23, 11.413]
+"Vill" = [47.2405, 11.393]
+
+# Erläuterung je Zählstelle im Info-Fenster
+[zaehlstellen_notiz]
+"8851" = "Hauptachse zwischen Völs und dem Innsbrucker Westen: morgens stadteinwärts, abends stadtauswärts – typischer Pendlerrhythmus aus dem Umland."
+"8852" = "Einzige Landesstraße vom Mittelgebirge (Götzens, Axams, Birgitz) in die Stadt. Die suburbanen Wohninseln erzeugen die Spitzen."
+"8246" = "Verbindung Rum – Innsbruck nördlich der Autobahn. Rum verbindet Wohnen mit großen Gewerbe‑ und Einkaufsflächen."
+"8885" = "Zufahrt von der A12 (Anschluss Innsbruck‑Ost) zum DEZ und nach Pradl/Reichenau – die meistbefahrene Landeszählstelle der Stadt."
+"8883" = "Westeinfahrt über die Egger‑Lienz‑Straße: verbindet A12/A13 mit dem Zentrum. Morgens deutlich mehr Verkehr stadteinwärts."
+"8881" = "Kranebitter Allee: verbindet die Technik, Kranebitten und den Flughafen mit der Stadt und dem Anschluss Innsbruck‑West."
+"8157" = "Haller Straße: Achse vom Osten ins Zentrum, entlang der Gewerbe‑ und Wohnbauten in der Reichenau."
+"8155" = "B 171 bei Thaur: verbindet Hall, Thaur und Rum mit Innsbruck und den Einkaufsflächen im Osten."

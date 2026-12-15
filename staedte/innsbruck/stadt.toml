@@ -1,0 +1,108 @@
+# Stadtprofil Innsbruck
+#
+# Alles, was an dieser Stadt besonders ist, steht hier oder in den Dateien daneben
+# (texte.toml, zaehlstellen.toml, inhalte.json). Der Code in stadtsim/ enthält keine
+# Koordinaten, Orts- oder Straßennamen mehr.
+#
+# Allgemeine Vorgaben stehen in staedte/_vorgaben.toml; was hier steht, überschreibt sie.
+
+name = "Innsbruck"
+kernstadt = "Innsbruck"                 # Gemeinde mit Stadtteilen (boundaries: kind = "stadtteil")
+kernstadt_stadtteil = "Innenstadt"      # so heißt der Stadtteil, der in den Grenzen den Namen der Kernstadt trägt
+land = "AT"
+region = "AT-7"                         # Tirol: wählt die tiris-Quellen
+zeitzone = "Europe/Vienna"
+
+[gebiet]
+# Untersuchungsgebiet für alle Rohdaten (OSM, tiris, Verkehrsnetz): Süd, West, Nord, Ost
+bbox = [47.170, 11.235, 47.340, 11.545]
+# Breite für die metrische Näherung (x = Länge · 111320 · cos(breite0), y = Breite · 111320)
+breite0 = 47.26
+
+[heatmap]
+bbox = [47.180, 11.250, 47.322, 11.530]
+
+[quellen]
+osm_pbf = "roh/Innsbruck.osm.pbf"
+osm_url = "https://download.bbbike.org/osm/bbbike/Innsbruck/Innsbruck.osm.pbf"
+osm_name = "BBBike-Auszug Innsbruck"
+landnutzung = "tiris_realnutzung"
+landnutzung_text = "amtlicher Realnutzung (Land Tirol)"
+gebaeude = "tiris_gebaeude"
+widmung = "tiris_widmung"
+# Flächenwidmung: Rohdateien aus dem tiris-Dienst FLW_Flaechenwidmung (optional, sonst bleibt daten/widmung.geojson)
+widmung_roh = []
+# Einwohner und Beschäftigte je Gemeinde (Statistik Austria, Abgestimmte Erwerbsstatistik 2024)
+gemeinden_statistik = "daten/gemeinden_statistik.json"
+# Zählstellen: Stundenwerte des Landes Tirol (XLSX) und Overpass-Export der Hauptstraßen
+zaehl_xlsx = "roh/zaehlstellen.xlsx"
+strassen_overpass = "roh/strassen.json"
+# Barrieren (Autobahn, Bahn, Inn) als Overpass-Export, daraus lines.py
+barrieren_overpass = "roh/barrieren.json"
+# Nachbargemeinden (Overpass: rel(4835169); way(r); rel(bw)[admin_level=8]; out geom;)
+nachbarn_overpass = "daten/nachbarn_osm.json"
+
+# tiris-Realnutzung: Landnutzungsklasse -> Kategorie der fragmentierten Stadt.
+# Leerer Text = Klasse bewusst weglassen (z. B. Schipisten am Berg).
+[landnutzung.klassen]
+"Siedlungstyp: Wohnnutzung" = "wohnen"
+"Siedlungstyp: Mischnutzung allgemein" = "misch"
+"Siedlungstyp: Mischnutzung Landwirtschaft" = "wohnen"
+"Siedlungstyp: Mischnutzung Tourismus" = "misch"
+"Siedlungstyp: Anwesen" = "wohnen"
+"Siedlungstyp: Industrie und Gewerbe" = "gewerbe"
+"Siedlungstyp: Sonstige Nutzung: Handel" = "konsum"
+"Siedlungstyp: Sonstige Nutzung" = "sonst"
+"Siedlungstyp: Sonstige Nutzung: Tourismus" = "sonst"
+"Siedlungstyp: Sonstige Nutzung: Landwirtschaft" = ""
+"Anlagen: Grünanlagen" = "erholung"
+"Sport und Erholung: Sportanlage" = "erholung"
+"Sport und Erholung: Golfplatz" = "erholung"
+"Anlagen: Camping" = "erholung"
+"Anlagen: Erholung, Freizeit" = "erholung"
+"Sport und Erholung: Schianlage" = ""
+"Flugverkehr" = "barriere"
+
+# Bezeichnung der Erholungsflächen nach Landnutzungsklasse
+[landnutzung.erholung_namen]
+"Anlagen: Grünanlagen" = "Park/Grünanlage"
+"Sport und Erholung: Sportanlage" = "Sportanlage"
+"Sport und Erholung: Golfplatz" = "Golfplatz"
+"Anlagen: Camping" = "Campingplatz"
+"Anlagen: Erholung, Freizeit" = "Freizeitanlage"
+
+[barriere]
+name = "Flughafen Innsbruck"
+text = "Flughafengelände mit Rollfeld (amtliche Landnutzung „Flugverkehr“, Rollfeld aus OSM): eine große, nicht durchquerbare Fläche zwischen Stadt und Inn."
+
+[verkehr]
+# Autobahnen (ref): eigene Kalibrierfaktoren, Hauptquelle des Durchgangsverkehrs
+autobahnen = ["A12", "A13"]
+# Einfallstraßen werden nach der Lage ihres Endpunkts benannt: W, O, sonst S/N
+einfall_west_lon = 11.33
+einfall_ost_lon = 11.47
+einfall_sued_lat = 47.25
+
+# Vorwissen: Kfz/Tag der Einfallstraßen laut Zählstellen knapp außerhalb (gerundet); sonst einfall_vorgabe
+[verkehr.einfall_prior]
+"B171-W" = 3400
+"B177-W" = 7500
+"L11-W" = 6000
+"L12-W" = 4000
+"L13-W" = 11000
+"B182-S" = 4100
+"B183-S" = 14000
+"L9-S" = 3000
+"L9-O" = 3400
+"L8-O" = 8200
+"B171-O" = 20000
+"L227-S" = 3000
+"L38-S" = 2000
+"Salzburger Straße-O" = 8000
+
+[seite]
+titel = "Fragmentierte Stadt Innsbruck"
+ausgabe = "../../index.html"            # relativ zu diesem Ordner; GitHub Pages veröffentlicht die Datei im Wurzelverzeichnis
+max_bounds = [[47.12, 11.10], [47.40, 11.68]]
+start_bounds = [[47.205, 11.27], [47.315, 11.51]]
+start_mitte = [47.262, 11.39]
