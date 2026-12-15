@@ -223,7 +223,13 @@ Zusammen sind das grob **12–15 Monate** Arbeit. Das ist eine ehrliche Größen
 
 Hier helfen nur Modelle (L) mit Prüfung gegen Summen.
 
-## 8. Name
+## 8. Entscheidungen (15.12.2026)
+
+- **Name:** Das Repo heißt `stadtsim`.
+- **Simulationskern:** Rust.
+- **App:** im Browser mit lokalem Server (Rust); später als Desktop-App (Tauri) verpackbar. Fertige Läufe bleiben statisch auf GitHub Pages.
+
+### Hintergrund zum Namen
 
 Der Repo-Name „fragmentierte-stadt-innsbruck“ passt nicht mehr. Das Python-Paket heißt schon `stadtsim`. Vorschlag: Das Repo heißt ebenfalls **`stadtsim`**, der Rust-Kern `stadtsim-kern`, die App `stadtsim-app`. GitHub leitet die alte Adresse nach einer Umbenennung weiter. Die GitHub-Pages-Adresse ändert sich allerdings.
 
