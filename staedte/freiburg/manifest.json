@@ -1,0 +1,271 @@
+{
+ "stadt": "freiburg",
+ "schritte": {
+  "grenzen": {
+   "eingaben": {
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/grenzen.py": "724d2822ab0d374a3084da475c852781bef05cdd9089439dac641467cccc397e"
+   },
+   "ausgaben": {
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752"
+   },
+   "commit": "eeee23b",
+   "sekunden": 3.4,
+   "zeit": "2026-12-15T18:17:11+00:00"
+  },
+  "statistik": {
+   "eingaben": {
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/statistik.py": "f3ba0a55bdefb6ca10aa51f41725da042d7e3756c508dc1e5c13bcbe1cc82fb3"
+   },
+   "ausgaben": {
+    "daten/gemeinden_statistik.json": "c04475f2e8eac719c23f73d8a2186db2a9fc14f05a994c595092d7f4a4f31a6f"
+   },
+   "commit": "eeee23b",
+   "sekunden": 0.1,
+   "zeit": "2026-12-15T18:17:11+00:00"
+  },
+  "osm_laden": {
+   "ausgaben": {
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182"
+   },
+   "abgerufen": "2026-12-15T15:51:56+00:00",
+   "hinweis": "vorgefunden, nicht von stadtsim geladen"
+  },
+  "osm": {
+   "eingaben": {
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/osm.py": "49740141497aa0354f8641f61bb11ba861c05d293d79fc347402d3173b0da643"
+   },
+   "ausgaben": {
+    "roh/osm/bld.json": "7a490b70ed0b2f3ffd5b2d8d3648f81737fdaed1a60b3bda37d82b1aa1eecba5",
+    "roh/osm/poi.json": "8d04107dc141ffe470d6d3a0c807d57f60509c84d408607af0882c1e3272ccb2",
+    "roh/osm/lu.json": "4604d6f54191d592b20c48009fa3060c86425d16ad2859c399ec276267e64c5e"
+   },
+   "commit": "eeee23b",
+   "sekunden": 69.9,
+   "zeit": "2026-12-15T18:18:21+00:00"
+  },
+  "orte": {
+   "eingaben": {
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/orte.py": "c38e9d39f86373e59b960a6931546d7e20a06653f3d4a7d3284188c498d04a31"
+   },
+   "ausgaben": {
+    "daten/orte.json": "33844d791330d05317ee79140e9db27e8ca9e25ee0f5a0168258864b8549ffad"
+   },
+   "commit": "eeee23b",
+   "sekunden": 8.1,
+   "zeit": "2026-12-15T18:18:29+00:00"
+  },
+  "osm_strassen": {
+   "eingaben": {
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/osm_linien.py": "48d50bfcb73de0edae944c345974d6cb8d1d7c24020974bac4e975b3417c768c"
+   },
+   "ausgaben": {
+    "roh/strassen.json": "1f8e883212b556635c80ea9f17e64b41be31b8b8bcf7d907b529f71b7a803d74"
+   },
+   "commit": "eeee23b",
+   "sekunden": 10.3,
+   "zeit": "2026-12-15T18:18:39+00:00"
+  },
+  "osm_barrieren": {
+   "eingaben": {
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/osm_linien.py": "48d50bfcb73de0edae944c345974d6cb8d1d7c24020974bac4e975b3417c768c"
+   },
+   "ausgaben": {
+    "roh/barrieren.json": "ced8f300dd542f705658219aaeb780efe38f56c6eed7a801d22e4e108b4202d3"
+   },
+   "commit": "eeee23b",
+   "sekunden": 10.0,
+   "zeit": "2026-12-15T18:18:49+00:00"
+  },
+  "lines": {
+   "eingaben": {
+    "roh/barrieren.json": "ced8f300dd542f705658219aaeb780efe38f56c6eed7a801d22e4e108b4202d3",
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/lines.py": "22f3e6f1d73b6301ef1c2989e1f7bd2e88a985f6d7e3c2e7914f50c85a147ae3"
+   },
+   "ausgaben": {
+    "daten/lines.geojson": "204d2261db496788b34862a3331d04712683ca78fb3279368c051734b0385073"
+   },
+   "commit": "eeee23b",
+   "sekunden": 0.2,
+   "zeit": "2026-12-15T18:18:49+00:00"
+  },
+  "heat": {
+   "eingaben": {
+    "roh/osm/bld.json": "7a490b70ed0b2f3ffd5b2d8d3648f81737fdaed1a60b3bda37d82b1aa1eecba5",
+    "roh/osm/poi.json": "8d04107dc141ffe470d6d3a0c807d57f60509c84d408607af0882c1e3272ccb2",
+    "roh/osm/lu.json": "4604d6f54191d592b20c48009fa3060c86425d16ad2859c399ec276267e64c5e",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/heat.py": "aea8f901d5ab7ca391a88e5e33d143af4a947982ab6f9b8f8d0d465af285f768"
+   },
+   "ausgaben": {
+    "daten/heat.json": "badc71d30908b333ad812fe02a75383b317b1e8f49f16e9b5198c69121476862"
+   },
+   "commit": "eeee23b",
+   "sekunden": 4.6,
+   "zeit": "2026-12-15T18:18:54+00:00"
+  },
+  "verkehr": {
+   "eingaben": {
+    "daten/gemeinden_statistik.json": "c04475f2e8eac719c23f73d8a2186db2a9fc14f05a994c595092d7f4a4f31a6f",
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182",
+    "roh/osm/bld.json": "7a490b70ed0b2f3ffd5b2d8d3648f81737fdaed1a60b3bda37d82b1aa1eecba5",
+    "roh/osm/poi.json": "8d04107dc141ffe470d6d3a0c807d57f60509c84d408607af0882c1e3272ccb2",
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/verkehr.py": "e3ab84c76a23b2920c049d39848d57f062164773e19fe6dea49ead8a4dd71ae6"
+   },
+   "ausgaben": {
+    "daten/netz.json": "6f2cdb12a80c50452bfbca05002628bf7c81266515763014138e0abf859f2ab0"
+   },
+   "commit": "eeee23b",
+   "sekunden": 82.6,
+   "zeit": "2026-12-15T18:20:16+00:00"
+  },
+  "normieren_landnutzung": {
+   "eingaben": {
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182",
+    "roh/osm/bld.json": "7a490b70ed0b2f3ffd5b2d8d3648f81737fdaed1a60b3bda37d82b1aa1eecba5",
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/normieren.py": "3aa3f6cac83e1f25a948169ba9c414270b4facf3320817295ac3e2722c21e13c"
+   },
+   "ausgaben": {
+    "roh/norm/landnutzung.geojson": "59f193c64908fd9214ade4910630340b4a10fd8593dd953d5e251c43b709dac6"
+   },
+   "commit": "eeee23b",
+   "sekunden": 51.0,
+   "zeit": "2026-12-15T18:21:07+00:00"
+  },
+  "normieren_gebaeude": {
+   "eingaben": {
+    "roh/osm/bld.json": "7a490b70ed0b2f3ffd5b2d8d3648f81737fdaed1a60b3bda37d82b1aa1eecba5",
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/normieren.py": "3aa3f6cac83e1f25a948169ba9c414270b4facf3320817295ac3e2722c21e13c"
+   },
+   "ausgaben": {
+    "roh/norm/gebaeude.geojson": "8567b37723e048943d19521629e3eb525e1d1602fec9645456a7787c3e53c6d5"
+   },
+   "commit": "eeee23b",
+   "sekunden": 53.0,
+   "zeit": "2026-12-15T18:22:00+00:00"
+  },
+  "bloecke": {
+   "eingaben": {
+    "roh/norm/landnutzung.geojson": "59f193c64908fd9214ade4910630340b4a10fd8593dd953d5e251c43b709dac6",
+    "roh/norm/gebaeude.geojson": "8567b37723e048943d19521629e3eb525e1d1602fec9645456a7787c3e53c6d5",
+    "roh/osm/lu.json": "4604d6f54191d592b20c48009fa3060c86425d16ad2859c399ec276267e64c5e",
+    "roh/osm/poi.json": "8d04107dc141ffe470d6d3a0c807d57f60509c84d408607af0882c1e3272ccb2",
+    "daten/netz.json": "6f2cdb12a80c50452bfbca05002628bf7c81266515763014138e0abf859f2ab0",
+    "daten/lines.geojson": "204d2261db496788b34862a3331d04712683ca78fb3279368c051734b0385073",
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/bloecke.py": "15cf298fd99f8ae6c120dfdd8050f229fdcbdeda129d9877ce8a4dbd8cc732b9"
+   },
+   "ausgaben": {
+    "daten/bloecke.geojson": "a85afc0ba272f9451c70f6bfaeb5a65a690de13df9a4d73889137a48fd876970"
+   },
+   "commit": "eeee23b",
+   "sekunden": 38.2,
+   "zeit": "2026-12-15T18:22:39+00:00"
+  },
+  "inseln": {
+   "eingaben": {
+    "daten/bloecke.geojson": "a85afc0ba272f9451c70f6bfaeb5a65a690de13df9a4d73889137a48fd876970",
+    "roh/osm/lu.json": "4604d6f54191d592b20c48009fa3060c86425d16ad2859c399ec276267e64c5e",
+    "roh/osm/poi.json": "8d04107dc141ffe470d6d3a0c807d57f60509c84d408607af0882c1e3272ccb2",
+    "daten/orte.json": "33844d791330d05317ee79140e9db27e8ca9e25ee0f5a0168258864b8549ffad",
+    "daten/netz.json": "6f2cdb12a80c50452bfbca05002628bf7c81266515763014138e0abf859f2ab0",
+    "daten/heat.json": "badc71d30908b333ad812fe02a75383b317b1e8f49f16e9b5198c69121476862",
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/inseln.py": "8999b40718e86c5144f40a8214ac7988d77e229359c1e52553312e052583d274"
+   },
+   "ausgaben": {
+    "daten/flaechen.json": "bba6819f429369c97f35a9fa93a07f43eb6cd74538b50b1edfaad58f97bd4b14",
+    "daten/flaechen_wohnen.json": "c95255bb3a257e9354a488574fa79a6f4a6d7b1f06657f6894e14dfff266beeb"
+   },
+   "commit": "eeee23b",
+   "sekunden": 3.4,
+   "zeit": "2026-12-15T18:22:42+00:00"
+  },
+  "erreichbarkeit": {
+   "eingaben": {
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182",
+    "daten/flaechen.json": "bba6819f429369c97f35a9fa93a07f43eb6cd74538b50b1edfaad58f97bd4b14",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/erreichbarkeit.py": "79c839f60caf00fbd1a42e4498e4b0921b1f6ec6f13f861b91369e4cef969ed8"
+   },
+   "ausgaben": {
+    "daten/erreichbarkeit.json": "948b5fd40fdef88b0ca770b6c6c023b44f00b46b3e5b40c4f879d05723d17c9c"
+   },
+   "commit": "eeee23b",
+   "sekunden": 690.5,
+   "zeit": "2026-12-15T18:34:12+00:00"
+  },
+  "seite": {
+   "eingaben": {
+    "daten/erreichbarkeit.json": "948b5fd40fdef88b0ca770b6c6c023b44f00b46b3e5b40c4f879d05723d17c9c",
+    "daten/gemeinden_statistik.json": "c04475f2e8eac719c23f73d8a2186db2a9fc14f05a994c595092d7f4a4f31a6f",
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752",
+    "daten/lines.geojson": "204d2261db496788b34862a3331d04712683ca78fb3279368c051734b0385073",
+    "daten/heat.json": "badc71d30908b333ad812fe02a75383b317b1e8f49f16e9b5198c69121476862",
+    "daten/netz.json": "6f2cdb12a80c50452bfbca05002628bf7c81266515763014138e0abf859f2ab0",
+    "daten/flaechen.json": "bba6819f429369c97f35a9fa93a07f43eb6cd74538b50b1edfaad58f97bd4b14",
+    "daten/flaechen_wohnen.json": "c95255bb3a257e9354a488574fa79a6f4a6d7b1f06657f6894e14dfff266beeb",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "df4fa3386b4d67cc773ca08ea44e853d94859240b096bd8a6ee39a745b2733fd",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/seite.py": "169eac3bea9ef8e0b61a62abc1507e0e1b3aa7d6a66cd65b97e540f6d34e877b",
+    "/stadtsim/vorlage.html": "1632034c8b3a78bad18db5760295eceb4bcff053d1e4b4875515f11a15694df8"
+   },
+   "ausgaben": {
+    "karte.html": "99c597057af469fa785dcc0ce9314380c8c41d03541dc63369cbb254a15cd643"
+   },
+   "commit": "eeee23b",
+   "sekunden": 0.4,
+   "zeit": "2026-12-15T18:34:13+00:00"
+  }
+ }
+}

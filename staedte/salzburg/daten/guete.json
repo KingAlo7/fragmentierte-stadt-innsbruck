@@ -9,7 +9,7 @@
   "ebene": "Landnutzung (Inseln)",
   "quelle": "OpenStreetMap: Baublöcke aus dem Straßennetz, Nutzung aus landuse/leisure/Gebäuden",
   "stufe": "C",
-  "guete": "Rückfall in Innsbruck gegen amtliche Daten geprüft: 75% der Fläche gleich; IoU wohnen 0.77, gewerbe 0.55, konsum 0.43, bildung 0.29, erholung 0.43, barriere 0.95"
+  "guete": "Rückfall in Innsbruck gegen amtliche Daten geprüft: 76% der Fläche gleich; IoU wohnen 0.77, gewerbe 0.56, konsum 0.53, bildung 0.29, erholung 0.43, barriere 0.95"
  },
  {
   "ebene": "Gebäude und Höhen",
@@ -25,7 +25,7 @@
  },
  {
   "ebene": "Einwohner, Beschäftigte",
-  "quelle": "Statistik Austria",
+  "quelle": "OSM population=*, Statistik Austria",
   "stufe": "B",
   "guete": "9 von 9 Gemeinden"
  },
@@ -36,9 +36,15 @@
   "guete": "nicht kalibriert: keine Zählstellen; Faktoren aus Innsbruck übertragen (nur Größenordnung)"
  },
  {
+  "ebene": "Bekannte Schwäche",
+  "quelle": "OSM-Rückfall",
+  "stufe": "–",
+  "guete": "15 Konsuminseln: Ortszentren und Fachmärkte (in OSM oft als Gewerbe erfasst) fehlen häufig, die Wege zum nächsten Konsum sind deshalb eher zu lang"
+ },
+ {
   "ebene": "Erreichbarkeit",
   "quelle": "R5 auf OSM-Netz",
   "stufe": "C",
-  "guete": "758 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR; ohne Öffis (kein Fahrplan)"
+  "guete": "753 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR; ohne Öffis (kein Fahrplan)"
  }
 ]

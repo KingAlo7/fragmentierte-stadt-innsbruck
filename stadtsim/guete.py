@@ -39,7 +39,8 @@ def zeilen(P):
     if s is not None:
         gem = [f['properties']['name'] for f in b['features'] if f['properties']['kind'] == 'gemeinde'] if b else []
         fehlt = [g for g in gem if g not in s]
-        z.append(('Einwohner, Beschäftigte', next(iter({v.get('quelle', 'Statistik Austria') for v in s.values()}), '–'), 'B',
+        qs = sorted({v.get('quelle', 'Statistik Austria').split(' (')[0] for v in s.values()})
+        z.append(('Einwohner, Beschäftigte', ', '.join(qs) or '–', 'B' if 'Statistik Austria' in qs else 'C',
                   f"{len(gem) - len(fehlt)} von {len(gem)} Gemeinden" + (f" (ohne {', '.join(fehlt)})" if fehlt else '')))
     n = D('netz.json')
     if n:
@@ -50,6 +51,11 @@ def zeilen(P):
     e = D('erreichbarkeit.json')
     if e:
         mod = ', '.join(e['werte'])
+        fl = D('flaechen.json') or []
+        nk = sum(1 for x in fl if x['cat'] == 'konsum')
+        if ln and ln['stufe'].startswith('C'):
+            z.append(('Bekannte Schwäche', 'OSM-Rückfall', '–', f"{nk} Konsuminseln: Ortszentren und Fachmärkte (in OSM oft als Gewerbe erfasst) "
+                      'fehlen häufig, die Wege zum nächsten Konsum sind deshalb eher zu lang'))
         z.append(('Erreichbarkeit', 'R5 auf OSM-Netz' + (' + Fahrplan ' + ', '.join(e['gtfs']) if e['gtfs'] else ''), 'A' if e['gtfs'] else 'C',
                   f"{len(e['zellen'])} Wohnlagen; Verkehrsmittel {mod}" + ('' if e['gtfs'] else '; ohne Öffis (kein Fahrplan)')))
     st = D('oev_stichprobe.json')
