@@ -835,6 +835,30 @@
   ]
  },
  "orte": 715,
+ "erreichbarkeit": {
+  "wohnorte": 410,
+  "gtfs": [],
+  "median_min": {
+   "WALK immer": {
+    "konsum": 25.5,
+    "gewerbe": 11.0,
+    "bildung": 26.0,
+    "erholung": 5.0
+   },
+   "BICYCLE immer": {
+    "konsum": 13.0,
+    "gewerbe": 6.0,
+    "bildung": 14.5,
+    "erholung": 2.0
+   },
+   "CAR immer": {
+    "konsum": 6.0,
+    "gewerbe": 2.0,
+    "bildung": 6.0,
+    "erholung": 1.0
+   }
+  }
+ },
  "zaehlstellen": 20,
  "rohdaten": {
   "roh/osm/bld.json": "f56e06012de987aa54017d19a99831710623e46019d16e47ef1e0a914f66aba5",

@@ -29,3 +29,18 @@ trunk_link = [40, 1200, 5]
 primary_link = [35, 1000, 5]
 secondary_link = [35, 900, 4]
 tertiary_link = [30, 700, 3]
+
+# Erreichbarkeit der Inseln (Phase 2): Reisezeiten mit R5 auf OSM-Netz und Fahrplan (GTFS)
+[erreichbarkeit]
+raster_m = 250                 # Abstand der Wohnorte
+ziele_raster_m = 150           # Abstand der Zielpunkte innerhalb einer Insel
+kategorien = ["konsum", "gewerbe", "bildung", "erholung"]
+modi = ["WALK", "BICYCLE", "CAR", "TRANSIT"]
+max_min = 90                   # länger gilt als nicht erreichbar
+fenster_min = 30               # ÖV: Median über alle Abfahrten in diesem Zeitfenster
+stichtag = ""                  # leer: Dienstag eine Woche nach Beginn des Fahrplans
+stichtag_ohne_gtfs = "2026-12-15"
+
+[erreichbarkeit.zeiten]        # ÖV-Abfahrtszeiten je Tagestyp
+werktag = ["06:30", "07:30", "12:00", "17:00", "21:00"]
+sonntag = ["10:00", "21:00"]
