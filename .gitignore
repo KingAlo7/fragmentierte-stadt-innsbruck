@@ -2,19 +2,7 @@ __pycache__/
 *.pyc
 .claude/
 
-# Rohdaten (groß, aus den Quellen neu ladbar)
+# Rohdaten (groß, aus den Quellen neu ladbar; Prüfsummen stehen in staedte/<stadt>/manifest.json)
 *.osm.pbf
-werkzeuge/roh/
-werkzeuge/daten/a01.pdf
-werkzeuge/daten/boundaries_vorher.geojson
-
-# veraltete Skripte aus der ersten Version
-werkzeuge/build.py
-werkzeuge/masken.py.bak
-werkzeuge/template.html
-werkzeuge/mkdata.py
-werkzeuge/mklines.py
-werkzeuge/mk2.py
-werkzeuge/conv.py
-werkzeuge/overlap.py
-werkzeuge/plot.py
+staedte/*/roh/
+werkzeuge/

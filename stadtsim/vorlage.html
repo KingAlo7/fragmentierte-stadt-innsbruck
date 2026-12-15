@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fragmentierte Stadt Innsbruck</title>
+<title>__TITEL__</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
@@ -216,6 +216,7 @@ footer p{margin:0 0 4px}
 
 <script>
 /* ===== eingebettete Daten ===== */
+const STADT = __STADT__;
 const BOUNDARIES = __BOUNDARIES__;
 const LINES = __LINES__;
 const HEAT = __HEAT__;
@@ -254,9 +255,9 @@ const HEAT_DEF = {
 };
 
 const map = L.map('map', {minZoom:11, maxZoom:16, zoomSnap:0.5, zoomControl:true,
-  maxBounds:[[47.12,11.10],[47.40,11.68]], maxBoundsViscosity:0.8});
-map.fitBounds([[47.205,11.27],[47.315,11.51]]);
-if(map.getZoom()<12) map.setView([47.262,11.39],12);
+  maxBounds:STADT.max_bounds, maxBoundsViscosity:0.8});
+map.fitBounds(STADT.start_bounds);
+if(map.getZoom()<12) map.setView(STADT.start_mitte,12);
 
 /* Grundkarten. Hinweis: CARTO-Kacheln (Positron/Voyager) verlangen inzwischen einen API-Key,
    daher hier Esri „Light Gray Canvas“ (gedämpft) und OSM entsättigt. */
@@ -317,9 +318,9 @@ function polyCentroid(ring){
   }
   a*=0.5; return [y/(6*a), x/(6*a)];
 }
-const GEM_LABEL_POS = {"Innsbruck":[47.2905,11.4235],"Völs":[47.2455,11.3215],"Götzens":[47.2265,11.3000],"Rum":[47.2930,11.4470]};
-const ST_NAMES = {"Innsbruck":"Innenstadt"};
-const ST_LABEL_POS = {"Hötting":[47.2775,11.3640],"Arzl":[47.2800,11.4300],"Mühlau":[47.2850,11.4120],"Igls":[47.2300,11.4130],"Vill":[47.2405,11.3930]};
+const GEM_LABEL_POS = STADT.beschriftung.gemeinden;
+const ST_NAMES = {[STADT.kern]:STADT.kern_stadtteil};
+const ST_LABEL_POS = STADT.beschriftung.stadtteile;
 BOUNDARIES.features.forEach(f=>{
   const rings = f.geometry.coordinates.map(p=>toLL(p[0]));
   const n=f.properties.name;
@@ -327,7 +328,7 @@ BOUNDARIES.features.forEach(f=>{
     L.polygon(rings,{pane:'boundPane',interactive:false,fill:false,color:'#ffffff',weight:9,opacity:.55,lineJoin:'round'}).addTo(boundGroup);
     L.polygon(rings,{pane:'boundPane',interactive:false,fill:false,color:'#53606d',weight:2.2,opacity:.62,lineJoin:'round',smoothFactor:1.5}).addTo(boundGroup);
     L.marker(GEM_LABEL_POS[n]||EXTRA_LABELS[n]||polyCentroid(rings[0]),{pane:'labelPane',interactive:false,
-      icon:L.divIcon({className:'gem-label'+(n==='Innsbruck'?' big':(GEM_LABEL_POS[n]?'':' small')),html:`<span>${n.replace(' im Stubaital','')}</span>`,iconSize:[0,0]})}).addTo(labelGroup);
+      icon:L.divIcon({className:'gem-label'+(n===STADT.kern?' big':(GEM_LABEL_POS[n]?'':' small')),html:`<span>${n.replace(' im Stubaital','')}</span>`,iconSize:[0,0]})}).addTo(labelGroup);
   } else {
     L.polygon(rings,{pane:'boundPane',interactive:false,fill:false,color:'#6a7682',weight:1.1,opacity:.7,dashArray:'4 5'}).addTo(districtGroup);
     L.marker(ST_LABEL_POS[n]||polyCentroid(rings[0]),{pane:'labelPane',interactive:false,
@@ -675,16 +676,7 @@ const TimeCtl = L.Control.extend({options:{position:'bottomleft'},
 const timeCtl=new TimeCtl();
 
 /* Zählstellen-Info mit Tagesgang-Diagramm */
-const ST_NOTE={
-  '8851':'Hauptachse zwischen Völs und dem Innsbrucker Westen: morgens stadteinwärts, abends stadtauswärts – typischer Pendlerrhythmus aus dem Umland.',
-  '8852':'Einzige Landesstraße vom Mittelgebirge (Götzens, Axams, Birgitz) in die Stadt. Die suburbanen Wohninseln erzeugen die Spitzen.',
-  '8246':'Verbindung Rum – Innsbruck nördlich der Autobahn. Rum verbindet Wohnen mit großen Gewerbe‑ und Einkaufsflächen.',
-  '8885':'Zufahrt von der A12 (Anschluss Innsbruck‑Ost) zum DEZ und nach Pradl/Reichenau – die meistbefahrene Landeszählstelle der Stadt.',
-  '8883':'Westeinfahrt über die Egger‑Lienz‑Straße: verbindet A12/A13 mit dem Zentrum. Morgens deutlich mehr Verkehr stadteinwärts.',
-  '8881':'Kranebitter Allee: verbindet die Technik, Kranebitten und den Flughafen mit der Stadt und dem Anschluss Innsbruck‑West.',
-  '8157':'Haller Straße: Achse vom Osten ins Zentrum, entlang der Gewerbe‑ und Wohnbauten in der Reichenau.',
-  '8155':'B 171 bei Thaur: verbindet Hall, Thaur und Rum mit Innsbruck und den Einkaufsflächen im Osten.'
-};
+const ST_NOTE=STADT.zaehlstellen_notiz;
 function chartSVG(s){
   const W=320,H=120,pl=34,pr=6,pt=8,pb=20, iw=W-pl-pr, ih=H-pt-pb;
   const ds=s.dirs.slice(0,2); const mx=Math.max(50,...ds.flatMap(d=>d[tDay]));

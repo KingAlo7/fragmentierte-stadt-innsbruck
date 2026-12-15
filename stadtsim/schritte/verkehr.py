@@ -1,6 +1,7 @@
 """Einfaches Verkehrsmodell für alle Straßen (Gravitationsmodell + Umlegung), kalibriert an Zählstellen.
 
-Aufruf: python verkehrsmodell.py auszug.osm.pbf bld.json poi.json daten/traffic.json daten/profiles.json daten/netz.json
+Aufruf: python -m stadtsim.schritte.verkehr <stadt>   ->  daten/netz.json
+Eingaben: OSM-Auszug, roh/osm/bld.json + poi.json, daten/traffic.json, daten/profiles.json, quellen.gemeinden_statistik, daten/boundaries.geojson
 
 Schritte
 1. Straßennetz aus OSM (Autobahn bis Wohnstraße), geteilt an Kreuzungen; Fahrzeit je Straßenklasse/Tempolimit.
@@ -21,19 +22,21 @@ from scipy.optimize import nnls
 from scipy.spatial import cKDTree
 from shapely.geometry import shape, Point
 from shapely.ops import unary_union
+from stadtsim.profil import aus_argv
+P = aus_argv()
+VK = P['verkehr']
 
 T0 = time.time()
 def log(*a): print(f'[{time.time()-T0:5.0f}s]', *a, flush=True)
-S, W, N, E = 47.170, 11.235, 47.340, 11.545
-KX, KY = 111320 * math.cos(math.radians(47.26)), 111320.0
-CLS = {  # Klasse: (km/h, Kapazität Kfz/h je Richtung, Rang für die Darstellung)
- 'motorway': (100, 3600, 7), 'trunk': (70, 2000, 6), 'primary': (50, 1600, 5), 'secondary': (45, 1100, 4),
- 'tertiary': (40, 800, 3), 'unclassified': (30, 500, 2), 'residential': (25, 400, 1), 'living_street': (10, 200, 0),
- 'motorway_link': (50, 1500, 6), 'trunk_link': (40, 1200, 5), 'primary_link': (35, 1000, 5),
- 'secondary_link': (35, 900, 4), 'tertiary_link': (30, 700, 3)}
-pbf, bldf, poif, trf, prf, outf = sys.argv[1:7]
+S, W, N, E = P.bbox
+KX, KY = P.proj.kx, P.proj.ky
+CLS = {k: tuple(v) for k, v in VK['klassen'].items()}  # Klasse: (km/h, Kapazität Kfz/h je Richtung, Rang für die Darstellung)
+AB = tuple(VK['autobahnen'])
+pbf, bldf, poif = str(P.osm_pbf), P.osm('bld'), P.osm('poi')
+trf, prf, outf = P.daten('traffic.json'), P.daten('profiles.json'), P.daten('netz.json')
+BND = P.json('daten', 'boundaries.geojson')
 
-STUDY = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open('../boundaries.geojson', encoding='utf8'))['features']
+STUDY = unary_union([shape(f['geometry']).buffer(0) for f in BND['features']
                      if f['properties']['kind'] == 'gemeinde']).buffer(0.004)
 
 # ---------------- 1. Netz ----------------
@@ -89,7 +92,7 @@ for e in range(NE):
         if deg[n] == 1:
             ref = (ER[e].split(';')[0].replace(' ', '') or EN[e] or EC[e])
             la, lo = ncoord[n]
-            side = 'W' if lo < 11.33 else 'O' if lo > 11.47 else ('S' if la < 47.25 else 'N')
+            side = 'W' if lo < VK['einfall_west_lon'] else 'O' if lo > VK['einfall_ost_lon'] else ('S' if la < VK['einfall_sued_lat'] else 'N')
             GWn.setdefault(ref + '-' + side, set()).add(n)
 # je Einfallstraße ein virtueller Knoten, verbunden mit allen Fahrbahnenden (beide Richtungen)
 GW = {}
@@ -150,11 +153,11 @@ _, ix = tree.query(np.array(pp)); np.add.at(shop, cand[ix], pw)
 work += 0.5 * shop
 # Echte Größenordnung je Gemeinde (Statistik Austria, Abgestimmte Erwerbsstatistik 2024):
 # Wohnmasse -> Einwohner, Arbeitsmasse -> Beschäftigte am Arbeitsort
-if len(sys.argv) > 7:
+if P['quellen'].get('gemeinden_statistik'):
     from shapely.prepared import prep
-    GS = json.load(open(sys.argv[7], encoding='utf8'))
+    GS = json.load(open(P.pfad(P['quellen']['gemeinden_statistik']), encoding='utf8'))
     gems = [(f['properties']['name'], prep(shape(f['geometry']).buffer(0)))
-            for f in json.load(open('../boundaries.geojson', encoding='utf8'))['features'] if f['properties']['kind'] == 'gemeinde']
+            for f in BND['features'] if f['properties']['kind'] == 'gemeinde']
     gidx = np.full(NN, -1)
     for n in np.where((home > 0) | (work > 0))[0]:
         pt = Point(ncoord[n, 1], ncoord[n, 0])
@@ -234,7 +237,7 @@ def run_all(times):
     # Durchgangsverkehr zwischen Einfallstraßen (Ziel = andere Einfallstraßen)
     gwn = np.zeros(NN)
     for g, ns in GW.items():
-        w_ = 1.0 if g.startswith(('A12', 'A13')) else 0.15
+        w_ = 1.0 if g.startswith(AB) else VK['landstrasse_durchgang']
         gwn[ns] += w_ / len(ns)
     allg = np.array(sorted({n for ns in GW.values() for n in ns}))
     C['thr'] = assign(times, (allg, gwn[allg] / gwn[allg].sum()), [(gwn, .0)])[0]
@@ -272,9 +275,8 @@ for s in TR:
         OBS.append((s, di, a, s['jdtv'] * share, s['dirs'][di]['werktag'], s['dirs'][di]['wochenende']))
 log(f'{len(OBS)} Zählwerte (Station × Richtung) zugeordnet')
 
-# Vorwissen über die Einfallstraßen (Kfz/Tag laut Zählstellen knapp außerhalb, gerundet); unbekannt = 2000
-GW_PRIOR = {'B171-W': 3400, 'B177-W': 7500, 'L11-W': 6000, 'L12-W': 4000, 'L13-W': 11000, 'B182-S': 4100, 'B183-S': 14000,
-            'L9-S': 3000, 'L9-O': 3400, 'L8-O': 8200, 'B171-O': 20000, 'L227-S': 3000, 'L38-S': 2000, 'Salzburger Straße-O': 8000}
+# Vorwissen über die Einfallstraßen (Kfz/Tag laut Zählstellen knapp außerhalb, gerundet), aus dem Stadtprofil
+GW_PRIOR = VK.get('einfall_prior', {}); GW_VORGABE = VK['einfall_vorgabe']
 def design(C):
     cols, names = [], []
     cols.append(C['int_m'] + C['int_e'] + 1.2 * (C['int_o1'] + C['int_o2'])); names.append('Binnenverkehr')
@@ -282,10 +284,10 @@ def design(C):
     for k, v in C.items():
         if not k.startswith('gw:'): continue
         g = k[3:]
-        if g.split('-')[0] in ('A12', 'A13'):
+        if g.split('-')[0] in AB:
             cols.append(v[0] + v[1]); names.append(g)
         else:
-            land += GW_PRIOR.get(g, 2000) / 10000 * (v[0] + v[1])
+            land += GW_PRIOR.get(g, GW_VORGABE) / 10000 * (v[0] + v[1])
     cols.append(land); names.append('Einfallstraßen (Landes-/Bundesstraßen)')
     cols.append(C['thr']); names.append('Durchgang')
     return np.array(cols), names
@@ -323,7 +325,7 @@ mor = xi * C['int_m']; eve = xi * C['int_e']; oth = 1.2 * xi * (C['int_o1'] + C[
 for k, v in C.items():
     if not k.startswith('gw:'): continue
     g = k[3:]
-    f_ = x[ix[g]] if g in ix else x[ix['Einfallstraßen (Landes-/Bundesstraßen)']] * GW_PRIOR.get(g, 2000) / 10000
+    f_ = x[ix[g]] if g in ix else x[ix['Einfallstraßen (Landes-/Bundesstraßen)']] * GW_PRIOR.get(g, GW_VORGABE) / 10000
     mor += 0.6 * f_ * v[0]; oth += 0.4 * f_ * (v[0] + v[1]); eve += 0.6 * f_ * v[1]
 COMP = np.array([mor, eve, oth, thr])
 prof = {}

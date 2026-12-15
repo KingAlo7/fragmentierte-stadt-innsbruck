@@ -1,8 +1,11 @@
-"""Extrahiert Gebäude, POIs und Landnutzung aus einem OSM-PBF-Auszug (z. B. BBBike Innsbruck)
-in Overpass-ähnliches JSON für heat.py.   Aufruf: python osm2json.py auszug.osm.pbf zielordner
+"""Extrahiert Gebäude, POIs und Landnutzung aus dem OSM-PBF-Auszug der Stadt in Overpass-ähnliches JSON.
+
+Aufruf: python -m stadtsim.schritte.osm <stadt>   ->  roh/osm/bld.json, poi.json, lu.json
 """
-import osmium, json, sys, os
-S, W, N, E = 47.170, 11.235, 47.340, 11.545
+import osmium, json
+from stadtsim.profil import aus_argv
+P = aus_argv()
+S, W, N, E = P.bbox
 LU = {'retail', 'commercial', 'industrial', 'residential', 'education', 'railway', 'recreation_ground', 'allotments', 'cemetery'}
 LEIS = {'park', 'garden', 'playground', 'pitch', 'sports_centre', 'stadium', 'swimming_pool', 'water_park', 'golf_course',
         'ice_rink', 'track', 'fitness_centre', 'miniature_golf', 'dog_park', 'horse_riding', 'bathing_place', 'climbing'}
@@ -40,8 +43,11 @@ class H(osmium.SimpleHandler):
             if isb: s.bld.append(el)
             if isl: s.lu.append(el)
 
-h = H(); h.apply_file(sys.argv[1], locations=True)
-meta = {'osm3s': {'timestamp_osm_base': '2026-11-14T16:45:47Z', 'source': 'BBBike-Auszug Innsbruck'}}
+h = H(); h.apply_file(str(P.osm_pbf), locations=True)
+kopf = osmium.io.Reader(str(P.osm_pbf), osmium.osm.osm_entity_bits.NOTHING).header()
+stand = kopf.get('osmosis_replication_timestamp') or kopf.get('timestamp') or ''
+meta = {'osm3s': {'timestamp_osm_base': stand, 'source': P['quellen']['osm_name']}}
+P.osm('bld').parent.mkdir(parents=True, exist_ok=True)
 for n in ('bld', 'poi', 'lu'):
-    json.dump(dict(meta, elements=getattr(h, n)), open(os.path.join(sys.argv[2], n + '.json'), 'w', encoding='utf8'))
+    json.dump(dict(meta, elements=getattr(h, n)), open(P.osm(n), 'w', encoding='utf8'))
     print(n, len(getattr(h, n)))

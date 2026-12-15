@@ -4,7 +4,7 @@ Interaktive Karte zum Stadtmodell der **fragmentierten Stadt** nach Axel Borsdor
 
 **Live:** https://kingalo7.github.io/fragmentierte-stadt-innsbruck/
 
-Die Karte ist eine einzige Datei, [`index.html`](index.html), in der alle Daten eingebettet sind. Leaflet und die Grundkarten werden aus dem Netz geladen.
+Die Karte ist eine einzige Datei, [`index.html`](index.html), in der alle Daten eingebettet sind. Die Werkzeuge werden gerade zu einer allgemeinen Stadtsimulation ausgebaut (siehe [`PLAN-Stadtsimulation.md`](PLAN-Stadtsimulation.md)). Leaflet und die Grundkarten werden aus dem Netz geladen.
 
 ## Ansichten
 
@@ -37,7 +37,7 @@ Zusätzliche Ebenen:
   - Die Deckkraft folgt der stärksten Kategorie.
   - So bleiben Übergänge und Mischgebiete sichtbar.
 
-### 2. Inseln / Flächen (`tiris_laden.py`, `bloecke.py`, `inseln.py`)
+### 2. Inseln / Flächen (`tiris.py`, `bloecke.py`, `inseln.py`)
 - **Grundlage:** amtliche Realnutzungskartierung des Landes Tirol (tiris „Landnutzung“, M 1:1000, Stand 1.10.2025). Straßen und Bahn sind dort eigene Flächen, jede Siedlungsfläche ist also ein Baublock zwischen Straßen.
 - **Kategorie je Block:**
 
@@ -76,10 +76,9 @@ Zusätzliche Ebenen:
   | Schulen und Hochschulen | 46 % | 71 % |
 
   Gewerbeinseln sind zu 89 % als Gewerbegebiet gewidmet.
-- **Texte:** Handgeschriebene Texte aus `content.json` werden ergänzt, wenn eine Insel derselben Kategorie überlappt.
-- `masken.py` (die frühere, heatmap-basierte Abgrenzung) wird nicht mehr verwendet.
+- **Texte:** Handgeschriebene Texte aus `inhalte.json` werden ergänzt, wenn eine Insel derselben Kategorie überlappt.
 
-### 3. Verkehr (`profiles.py`, `traffic.py`, `verkehrsmodell.py`)
+### 3. Verkehr (`tagesgang.py`, `zaehlstellen.py`, `verkehr.py`)
 - **Messdaten:**
   - Zählstellen des Landes Tirol: Stundenwerte vom September 2026, Jahreswerte 2024/25
   - ASFINAG-Zählstellen an A12/A13
@@ -117,22 +116,45 @@ Hinweis: Die Widmung ist nicht rechtsverbindlich, verbindlich ist der Plan der G
 
 ## Neu bauen
 
-Benötigt Python 3 mit `numpy scipy shapely matplotlib contourpy osmium openpyxl`. Die Rohdaten (OSM-PBF, tiris-Landnutzung und -Gebäude, Zähl-XLSX) liegen nicht im Repo.
+Die Werkzeuge sind das Python-Paket `stadtsim/`. Alles, was an einer Stadt besonders ist, steht im Stadtordner `staedte/<stadt>/`, nicht im Code:
+
+| Datei | Inhalt |
+|---|---|
+| `stadt.toml` | Stadtprofil: Gebiet, Datenquellen, Klassen der Landnutzung, Verkehrsparameter, Kartenausschnitt |
+| `texte.toml` | handgeschriebene Texte und Beschriftungen (Nachbargemeinden, Zählstellen) |
+| `zaehlstellen.toml` | Verkehrszählstellen mit Jahreswerten und Lage |
+| `inhalte.json` | handgezeichnete Flächen, Punkte und Barrieren mit Texten |
+| `daten/` | aufbereitete Zwischenergebnisse (im Repo) |
+| `roh/` | Rohdaten (nicht im Repo, werden bei Bedarf geladen) |
+| `manifest.json` | Prüfsummen aller Ein- und Ausgaben je Schritt, Datenstand, Commit |
+| `pruefwerte.json` | Prüfwerte (R², Inseln je Kategorie …) als Regressionstest |
+
+Allgemeine Vorgaben (Bauform-Schwellen, Straßenklassen) stehen in `staedte/_vorgaben.toml`. Das Stadtprofil kann jeden Wert überschreiben.
 
 ```bash
-cd werkzeuge
-python osm2json.py ibk.osm.pbf roh/                       # Gebäude, POIs, Landnutzung
-python widmung.py flw_*.geojson daten/widmung.geojson     # tiris-Widmung
-python heat.py roh/bld.json roh/poi.json roh/lu.json daten/heat.json daten/widmung.geojson
-python verkehrsmodell.py ibk.osm.pbf roh/bld.json roh/poi.json daten/traffic.json daten/profiles.json daten/netz.json daten/gemeinden_statistik.json
-python tiris_laden.py Landnutzung "OBJEKT LIKE 'LN-S%' OR OBJEKT LIKE 'LN-A%' OR OBJEKT='LN-VF'" OBJEKT,KLASSE,GEMNR,STAND roh/landnutzung.geojson
-python tiris_laden.py Gebaeude 1=1 GEB_HOEHE_MAX,GEB_HOEHE_MEDIAN,GEMNR roh/gebaeude.geojson
-python bloecke.py roh/landnutzung.geojson roh/gebaeude.geojson daten/widmung.geojson roh/lu.json roh/poi.json daten/netz.json lines.geojson daten/bloecke.geojson
-python inseln.py daten/bloecke.geojson roh/lu.json roh/poi.json content.json daten/flaechen.json
-python bauen.py                                           # -> ../index.html
+pip install -r requirements.txt               # Python ≥ 3.11
+python -m stadtsim bauen innsbruck            # lädt fehlende Rohdaten, rechnet alle Schritte mit geänderten Eingaben
+python -m stadtsim pruefen innsbruck          # Prüfwerte gegen pruefwerte.json
+python -m stadtsim schritte innsbruck         # Schritte mit Ein- und Ausgaben
+python -m stadtsim bauen innsbruck --nur seite  # nur die Karte (z. B. nach Änderungen an stadtsim/vorlage.html)
+python -m pytest tests                        # Regressionstests (ohne Rohdaten)
 ```
 
-Die aufbereiteten Zwischenergebnisse liegen in `werkzeuge/daten/`. Für Änderungen an der Oberfläche (`vorlage.html`) reicht deshalb `python bauen.py`.
+Ein Schritt läuft nur, wenn sich eine Eingabe, das Stadtprofil oder sein Code geändert hat (Prüfsummen im Manifest). Fehlen Rohdaten, die sich nicht automatisch laden lassen, bleibt die vorhandene Ausgabe stehen. Das betrifft die Zähl-XLSX, die Overpass-Exporte und die Rohdateien der Widmung.
+
+| Schritt | Eingaben | Ausgabe |
+|---|---|---|
+| `osm_laden`, `tiris_landnutzung`, `tiris_gebaeude` | BBBike, tiris-FeatureServer | `roh/` |
+| `osm` | OSM-Auszug | `roh/osm/bld.json`, `poi.json`, `lu.json` |
+| `orte` | OSM-Auszug | `daten/orte.json` |
+| `widmung` | tiris-Flächenwidmung | `daten/widmung.geojson` |
+| `tagesgang`, `zaehlstellen` | Zähl-XLSX, Overpass-Hauptstraßen | `daten/profiles.json`, `traffic.json` |
+| `lines` | Overpass-Barrieren | `daten/lines.geojson` |
+| `heat` | OSM, Widmung | `daten/heat.json` |
+| `verkehr` | OSM, Zählstellen, Gemeindestatistik | `daten/netz.json` |
+| `doerfer` | Overpass-Nachbargemeinden, OSM | `daten/doerfer.json` |
+| `bloecke`, `inseln` | tiris, OSM, Widmung, Netz | `daten/bloecke.geojson`, `flaechen.json`, `flaechen_wohnen.json` |
+| `seite` | alle `daten/`, `stadtsim/vorlage.html` | `index.html` |
 
 ## Deployment
 

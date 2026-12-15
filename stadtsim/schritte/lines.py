@@ -1,5 +1,14 @@
+"""Barrieren (Autobahnen, Fluss, Bahn) aus einem Overpass-Export.  Aufruf: python -m stadtsim.schritte.lines <stadt>
+
+Eingabe: quellen.barrieren_overpass (out geom)   Ausgabe: daten/lines.geojson
+Hinweis: Die eingecheckte lines.geojson für Innsbruck stammt aus einer früheren, teils händischen Fassung dieses
+Schritts. Neu berechnet ist sie ähnlich, aber nicht gleich (andere Vereinfachung, Bahn ohne Auswahl der Strecken).
+"""
 import json,sys,math,collections
-d=json.load(open(sys.argv[1],encoding='utf8'))
+from stadtsim.profil import aus_argv
+P=aus_argv()
+AB=tuple(P['verkehr']['autobahnen'])
+d=json.load(open(P.pfad(P['quellen']['barrieren_overpass']),encoding='utf8'))
 def dp(pts,eps):
     if len(pts)<3: return pts
     a,b=pts[0],pts[-1]; dm=0; idx=0
@@ -31,12 +40,19 @@ for e in d['elements']:
         g=[(round(p['lon'],5),round(p['lat'],5)) for p in e['geometry']]
         if t.get('highway')=='motorway':
             ref=t.get('ref','?').split(';')[0]
-            if ref in('A12','A13'): groups[ref].append(g)
+            if ref in AB: groups[ref].append(g)
         elif t.get('waterway'): groups['inn'].append(g)
         else: groups['rail:'+t.get('name','')].append(g)
     else:
         c=e.get('center') or {'lat':e.get('lat'),'lon':e.get('lon')}
         pois.append((t.get('name'),{k:v for k,v in t.items() if k in('shop','amenity','office','aerial','aerialway','railway','aeroway','building','addr:street')},c))
 print({k:len(v) for k,v in groups.items()})
-for p in pois: print(p)
-json.dump({k:v for k,v in groups.items()},open(sys.argv[2],'w'))
+EPS=0.0004   # Vereinfachung in Grad (~30-45 m): die Linien sind nur Kartenzeichen und Trennlinien der Inseln
+feats=[]
+for gid,kind in [(r,'motorway') for r in AB]+[('bahn','rail'),('inn','river')]:
+    ws=[w for k,v in groups.items() if k==gid or (gid=='bahn' and k.startswith('rail:')) for w in v]
+    if not ws: continue
+    co=[[list(p) for p in dp(r,EPS)] for r in merge(ws) if len(r)>1]
+    feats.append({'type':'Feature','properties':{'id':gid.lower(),'kind':kind},'geometry':{'type':'MultiLineString','coordinates':co}})
+json.dump({'type':'FeatureCollection','features':feats},open(P.daten('lines.geojson'),'w',encoding='utf8'),separators=(',',':'))
+print(len(feats),'Linien')

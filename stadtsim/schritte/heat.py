@@ -1,15 +1,18 @@
 """Berechnet Heatmap-Raster (Dichteoberflächen) je Kategorie aus OpenStreetMap-Daten.
 
-Aufruf:  python heat.py bld.json poi.json lu.json heat.json
-Eingabe: Overpass-JSON (Gebäude mit Geometrie, POIs mit Zentrum, Landnutzung mit Geometrie)
+Aufruf:  python -m stadtsim.schritte.heat <stadt>
+Eingabe: roh/osm/bld.json, poi.json, lu.json (osm.py), daten/widmung.geojson
 Ausgabe: heat.json mit einem 0–255-Raster je Kategorie (base64), normiert auf das 99,5-%-Perzentil.
 """
 import json, sys, math, base64
 import numpy as np
 from scipy.ndimage import gaussian_filter
 from matplotlib.path import Path
+from stadtsim.profil import aus_argv
+P = aus_argv()
+PAR = P.par
 
-S, N, W, E = 47.180, 47.322, 11.250, 11.530
+S, W, N, E = P['heatmap']['bbox']
 CELL = 75.0                                   # Zellgröße in m
 LAT0 = (S + N) / 2
 MY = 111320.0
@@ -64,7 +67,7 @@ def rings_of(el):
             g = m.get('geometry')
             if m.get('role') == 'outer' and g and len(g) > 3 and g[0] == g[-1]: yield g
 
-raw = [json.load(open(p, encoding='utf8')) for p in sys.argv[1:4]]
+raw = [json.load(open(P.osm(n), encoding='utf8')) for n in ('bld', 'poi', 'lu')]
 bld, poi, lu = (r['elements'] for r in raw)
 DATE = raw[0].get('osm3s', {}).get('timestamp_osm_base', '')[:10]
 
@@ -92,13 +95,13 @@ for el in lu:
             if t.get(k) == v:
                 G[cat][m] += w * CELL * CELL; cnt[cat] = cnt.get(cat, 0) + 1
 
-# --- Amtliche Flächenwidmung (Land Tirol, optional 5. Argument) ---
+# --- Amtliche Flächenwidmung (falls vorhanden) ---
 ZW = {'gewerbe': [('gewerbe', .7)], 'handel': [('konsum', .9)], 'kern': [('konsum', .35), ('gemischt', .25)],
       'misch': [('gemischt', .2), ('gewerbe', .25)], 'wohnmisch': [('gemischt', .25)], 'gefwohn': [('gross', .4)],
       'bildung': [('bildung', .8)], 'betrieb': [('gewerbe', .5)], 'gast': [('konsum', .2)], 'freizeit': [('erholung', .8)]}
 zkat = np.full((H, WD), '', dtype=object)
-if len(sys.argv) > 5:
-    for ft in json.load(open(sys.argv[5], encoding='utf8'))['features']:
+if P.daten('widmung.geojson').exists():
+    for ft in P.json('daten', 'widmung.geojson')['features']:
         k = ft['properties']['kat']; gm = ft['geometry']
         polys = gm['coordinates'] if gm['type'] == 'MultiPolygon' else [gm['coordinates']]
         for poly in polys:
@@ -132,11 +135,11 @@ for el in bld:
         cat, w = 'gewerbe', a * (lev or 1.5)
     elif b == 'yes' and zk == 'handel':
         cat, w = 'konsum', a * 1.5
-    elif b in HOUSE or (b == 'yes' and inres and a < 260 and (lev == 0 or lev <= 3)):
+    elif b in HOUSE or (b == 'yes' and inres and a < PAR['efh_max_m2'] and (lev == 0 or lev <= PAR['efh_max_geschosse'])):
         cat, w = 'gehoben', a
     elif b in APT or (b == 'yes' and inres):
         L = lev or (4 if a < 1000 else 6)
-        cat, w = ('gross', a * L) if (L >= 7 or a >= 1100) else ('gemischt', a * L)
+        cat, w = ('gross', a * L) if (L >= PAR['gross_min_geschosse'] or a >= PAR['gross_min_m2']) else ('gemischt', a * L)
     elif b in IND: cat, w = 'gewerbe', a
     elif b in SHOP: cat, w = 'konsum', a * 1.5
     elif b in COM: cat, w = 'gewerbe', a * .6
@@ -177,5 +180,5 @@ for k in CATS + ['wohnen']:
     v[v < 0.02] = 0
     out['cats'][k] = base64.b64encode((v * 255).round().astype(np.uint8).tobytes()).decode()
     print(k, 'Gebäude', stats.get(k, 0), 'Landnutzung', cnt.get(k, 0), 'Zellen>0.3:', int((v > .3).sum()))
-json.dump(out, open(sys.argv[4], 'w'))
+json.dump(out, open(P.daten('heat.json'), 'w'))
 print('Raster', WD, 'x', H)

@@ -1,6 +1,7 @@
 """Inseln der fragmentierten Stadt aus amtlichen, straßengenauen Daten (statt geglätteter Heatmap-Blobs).
 
-Aufruf: python bloecke.py roh/landnutzung.geojson roh/gebaeude.geojson daten/widmung.geojson lu.json poi.json daten/netz.json lines.geojson daten/bloecke.geojson
+Aufruf: python -m stadtsim.schritte.bloecke <stadt>   ->  daten/bloecke.geojson
+Eingaben: roh/tiris/landnutzung + gebaeude, daten/widmung, roh/osm/lu + poi, daten/netz, daten/lines, daten/boundaries
 
 Grundlage
 - tiris Landnutzung (Realnutzungskartierung Land Tirol, M 1:1000, CC BY 4.0): Straßen und Bahn sind eigene
@@ -24,10 +25,13 @@ from collections import Counter, defaultdict
 from shapely.geometry import shape, mapping, Point, Polygon
 from shapely.ops import unary_union, transform
 from shapely.strtree import STRtree
+from stadtsim.profil import aus_argv
+P = aus_argv()
+PAR = P.par
 
-fln, fgeb, fwid, flu, fpoi, fnet, flines, fout = sys.argv[1:9]
-LAT0 = 47.26
-KX, KY = 111320 * math.cos(math.radians(LAT0)), 111320.0
+fln, fgeb, fwid = P.tiris('landnutzung'), P.tiris('gebaeude'), P.daten('widmung.geojson')
+flu, fpoi, fnet, flines, fout = P.osm('lu'), P.osm('poi'), P.daten('netz.json'), P.daten('lines.geojson'), P.daten('bloecke.geojson')
+KX, KY = P.proj.kx, P.proj.ky
 to_m = lambda g: transform(lambda x, y, z=None: (x * KX, y * KY), g)
 to_ll = lambda g: transform(lambda x, y, z=None: (x / KX, y / KY), g)
 
@@ -42,14 +46,7 @@ def geom(f):
         return None
 
 # --- Blöcke ---
-KL = {'Siedlungstyp: Wohnnutzung': 'wohnen', 'Siedlungstyp: Mischnutzung allgemein': 'misch',
-      'Siedlungstyp: Mischnutzung Landwirtschaft': 'wohnen', 'Siedlungstyp: Mischnutzung Tourismus': 'misch',
-      'Siedlungstyp: Anwesen': 'wohnen', 'Siedlungstyp: Industrie und Gewerbe': 'gewerbe',
-      'Siedlungstyp: Sonstige Nutzung: Handel': 'konsum', 'Siedlungstyp: Sonstige Nutzung': 'sonst',
-      'Siedlungstyp: Sonstige Nutzung: Tourismus': 'sonst', 'Siedlungstyp: Sonstige Nutzung: Landwirtschaft': None,
-      'Anlagen: Grünanlagen': 'erholung', 'Sport und Erholung: Sportanlage': 'erholung', 'Sport und Erholung: Golfplatz': 'erholung',
-      'Anlagen: Camping': 'erholung', 'Anlagen: Erholung, Freizeit': 'erholung', 'Sport und Erholung: Schianlage': None,   # Pisten am Berg: kein Teil des Stadtgefüges
-      'Flugverkehr': 'barriere'}
+KL = {k: (v or None) for k, v in P['landnutzung']['klassen'].items()}   # Klasse -> Kategorie, None = weglassen
 blocks = []
 unk = Counter()
 for f in load(fln):
@@ -102,9 +99,9 @@ for f in load(fgeb):
     geb.append((g.representative_point(), g.area, float(h)))
 gtree = STRtree([p for p, _, _ in geb])
 def bauform(a, h):
-    gs = max(1, round(h / 3.1))          # Geschoße aus der Gebäudehöhe
-    if gs >= 7 or (a >= 1100 and gs >= 4): return 'gross', a * gs
-    if a <= 260 and gs <= 3: return 'gehoben', a * gs
+    gs = max(1, round(h / PAR['geschosshoehe_m']))          # Geschoße aus der Gebäudehöhe
+    if gs >= PAR['gross_min_geschosse'] or (a >= PAR['gross_min_m2'] and gs >= PAR['gross_min_geschosse_flaeche']): return 'gross', a * gs
+    if a <= PAR['efh_max_m2'] and gs <= PAR['efh_max_geschosse']: return 'gehoben', a * gs
     return 'gemischt', a * gs
 
 # --- Klassifizierung ---
@@ -117,7 +114,7 @@ for b in blocks:
     cat = b['ln']
     if cat == 'misch':
         kern = ws.get('kern', 0) + ws.get('handel', 0)
-        cat = 'konsum' if (kern >= 0.5 and ns / max(ha, 0.3) >= 6) or ws.get('handel', 0) >= 0.5 else 'wohnen'
+        cat = 'konsum' if (kern >= 0.5 and ns / max(ha, 0.3) >= PAR['konsum_geschaefte_je_ha']) or ws.get('handel', 0) >= 0.5 else 'wohnen'
     elif cat == 'gewerbe' and ws.get('handel', 0) >= 0.5:
         cat = 'konsum'
     if cat != 'barriere' and (ws.get('bildung', 0) >= 0.5 or eo >= 0.5 or (cat == 'sonst' and (ws.get('bildung', 0) >= 0.3 or eo >= 0.3))):
@@ -152,7 +149,8 @@ import contourpy
 from shapely.geometry import LineString
 RES = 10.0
 MIN_HA, MIN_HA_SUB = 2.0, 1.0
-GEM = [(to_m(shape(f['geometry'])).buffer(0), f['properties']['name']) for f in json.load(open('../boundaries.geojson', encoding='utf8'))['features']
+BND = P.json('daten', 'boundaries.geojson')
+GEM = [(to_m(shape(f['geometry'])).buffer(0), f['properties']['name']) for f in BND['features']
        if f['properties']['kind'] == 'gemeinde']
 STUDY = unary_union([g for g, _ in GEM])
 X0, Y0, X1, Y1 = STUDY.bounds
@@ -241,7 +239,7 @@ sub = vektor(sl, SUBK, 0.3)
 print('Siedlungsgebiet', round(siedl.sum() * RES * RES / 1e4), 'ha; zugeordnet', round((lab > 0).sum() * RES * RES / 1e4), 'ha')
 
 # an Gemeindegrenzen teilen (jede Insel gehört genau einer Gemeinde), außerhalb des Untersuchungsgebiets weglassen
-GEM = [(to_m(shape(f['geometry'])).buffer(0), f['properties']['name']) for f in json.load(open('../boundaries.geojson', encoding='utf8'))['features']
+GEM = [(to_m(shape(f['geometry'])).buffer(0), f['properties']['name']) for f in BND['features']
        if f['properties']['kind'] == 'gemeinde']
 def nach_gemeinde(L):
     out = []

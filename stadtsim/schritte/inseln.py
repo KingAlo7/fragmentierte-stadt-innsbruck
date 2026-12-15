@@ -1,6 +1,7 @@
 """Namen, Lage und Kennzahlen für die Inseln aus bloecke.py.
 
-Aufruf: python inseln.py daten/bloecke.geojson lu.json poi.json content.json daten/flaechen.json
+Aufruf: python -m stadtsim.schritte.inseln <stadt>
+Eingaben: daten/bloecke.geojson, roh/osm/lu + poi, inhalte.json, daten/orte, netz, heat, boundaries
 Schreibt daten/flaechen.json (Karte) und daten/flaechen_wohnen.json (Wohnen im Detail).
 
 Name = Bezeichnung + Ort (+ Bauform)
@@ -16,24 +17,28 @@ from matplotlib.path import Path
 from scipy.ndimage import zoom
 from shapely.geometry import shape, Point, Polygon, LineString
 from shapely.strtree import STRtree
+from stadtsim.profil import aus_argv
+P = aus_argv()
 
-fb, flu, fpoi, fcont, fout = sys.argv[1:6]
-KX, KY = 111320 * math.cos(math.radians(47.26)), 111320.0
+fb, flu, fpoi, fcont, fout = P.daten('bloecke.geojson'), P.osm('lu'), P.osm('poi'), P.pfad('inhalte.json'), str(P.daten('flaechen.json'))
+KX, KY = P.proj.kx, P.proj.ky
+KERN, KERN_ST = P['kernstadt'], P['kernstadt_stadtteil']
+LNQ = P['quellen']['landnutzung_text']   # z. B. „amtlicher Realnutzung (Land Tirol)“
 ha_of = lambda g: g.area * KX * KY / 1e4
 
 B = json.load(open(fb, encoding='utf8'))['features']
 lu = json.load(open(flu, encoding='utf8'))['elements']
 poi = json.load(open(fpoi, encoding='utf8'))['elements']
 content = json.load(open(fcont, encoding='utf8'))
-ORTE = [o for o in json.load(open('daten/orte.json', encoding='utf8')) if 3 <= o['rank'] <= 6]
+ORTE = [o for o in P.json('daten', 'orte.json') if 3 <= o['rank'] <= 6]
 OPT = [Point(o['lon'], o['lat']) for o in ORTE]
-BND = json.load(open('../boundaries.geojson', encoding='utf8'))['features']
-STT = [(shape(f['geometry']).buffer(0), 'Innenstadt' if f['properties']['name'] == 'Innsbruck' else f['properties']['name'])
+BND = P.json('daten', 'boundaries.geojson')['features']
+STT = [(shape(f['geometry']).buffer(0), KERN_ST if f['properties']['name'] == KERN else f['properties']['name'])
        for f in BND if f['properties']['kind'] == 'stadtteil']
 
 # --- Straßen (OSM, aus dem Verkehrsnetz) ---
 SL, SN, SK = [], [], []
-for e in json.load(open('daten/netz.json', encoding='utf8'))['edges']:
+for e in P.json('daten', 'netz.json')['edges']:
     if not e['n']: continue
     g = e['g']; pts = []; la = lo = 0
     for i in range(0, len(g), 2): la += g[i]; lo += g[i + 1]; pts.append((lo / 1e5, la / 1e5))
@@ -97,23 +102,23 @@ def ort(p, gem):
     inside = [(ORTE[i]['rank'], ORTE[i]['name']) for i, q in enumerate(OPT) if p.buffer(30 / KY).contains(q)
               and 'gewerbe' not in ORTE[i]['name'].lower() and ORTE[i]['name'] != gem]
     inside = [n for _, n in sorted(set(inside))]
-    st = sorted(((s.intersection(p).area, n) for s, n in STT if gem == 'Innsbruck' and s.intersects(p)), reverse=True)
+    st = sorted(((s.intersection(p).area, n) for s, n in STT if gem == KERN and s.intersects(p)), reverse=True)
     stn = [n for a, n in st if a > 0.1 * p.area] or [n for _, n in st[:1]]
     if not inside:
         c = p.representative_point()
         near = sorted((c.distance(q) * KY, ORTE[i]['name']) for i, q in enumerate(OPT)
                       if ORTE[i]['name'] != gem and 'gewerbe' not in ORTE[i]['name'].lower())
         if near and near[0][0] <= 300: inside = [near[0][1]]
-    if gem == 'Innsbruck':
+    if gem == KERN:
         if len(inside) >= 2 and stn and stn[0] not in inside: label = f'{stn[0]}: ' + ', '.join(inside[:3])
         elif inside: label = ', '.join(inside[:3])
-        else: label = stn[0] if stn else 'Innsbruck'
+        else: label = stn[0] if stn else KERN
     else:
         label = gem + (', ' + ', '.join(inside[:3]) if inside else '')
     return label, inside, stn
 
 # --- Heatmap-Dichten für die Balken ---
-heat = json.load(open('daten/heat.json', encoding='utf8'))
+heat = P.json('daten', 'heat.json')
 (S, W), (N, E) = heat['bounds']; hh, ww = heat['h'], heat['w']
 MAINK = ['konsum', 'gewerbe', 'wohnen', 'bildung', 'erholung']
 HV = {k: np.frombuffer(base64.b64decode(heat['cats'][k]), np.uint8).reshape(hh, ww) / 255.0 for k in MAINK}
@@ -143,8 +148,7 @@ PTR = STRtree(PP)
 
 BEZ = {'wohnen': 'Wohngebiet', 'konsum': 'Geschäftsgebiet', 'gewerbe': 'Gewerbegebiet', 'bildung': 'Bildungsstandort',
        'gehoben': 'Einfamilienhausgebiet', 'gemischt': 'Mehrfamilienhausgebiet', 'gross': 'Großwohnanlage'}
-ERH = {'Anlagen: Grünanlagen': 'Park/Grünanlage', 'Sport und Erholung: Sportanlage': 'Sportanlage', 'Sport und Erholung: Golfplatz': 'Golfplatz',
-       'Anlagen: Camping': 'Campingplatz', 'Anlagen: Erholung, Freizeit': 'Freizeitanlage'}
+ERH = P['landnutzung'].get('erholung_namen', {})
 BFN = {'gehoben': 'Einfamilienhäuser', 'gemischt': 'Mehrfamilienhäuser', 'gross': 'Großwohnanlagen'}
 BFL = {'gehoben': 'Ein- und Zweifamilienhäuser', 'gemischt': 'Mehrfamilienhäuser', 'gross': 'Großwohnbauten (ab 7 Geschoßen oder sehr große Grundfläche)'}
 MODELL = {
@@ -172,7 +176,7 @@ def describe(feats, handcats, pre):
         dom = max(bf, key=bf.get) if bf else None
         pc = Counter(PT[j] for j in PTR.query(p, predicate='contains'))
         if k == 'barriere':
-            name, text = 'Flughafen Innsbruck', 'Flughafengelände mit Rollfeld (amtliche Landnutzung „Flugverkehr“, Rollfeld aus OSM): eine große, nicht durchquerbare Fläche zwischen Stadt und Inn.'
+            name, text = P['barriere']['name'], P['barriere']['text']
         else:
             own = eigenname(p, k) if k in ('konsum', 'gewerbe', 'bildung', 'erholung') else []
             malls = [n for q, n in MALLS if p.contains(q)]
@@ -192,7 +196,7 @@ def describe(feats, handcats, pre):
                         f'Teil eines Wohngebiets, in dem {BFL[k]} überwiegen. ') + \
                        (f'Bauform nach Geschoßfläche der Gebäude: {anteile}.' if anteile else '')
             elif k == 'gewerbe':
-                text = 'Industrie- und Gewerbefläche laut amtlicher Realnutzung (Land Tirol).'
+                text = f'Industrie- und Gewerbefläche laut {LNQ}.'
             elif k == 'konsum':
                 text = ('Handelsfläche laut amtlicher Realnutzung.' if 'Handel' in pr.get('klasse', '') else
                         'Gemischt genutzte Blöcke mit Kern- bzw. Handelswidmung und hoher Geschäftsdichte.') + \
@@ -200,7 +204,7 @@ def describe(feats, handcats, pre):
             elif k == 'bildung':
                 text = 'Schul- bzw. Hochschulgelände: überwiegend als Bildungsfläche gewidmet oder in OSM als Schul-/Hochschulgelände erfasst.'
             else:
-                text = f'{pr.get("klasse") or "Erholungsfläche"} laut amtlicher Realnutzung (Land Tirol).'
+                text = f'{pr.get("klasse") or "Erholungsfläche"} laut {LNQ}.'
         # handgeschriebener Text derselben Kategorie
         cur = None
         for cp, a in curated:

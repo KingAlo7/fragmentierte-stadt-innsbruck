@@ -1,11 +1,13 @@
 """Amtliche Flächenwidmung (Land Tirol, tiris, CC BY 4.0) aufbereiten.
 
-Aufruf: python widmung.py flw_0.geojson flw_2000.geojson ... daten/widmung.geojson
+Aufruf: python -m stadtsim.schritte.widmung <stadt>   (Rohdateien: quellen.widmung_roh im Stadtprofil)  ->  daten/widmung.geojson
 Quelle: https://services3.arcgis.com/hG7UfxX49PQ8XkXh/arcgis/rest/services/FLW_Flaechenwidmung/FeatureServer
 Jede Widmungsfläche erhält eine vereinfachte Klasse (kat) und ihre Bedeutung für die Kategorien der Karte.
 """
 import json, sys, re
 from shapely.geometry import shape, mapping
+from stadtsim.profil import aus_argv
+P = aus_argv()
 
 def klasse(w, fest):
     w = w or ''; f = (fest or '').lower()
@@ -26,7 +28,7 @@ def klasse(w, fest):
     return 'sonst'
 
 feats = []
-for fn in sys.argv[1:-1]:
+for fn in [P.pfad(x) for x in P['quellen']['widmung_roh']]:
     for ft in json.load(open(fn, encoding='utf8'))['features']:
         p = ft['properties']
         try: g = shape(ft['geometry']).buffer(0).simplify(0.000015)
@@ -39,6 +41,6 @@ for fn in sys.argv[1:-1]:
         geo['coordinates'] = rnd(geo['coordinates'])
         feats.append({'type': 'Feature', 'properties': {'kat': k, 'w': p.get('WIDMUNG', p.get('w')), 'f': p.get('FESTLEGUNG', p.get('f')) or '', 'gem': p.get('GEMNR', p.get('gem'))},
                       'geometry': geo})
-json.dump({'type': 'FeatureCollection', 'features': feats}, open(sys.argv[-1], 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'type': 'FeatureCollection', 'features': feats}, open(P.daten('widmung.geojson'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter
 print(len(feats), Counter(f['properties']['kat'] for f in feats))

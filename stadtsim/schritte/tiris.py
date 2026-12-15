@@ -1,13 +1,21 @@
-"""Lädt Ebenen aus dem tiris-FeatureServer (Land Tirol, CC BY 4.0) für das Untersuchungsgebiet als GeoJSON.
+"""Lädt Ebenen aus dem tiris-FeatureServer (Land Tirol, CC BY 4.0) für das Untersuchungsgebiet der Stadt als GeoJSON.
 
-Aufruf: python tiris_laden.py <Dienst> <where> <Felder> <ziel.geojson>
-  z. B. python tiris_laden.py Landnutzung "OBJEKT LIKE 'LN-S%' OR OBJEKT LIKE 'LN-A%' OR OBJEKT='LN-VF'" OBJEKT,KLASSE,GEMNR,STAND roh/landnutzung.geojson
-        python tiris_laden.py Gebaeude 1=1 GEB_HOEHE_MAX,GEB_HOEHE_MEDIAN,GEMNR,STAND roh/gebaeude.geojson
+Aufruf: python -m stadtsim.schritte.tiris <stadt> landnutzung|gebaeude   ->  roh/tiris/<ebene>.geojson
+Datenadapter für das Bundesland Tirol (region AT-7).
 """
 import json, sys, time, urllib.parse, urllib.request
+from stadtsim.profil import aus_argv
+P = aus_argv()
 BASE = 'https://services3.arcgis.com/hG7UfxX49PQ8XkXh/arcgis/rest/services/{}/FeatureServer/0/query'
-BBOX = {'xmin': 11.235, 'ymin': 47.17, 'xmax': 11.545, 'ymax': 47.34, 'spatialReference': {'wkid': 4326}}
-svc, where, fields, out = sys.argv[1:5]
+EBENEN = {  # Ebene: (Dienst, Auswahl, Felder)
+    'landnutzung': ('Landnutzung', "OBJEKT LIKE 'LN-S%' OR OBJEKT LIKE 'LN-A%' OR OBJEKT='LN-VF'", 'OBJEKT,KLASSE,GEMNR,STAND'),
+    'gebaeude': ('Gebaeude', '1=1', 'GEB_HOEHE_MAX,GEB_HOEHE_MEDIAN,GEMNR'),
+}
+ebene = sys.argv[2]
+svc, where, fields = EBENEN[ebene]
+out = P.tiris(ebene); out.parent.mkdir(parents=True, exist_ok=True)
+S, W, N, E = P.bbox
+BBOX = {'xmin': W, 'ymin': S, 'xmax': E, 'ymax': N, 'spatialReference': {'wkid': 4326}}
 
 def q(**kw):
     p = dict(where=where, geometry=json.dumps(BBOX), geometryType='esriGeometryEnvelope', inSR=4326,
