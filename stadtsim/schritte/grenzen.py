@@ -22,6 +22,8 @@ G = P['gebiet']['grenzen']
 EB = str(G.get('gemeinde_ebene', 8)); ST = str(G.get('stadtteil_ebene', '') or '')
 fab = osmium.geom.WKBFactory()
 flaechen = {}   # osm_id -> (admin_level, name, Geometrie)
+gkz = {}        # osm_id -> amtliche Gemeindekennziffer (AT: ref:at:gkz, DE: Gemeindeschlüssel)
+ew = {}         # osm_id -> (Einwohner laut OSM-Tag, Quelle/Datum)
 
 
 class H(osmium.SimpleHandler):
@@ -32,6 +34,8 @@ class H(osmium.SimpleHandler):
         try: g = wkb.loads(fab.create_multipolygon(a), hex=True)
         except Exception: return
         flaechen[a.orig_id()] = (t.get('admin_level'), t.get('name'), g.buffer(0))
+        gkz[a.orig_id()] = t.get('ref:at:gkz') or t.get('de:amtlicher_gemeindeschluessel') or ''
+        ew[a.orig_id()] = (t.get('population'), t.get('source:population') or t.get('population:date') or '')
 
 
 H().apply_file(str(P.osm_pbf), locations=True)
@@ -47,7 +51,8 @@ gem += [i for i in G.get('dazu', []) if i in flaechen and i not in gem]
 feats = []
 for i in gem:
     lv, nm, g = flaechen[i]
-    feats.append({'type': 'Feature', 'properties': {'name': nm, 'kind': 'gemeinde', 'osm_id': i, 'quelle': 'OSM'},
+    feats.append({'type': 'Feature', 'properties': {'name': nm, 'kind': 'gemeinde', 'osm_id': i, 'gkz': gkz.get(i, ''), 'quelle': 'OSM',
+                                                    'osm_einwohner': ew.get(i, (None, ''))[0], 'osm_einwohner_quelle': ew.get(i, (None, ''))[1]},
                   'geometry': mapping(g)})
 if ST:
     for i, (lv, nm, g) in sorted(flaechen.items()):

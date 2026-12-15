@@ -58,7 +58,7 @@ def stichtage(feeds):
 
 def raster_in(geoms_m, schritt):
     """Rasterpunkte (Meter) im Abstand `schritt` innerhalb der Flächen; je Fläche mindestens ein Punkt."""
-    u = shapely.union_all(geoms_m)
+    u = shapely.union_all([shapely.make_valid(g) for g in geoms_m])   # Inselränder können sich selbst schneiden
     x0, y0, x1, y1 = u.bounds
     xs = np.arange(np.floor(x0 / schritt) * schritt + schritt / 2, x1, schritt)
     ys = np.arange(np.floor(y0 / schritt) * schritt + schritt / 2, y1, schritt)
@@ -85,8 +85,11 @@ for a in fl:
         ziele.append(p); ziel_insel.append(a['id']); ziel_kat.append(a['cat'])
 print(len(ziele), 'Zielpunkte in', len(set(ziel_insel)), 'Inseln')
 
-zu_gdf = lambda pts: gpd.GeoDataFrame({'id': range(len(pts))}, geometry=[P.proj.zu_ll(p) for p in pts], crs=4326)
-O, D = zu_gdf(herk), zu_gdf(ziele)
+zu_gdf = lambda pts, ab: gpd.GeoDataFrame({'id': range(ab, ab + len(pts))}, geometry=[P.proj.zu_ll(p) for p in pts], crs=4326)
+# Wichtig: r5py setzt die Reisezeit auf 0, wo from_id == to_id (es nimmt dann denselben Punkt an). Darum bekommen die Ziele
+# einen eigenen Nummernbereich ab ZIEL0, getrennt von den Wohnorten.
+ZIEL0 = len(herk)
+O, D = zu_gdf(herk, 0), zu_gdf(ziele, ZIEL0)
 ziel_kat = np.array(ziel_kat)
 
 # --- Netz ---
@@ -98,11 +101,26 @@ net = netz(P, feeds)
 print('Netz:', 'OSM' + (' + GTFS ' + ', '.join(f.name for f in feeds) if feeds else ' (ohne Fahrplan)'), '| Stichtage', tage)
 
 
+HXY = np.array([[p.x, p.y] for p in herk]); ZXY = np.array([[p.x, p.y] for p in ziele])
+
+
+def plausibel(df, modus):
+    """Zu Fuß kann niemand schneller als 1,5 m/s sein (plus 150 m Spielraum für die Anbindung ans Wegenetz).
+    Mehr als 0,5 % Verstöße deuten auf einen Rechenfehler hin (so wurde ein Fehler mit gleichen Kennungen gefunden)."""
+    if modus != 'WALK': return
+    d = df.dropna(subset=['travel_time'])
+    a, b = d['from_id'].to_numpy(), d['to_id'].to_numpy() - ZIEL0
+    dist = np.hypot(*(HXY[a] - ZXY[b]).T)
+    bad = dist > 150 + d['travel_time'].to_numpy() * 60 * 1.5
+    print(f'Plausibilität {modus}: {bad.sum()} von {len(d)} Paaren zu schnell')
+    if bad.mean() > 0.005: raise SystemExit(f'Plausibilitätsprüfung verletzt: {bad.sum()} Paare schneller als 1,5 m/s')
+
+
 def naechste(df):
     """Reisezeitmatrix -> je Wohnort und Kategorie die kürzeste Zeit (Minuten, None = nicht in MAXMIN erreichbar)."""
     tt = df['travel_time'].to_numpy(float)
     M = np.full((len(herk), len(ziele)), np.nan)
-    M[df['from_id'].to_numpy(), df['to_id'].to_numpy()] = tt
+    M[df['from_id'].to_numpy(), df['to_id'].to_numpy() - ZIEL0] = tt
     out = {}
     for k in KATS:
         sp = M[:, ziel_kat == k]
@@ -131,6 +149,7 @@ for modus in E['modi']:
         ab = datetime.datetime.combine(tage['werktag'], datetime.time(12, 0))
         df = TravelTimeMatrix(net, origins=O, destinations=D, snap_to_network=True, departure=ab,
                               transport_modes=[TransportMode[modus]], max_time=datetime.timedelta(minutes=MAXMIN))
+        plausibel(df, modus)
         werte[modus] = {'immer': naechste(df)}
         print(modus, 'fertig')
 

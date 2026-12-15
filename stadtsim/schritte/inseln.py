@@ -30,7 +30,7 @@ puffer = lambda g, m: LL(M(g).buffer(m))   # Puffer in Metern um eine Geometrie 
 B = json.load(open(fb, encoding='utf8'))['features']
 lu = json.load(open(flu, encoding='utf8'))['elements']
 poi = json.load(open(fpoi, encoding='utf8'))['elements']
-content = json.load(open(fcont, encoding='utf8'))
+content = json.load(open(fcont, encoding='utf8')) if fcont.exists() else {'areas': [], 'points': [], 'barriers': {}, 'flows': []}   # handgeschriebene Inhalte (optional)
 ORTE = [o for o in P.json('daten', 'orte.json') if 3 <= o['rank'] <= 6]
 OPT = [Point(o['lon'], o['lat']) for o in ORTE]
 OPTM = [M(q) for q in OPT]
@@ -196,13 +196,13 @@ def describe(feats, handcats, pre):
             # Texte
             if k in BFN or k == 'wohnen':
                 anteile = ', '.join(f'{pct(v)} {BFL[q]}' for q, v in sorted(bf.items(), key=lambda kv: -kv[1]) if v >= 0.05)
-                text = (f'Wohngebiet laut amtlicher Realnutzung ({pr.get("klasse")}). ' if k == 'wohnen' else
+                text = (f'Wohngebiet laut {LNQ} ({pr.get("klasse")}). ' if k == 'wohnen' else
                         f'Teil eines Wohngebiets, in dem {BFL[k]} überwiegen. ') + \
                        (f'Bauform nach Geschoßfläche der Gebäude: {anteile}.' if anteile else '')
             elif k == 'gewerbe':
                 text = f'Industrie- und Gewerbefläche laut {LNQ}.'
             elif k == 'konsum':
-                text = ('Handelsfläche laut amtlicher Realnutzung.' if 'Handel' in pr.get('klasse', '') else
+                text = (f'Handelsfläche laut {LNQ}.' if 'Handel' in pr.get('klasse', '') else
                         'Gemischt genutzte Blöcke mit Kern- bzw. Handelswidmung und hoher Geschäftsdichte.') + \
                        (f' {pc["shop"] + pc["gastro"]} Geschäfte und Lokale (OSM).' if pc['shop'] + pc['gastro'] else '') +                        (' Einkaufszentren und Kaufhäuser: ' + ', '.join(dict.fromkeys(malls)) + '.' if malls else '')
             elif k == 'bildung':

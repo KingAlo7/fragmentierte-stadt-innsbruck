@@ -3,6 +3,7 @@
     python -m stadtsim bauen <stadt> [--nur SCHRITT ...] [--neu]   Schritte ausführen, deren Eingaben sich geändert haben
     python -m stadtsim pruefen <stadt> [--speichern]             Prüfwerte mit pruefwerte.json vergleichen
     python -m stadtsim schritte <stadt>                          Schritte, Eingaben, Ausgaben und Stand anzeigen
+    python -m stadtsim guete <stadt>                             Gütetabelle (GUETE.md): Herkunft und Güte jeder Ebene
 
 <stadt> ist der Name eines Ordners unter staedte/ oder ein Pfad zu einem Stadtordner.
 
@@ -32,32 +33,34 @@ def schritte(P):
         out += [('tiris_landnutzung', ['tiris', 'landnutzung'], [], [ln], 'laden'),
                 ('tiris_gebaeude', ['tiris', 'gebaeude'], [], [geb], 'laden')]
     if P['gebiet'].get('grenzen'):   # Grenzen aus OSM; sonst gilt die Datei im Repo
-        out += [('grenzen', ['grenzen'], [pbf], [d('boundaries.geojson')], 'rechnen')]
+        out += [('grenzen', ['grenzen'], [pbf], [d('boundaries.geojson')], 'rechnen'),
+                ('statistik', ['statistik'], [d('boundaries.geojson')], [d('gemeinden_statistik.json')], 'rechnen')]
     nl, ng = 'roh/norm/landnutzung.geojson', 'roh/norm/gebaeude.geojson'
     tir = P.cfg.get('region') == 'AT-7'
     out += [
         ('osm', ['osm'], [pbf], [bld, poi, lu], 'rechnen'),
         ('orte', ['orte'], [pbf], [d('orte.json')], 'rechnen'),
-        ('widmung', ['widmung'], list(q.get('widmung_roh', [])) or ['roh/widmung/*'], [d('widmung.geojson')], 'rechnen'),
-        ('tagesgang', ['tagesgang'], [q['zaehl_xlsx'], 'zaehlstellen.toml'], [d('profiles.json')], 'rechnen'),
+        ('widmung', ['widmung'], list(q.get('widmung_roh', [])) or ['roh/widmung/*'], [d('widmung.geojson')], 'wenn_vorhanden'),
+        ('tagesgang', ['tagesgang'], [q.get('zaehl_xlsx', 'roh/zaehlstellen.xlsx'), 'zaehlstellen.toml'], [d('profiles.json')], 'wenn_vorhanden'),
         ('osm_strassen', ['osm_linien', 'strassen'], [pbf], ['roh/strassen.json'], 'rechnen'),
         ('osm_barrieren', ['osm_linien', 'barrieren'], [pbf], ['roh/barrieren.json'], 'rechnen'),
-        ('zaehlstellen', ['zaehlstellen'], ['roh/strassen.json', d('profiles.json'), 'zaehlstellen.toml'], [d('traffic.json')], 'rechnen'),
+        ('zaehlstellen', ['zaehlstellen'], ['roh/strassen.json', d('profiles.json'), 'zaehlstellen.toml'], [d('traffic.json')], 'wenn_vorhanden'),
         ('lines', ['lines'], ['roh/barrieren.json', d('boundaries.geojson')], [d('lines.geojson')], 'rechnen'),
-        ('heat', ['heat'], [bld, poi, lu, d('widmung.geojson')], [d('heat.json')], 'rechnen'),
-        ('verkehr', ['verkehr'], [pbf, bld, poi, d('traffic.json'), d('profiles.json'), q['gemeinden_statistik'], d('boundaries.geojson')],
+        ('heat', ['heat'], [bld, poi, lu, '?' + d('widmung.geojson')], [d('heat.json')], 'rechnen'),
+        ('verkehr', ['verkehr'], [pbf, bld, poi, '?' + d('traffic.json'), '?' + d('profiles.json'), '?' + q['gemeinden_statistik'], d('boundaries.geojson')],
          [d('netz.json')], 'rechnen'),
-        ('doerfer', ['doerfer'], [q['nachbarn_overpass'], lu, d('boundaries.geojson'), 'inhalte.json', 'texte.toml'], [d('doerfer.json')], 'rechnen'),
+        ('doerfer', ['doerfer'], [q.get('nachbarn_overpass', 'daten/nachbarn_osm.json'), lu, d('boundaries.geojson'), 'inhalte.json', 'texte.toml'], [d('doerfer.json')], 'wenn_vorhanden'),
         ('normieren_landnutzung', ['normieren', 'landnutzung'], ([ln] if tir else [pbf, bld, d('boundaries.geojson')]), [nl], 'rechnen'),
         ('normieren_gebaeude', ['normieren', 'gebaeude'], ([geb] if tir else [bld, d('boundaries.geojson')]), [ng], 'rechnen'),
         ('bloecke', ['bloecke'], [nl, ng, '?' + d('widmung.geojson'), lu, poi, d('netz.json'), d('lines.geojson'), d('boundaries.geojson')],
          [d('bloecke.geojson')], 'rechnen'),
-        ('inseln', ['inseln'], [d('bloecke.geojson'), lu, poi, 'inhalte.json', d('orte.json'), d('netz.json'), d('heat.json'), d('boundaries.geojson')],
+        ('inseln', ['inseln'], [d('bloecke.geojson'), lu, poi, '?inhalte.json', d('orte.json'), d('netz.json'), d('heat.json'), d('boundaries.geojson')],
          [d('flaechen.json'), d('flaechen_wohnen.json')], 'rechnen'),
         ('erreichbarkeit', ['erreichbarkeit'], [pbf, d('flaechen.json')] + ['?' + g for g in q.get('gtfs', [])], [d('erreichbarkeit.json')], 'rechnen'),
-        ('oev_stichprobe', ['oev_stichprobe'], [pbf] + list(q.get('gtfs', [])), [d('oev_stichprobe.json')], 'wenn_vorhanden'),
-        ('seite', ['seite'], [d(n) for n in ('boundaries.geojson', 'lines.geojson', 'heat.json', 'traffic.json', 'netz.json', 'flaechen.json',
-                                             'flaechen_wohnen.json', 'doerfer.json', 'widmung.geojson')] + ['?daten/erreichbarkeit.json', q['gemeinden_statistik'], 'inhalte.json', 'texte.toml'],
+        ('oev_stichprobe', ['oev_stichprobe'], [pbf] + (list(q.get('gtfs', [])) or ['roh/gtfs/*']), [d('oev_stichprobe.json')], 'wenn_vorhanden'),
+        ('seite', ['seite'], [d(n) for n in ('boundaries.geojson', 'lines.geojson', 'heat.json', 'netz.json', 'flaechen.json', 'flaechen_wohnen.json')]
+         + ['?' + d(n) for n in ('traffic.json', 'doerfer.json', 'widmung.geojson', 'erreichbarkeit.json')]
+         + ['?' + q['gemeinden_statistik'], '?inhalte.json', '?texte.toml'],
          [P['seite']['ausgabe']], 'rechnen'),
     ]
     return out
@@ -168,7 +171,7 @@ def zeigen(P):
 
 def main():
     ap = argparse.ArgumentParser(prog='stadtsim', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('befehl', choices=['bauen', 'pruefen', 'schritte'])
+    ap.add_argument('befehl', choices=['bauen', 'pruefen', 'schritte', 'guete'])
     ap.add_argument('stadt')
     ap.add_argument('--nur', nargs='+', help='nur diese Schritte')
     ap.add_argument('--neu', action='store_true', help='auch aktuelle Schritte neu rechnen')
@@ -177,6 +180,9 @@ def main():
     P = lade(a.stadt)
     if a.befehl == 'bauen': bauen(P, a.nur, a.neu)
     elif a.befehl == 'schritte': zeigen(P)
+    elif a.befehl == 'guete':
+        from stadtsim.guete import guete
+        guete(a.stadt)
     else:
         from stadtsim.pruefen import pruefen
         sys.exit(0 if pruefen(P, a.speichern) else 1)

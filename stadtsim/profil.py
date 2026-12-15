@@ -87,15 +87,18 @@ class Profil:
     def bbox(self):
         """Untersuchungsgebiet (Süd, West, Nord, Ost): aus gebiet.bbox oder aus den Grenzen (daten/boundaries.geojson)
         plus gebiet.puffer_grad. Für eine neue Stadt genügt so die OSM-Relation der Kernstadt."""
+        if getattr(self, '_bbox', None): return self._bbox
         g = self.cfg['gebiet']
-        if g.get('bbox') and any(g['bbox']): return tuple(g['bbox'])
+        if g.get('bbox') and any(g['bbox']):
+            self._bbox = tuple(g['bbox']); return self._bbox
         fn = self.daten('boundaries.geojson')
         if not fn.exists(): raise SystemExit('Kein Untersuchungsgebiet: weder gebiet.bbox noch daten/boundaries.geojson (Schritt grenzen)')
         import shapely
         from shapely.geometry import shape
         u = shapely.union_all([shape(f['geometry']) for f in self.json('daten', 'boundaries.geojson')['features']])
         w, s, e, n = u.bounds; p = g.get('puffer_grad', 0.005)
-        return (round(s - p, 4), round(w - p, 4), round(n + p, 4), round(e + p, 4))
+        self._bbox = (round(s - p, 4), round(w - p, 4), round(n + p, 4), round(e + p, 4))
+        return self._bbox
 
     @property
     def proj(self):
@@ -114,7 +117,7 @@ class Profil:
         return json.load(open(self.pfad(*teile), encoding='utf8'))
 
     def im_gebiet(self, lat, lon):
-        s, w, n, e = self.bbox
+        s, w, n, e = self._bbox if getattr(self, '_bbox', None) else self.bbox
         return s <= lat <= n and w <= lon <= e
 
     # feste Ablage innerhalb des Stadtordners

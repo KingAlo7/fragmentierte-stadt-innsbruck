@@ -843,64 +843,64 @@
   ],
   "median_min": {
    "WALK immer": {
-    "konsum": 25.5,
-    "gewerbe": 11.0,
-    "bildung": 26.0,
-    "erholung": 5.0
+    "konsum": 35.0,
+    "gewerbe": 21.0,
+    "bildung": 31.0,
+    "erholung": 13.0
    },
    "BICYCLE immer": {
-    "konsum": 13.0,
-    "gewerbe": 6.0,
-    "bildung": 14.5,
-    "erholung": 2.0
+    "konsum": 17.0,
+    "gewerbe": 11.0,
+    "bildung": 16.0,
+    "erholung": 7.0
    },
    "CAR immer": {
-    "konsum": 6.0,
-    "gewerbe": 2.0,
-    "bildung": 6.0,
-    "erholung": 1.0
+    "konsum": 7.0,
+    "gewerbe": 4.0,
+    "bildung": 7.0,
+    "erholung": 3.0
    },
    "TRANSIT werktag 06:30": {
-    "konsum": 19.0,
-    "gewerbe": 10.0,
-    "bildung": 19.5,
-    "erholung": 5.0
+    "konsum": 22.0,
+    "gewerbe": 18.0,
+    "bildung": 21.0,
+    "erholung": 13.0
    },
    "TRANSIT werktag 07:30": {
-    "konsum": 19.0,
-    "gewerbe": 10.0,
-    "bildung": 20.0,
-    "erholung": 5.0
+    "konsum": 21.0,
+    "gewerbe": 17.5,
+    "bildung": 21.0,
+    "erholung": 12.0
    },
    "TRANSIT werktag 12:00": {
-    "konsum": 20.0,
-    "gewerbe": 10.5,
-    "bildung": 20.0,
-    "erholung": 5.0
+    "konsum": 22.0,
+    "gewerbe": 18.0,
+    "bildung": 22.0,
+    "erholung": 13.0
    },
    "TRANSIT werktag 17:00": {
-    "konsum": 20.0,
-    "gewerbe": 10.0,
-    "bildung": 21.0,
-    "erholung": 5.0
+    "konsum": 22.0,
+    "gewerbe": 18.0,
+    "bildung": 22.5,
+    "erholung": 13.0
    },
    "TRANSIT werktag 21:00": {
-    "konsum": 22.0,
-    "gewerbe": 11.0,
-    "bildung": 24.5,
-    "erholung": 5.0
+    "konsum": 27.0,
+    "gewerbe": 20.0,
+    "bildung": 27.0,
+    "erholung": 13.0
    },
    "TRANSIT sonntag 10:00": {
-    "konsum": 22.0,
-    "gewerbe": 11.0,
-    "bildung": 23.5,
-    "erholung": 5.0
+    "konsum": 25.0,
+    "gewerbe": 20.0,
+    "bildung": 27.0,
+    "erholung": 13.0
    },
    "TRANSIT sonntag 21:00": {
-    "konsum": 22.0,
-    "gewerbe": 11.0,
-    "bildung": 24.5,
-    "erholung": 5.0
+    "konsum": 27.0,
+    "gewerbe": 21.0,
+    "bildung": 27.0,
+    "erholung": 13.0
    }
   }
  },

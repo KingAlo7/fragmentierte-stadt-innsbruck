@@ -11,8 +11,8 @@ P = aus_argv()
 H = Path(__file__).resolve().parent.parent
 rd = lambda p: open(p, encoding='utf8').read()
 D = lambda name: rd(P.daten(name))
-c = P.json('inhalte.json')
-dorf = P.json('daten', 'doerfer.json')
+c = P.json('inhalte.json') if P.pfad('inhalte.json').exists() else {'areas': [], 'points': [], 'barriers': {}, 'flows': []}   # handgeschriebene Inhalte (optional)
+dorf = P.json('daten', 'doerfer.json') if P.daten('doerfer.json').exists() else []
 # Flächen: automatisch aus den Daten abgeleitet (inseln.py)
 c['areas'] = P.json('daten', 'flaechen.json')
 # Beschriftung: knapp oberhalb der Hauptfläche jedes Dorfs; feste Lage aus texte.toml
@@ -25,15 +25,17 @@ J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 data = "const AREAS=" + J(c["areas"]) + ";\nconst AREAS_W=" + D("flaechen_wohnen.json") + ";\nconst POINTS=" + J(c['points']) + ";\nconst EXTRA_LABELS=" + J(lab) + ";\nconst BARRIER_INFO=" + J(c['barriers']) + ";\n"
 heat = P.json('daten', 'heat.json')
 S = P['seite']
+s_, w_, n_, e_ = P.bbox
 stadt = {'kern': P['kernstadt'], 'kern_stadtteil': P['kernstadt_stadtteil'],
-         'max_bounds': S['max_bounds'], 'start_bounds': S['start_bounds'], 'start_mitte': S['start_mitte'],
+         'max_bounds': S.get('max_bounds') or [[s_ - .05, w_ - .1], [n_ + .05, e_ + .1]],
+         'start_bounds': S.get('start_bounds') or [[s_, w_], [n_, e_]], 'start_mitte': S.get('start_mitte') or [(s_ + n_) / 2, (w_ + e_) / 2],
          'beschriftung': {k: v for k, v in P.texte.get('beschriftung', {}).items() if k != 'doerfer'},
          'zaehlstellen_notiz': P.texte.get('zaehlstellen_notiz', {})}
-rep = {'__TITEL__': S['titel'], '__STADT__': J(stadt),
+rep = {'__TITEL__': S.get('titel') or f"Fragmentierte Stadt {P['name']}", '__STADT__': J(stadt),
        '__BOUNDARIES__': D('boundaries.geojson'), '__LINES__': D('lines.geojson'),
-       '__HEAT__': J(heat), '__TRAFFIC__': D('traffic.json'), '__NET__': D('netz.json'), '__DATA__': data,
+       '__HEAT__': J(heat), '__TRAFFIC__': D('traffic.json') if P.daten('traffic.json').exists() else '[]', '__NET__': D('netz.json'), '__DATA__': data,
        '__SIGMA__': str(heat['sigma_m']), '__OSMDATE__': heat.get('date', ''),
-       '__R2__': str(P.json('daten', 'netz.json')['meta']['r2']).replace('.', ',')}
+       '__R2__': str(P.json('daten', 'netz.json')['meta']['r2'] or 'n. v. (nicht kalibriert)').replace('.', ',')}
 # Flächenwidmung für die Karte (ohne allgemeine Sonderflächen wie Parkplätze/Grünanlagen) + Einkaufszentren-Zonen
 Z = P.json('daten', 'widmung.geojson') if P.daten('widmung.geojson').exists() else {'features': []}
 GEMN = {v['gkz']: k for k, v in json.load(open(P.pfad(P['quellen']['gemeinden_statistik']), encoding='utf8')).items()}
