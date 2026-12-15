@@ -62,7 +62,7 @@ async function stadtLaden(id: string, ansicht?: string) {
     const l = document.createElement('label'); l.className = 'schalter';
     l.innerHTML = `<input type="checkbox" ${ovAn.has(o.id) ? 'checked' : ''}><span>${esc(o.titel)}</span>${stufe(o.ebene)}`;
     l.querySelector('input')!.onchange = (e) => {
-      if ((e.target as HTMLInputElement).checked) { ovAn.add(o.id); o.an(karte, m, inspektor); if (o.id === 'gebaeude') karte.easeTo({ pitch: Math.max(karte.getPitch(), 50), zoom: Math.max(karte.getZoom(), 14.5) }); }
+      if ((e.target as HTMLInputElement).checked) { ovAn.add(o.id); o.an(karte, m, inspektor); if (o.id === 'gebaeude') karte.easeTo({ pitch: Math.max(karte.getPitch(), 50), ...(karte.getZoom() < 13.5 ? { zoom: 14.5, center: m.mitte } : {}) }); }
       else { ovAn.delete(o.id); o.aus(karte); }
     };
     $('#ebenen').appendChild(l);

@@ -74,7 +74,7 @@ export const verkehr: Ansicht = {
     }
     k.legende.innerHTML = `<div class="rampe" style="background:linear-gradient(90deg,#fde2c4,#f9b673,#ef7a2d,#c4430f,#6e1f05)"></div>
       <div class="rampe-text"><span>0</span><span>600</span><span>1500</span><span>3000+ Kfz/h</span></div>
-      <div class="leg-notiz">Beide Richtungen zusammen. ${esc(gueteText(netz.meta))}. Weiße Punkte: Zählstellen.</div>`;
+      <div class="leg-notiz">Beide Richtungen zusammen. ${esc(gueteText(netz.meta))}. ${k.m.ebenen.some((x) => x.id === 'zaehlstellen') ? 'Weiße Punkte: Zählstellen.' : ''}</div>`;
   },
   aus(k) { (verkehr as { _stopp?: () => void })._stopp?.(); entfernen(k.karte, 'ans-vk'); },
 };

@@ -22,11 +22,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: App bauen
+        run: npm ci && npm run build
+        working-directory: app
       - name: Seite zusammenstellen
+        # App im Wurzelverzeichnis, Stadtmodelle unter staedte/<stadt>/modell, die bisherige Karte unter alt/
         run: |
-          mkdir _site
-          cp index.html _site/
+          mkdir -p _site/staedte _site/alt
+          cp -r app/dist/. _site/
+          cp staedte/index.json _site/staedte/
+          for m in staedte/*/modell; do mkdir -p "_site/$m" && cp -r "$m/." "_site/$m/"; done
+          cp index.html _site/alt/index.html
           touch _site/.nojekyll
+          du -sh _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

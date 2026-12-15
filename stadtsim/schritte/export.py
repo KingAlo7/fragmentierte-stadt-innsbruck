@@ -84,7 +84,18 @@ w = gdf_aus(D('widmung.geojson'))
 if w is not None: pmtiles(w, 'widmung.pmtiles', 'widmung', 11, 15)
 
 # --- kleine Ebenen und Ansichtsdaten ---
-for quelle, ziel in (('boundaries.geojson', 'grenzen.geojson'), ('lines.geojson', 'barrieren.geojson'), ('heat.json', 'heat.json'),
+# Grenzen mit einem Beschriftungspunkt je Gemeinde (größter Teil), damit Namen nicht mehrfach erscheinen
+gr = P.json('daten', 'boundaries.geojson')
+kern_mitte = None
+for f in list(gr['features']):
+    if f['properties']['kind'] != 'gemeinde': continue
+    gg = shape(f['geometry']); gg = max(getattr(gg, 'geoms', [gg]), key=lambda x: x.area)
+    pt = gg.representative_point()
+    gr['features'].append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [round(pt.x, 5), round(pt.y, 5)]},
+                           'properties': {'name': f['properties']['name'], 'kind': 'beschriftung'}})
+    if f['properties']['name'] == P['kernstadt']: kern_mitte = [round(pt.x, 5), round(pt.y, 5)]
+json.dump(gr, open(Z / 'grenzen.geojson', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+for quelle, ziel in (('lines.geojson', 'barrieren.geojson'), ('heat.json', 'heat.json'),
                      ('netz.json', 'netz.json'), ('traffic.json', 'zaehlstellen.json'), ('erreichbarkeit.json', 'erreichbarkeit.json')):
     if D(quelle).exists(): shutil.copyfile(D(quelle), Z / ziel)
 
@@ -116,7 +127,7 @@ try: commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=WURZEL
 except OSError: commit = ''
 s, w_, n, e = P.bbox
 meta = {'schema': SCHEMA, 'id': P.id, 'name': P['name'], 'kernstadt': P['kernstadt'], 'land': P.cfg.get('land', ''),
-        'bbox': [w_, s, e, n], 'mitte': [(w_ + e) / 2, (s + n) / 2], 'epsg': P.proj.epsg,
+        'bbox': [w_, s, e, n], 'mitte': kern_mitte or [(w_ + e) / 2, (s + n) / 2], 'epsg': P.proj.epsg,
         'erstellt': datetime.date.today().isoformat(), 'commit': commit,
         'ebenen': ebenen, 'guete': guete, 'herkunft': hk,
         'kennzahlen': {'gebaeude': len(g), 'inseln': n_inseln, 'wohn_teilflaechen': n_wohnen,

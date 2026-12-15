@@ -34,7 +34,7 @@ export const OVERLAYS: Overlay[] = [
       quelle(karte, 'ov-gr', { type: 'geojson', data: absolut(modellPfad(m.id, 'grenzen.geojson')) });
       karte.addLayer({ id: 'ov-gr-st', type: 'line', source: 'ov-gr', filter: ['==', ['get', 'kind'], 'stadtteil'], paint: { 'line-color': '#6a7682', 'line-width': 1, 'line-dasharray': [3, 3] } });
       karte.addLayer({ id: 'ov-gr-gem', type: 'line', source: 'ov-gr', filter: ['==', ['get', 'kind'], 'gemeinde'], paint: { 'line-color': '#53606d', 'line-width': 2 } });
-      karte.addLayer({ id: 'ov-gr-name', type: 'symbol', source: 'ov-gr', filter: ['==', ['get', 'kind'], 'gemeinde'],
+      karte.addLayer({ id: 'ov-gr-name', type: 'symbol', source: 'ov-gr', filter: ['==', ['get', 'kind'], 'beschriftung'],
         layout: { 'text-field': ['get', 'name'], 'text-size': 12, 'text-font': ['Noto Sans Bold'] }, paint: { 'text-color': '#3b4550', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } });
     },
     aus(karte) { entfernen(karte, 'ov-gr'); },
