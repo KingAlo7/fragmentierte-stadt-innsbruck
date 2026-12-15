@@ -1,215 +1,250 @@
-# Plan: Von der Innsbruck-Karte zur allgemeinen Stadtsimulation
+# Plan: Stadtsimulator auf echten Daten
 
-Stand: 15.12.2026 · Ausgangspunkt: Commit `2ac7ae9`
+Stand: 15.12.2026 · Fassung 2 (ersetzt den Plan „Von der Innsbruck-Karte zur allgemeinen Stadtsimulation“; dieser liegt in der Git-Geschichte)
 
 ## 1. Ziel
 
-Aus den Werkzeugen für Innsbruck wird ein Baukasten, der **jede Stadt** abbilden kann:
+Ein **agentenbasierter Stadtsimulator**, der in der Breite der Simulation mit *Cities: Skylines II* vergleichbar ist, aber auf **echten Daten** einer echten Stadt läuft:
 
-1. **Beliebige Städte:** Eine Stadt wird über eine Konfigurationsdatei beschrieben, nicht über Code. Wo es amtliche Daten gibt, werden sie verwendet, sonst nationale oder globale.
-2. **Simulieren statt schätzen:** Der Verkehr entsteht aus einzelnen Menschen mit Tagesabläufen (agentenbasiert) und nicht mehr aus einem Gravitationsmodell, das an Zählwerte angepasst wird.
-3. **Echte Daten, wo es sie gibt:** Für Bus und Bahn gelten die echten Fahrpläne (GTFS), wo möglich auch echte Verspätungen (GTFS-Realtime). Zählstellen dienen zur Prüfung und nicht mehr als Grundlage.
-4. **Jede Zahl hat eine Herkunft:** Für jeden Wert ist sichtbar, ob er gemessen, amtlich, aus Fahrplänen abgeleitet, simuliert oder geschätzt ist.
+1. **Alles wird simuliert, nichts nur geschätzt.** Ausnahmen gibt es nur, wo es unmöglich ist. Jede Person, jeder Haushalt, jede Wohnung, jeder Betrieb ist ein Agent, auch der kleine Laden ums Eck. Kennzahlen wie Verkehr, Umsätze, Bodenwerte, Lärm oder Auslastung entstehen aus dem Verhalten der Agenten.
+2. **Echte Daten zuerst, bewährte Modelle als Rückfall.** Wo es offene Daten gibt, kommen sie hinein, möglichst fein: Bevölkerung bis zum Gebäude, Altersverteilung, Haushalte, Betriebe, Fahrpläne, Preise. Wo nicht, gilt ein in der Forschung bewährtes Modell mit Literaturangabe. Wo selbst das fehlt, gilt eine Spielmechanik nach dem Vorbild von *Cities: Skylines II*, ausdrücklich so gekennzeichnet.
+3. **Jede Zahl hat eine Herkunft.** Gemessen, amtlich, aus Daten synthetisiert, simuliert (mit welchem Modell) oder Spielmechanik. Das bleibt aus Phase 0–2 erhalten und wird ausgebaut.
+4. **Die Oberfläche ist ein vielseitiges Analysewerkzeug.** Sie hat Infoansichten zu jedem Teilsystem, einen Inspektor für jedes Gebäude, jeden Agenten und jeden Betrieb, Zeitsteuerung und Szenarienvergleich, konzeptionell wie die Infoansichten von *Cities: Skylines II*. 3D-Grafik, Texturen und Spielinteraktion (bauen, Zonen malen) kommen später.
+5. **Beliebige Städte.** Die Stadt kommt aus einem Profil, wie in Phase 1. Innsbruck bleibt Referenzstadt, weil dort die besten Daten zum Prüfen liegen.
 
-## 2. Was heute Innsbruck-spezifisch ist
+Die „fragmentierte Stadt“ nach Borsdorf ist nur noch **eine Auswertung unter vielen** (Inseln, Barrieren), nicht mehr der Zweck des Projekts. Deshalb bekommt das Repo einen neuen Namen (Abschnitt 8).
 
-| Stelle | Problem |
+## 2. Was schon steht (Phase 0–2)
+
+| Baustein | Stand |
 |---|---|
-| `verkehrsmodell.py`, `heat.py`, `tiris_laden.py` | Bounding Box `47.17/11.235/47.34/11.545` steht fest im Code |
-| `KX = …cos(47.26)` u. a. | Gradnetz-Rechnung mit fester Breite statt metrischem Bezugssystem |
-| `tiris_laden.py`, `bloecke.py` (`KL`) | Realnutzung und Gebäudehöhen nur für Tirol, Klassennamen fest verdrahtet |
-| `widmung.py` | Widmungsschlüssel nur für Tirol |
-| `traffic.py` (`ST = [...]`) | Zählstellen von Hand eingetragen |
-| `doerfer.py` (`DORF`, `GEW`) | Ortsnamen fest im Code |
-| `content.json` | handgeschriebene Texte |
-| Schwellen (EFH ≤ 260 m², 3,1 m/Geschoß, 6 Geschäfte/ha …) | für Innsbruck abgestimmt, für andere Städte ungeprüft |
-| `index.html` | alle Daten eingebettet. Das reicht nicht für größere Städte und nicht für Millionen von Agentenbewegungen |
+| Stadtprofil, Datenadapter mit Herkunft und Gütetabelle | fertig; Innsbruck, Salzburg und Freiburg bauen ohne Codeänderung |
+| Gebäude mit Höhe (tiris, Overture, OSM), Baublöcke, Landnutzung, Widmung | fertig |
+| Einwohner und Beschäftigte je Gemeinde | fertig (Statistik Austria, OSM) |
+| Straßennetz, Fahrpläne (GTFS), Reisezeiten mit R5, Prüfung gegen den Fahrplan | fertig |
+| Verkehr als Gravitationsmodell, an 39 Zählwerten kalibriert | fertig. Das Modell wird ersetzt, die Zählstellen dienen dann der Prüfung |
+| Reproduzierbarkeit: Manifest mit Prüfsummen, Prüfwerte, feste Releases der Rohdaten | fertig |
 
-Was gut übertragbar ist: Raster-Generalisierung, Blockbildung, Namensgebung, Kalibrierung und Prüfung gegen OSM. Diese Methoden bleiben, sie bekommen nur andere Eingaben.
+Das ist die Datengrundlage („Stadtmodell“) für den Simulator. Der Simulator selbst fehlt noch.
 
-## 3. Zielarchitektur
+## 3. Architektur
+
+Die Karte als eine HTML-Datei mit eingebetteten Daten reicht nicht mehr. Sie ist heute schon 4,8 MB groß, und für Hunderttausende Agenten mit Tagesabläufen, Firmen und Warenflüssen braucht es eine echte Rechenmaschine und eine App, die Daten nachlädt.
 
 ```
-staedte/<stadt>.toml          Stadtprofil: Gebiet, Land, Datenquellen, Parameter
+staedte/<stadt>/stadt.toml
         │
         ▼
-[1] Datenbeschaffung          Adapter je Quelle, mit Cache, einheitliches Schema (GeoParquet, metrisch/UTM)
-        │
+[1] Datenpipeline (Python, heutiges stadtsim)      Rohdaten → Adapter → Stadtmodell
+        │   Stadtmodell als GeoParquet/DuckDB: Gebäude, Wohnungen, Netze, Haltestellen,
+        │   Randverteilungen (Alter, Haushalte, Branchen …), Herkunft je Wert
         ▼
-[2] Stadtmodell               Baublöcke, Gebäude (Nutzung, Geschoßfläche), Netze (Straße, Rad, Fuß, ÖV)
-        │
-        ├──► [3] Analyse      Inseln der fragmentierten Stadt, Heatmaps, Widmung   (heutige Werkzeuge, verallgemeinert)
-        │
+[2] Synthese (Python)                               Personen, Haushalte, Betriebe, Wohnungen, Jobs
+        │   → Startzustand (Parquet)
         ▼
-[4] Synthetische Bevölkerung  Personen, Haushalte, Wohnort, Arbeits-/Ausbildungsort
-        │
+[3] Simulationskern (Rust)                          Agenten, Tagesabläufe, Märkte, Verkehr, Versorgung
+        │   Zeitschritte: Minute (Verkehr), Stunde/Tag (Aktivitäten, Handel),
+        │   Monat/Jahr (Umzüge, Firmen, Demografie, Bautätigkeit)
+        │   deterministisch (Seeds), parallel, Zustand und Zeitreihen als Arrow/Parquet
         ▼
-[5] Tagespläne + Moduswahl    Aktivitätenketten, Verkehrsmittel
-        │
+[4] Server (Rust, im Kern)                          liefert Zustand, Zeitreihen und Kacheln an die App,
+        │                                           live (WebSocket) oder aus gespeicherten Läufen
         ▼
-[6] Simulation                Fahrten auf Straßen- und ÖV-Netz, Stau, Fahrplan
-        │
-        ▼
-[7] Kalibrierung/Prüfung      Zählstellen, Pendlermatrix, Modal Split, Fahrzeiten
-        │
-        ▼
-[8] Ausgabe                   Kacheln (PMTiles) + Web-Oberfläche mit Stadtwahl und Szenarien
+[5] App (TypeScript: MapLibre + deck.gl)            Infoansichten, Inspektor, Diagramme, Zeitleiste,
+                                                    Szenarienvergleich; als Desktop-App (Tauri) oder im Browser
+    Veröffentlichung: fertige Läufe als statische Dateien (PMTiles + Parquet) weiter auf GitHub Pages
 ```
 
-### 3.1 Stadtprofil (Beispiel)
+**Warum Rust für den Kern:**
+- **Größe:** Innsbruck mit Umland hat etwa 300 000 Personen und 20 000 Betriebe, dazu Millionen Wege am Tag und mehrjährige Läufe für Szenarien. In Python wäre das zu langsam.
+- **Python mit Numba** wäre einfacher zu lesen, stößt aber bei verzweigter Agentenlogik an Grenzen.
+- **MATSim (Java)** kann nur Mobilität. Für Wirtschaft, Wohnungsmarkt und Versorgung bräuchte es daneben ein zweites System.
+- **Rust** ist schnell, sicher bei Parallelität und gut reproduzierbar. Es läuft auch im Browser (WebAssembly) und passt zu späterer 3D-Grafik (Bevy oder Three.js).
+- **Der Preis:** Rust ist schwerer zu lesen. Deshalb bleiben Modelle und Parameter in lesbaren Dateien (TOML), und jedes Modul hat eine Methodenbeschreibung.
 
-```toml
-name = "Innsbruck"
-gebiet = { osm_relationen = [8182617], nachbargemeinden = true, puffer_m = 300 }
-land = "AT"; region = "AT-7"                 # wählt die Adapter
-zeitzone = "Europe/Vienna"
+**MATSim bleibt Vergleich:** Der eigene Verkehrsteil (mesoskopisch, Warteschlangen wie die MATSim-QSim) wird an Zählstellen und, wo möglich, an MATSim geprüft.
 
-[quellen]
-landnutzung = ["tiris_realnutzung", "urban_atlas", "osm"]   # Reihenfolge = Vorrang
-gebaeude    = ["tiris_gebaeude", "osm", "overture"]
-widmung     = ["tiris_widmung"]
-bevoelkerung= ["statat_raster_100m", "ghsl"]
-oev         = ["gtfs:vvt", "gtfs:oebb"]
-zaehlstellen= ["tirol_vz", "asfinag"]
+**Datenmodell als Vertrag:** Pipeline, Kern und App sprechen über ein festes Schema (Parquet-Tabellen mit Version). So kann jeder Teil getrennt wachsen.
 
-[parameter]                                  # Vorgaben, je Stadt überschreibbar
-efh_max_m2 = 260
-geschosshoehe_m = 3.1
-```
+## 4. Simulationsmodule
 
-### 3.2 Datenadapter mit Qualitätsstufen
+Jedes Modul nennt, womit es gespeist wird, nach Stufe: **A** amtlich/lokal, **B** national, **C** global, **L** Literaturmodell, **S** Spielmechanik nach *Cities: Skylines II*. Dazu kommt, woran es geprüft wird.
 
-Jeder Adapter liefert dasselbe Schema. Fehlt eine amtliche Quelle, springt der nächste ein, und die Herkunft wird mitgespeichert.
+### 4.1 Gebäude und Wohnungen
+- **Gebäude:** Grundfläche, Höhe, Geschoße, Nutzung (heute schon).
+- **Wohnungen je Gebäude:** aus der Wohnnutzfläche und typischen Wohnungsgrößen je Bauform (L), angepasst an Wohnungszahlen je Gemeinde (B: Statistik Austria). Das Gebäude- und Wohnungsregister (GWR) hätte die echten Werte, ist aber nicht frei; ein Zugang nach § 7 GWR-Gesetz wäre zu prüfen. In Deutschland liefert der Zensus 2022 Wohnungen und Gebäude im 100-m-Gitter (B).
+- **Baujahr, Heizungsart, Energiekennzahl:** Zensus 2022 (DE, 100 m), sonst Gemeindewerte plus Literatur (L).
+- **Prüfung:** Wohnungszahlen je Gemeinde und je 100-m-Zelle.
 
-| Bedarf | A: lokal/amtlich | B: national | C: global (Rückfall) |
-|---|---|---|---|
-| Grenzen | Landes-GIS | Statistik Austria, BKG | OSM |
-| Landnutzung | tiris-Realnutzung | ATKIS (DE), CORINE | Copernicus Urban Atlas (EU-Städte), OSM-Landuse |
-| Gebäude + Höhe | tiris-Gebäude (Laserscan) | LoD2-Daten der Länder (DE, oft offen) | Overture Maps, OSM, Microsoft/Google Footprints |
-| Widmung | Gemeinde/Land | z. T. Bebauungspläne (XPlanung) | keine: Ableitung aus Landnutzung |
-| Bevölkerung | Melderegister-Raster | Statistik Austria 100-m-Raster, Zensus 2022 100 m (DE) | GHSL, WorldPop |
-| Beschäftigte | Arbeitsstättenzählung | Abgestimmte Erwerbsstatistik | Schätzung aus POIs/Gebäuden |
-| Pendelströme | — | Pendlermatrix Statistik Austria, BA-Pendlerdaten (DE) | LODES (USA), sonst Gravitationsmodell |
-| Fahrpläne | Verbund-GTFS (VVT, IVB) | nationale Feeds (DELFI in DE) | Mobility Database, Transitland |
-| Echtzeit | GTFS-RT des Verbunds | — | — |
-| Verkehrszählung | Landeszählstellen | ASFINAG, BASt | sonst keine: dann nur Plausibilitätsprüfung |
-| Mobilitätsverhalten | städtische Erhebung | „Österreich unterwegs“, MiD (DE) | Literaturwerte |
+### 4.2 Bevölkerung und Haushalte (bis zum Gebäude)
+- **Randverteilungen:**
+  - Einwohner im 100-m-Raster (B: Statistik Austria, offen, CC BY 4.0, jährlich).
+  - Alter und Geschlecht je Gemeinde (B) bzw. im 1-km-Raster (Eurostat-Zensusraster).
+  - Haushaltsgrößen und Familienformen je Gemeinde (B).
+  - Deutschland: Zensus-Gitter mit Alter und Haushalten.
+- **Synthese:** Haushalte und Personen per IPF bzw. kombinatorischer Optimierung, angepasst an Gemeinde- und Rasterränder (L: z. B. Ramadan/Sisiopiku; Sun/Erath für Bayes-Netze). Verteilung auf Wohnungen im Gebäude nach Wohnfläche (dasymetrisch).
+- **Merkmale je Person:** Alter, Geschlecht, Bildung, Erwerbsstatus, Einkommen (Einkommensverteilung je Bezirk, B), Führerschein, Pkw-Besitz (Kfz-Bestand je Gemeinde, A: Land Tirol).
+- **Prüfung:** gegen 100-m-Raster und Gemeindetabellen, die nicht zur Anpassung dienten.
 
-### 3.3 Simulation: Bausteine und Werkzeugwahl
+### 4.3 Betriebe und Arbeitsmarkt
+- **Jeder Betrieb ein Agent:**
+  - Anzahl und Beschäftigte je Gemeinde und Branche (B: Arbeitsstättenzählung, ÖNACE).
+  - Lage aus OSM-POIs: jeder Laden, jedes Lokal, jede Werkstatt, jedes Büro als Anker. Der Rest wird auf Gewerbe- und Mischgebäude nach Fläche verteilt (L: Synthese von Betrieben wie bei SimMobility, Le et al.).
+- **Merkmale:** Branche, Größe, Fläche, Öffnungszeiten (OSM `opening_hours`), Umsatz, Löhne (Lohnstatistik je Branche, B).
+- **Jobvergabe:** Personen bekommen Arbeitsplätze, doppelt beschränkt. Die Pendlermatrix zwischen Gemeinden (B) gibt die Ströme vor, innerhalb der Gemeinden entscheiden Distanz bzw. Reisezeit.
+- **Prüfung:** Beschäftigte je Gemeinde und Branche, Pendlerströme.
 
-**a) Echte Reisezeiten (früher und hoher Nutzen):**
-- **Einsatz:** R5 über `r5py`, für Fuß, Rad, Auto und ÖV mit den echten GTFS-Fahrplänen, abhängig von Wochentag und Uhrzeit.
-- **Ergebnis:** Reisezeitmatrizen und Isochronen.
-- **Bezug zum Thema:** Das passt direkt zur fragmentierten Stadt: Wie gut sind die Inseln voneinander und von den Wohngebieten aus erreichbar, mit welchem Verkehrsmittel, zu welcher Uhrzeit?
-- **Echtzeit:** GTFS-RT wird über Wochen mitgeschrieben. So werden aus Soll-Fahrzeiten tatsächliche Fahrzeiten mit Streuung, etwa die Verspätung der Linie R zur Hauptverkehrszeit.
+### 4.4 Tagesabläufe und Mobilität
+- **Aktivitätenketten** je Person: Wohnen, Arbeit, Ausbildung, Einkauf, Erledigung, Freizeit, Besuch.
+  - Wenn zugänglich: aus „Österreich unterwegs“ (B, auf Antrag).
+  - Sonst aus der MiD (DE) bzw. Literatur (L).
+- **Wahl von Ziel und Verkehrsmittel:** Logit-Modelle (L) mit den Reisezeiten aus R5 (Fuß, Rad, Auto, Öffis nach echtem Fahrplan).
+- **Verkehrsfluss:** mesoskopische Simulation von Auto, Rad und Fuß auf dem OSM-Netz. Öffis fahren nach GTFS mit Kapazität der Fahrzeuge, Parken wird mitsimuliert.
+- **Lieferverkehr:** aus den Warenflüssen (4.5).
+- **Touristen** als eigene Agenten aus den Nächtigungen je Gemeinde (A: Land Tirol). In Innsbruck ist das wichtig.
+- **Prüfung:** an Zählstellen (39 Werte, jetzt nur noch Prüfung), am Modal Split und an Fahrgastzahlen, wo verfügbar.
 
-**b) Synthetische Bevölkerung:**
-- Rasterbevölkerung wird auf Wohngebäude verteilt, gewichtet nach Wohnfläche.
-- Alter, Haushaltsgröße und Erwerbsstatus werden per IPF an die Gemeindestatistik angepasst.
-- Arbeits- und Ausbildungsorte werden doppelt beschränkt zugeordnet: Die Pendlermatrix gibt die Ströme zwischen Gemeinden vor, innerhalb der Gemeinde wird nach Beschäftigten je Gebäude verteilt.
+### 4.5 Wirtschaftskreislauf
+- **Haushalte kaufen ein:** Ausgaben nach der Konsumerhebung (B), aufgeteilt auf Güterarten. Wo eingekauft wird, entscheidet der Tagesablauf: Wer an einem Laden vorbeikommt, kann dort kaufen. Daraus entstehen der Umsatz und die Kundschaft jedes einzelnen Ladens.
+- **Betriebe untereinander:** Vorleistungen nach der Input-Output-Tabelle (B: Statistik Austria). Das ergibt regionale Lieferketten wie die Ressourcen in *Cities: Skylines II*. Einfuhr und Ausfuhr laufen über den Gebietsrand.
+- **Betriebe rechnen:** Umsatz minus Löhne, Miete und Vorleistungen. Auf Dauer unrentable Betriebe schließen, wo Nachfrage ist, entstehen neue (L: Firmendemografie, z. B. Maoh).
+- **Gemeindehaushalt:** Steuern und Abgaben bzw. Ausgaben je Gemeinde (B: offene Gemeindefinanzen). Das ersetzt das Spielbudget.
+- **Prüfung:** Umsatz je Branche und Gemeinde, wo veröffentlicht; Plausibilität gegen die regionale Gesamtrechnung.
 
-**c) Tagespläne:**
-- Aktivitätenketten (Wohnen → Arbeit → Einkauf → Wohnen) werden aus der Mobilitätserhebung gezogen, passend nach Person.
-- Die Ziele für Einkauf und Freizeit kommen aus den Inseln und POIs.
+### 4.6 Wohnungsmarkt und Bodenwert
+- **Preise und Mieten:** Immobilien-Durchschnittspreise je Gemeinde (B), dazu ein hedonisches Modell nach Lage, Erreichbarkeit, Lärm, Grün und Bauform (L).
+- **Bodenwert:** breitet sich über das Netz aus (S: Spillover wie in *Cities: Skylines II*), wird aber an Preisdaten angepasst.
+- **Umzüge:** Haushalte ziehen um bei Haushaltsänderung, Jobwechsel oder Mieterhöhung. Die Wahl der neuen Wohnung erfolgt per Logit (L: UrbanSim, SILO). Leerstand wird mitgeführt.
+- **Prüfung:** Preisniveau je Gemeinde, Umzugsraten (B: Wanderungsstatistik).
 
-**d) Verkehrsfluss.** Empfehlung: **MATSim**, mit der Pipeline-Struktur von *eqasim*.
-- **Warum MATSim:** Es ist der Standard für agentenbasierte Stadtmodelle. Es verbindet Auto, ÖV mit Fahrplan (GTFS über `pt2matsim`) und Stau, und Agenten passen ihre Pläne an (Ko-Evolution).
-- **Größe:** Für Innsbruck plus Umland (etwa 300 000 Personen) reicht eine 10-%-Stichprobe auf einem Laptop.
-- **Alternativen:**
-  - *SUMO*: mikroskopisch, gut für einzelne Kreuzungen, für ganze Städte zu schwer.
-  - *eigene mesoskopische Warteschlangen-Simulation* in Python/Rust: volle Kontrolle, aber viel Arbeit und kaum geprüft.
-- **Rückfall:** Das heutige Gravitationsmodell bleibt als „Schnellmodus“, für Städte ohne Mobilitätsdaten und als Vergleich.
+### 4.7 Demografie über die Jahre
+- **Ereignisse:** Geburt, Altern, Tod, Auszug, Partnerschaft, Trennung, Zu- und Wegzug.
+- **Raten:** Sterbetafeln und Fertilitätsraten nach Alter (B, offen), Wanderung je Gemeinde (B) (L: demografische Mikrosimulation).
+- **Prüfung:** Rückrechnung über bekannte Jahre, etwa 2021 → 2025 gegen die Bevölkerungsstatistik.
 
-**e) Kalibrierung und Prüfung (ehrlich getrennt):**
-- **Kalibrierung an:** Modal Split der Erhebung und Pendlermatrix.
-- **Prüfung an Daten, die nicht zur Kalibrierung dienen:** Zählstellen (heute wird das Modell an 39 Zählwerte angepasst, künftig dienen sie zur Prüfung) und gemessene ÖV-Fahrzeiten aus GTFS-RT.
-- **Bericht je Stadt:** eine Gütetabelle wie heute im README, etwa „R² Zählstellen“ und „Fehler Modal Split“.
+### 4.8 Öffentliche Dienste
+- **Einrichtungen:**
+  - Kindergärten, Schulen (Schulstandorte und Schülerzahlen, A/B)
+  - Hochschulen
+  - Ärzte, Apotheken, Spitäler (OSM, Bettenzahlen B)
+  - Polizei, Feuerwehr, Rettung, Post, Müllabfuhr
+- **Nutzung:** Die Agenten nutzen sie, das ergibt Auslastung und Wartezeiten.
+- **Einsätze:** Die Einsatzzeit von Feuerwehr und Rettung kommt aus dem Netz.
+- **Prüfung:** Kapazitäten und Auslastung, wo veröffentlicht.
 
-**f) Szenarien.** Das ist der eigentliche Mehrwert einer Simulation. Man ändert etwas und vergleicht:
-- eine neue Tramlinie (GTFS-Variante)
-- eine gesperrte Brücke
-- ein neues Einkaufszentrum
-- eine neue Wohnanlage mit 2 000 Personen
+### 4.9 Versorgung: Strom, Wärme, Wasser, Abwasser, Müll
+- **Verbrauch je Gebäude:** nach Nutzung, Fläche und Baujahr (L: Energiekennzahlen) sowie Tagesgang aus den Aktivitäten der Agenten.
+- **Netze:** aus OSM (Stromleitungen, Umspannwerke), wo vorhanden; sonst schematisch.
+- **Prüfung:** Jahresverbrauch je Gemeinde (B: Energiestatistik), wo verfügbar.
 
-### 3.4 Oberfläche
+### 4.10 Umwelt
+- **Lärm:** aus dem simulierten Verkehr (L: CNOSSOS-EU, vereinfacht), geprüft an den amtlichen Lärmkarten (A: Umweltbundesamt).
+- **Luft:** Emissionen aus Verkehr und Heizen, einfache Ausbreitung (L), geprüft an Messstationen des Landes (A).
+- **Grünflächen und Hitze** (später).
 
-- **Kartenbibliothek:** von Leaflet mit eingebettetem JSON zu **MapLibre GL + deck.gl**.
-  - Vektorkacheln als **PMTiles**: eine Datei je Stadt, statisch hostbar, also weiter GitHub Pages oder ein Objektspeicher.
-  - Agenten als `TripsLayer`: Jedes Partikel ist eine simulierte Person mit echtem Weg.
-- **Stadtwahl:** über ein Startmenü, Szenarienvergleich über einen Schieberegler.
-- **Herkunft sichtbar:** Ein Symbol zeigt je Ebene, wie die Werte entstanden sind (gemessen, amtlich, simuliert oder geschätzt).
-- **Große Daten:** Simulationsausgaben kommen nicht ins Git. Sie liegen als Release-Assets oder in einem Bucket, im Repo nur Manifest und Prüfsummen.
+### 4.11 Wohlbefinden
+- **Zufriedenheit** je Agent aus Wohnung, Weg zur Arbeit, Einkommen, Lärm, Grün, Versorgung und Diensten (S/L: wie das Glück in *Cities: Skylines II*, mit Gewichten aus der Lebensqualitätsforschung).
+- **Rückwirkung:** Sie wirkt auf Umzüge.
+- **Wichtig:** Das ist ausdrücklich ein Modell; es lässt sich nicht messen.
 
-### 3.5 Technik
+### 4.12 Was bewusst nicht oder spät kommt
+- **Kriminalität:** Daten gibt es nur je Bezirk, das Risiko von Fehldeutungen ist hoch. Also spät und nur grob.
+- **Wetter, Saisonen:** später.
+- **Bauen durch Spieler, Zonen malen, 3D-Grafik:** später (Abschnitt 6).
 
-- **Paketstruktur:** Python-Paket `stadtsim/` mit einer Kommandozeile: `stadtsim bauen innsbruck`, `stadtsim simulieren innsbruck --szenario tram-o`.
-- **Abläufe:** mit **Snakemake**. Jeder Schritt wird gecacht und nur bei geänderten Eingaben neu berechnet.
-- **Bibliotheken:** GeoPandas/Shapely 2, `pyogrio`, DuckDB Spatial (für Overture), `r5py`, Java 21 für MATSim und R5.
-- **Container:** ein Docker-Image, damit Java und Python zuverlässig zusammenspielen.
-- **Tests:**
-  - **Regression:** Innsbruck dient als Referenz, die Prüfwerte aus dem README werden zu Tests.
-  - **CI:** eine kleine Teststadt (etwa Hall in Tirol) läuft vollständig durch.
+## 5. Oberfläche (Analysewerkzeug)
 
-## 4. Phasen
+Die App wächst mit jeder Phase mit, statt am Ende in einem Block zu kommen.
+
+- **Stadtwahl:** Start und Wechsel zwischen den Städten.
+- **Infoansichten** wie in *Cities: Skylines II*, je Teilsystem eine Karte mit Legende und Kennzahlen:
+  - Bevölkerung (Dichte bis zum Gebäude, Alter, Haushalte, Einkommen)
+  - Wohnen (Preise, Leerstand, Überbelag)
+  - Arbeit (Jobs, Pendeln), Betriebe (Branchen, Umsatz, Kundschaft)
+  - Verkehr (Fluss, Stau, Öffi-Auslastung), Erreichbarkeit
+  - Bodenwert, Dienste (Abdeckung, Auslastung), Versorgung, Lärm, Luft, Wohlbefinden
+  - Inseln der fragmentierten Stadt
+- **Inspektor:**
+  - Klick auf ein Gebäude: Wohnungen, Haushalte, Betriebe, Verbrauch.
+  - Klick auf einen Haushalt oder eine Person: Merkmale und Tagesablauf auf der Karte.
+  - Klick auf einen Betrieb: Kundschaft, Lieferanten, Bilanz.
+- **Zeit:** Uhrzeit abspielen (Verkehr als Partikel echter Agenten), Tage, Jahre, Zeitreihen-Diagramme.
+- **Szenarien:** Etwas ändern (neue Linie, Sperre, Wohnanlage, Laden zu) und den Lauf vergleichen, als Differenzkarte und Kennzahlen mit Spannweite aus mehreren Läufen.
+- **Herkunft überall:** Jede Zahl zeigt per Symbol ihre Stufe (A/B/C/L/S) und ist anklickbar bis zur Quelle.
+
+## 6. Phasen (neu)
+
+Fertig sind Phase 0 (Umbau), 1 (Datenadapter, Teststädte) und 2 (echte Reisezeiten; Echtzeit fehlt, kein offener Feed).
 
 | Phase | Inhalt | Fertig, wenn … | Aufwand (grob) |
 |---|---|---|---|
-| **0 Umbau** | Paketstruktur, Stadtprofil, metrisches Bezugssystem, keine festen Koordinaten und Namen mehr, Snakemake | Innsbruck baut aus `innsbruck.toml` und liefert dieselben Prüfwerte wie heute | 2–3 Wochen |
-| **1 Datenadapter** | Adapter A/B/C mit Herkunftsangabe, globale Rückfälle (OSM, Overture, Urban Atlas, GHSL) | **Salzburg** (anderes Bundesland, keine tiris-Daten) und **Freiburg** (DE) bauen ohne Codeänderung, mit Gütetabelle | 3–4 Wochen |
-| **2 Echte Reisezeiten** | GTFS laden, R5/`r5py`, Erreichbarkeit der Inseln, Isochronen, Mitschnitt von GTFS-RT | Karte „Erreichbarkeit nach Uhrzeit und Verkehrsmittel“; Stichprobe gegen Fahrplanauskunft ±2 min | 2–3 Wochen |
-| **3 Neue Oberfläche** | MapLibre/deck.gl, PMTiles, Stadtwahl, Herkunftssymbole | Alle heutigen Ansichten für 3 Städte, Ladezeit < 3 s | 3 Wochen |
-| **4 Synthetische Bevölkerung** | Personen und Haushalte, Wohn- und Arbeitsorte | Abweichung zur Gemeindestatistik < 2 %, Pendlermatrix getroffen | 3 Wochen |
-| **5 Agentensimulation** | Tagespläne, Moduswahl, MATSim mit ÖV, Animation einzelner Agenten | Innsbruck: R² an Zählstellen ≥ heutigem Wert, *ohne* Anpassung an die Zählstellen | 6–8 Wochen |
-| **6 Szenarien** | Netz-/Fahrplan-/Nutzungsänderungen, Vergleichsansicht | 3 Beispielszenarien mit Vorher/Nachher | 2–3 Wochen |
-| **7 Weitere Städte** | eine Stadt außerhalb des deutschen Sprachraums (z. B. Ljubljana oder eine US-Stadt mit LODES) | läuft nur mit globalen Daten, mit ehrlicher Gütetabelle | laufend |
+| **A Umbau der Architektur** | neuer Name; Schema des Stadtmodells (Parquet); Rust-Kern als Gerüst (Zeitschleife, Zufall mit Seed, Zustand speichern); Server; App-Gerüst mit Stadtwahl und den heutigen Ansichten | Innsbruck, Salzburg und Freiburg laufen in der neuen App mit allen heutigen Ebenen | 3–4 Wochen |
+| **B Gebäude, Wohnungen, Bevölkerung** | Adapter 100-m-Raster (AT) und Zensus-Gitter (DE); Wohnungen je Gebäude; synthetische Haushalte und Personen bis zum Gebäude | Abweichung zu Gemeinde und Raster < 2 %; Infoansicht Bevölkerung und Inspektor Gebäude/Haushalt | 4 Wochen |
+| **C Betriebe und Arbeitsmarkt** | jeder Betrieb ein Agent (OSM-Anker + Arbeitsstättenzählung); Jobvergabe mit Pendlermatrix | Beschäftigte je Gemeinde und Branche getroffen; Infoansicht Arbeit/Betriebe | 3–4 Wochen |
+| **D Tagesabläufe und Verkehr** | Aktivitätenketten, Ziel- und Moduswahl, mesoskopischer Verkehr, Öffis mit Kapazität, Touristen | Zählstellen ohne Anpassung mindestens so gut wie heute (R² ≥ 0,78); Partikel = echte Agenten | 6–8 Wochen |
+| **E Wirtschaftskreislauf** | Einkäufe, Umsätze je Betrieb, Vorleistungen nach Input-Output-Tabelle, Lieferverkehr, Gemeindehaushalt | Branchenumsätze plausibel gegen die Gesamtrechnung; Inspektor Betrieb mit Bilanz | 6 Wochen |
+| **F Wohnungsmarkt, Bodenwert, Umzüge** | hedonische Preise, Bodenwert, Umzugsentscheidungen | Preisniveau je Gemeinde getroffen; Umzugsraten plausibel | 4 Wochen |
+| **G Dienste, Versorgung, Umwelt** | Schulen, Gesundheit, Einsatzkräfte; Strom, Wärme, Wasser; Lärm und Luft | Lärm gegen amtliche Lärmkarten geprüft; Infoansichten je Teilsystem | 6–8 Wochen |
+| **H Langfristdynamik** | Demografie über Jahre, Firmengründungen und -schließungen, Bautätigkeit, Wohlbefinden | Rückrechnung 2021→2025 gegen die Statistik | 6 Wochen |
+| **I Szenarien und Unsicherheit** | Szenarieneditor, Mehrfachläufe, Spannweiten, Sensitivität | 3 Beispielszenarien mit Spannweiten | 4 Wochen |
+| **J Spielebene (später)** | 3D (Bevy oder Three.js), Bauen, Zonen, Texturen | – | offen |
 
-Phase 2 bringt schon nach Phase 0 echte Daten in die Karte und kann vor Phase 1 vorgezogen werden.
+Zusammen sind das grob **12–15 Monate** Arbeit. Das ist eine ehrliche Größenordnung für die Breite von *Cities: Skylines II* auf echten Daten. Jede Phase liefert für sich etwas Nutzbares.
 
-## 5. Risiken und offene Punkte
+## 7. Daten: was es gibt und was beantragt werden muss
 
-- **Lizenzen:** Der VVT-GTFS kommt über data.mobilitaetsverbuende.at (Registrierung nötig). Die Weitergabe abgeleiteter Daten muss geprüft werden. Bei Statistik Austria (100-m-Raster) und der Mobilitätserhebung „Österreich unterwegs“ (Zugang auf Antrag) gilt dasselbe.
-- **Schwellenwerte:** Die Regeln der Inseln sind für Innsbruck gewählt. Für andere Städte braucht es Vorgaben je Stadttyp, geprüft gegen OSM wie heute.
-- **Borsdorfs Modell:** Es beschreibt europäische und lateinamerikanische Städte. Für US-Städte braucht es eventuell andere Kategorien oder zumindest eine andere Lesart.
-- **Rechenaufwand:** MATSim mit ÖV für eine Großstadt dauert Stunden. Deshalb Stichproben (1–10 %) und vorberechnete Ergebnisse statt Rechnen im Browser.
-- **Echtzeitdaten ÖV (Stand 15.12.2026):** Für Tirol gibt es keinen offenen GTFS-RT-Feed. data.mobilitaetsverbuende.at bietet nur Soll-Fahrpläne an. Die Apps (IVB Scout, SmartRide) nutzen interne EFA- bzw. HAFAS-Schnittstellen mit App-Schlüsseln. Diese sind nicht offiziell freigegeben, können jederzeit wechseln und sind für ein Forschungswerkzeug mit veröffentlichten Daten ungeeignet. Weg: Forschungszugang anfragen, bei MVO (services@mobilitaetsverbuende.at), IVB oder VAO (support@verkehrsauskunft.at, ReST-API mit Angeboten für Studierende). Bis dahin rechnet Phase 2 mit Soll-Fahrzeiten.
-- **Kommerzielle Verkehrsdaten:** TomTom, HERE und Google Routes wären „echt“, sind aber kostenpflichtig, und gespeicherte Werte dürfen meist nicht weitergegeben werden. Vorschlag: nur zur internen Prüfung, nicht in der öffentlichen Karte.
+**Offen und direkt nutzbar:**
 
-## 6. Entscheidungen
+| Daten | Quelle |
+|---|---|
+| Einwohner im 100-m-Raster | Statistik Austria, CC BY 4.0, jährlich |
+| Gemeindetabellen: Bevölkerung, Alter, Haushalte, Erwerbstätige, Arbeitsstätten, Pendler (zum Teil Raster 250 m – 1 km) | Statistik Austria (open.data) |
+| Sterbetafeln, Fertilität, Wanderung | Statistik Austria |
+| Input-Output-Tabelle, Konsumerhebung, Lohnstatistik | Statistik Austria |
+| Immobilien-Durchschnittspreise je Gemeinde | Statistik Austria; Weitergabe nur unverändert und mit Quellenangabe |
+| Kfz-Bestand und Nächtigungen je Gemeinde | Land Tirol |
+| Realnutzung, Gebäude, Widmung | tiris |
+| Zensus 2022 im 100-m-Gitter (DE: Bevölkerung, Haushalte, Gebäude, Wohnungen, Miete, Heizung) | Destatis |
+| Gebäude, POIs, Netze | OSM, Overture |
+| Fahrpläne | Mobilitätsverbünde (Konto, hast du) |
+| Lärmkarten | Umweltbundesamt |
+| Luftmessstationen | Land Tirol |
 
-1. **Anspruch: Forschungswerkzeug** (entschieden am 15.12.2026). Damit gelten alle Phasen, und Abschnitt 7 kommt hinzu.
-2. **Java (MATSim):** Vorschlag ja, weil MATSim für Forschung der übliche, nachvollziehbare Standard ist. Eine eigene Simulation müsste erst ihre Gültigkeit belegen.
-3. **Hosting:** weiter statisch (GitHub Pages + PMTiles) für die Ergebnisse. Szenarien laufen lokal oder auf einem Rechenserver und werden als fertige Ergebnisse veröffentlicht.
+**Nur auf Antrag** (lange Vorlaufzeit; nur du kannst beantragen):
+- **„Österreich unterwegs“:** Tagesabläufe, für Phase D sehr wichtig.
+- **Pendlermatrix und Raster in voller Auflösung:** Statistik Austria, zum Teil kostenpflichtig.
+- **Gebäude- und Wohnungsregister:** Zugang nach § 7 GWR-Gesetz zu prüfen.
+- **Echtzeit-Fahrdaten:** IVB bzw. VVT (bewusst nicht angefragt).
 
-## 7. Zusätzliche Anforderungen an ein Forschungswerkzeug
+**Gibt es nicht offen:**
+- Umsätze einzelner Betriebe
+- Verbrauch einzelner Gebäude
+- Kriminalität kleinräumig
 
-**Reproduzierbarkeit:**
-- **Datenstand:** Jeder Lauf hält fest, welche Daten er verwendet hat. Ein Manifest nennt Quelle, Abrufdatum und Prüfsumme jeder Rohdatei, und die Rohdaten werden archiviert.
-- **Zufall:** Feste Zufallszahlen (Seeds) für Bevölkerung, Tagespläne und Simulation.
-- **Umgebung:** Ein Docker-Image mit festen Versionen. Jede Ausgabe nennt Commit, Image und Stadtprofil.
-- **Erneut rechnen:** Ein Befehl rechnet eine veröffentlichte Abbildung vollständig neu.
+Hier helfen nur Modelle (L) mit Prüfung gegen Summen.
 
-**Unsicherheit statt Punktwerten:**
-- **Mehrere Läufe:** Jedes Szenario läuft mehrfach (Seeds, Stichproben), und die Karte zeigt Spannweiten.
-- **Sensitivität:** Wie stark ändern sich Ergebnisse, wenn man Schwellen der Inseln, Parameter der Moduswahl oder die Stichprobengröße ändert? Gerechnet wird mit Sobol- oder Morris-Verfahren auf dem Schnellmodell, Stichproben davon mit MATSim.
-- **Herkunftssymbole:** Die Kennzeichnung je Wert (Abschnitt 3.4) zeigt zusätzlich, wie unsicher er ist.
+## 8. Entscheidungen (15.12.2026)
 
-**Validierung als eigener Baustein:**
-- **Prüfdaten:** Je Stadt gibt es einen festen Satz zurückgehaltener Prüfdaten, die nie zur Kalibrierung dienen.
-- **Bericht:** Ein Validierungsbericht wird automatisch erzeugt (HTML/PDF) und für jede Stadt veröffentlicht.
-- **Vergleiche:**
-  - Schnellmodell gegen MATSim
-  - Inseln gegen Copernicus Urban Atlas
-  - Reisezeiten gegen Fahrplanauskunft und GTFS-RT
+- **Name:** Das Repo heißt `stadtsim`.
+- **Simulationskern:** Rust.
+- **App:** im Browser mit lokalem Server (Rust); später als Desktop-App (Tauri) verpackbar. Fertige Läufe bleiben statisch auf GitHub Pages.
 
-**Datenzugang jetzt beantragen (lange Vorlaufzeit):**
-- „Österreich unterwegs 2013/14“ (Mobilitätserhebung, Zugang auf Antrag beim BMK)
-- Pendlermatrix und 100-m-Raster in voller Auflösung bei Statistik Austria (Prüfen: was davon ist frei?)
-- Registrierung bei data.mobilitaetsverbuende.at (GTFS VVT, ÖBB), Anfrage zu GTFS-RT der IVB
-- für Freiburg: MiD-Daten (Zugang über die Clearingstelle Verkehr des DLR)
+### Hintergrund zum Namen
 
-**Veröffentlichung:**
-- **Code:** unter freier Lizenz (z. B. MIT oder EUPL), Datenprodukte unter CC BY 4.0, soweit die Quellen das erlauben.
-- **Methodenbeschreibung:** wächst mit jeder Phase und ist später Grundlage für ein Paper oder eine VWA/Diplomarbeit.
-- **Zitierbarkeit:** Versionen bekommen eine DOI über Zenodo.
+Der Repo-Name „fragmentierte-stadt-innsbruck“ passt nicht mehr. Das Python-Paket heißt schon `stadtsim`. Vorschlag: Das Repo heißt ebenfalls **`stadtsim`**, der Rust-Kern `stadtsim-kern`, die App `stadtsim-app`. GitHub leitet die alte Adresse nach einer Umbenennung weiter. Die GitHub-Pages-Adresse ändert sich allerdings.
 
-**Zusätzlicher Aufwand:** etwa +30 % gegenüber der Phasentabelle, vor allem in den Phasen 4–6.
+## 9. Grundsätze für Forschung (bleiben)
+
+- **Reproduzierbarkeit:** Manifest, Prüfsummen, feste Seeds, eingefrorene Rohdaten (Releases), ein Befehl rechnet alles neu.
+- **Getrennte Prüfdaten:** Was zum Anpassen dient, dient nicht zum Prüfen.
+- **Spannweiten statt Punktwerte:** Mehrfachläufe mit verschiedenen Seeds.
+- **Gütetabelle je Stadt und Modul**, mit Stufe A/B/C/L/S.
+- **Methodenbeschreibung je Modul** mit Literatur; sie wächst mit und ist später Grundlage für eine Arbeit.
+
+## 10. Risiken
+
+- **Umfang:** Die Breite von *Cities: Skylines II* ist für ein Einzelprojekt sehr groß. Gegenmittel: Phasen, die je für sich nutzbar sind, und klare Abnahmen.
+- **Daten für Tagesabläufe:** Ohne „Österreich unterwegs“ stützt sich Phase D auf Literatur und deutsche Daten. Der Antrag lohnt sich früh.
+- **Prüfbarkeit:** Wirtschaft, Wohlbefinden und Versorgung lassen sich nur grob prüfen. Sie werden als L bzw. S gekennzeichnet, nicht als Messung verkauft.
+- **Rust:** Rust bringt eine neue Sprache ins Projekt. Abhilfe: lesbare Parameterdateien, Methodenbeschreibungen, Tests je Modul.
+- **Rechenzeit:** Ein ganzes Jahr mit allen Agenten dauert Stunden. Deshalb gibt es Stichproben für schnelle Läufe und vorberechnete Ergebnisse für die Veröffentlichung.
