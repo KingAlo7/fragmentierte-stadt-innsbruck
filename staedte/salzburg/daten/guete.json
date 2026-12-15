@@ -69,7 +69,7 @@
   "ebene": "Synthetische Bevölkerung",
   "quelle": "iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, Seed 1",
   "stufe": "L",
-  "guete": "220382 Personen, 105640 Haushalte, 5481 in Anstalten; Abweichung Alter×Geschlecht 0.00 %, Haushaltsgrößen 0.02 %, Personen je Gebäude 3.9 %, je 100-m-Zelle 1.7 %"
+  "guete": "220382 Personen, 105640 Haushalte, 5481 in Anstalten; Abweichung Alter×Geschlecht 0.00 %, Haushaltsgrößen 0.02 %, Personen je Gebäude 4.0 %, je 100-m-Zelle 0.6 %"
  },
  {
   "ebene": "Bekannte Schwäche",

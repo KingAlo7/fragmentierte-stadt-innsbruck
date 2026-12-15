@@ -16,6 +16,7 @@ Verfahren je Gemeinde (reproduzierbar über [synthese].seed):
    wird vorab mit eigenem Altersprofil gezogen und dort verortet, wo das Raster noch Einwohner erwartet.
 3. Haushalte auf die Gebäude setzen: Einfamilienhäuser zuerst, je Gebäude Haushaltsgrößen so wählen, dass die Summe
    der Personen den Einwohnern des Gebäudes (Schritt wohnungen) nahekommt; nicht mehr Haushalte als Wohnungen.
+   Danach gleicht ein Tausch- und Verschiebeschritt die Summen je 100-m-Zelle an das Raster an.
 """
 import json, zlib
 import numpy as np, pandas as pd
@@ -53,13 +54,19 @@ def zielpersonen(d):
     a = d['alter']
     if 'm' in a: return np.array([a['m'], a['w']], float)
     gr = a['gruppen'] + [A]; ges = np.array([v or 0 for v in a['gesamt']], float)
+    # Form innerhalb der Gruppen: 5-Jahres-Gruppen des Zensus-Gitters, sonst gleichmäßig; ab 90 abnehmend
+    form = np.ones(A)
+    if a.get('gitter_5j'):
+        g5 = np.array(a['gitter_5j'], float)
+        form[:90] = np.repeat(g5[:18] / 5, 5)
+        form[90:] = g5[18] * np.exp(-0.25 * np.arange(A - 90)) / np.exp(-0.25 * np.arange(A - 90)).sum()
+    else:
+        form[75:] = np.exp(-0.09 * np.arange(A - 75))   # offene Klasse 75+: abnehmend nach einer Sterbetafel-Form
+    form = np.maximum(form, 1e-6)
     alter = np.zeros(A)
     for i in range(len(gr) - 1):
         lo, hi = gr[i], min(gr[i + 1], A)
-        if i == len(gr) - 2:   # offene Klasse (75+): abnehmend nach einer Sterbetafel-Form
-            w = np.exp(-0.09 * np.arange(hi - lo)) ; alter[lo:hi] = ges[i] * w / w.sum()
-        else:
-            alter[lo:hi] = ges[i] / (hi - lo)
+        alter[lo:hi] = ges[i] * form[lo:hi] / form[lo:hi].sum()
     alter *= d['einwohner'] / max(alter.sum(), 1)
     fr = np.clip(0.49 + 0.0 * np.arange(A), 0, 1); fr[60:] = np.linspace(0.51, 0.75, A - 60)   # Frauenanteil nach Alter (Saat)
     m_, w_ = (a.get('maennlich') or d['einwohner'] / 2), (a.get('weiblich') or d['einwohner'] / 2)
@@ -256,6 +263,56 @@ def setzen(hh, geb, rng):
     return ziel
 
 
+def ausgleichen(groesse, ort, privat, geb, rng, runden=4):
+    """Zellsummen an das Soll (Einwohner der Gebäude je Rasterzelle) angleichen: Einheiten (Haushalte, Anstaltsbewohner)
+    aus Zellen mit Überschuss in Zellen mit Fehlbetrag verschieben (private Haushalte nur in freie Wohnungen) oder gegen
+    eine kleinere Einheit tauschen. Die Demografie ändert sich nicht, nur die Lage innerhalb der Gemeinde."""
+    if not len(geb): return ort
+    zelle_g = dict(zip(geb['id'].astype(int), geb['zelle_n'].astype(np.int64) * 10_000_000 + geb['zelle_e'].astype(np.int64)))
+    soll = {}
+    for gid, e in zip(geb['id'].astype(int), geb['einwohner']): soll[zelle_g[gid]] = soll.get(zelle_g[gid], 0) + int(e)
+    frei = dict(zip(geb['id'].astype(int), geb['wohnungen'].astype(int)))
+    in_zelle, rest = {}, {z: -v for z, v in soll.items()}
+    for i, (n, o) in enumerate(zip(groesse, ort)):
+        if o < 0: continue
+        z = zelle_g[int(o)]; in_zelle.setdefault(z, []).append(i); rest[z] += n
+        if privat[i]: frei[int(o)] -= 1
+    geb_je_zelle = {}
+    for gid, z in zelle_g.items(): geb_je_zelle.setdefault(z, []).append(gid)
+    for _ in range(runden):
+        defizit = sorted((z for z, r in rest.items() if r < 0), key=lambda z: rest[z])
+        if not defizit: break
+        bewegt = 0
+        for z1 in sorted((z for z, r in rest.items() if r > 0), key=lambda z: -rest[z]):
+            liste = in_zelle.get(z1, []); rng.shuffle(liste)
+            for i in list(liste):
+                if rest[z1] <= 0: break
+                n = groesse[i]
+                for z2 in defizit:
+                    if rest[z2] >= 0: continue
+                    luecke = min(rest[z1], -rest[z2])
+                    ziel_geb = None
+                    if n <= luecke:   # verschieben
+                        kand = [g for g in geb_je_zelle[z2] if not privat[i] or frei[g] > 0]
+                        if kand: ziel_geb = max(kand, key=lambda g: frei[g])
+                    if ziel_geb is not None:
+                        alt = int(ort[i])
+                        if privat[i]: frei[alt] += 1; frei[ziel_geb] -= 1
+                        ort[i] = ziel_geb; in_zelle[z1].remove(i); in_zelle.setdefault(z2, []).append(i)
+                        rest[z1] -= n; rest[z2] += n; bewegt += 1
+                        break
+                    # tauschen gegen eine kleinere Einheit derselben Art (privat/Anstalt) in z2
+                    tausch = next((j for j in in_zelle.get(z2, []) if privat[j] == privat[i] and 0 < n - groesse[j] <= luecke), None)
+                    if tausch is not None:
+                        d = n - groesse[tausch]
+                        ort[i], ort[tausch] = ort[tausch], ort[i]
+                        in_zelle[z1].remove(i); in_zelle[z2].remove(tausch); in_zelle[z1].append(tausch); in_zelle[z2].append(i)
+                        rest[z1] -= d; rest[z2] += d; bewegt += 1
+                        break
+        if not bewegt: break
+    return ort
+
+
 HH, PERS, pr = [], [], {'gemeinden': {}}
 hid = 0
 for nm, d in sorted(gem.items()):
@@ -276,6 +333,12 @@ for nm, d in sorted(gem.items()):
         if k < len(anstalt):
             gross = geb.sort_values('einwohner', ascending=False)['id'].to_numpy()[:max(1, len(geb) // 50)]
             platz[k:] = rng.choice(gross, len(anstalt) - k)
+    # Zellsummen angleichen (Haushalte und Anstaltsbewohner gemeinsam)
+    einheiten = np.concatenate([np.asarray(ort, dtype=np.int64), platz])
+    groessen_e = [n for _, n in hh] + [1] * len(anstalt)
+    privat_e = [True] * len(hh) + [False] * len(anstalt)
+    einheiten = ausgleichen(groessen_e, einheiten, privat_e, geb, rng)
+    ort, platz = einheiten[:len(hh)], einheiten[len(hh):]
     for i, (t, n) in enumerate(hh): HH.append((hid + i, nm, int(ort[i]), t, n))
     for h, a, sx, rolle in pers: PERS.append((hid + h, int(ort[h]), a, sx, rolle))
     basis = hid + len(hh)

@@ -1,11 +1,11 @@
 {
- "wohnungen": 179333,
+ "wohnungen": 179338,
  "wohnungen_soll": 177773,
- "einwohner": 351438,
+ "einwohner": 351444,
  "einwohner_raster": 351444,
- "einwohner_ohne_gebaeude": 6,
- "gebaeude_mit_wohnungen": 54417,
- "zellen_an_nachbarn": 112,
+ "einwohner_ohne_gebaeude": 0,
+ "gebaeude_mit_wohnungen": 54468,
+ "zellen_an_nachbarn": 68,
  "herkunft_zellen": {
   "zensus:whg_typ_insgesamt": 6376,
   "ersatz:einwohner": 714,
@@ -13,9 +13,9 @@
   "zensus:geb_whg_insgesamt": 7
  },
  "gebaeude_1_2_3plus": [
-  27561,
-  9376,
-  17480
+  27587,
+  9388,
+  17493
  ],
  "zensus_gebaeude_1_2_3plus": [
   24848,

@@ -171,6 +171,14 @@ if any(g['land'] == 'DE' for g in gem):
     gm_meta = gm.schema.metadata
     gruppen = [int(x) for x in gm_meta[b'alter_gruppen_untergrenze'].decode().split(',')]
     gm = {r['ags']: r for r in gm.to_pylist()}
+    # 5-Jahres-Altersgruppen je Gemeinde aus dem 100-m-Gitter (ganze Gemeinde, auch außerhalb des Gebiets; gesperrte Zellen fehlen)
+    a5_spalten = ['unter5'] + [f'a{i}bis{i + 4}' for i in range(5, 90, 5)] + ['a90undaelter']
+    a5 = {}
+    t5, n5 = zellen(NAT / 'DE' / 'gitter_alter.parquet', 'DE')
+    if t5 is not None:
+        import pandas as pd
+        d5 = t5.select(a5_spalten).to_pandas().fillna(0); d5['gemeinde'] = n5
+        a5 = {k: v.tolist() for k, v in d5.groupby('gemeinde')[a5_spalten].sum().iterrows()}
     for g in [g for g in gem if g['land'] == 'DE']:
         r = gm.get(g['gkz'])
         if not r: continue
@@ -180,7 +188,9 @@ if any(g['land'] == 'DE' for g in gem):
              'einwohner_raster': ew_gesamt.get(g['name'], 0), 'einwohner_im_gebiet': ew_raster.get(g['name'], 0),
              'alter': {'gruppen': gruppen, 'gesamt': alter, 'maennlich': r.get('maennlich'), 'weiblich': r.get('weiblich'),
                        'stufe': 'A', 'quelle': gm_meta[b'quelle'].decode(),
-                       'hinweis': 'Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null'}}
+                       'hinweis': 'Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; '
+                                  'gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)',
+                       'gitter_5j': [int(x) for x in a5[g['name']]] if g['name'] in a5 else None}}
         if r.get('hh_insgesamt'):
             d['haushalte'] = {'anzahl': r['hh_insgesamt'], 'groessen': hgr, 'typen': [r.get(f'hh_typ_{i}') for i in range(1, 6)],
                               'typen_namen': ['Einpersonenhaushalt', 'Paar ohne Kind', 'Paar mit Kind(ern)', 'Alleinerziehend',

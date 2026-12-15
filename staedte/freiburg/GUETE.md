@@ -9,6 +9,12 @@ Automatisch erzeugt (`python -m stadtsim guete`). Stufe: A = lokal/amtlich, B = 
 | Gebäude und Höhen | Overture Maps Buildings, Release 2026-11-18.0 | C | 208805 Gebäude, Höhe bekannt bei 20% (Rest aus der Grundfläche geschätzt) |
 | Flächenwidmung | – | – | keine; Konsum nur über die Geschäftsdichte erkannt |
 | Einwohner, Beschäftigte | OSM population=* | C | 5 von 20 Gemeinden (ohne Breisach am Rhein, Merdingen, Glottertal, Münstertal/Schwarzwald, Oberried, Schallstadt, Bollschweil, Ebringen, Au, Merzhausen, Horben, Gottenheim, Bad Krozingen, Gundelfingen, Vörstetten) |
+| Bevölkerung 100-m-Raster | Statistisches Bundesamt (Destatis) (2022-05-15) | A | 351444 Einwohner im Raster, -0.01 % gegen die Gemeindezahlen |
+| Alter, Geschlecht | Zensus 2022, Gemeinde (getrennt) und 100-m-Gitter (5er-Gruppen) | A | 20 Gemeinden |
+| Haushalte (DE) | Zensus 2022, Größe und Typ je Gemeinde, Größe je 100-m-Zelle | A | 20 Gemeinden |
+| Wohnungen und Einwohner je Gebäude | Raster dasymetrisch nach Wohn-BGF verteilt (OSM-Typ, Adressen, Inselnutzung), Zensus-Gebäudeklassen je Zelle | A/L | 179338 Wohnungen (Soll 177773) in 54468 Gebäuden; Gebäude 1/2/3+ 27587/9388/17493, Zensus 24848/8000/16991 |
+| Synthetische Bevölkerung | iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, Seed 1 | L | 351492 Personen, 167905 Haushalte, 8498 in Anstalten; Abweichung Alter×Geschlecht 0.00 %, Haushaltsgrößen 0.14 %, Personen je Gebäude 7.5 %, je 100-m-Zelle 0.4 % |
+| Bekannte Schwäche | Haushaltstypen | – | Wohngemeinschaften sind in Universitätsstädten unterschätzt (P(Typ | Größe) bundesweit geschätzt; Berlin: 1,7 % statt 4,3 % der Haushalte); Anstaltsbewohner sind bis Phase G nach dem Restbedarf des Rasters auf Wohngebäude verteilt, nicht auf Heime |
 | Verkehrsmodell (Kfz) | Gravitationsmodell auf dem OSM-Netz | C | nicht kalibriert: keine Zählstellen; Faktoren aus Innsbruck übertragen (nur Größenordnung) |
 | Bekannte Schwäche | OSM-Rückfall | – | 5 Konsuminseln: Ortszentren und Fachmärkte (in OSM oft als Gewerbe erfasst) fehlen häufig, die Wege zum nächsten Konsum sind deshalb eher zu lang |
 | Erreichbarkeit | R5 auf OSM-Netz | C | 828 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR; ohne Öffis (kein Fahrplan) |

@@ -45,7 +45,28 @@
 "weiblich": 121899,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+11315,
+10186,
+9880,
+11125,
+21742,
+22123,
+19888,
+16065,
+13720,
+12252,
+14192,
+14850,
+13078,
+10910,
+8921,
+6789,
+6990,
+3835,
+2121
+]
 },
 "haushalte": {
 "anzahl": 113884,
@@ -113,7 +134,28 @@
 "weiblich": 8055,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+808,
+744,
+799,
+820,
+832,
+751,
+841,
+886,
+904,
+908,
+1146,
+1188,
+1122,
+955,
+814,
+468,
+574,
+297,
+145
+]
 },
 "haushalte": {
 "anzahl": 6811,
@@ -181,7 +223,28 @@
 "weiblich": 1343,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+104,
+103,
+112,
+135,
+150,
+148,
+136,
+151,
+155,
+138,
+168,
+254,
+174,
+138,
+154,
+66,
+81,
+51,
+26
+]
 },
 "haushalte": {
 "anzahl": 1136,
@@ -249,7 +312,28 @@
 "weiblich": 1616,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+121,
+140,
+111,
+133,
+118,
+133,
+152,
+172,
+164,
+137,
+204,
+211,
+193,
+124,
+126,
+92,
+85,
+27,
+21
+]
 },
 "haushalte": {
 "anzahl": 1474,
@@ -317,7 +401,28 @@
 "weiblich": 2555,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+171,
+147,
+156,
+200,
+211,
+222,
+211,
+214,
+209,
+199,
+248,
+342,
+272,
+225,
+199,
+97,
+182,
+89,
+33
+]
 },
 "haushalte": {
 "anzahl": 2217,
@@ -385,7 +490,28 @@
 "weiblich": 1432,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+76,
+87,
+100,
+105,
+133,
+139,
+105,
+83,
+122,
+126,
+158,
+223,
+164,
+131,
+98,
+91,
+86,
+19,
+18
+]
 },
 "haushalte": {
 "anzahl": 1325,
@@ -453,7 +579,28 @@
 "weiblich": 2250,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+178,
+172,
+183,
+189,
+156,
+182,
+192,
+218,
+192,
+240,
+227,
+305,
+264,
+232,
+173,
+165,
+197,
+80,
+37
+]
 },
 "haushalte": {
 "anzahl": 1964,
@@ -521,7 +668,28 @@
 "weiblich": 5254,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+417,
+455,
+436,
+452,
+438,
+462,
+521,
+498,
+521,
+541,
+657,
+804,
+700,
+563,
+500,
+486,
+549,
+217,
+178
+]
 },
 "haushalte": {
 "anzahl": 4680,
@@ -589,7 +757,28 @@
 "weiblich": 3297,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+340,
+330,
+312,
+294,
+268,
+311,
+381,
+421,
+402,
+326,
+438,
+564,
+434,
+347,
+303,
+247,
+213,
+100,
+51
+]
 },
 "haushalte": {
 "anzahl": 2838,
@@ -657,7 +846,28 @@
 "weiblich": 1126,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+84,
+100,
+89,
+94,
+92,
+74,
+108,
+102,
+99,
+101,
+127,
+199,
+158,
+136,
+123,
+72,
+82,
+34,
+6
+]
 },
 "haushalte": {
 "anzahl": 1065,
@@ -725,7 +935,28 @@
 "weiblich": 1421,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+126,
+135,
+119,
+135,
+109,
+150,
+178,
+174,
+155,
+177,
+190,
+231,
+184,
+166,
+135,
+98,
+81,
+45,
+9
+]
 },
 "haushalte": {
 "anzahl": 1273,
@@ -793,7 +1024,28 @@
 "weiblich": 756,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+53,
+81,
+100,
+99,
+39,
+33,
+62,
+69,
+77,
+80,
+115,
+94,
+93,
+71,
+58,
+60,
+48,
+18,
+6
+]
 },
 "haushalte": {
 "anzahl": 668,
@@ -861,7 +1113,28 @@
 "weiblich": 2730,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+212,
+249,
+269,
+208,
+197,
+276,
+307,
+286,
+329,
+275,
+335,
+406,
+354,
+255,
+300,
+312,
+261,
+153,
+57
+]
 },
 "haushalte": {
 "anzahl": 2683,
@@ -929,7 +1202,28 @@
 "weiblich": 631,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+41,
+70,
+61,
+57,
+36,
+38,
+49,
+46,
+62,
+69,
+75,
+86,
+66,
+48,
+47,
+30,
+40,
+12,
+6
+]
 },
 "haushalte": {
 "anzahl": 520,
@@ -997,7 +1291,28 @@
 "weiblich": 1488,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+140,
+148,
+140,
+150,
+139,
+175,
+207,
+227,
+196,
+178,
+198,
+230,
+208,
+156,
+122,
+95,
+67,
+41,
+15
+]
 },
 "haushalte": {
 "anzahl": 1453,
@@ -1065,7 +1380,28 @@
 "weiblich": 4667,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+479,
+486,
+453,
+379,
+356,
+483,
+615,
+635,
+568,
+476,
+623,
+648,
+690,
+604,
+425,
+385,
+356,
+168,
+79
+]
 },
 "haushalte": {
 "anzahl": 4207,
@@ -1133,7 +1469,28 @@
 "weiblich": 2897,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+290,
+306,
+245,
+199,
+252,
+303,
+350,
+370,
+381,
+300,
+340,
+384,
+356,
+339,
+314,
+226,
+235,
+99,
+44
+]
 },
 "haushalte": {
 "anzahl": 2648,
@@ -1201,7 +1558,28 @@
 "weiblich": 11307,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+1085,
+988,
+957,
+926,
+1055,
+1189,
+1481,
+1467,
+1419,
+1404,
+1526,
+1551,
+1546,
+1270,
+1067,
+891,
+935,
+484,
+330
+]
 },
 "haushalte": {
 "anzahl": 10041,
@@ -1269,7 +1647,28 @@
 "weiblich": 6228,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+619,
+556,
+508,
+536,
+568,
+671,
+781,
+724,
+741,
+667,
+828,
+959,
+796,
+706,
+634,
+550,
+495,
+293,
+162
+]
 },
 "haushalte": {
 "anzahl": 5996,
@@ -1337,7 +1736,28 @@
 "weiblich": 1642,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+155,
+166,
+130,
+174,
+133,
+118,
+139,
+184,
+199,
+186,
+249,
+295,
+206,
+189,
+165,
+103,
+118,
+57,
+39
+]
 },
 "haushalte": {
 "anzahl": 1446,

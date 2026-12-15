@@ -2746,7 +2746,28 @@
 "weiblich": 8742,
 "stufe": "A",
 "quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
-"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null"
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+829,
+754,
+690,
+666,
+815,
+1090,
+1116,
+1160,
+1093,
+927,
+1092,
+1112,
+1014,
+898,
+789,
+632,
+664,
+334,
+138
+]
 },
 "haushalte": {
 "anzahl": 8620,
