@@ -41,3 +41,6 @@ input[type=range] { width: 100%; }
 .lage { color: var(--muted); font-size: 13px; margin: 0 0 8px; } .modell { background: var(--grund); padding: 8px; border-radius: 8px; font-size: 13px; }
 .balken div { display: grid; grid-template-columns: 110px 1fr 40px; gap: 6px; align-items: center; font-size: 12px; margin: 2px 0; }
 .balken b { height: 8px; border-radius: 3px; display: block; } .balken em { font-style: normal; color: var(--muted); text-align: right; }
+.feld select { min-width: 0; }
+.balken div { grid-template-columns: 120px 1fr 48px; }
+.balken em { white-space: nowrap; }
