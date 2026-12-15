@@ -75,7 +75,8 @@ def pmtiles(gdf, name, layer, minz, maxz):
     ziel = Z / name
     if ziel.exists(): ziel.unlink()
     gdf.to_crs(4326).to_file(ziel, driver='PMTiles', layer=layer, engine='pyogrio',
-                            layer_options={'MINZOOM': minz, 'MAXZOOM': maxz}, dataset_options={'NAME': layer})
+                            layer_options={'MINZOOM': minz, 'MAXZOOM': maxz},
+                            dataset_options={'NAME': layer, 'MINZOOM': minz, 'MAXZOOM': maxz})   # Zoombereich der Datei (GDAL-Vorgabe wäre 0–5)
 
 
 pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'hoehe_quelle', 'geometry']], 'gebaeude.pmtiles', 'gebaeude', 13, 16)
@@ -121,5 +122,11 @@ meta = {'schema': SCHEMA, 'id': P.id, 'name': P['name'], 'kernstadt': P['kernsta
         'kennzahlen': {'gebaeude': len(g), 'inseln': n_inseln, 'wohn_teilflaechen': n_wohnen,
                        'bgf_m2': int(g['bgf_m2'].sum()), 'anteil_hoehe_gemessen': round(float((g['hoehe_quelle'] == 'gemessen').mean()), 3)}}
 json.dump(meta, open(Z / 'modell.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+# Liste aller Städte mit Modell (für die App, auch statisch auf GitHub Pages)
+liste = []
+for mj in sorted(WURZEL.glob('staedte/*/modell/modell.json')):
+    x = json.load(open(mj, encoding='utf8'))
+    liste.append({'id': x['id'], 'name': x['name'], 'land': x.get('land', ''), 'mitte': x['mitte']})
+json.dump(liste, open(WURZEL / 'staedte' / 'index.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 groesse = sum(f.stat().st_size for f in Z.iterdir()) / 1e6
 print(f"modell/ {len(list(Z.iterdir()))} Dateien, {groesse:.1f} MB | {len(g)} Gebäude, {n_inseln} Inseln")

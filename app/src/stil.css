@@ -1,0 +1,43 @@
+:root { --text: #22262b; --muted: #6b7280; --linie: #e5e3de; --grund: #faf9f7; --akzent: #2a6fdb; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+#app { display: grid; grid-template-columns: 340px 1fr; height: 100vh; }
+#seite { overflow-y: auto; border-right: 1px solid var(--linie); background: var(--grund); }
+#seite header { padding: 16px 18px 10px; border-bottom: 1px solid var(--linie); }
+h1 { font-size: 19px; margin: 0 0 10px; letter-spacing: -.01em; }
+section { padding: 12px 18px 14px; border-bottom: 1px solid var(--linie); }
+h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; display: flex; gap: 8px; align-items: center; }
+main { position: relative; }
+#karte { position: absolute; inset: 0; }
+.feld { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
+.feld span { color: var(--muted); min-width: 70px; }
+.feld select { flex: 1; padding: 6px 8px; border: 1px solid var(--linie); border-radius: 8px; background: #fff; font: inherit; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; background: #efede9; padding: 4px; border-radius: 10px; margin: 6px 0; }
+.seg button { flex: 1 1 auto; border: 0; background: transparent; padding: 7px 9px; border-radius: 7px; font: inherit; font-size: 13px; cursor: pointer; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; justify-content: center; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.seg button:disabled { opacity: .4; cursor: not-allowed; }
+.schalter { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 4px 0; cursor: pointer; }
+.stufe { display: inline-block; font-size: 10px; font-weight: 700; line-height: 1; padding: 3px 5px; border-radius: 4px; color: #fff; background: #8a8f96; }
+.stufe.s-A { background: #2e7d4f; } .stufe.s-B { background: #3b6fb6; } .stufe.s-C { background: #b7791f; } .stufe.s-L { background: #7b4fb0; } .stufe.s-S { background: #a33b3b; }
+.zeit { font-variant-numeric: tabular-nums; font-weight: 600; margin: 8px 0 4px; }
+input[type=range] { width: 100%; }
+.play { border: 1px solid var(--linie); background: #fff; border-radius: 8px; padding: 6px 10px; font: inherit; cursor: pointer; margin-top: 4px; }
+.live { background: #2e7d4f; color: #fff; border-radius: 4px; padding: 2px 5px; font-size: 9px; }
+.tab { border-collapse: collapse; width: 100%; font-size: 13px; }
+.tab td { padding: 4px 6px 4px 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
+.tab.guete td:first-child { white-space: nowrap; }
+.tab.guete td:last-child { overflow-wrap: anywhere; }
+.klein { font-size: 12px; color: var(--muted); margin: 4px 0; line-height: 1.4; }
+#legende { position: absolute; left: 12px; bottom: 26px; max-width: 420px; background: rgba(255,255,255,.94); border-radius: 10px; padding: 10px 12px; font-size: 12px; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+#legende:empty { display: none; }
+.leg-reihe { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.leg-reihe span { display: inline-flex; align-items: center; gap: 5px; }
+.leg-reihe i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.leg-notiz { color: var(--muted); margin-top: 6px; line-height: 1.35; }
+.rampe { height: 10px; border-radius: 3px; } .rampe-text { display: flex; justify-content: space-between; color: var(--muted); margin-top: 2px; }
+#inspektor { position: absolute; right: 12px; top: 120px; width: 340px; max-height: calc(100% - 150px); overflow-y: auto; background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 2px 12px rgba(0,0,0,.18); font-size: 14px; }
+#inspektor h3 { margin: 0 24px 6px 0; font-size: 16px; } #inspektor h4 { font-size: 12px; color: var(--muted); margin: 12px 0 4px; }
+#inspektor-zu { position: absolute; right: 8px; top: 6px; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+.lage { color: var(--muted); font-size: 13px; margin: 0 0 8px; } .modell { background: var(--grund); padding: 8px; border-radius: 8px; font-size: 13px; }
+.balken div { display: grid; grid-template-columns: 110px 1fr 40px; gap: 6px; align-items: center; font-size: 12px; margin: 2px 0; }
+.balken b { height: 8px; border-radius: 3px; display: block; } .balken em { font-style: normal; color: var(--muted); text-align: right; }

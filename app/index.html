@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>stadtsim</title>
+</head>
+<body>
+  <div id="app">
+    <aside id="seite">
+      <header>
+        <h1>stadtsim</h1>
+        <label class="feld"><span>Stadt</span><select id="stadt"></select></label>
+      </header>
+      <section><h2>Ansicht</h2><div id="ansichten" class="seg"></div><div id="steuerung"></div></section>
+      <section><h2>Ebenen</h2><div id="ebenen"></div></section>
+      <section id="sim" hidden><h2>Simulation <span class="live">live</span></h2><div id="sim-inhalt"></div></section>
+      <section><h2>Herkunft der Daten</h2><div id="guete"></div></section>
+    </aside>
+    <main><div id="karte"></div><div id="legende"></div><aside id="inspektor" hidden><button id="inspektor-zu" aria-label="Schließen">×</button><div></div></aside></main>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
