@@ -107,8 +107,12 @@ for b in blocks:
     eo = sum(edu[i].intersection(g).area for i in etree.query(g) if edu[i].intersects(g)) / (g.area or 1)
     ns = sum(1 for i in stree.query(g) if g.contains(shops[i]))
     cat = b['ln']
-    if not HAT_WIDMUNG and cat in ('wohnen', 'misch') and ha >= 0.3 and ns / ha >= PAR['konsum_geschaefte_je_ha_ohne_widmung']:
-        cat = 'konsum'   # ohne Widmung: Geschäftsgebiet allein an der Geschäftsdichte erkennen
+    if not HAT_WIDMUNG and cat in ('wohnen', 'misch'):
+        # ohne Widmung: Geschäftsgebiet an der Geschäftsdichte im Umkreis erkennen (Block + 100 m), damit ein
+        # Geschäftszentrum als Ganzes zählt und nicht an einzelnen großen Blöcken scheitert
+        um = g.buffer(100)
+        nu = sum(1 for i in stree.query(um) if um.contains(shops[i]))
+        if nu / (um.area / 1e4) >= PAR['konsum_geschaefte_je_ha_ohne_widmung']: cat = 'konsum'
     elif cat == 'misch':
         kern = ws.get('kern', 0) + ws.get('handel', 0)
         cat = 'konsum' if (kern >= 0.5 and ns / max(ha, 0.3) >= PAR['konsum_geschaefte_je_ha']) or ws.get('handel', 0) >= 0.5 else 'wohnen'

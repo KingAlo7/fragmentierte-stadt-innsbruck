@@ -16,7 +16,7 @@ gross_min_geschosse = 7        # Großwohnbau ab so vielen Geschoßen …
 gross_min_m2 = 1100            # … oder ab dieser Grundfläche …
 gross_min_geschosse_flaeche = 4  # … mit mindestens so vielen Geschoßen (amtliche Gebäude mit Höhe)
 konsum_geschaefte_je_ha = 6    # gemischter Block mit Kern-/Handelswidmung wird ab dieser Geschäftsdichte Konsum
-konsum_geschaefte_je_ha_ohne_widmung = 15   # ohne Widmungsdaten: Wohn-/Mischblock ab dieser Geschäftsdichte Konsum (ungeprüft)
+konsum_geschaefte_je_ha_ohne_widmung = 6   # ohne Widmung: Wohnblock wird Konsum ab dieser Geschäftsdichte im Umkreis (Block + 100 m). Kalibriert in Innsbruck (OSM-Rückfall gegen tiris): Konsum-IoU 0,53 bei 6/ha; 3/ha 0,44, 10/ha 0,43, 15/ha 0,34
 
 [quellen]
 # Datenquellen in Vorrang-Reihenfolge; die erste verfügbare gilt (stadtsim/schritte/normieren.py)
