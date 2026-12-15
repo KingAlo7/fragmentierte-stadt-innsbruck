@@ -58,6 +58,11 @@ def schritte(P):
          [d('flaechen.json'), d('flaechen_wohnen.json')], 'rechnen'),
         ('erreichbarkeit', ['erreichbarkeit'], [pbf, d('flaechen.json')] + ['?' + g for g in q.get('gtfs', [])], [d('erreichbarkeit.json')], 'rechnen'),
         ('oev_stichprobe', ['oev_stichprobe'], [pbf] + (list(q.get('gtfs', [])) or ['roh/gtfs/*']), [d('oev_stichprobe.json')], 'wenn_vorhanden'),
+        ('guete', ['guete_schritt'], [d('boundaries.geojson'), d('netz.json'), d('flaechen.json'), '?' + d('erreichbarkeit.json'),
+         '?' + d('oev_stichprobe.json'), '?' + d('herkunft.json'), '?' + q['gemeinden_statistik']], [d('guete.json'), 'GUETE.md'], 'rechnen'),
+        ('export', ['export'], ['roh/norm/gebaeude.geojson', d('flaechen.json'), d('flaechen_wohnen.json'), d('guete.json'), d('boundaries.geojson'),
+         d('lines.geojson'), d('heat.json'), d('netz.json'), '?' + d('widmung.geojson'), '?' + d('traffic.json'), '?' + d('erreichbarkeit.json')],
+         ['modell/modell.json', 'modell/gebaeude.parquet', 'modell/gebaeude.pmtiles'], 'rechnen'),
         ('seite', ['seite'], [d(n) for n in ('boundaries.geojson', 'lines.geojson', 'heat.json', 'netz.json', 'flaechen.json', 'flaechen_wohnen.json')]
          + ['?' + d(n) for n in ('traffic.json', 'doerfer.json', 'widmung.geojson', 'erreichbarkeit.json')]
          + ['?' + q['gemeinden_statistik'], '?inhalte.json', '?texte.toml'],

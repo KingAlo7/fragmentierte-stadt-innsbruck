@@ -125,6 +125,27 @@ Zusätzliche Ebenen:
 
 Hinweis: Die Widmung ist nicht rechtsverbindlich, verbindlich ist der Plan der Gemeinde. Die Position einiger Zählstellen ist nur ungefähr bekannt.
 
+## App und Simulationskern (ab Phase A)
+
+Das Projekt wird zu einem agentenbasierten Stadtsimulator ausgebaut (siehe [`PLAN-Stadtsimulation.md`](PLAN-Stadtsimulation.md)). Es hat drei Teile:
+
+| Teil | Ordner | Aufgabe |
+|---|---|---|
+| Datenpipeline (Python) | `stadtsim/` | Rohdaten → Stadtmodell `staedte/<stadt>/modell/` (Schema 1: `modell.json`, `gebaeude.parquet`, PMTiles, GeoJSON) |
+| Simulationskern und Server (Rust) | `kern/` | lädt das Stadtmodell, rechnet in Zeitschritten mit festem Seed; der Server liefert App und Modelle und rechnet Läufe live (WebSocket) |
+| App (TypeScript, MapLibre) | `app/` | Stadtwahl, Ansichten, Ebenen, Inspektor, Herkunft jeder Ebene, Live-Simulation |
+
+```bash
+cd app && npm ci && npm run build && cd ..          # App bauen
+cd kern && cargo run --release -p stadtsim-server -- --wurzel .. --port 8080
+# -> http://127.0.0.1:8080  (Stadt wählen, Ansicht, Ebenen; Simulation unter „Simulation live“)
+cd kern && cargo test --release                     # Tests des Kerns
+```
+
+Ohne Server läuft die App auch statisch (GitHub Pages), dann ohne Live-Simulation. Jede Ebene trägt ihre Herkunftsstufe: A amtlich, B national, C global, L Literaturmodell, S Spielmechanik.
+
+Die Stadtmodelle sind eingecheckt, damit die App ohne Rohdaten läuft (zusammen etwa 85 MB). Neu erzeugt werden sie nur bei Bedarf: `python -m stadtsim bauen <stadt> --nur export`.
+
 ## Neu bauen
 
 Die Werkzeuge sind das Python-Paket `stadtsim/`. Alles, was an einer Stadt besonders ist, steht im Stadtordner `staedte/<stadt>/`, nicht im Code:

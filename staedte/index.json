@@ -1,0 +1,29 @@
+[
+ {
+  "id": "freiburg",
+  "name": "Freiburg",
+  "land": "DE",
+  "mitte": [
+   7.80555,
+   47.9875
+  ]
+ },
+ {
+  "id": "innsbruck",
+  "name": "Innsbruck",
+  "land": "AT",
+  "mitte": [
+   11.37674,
+   47.2852
+  ]
+ },
+ {
+  "id": "salzburg",
+  "name": "Salzburg",
+  "land": "AT",
+  "mitte": [
+   13.05781,
+   47.8031
+  ]
+ }
+]
