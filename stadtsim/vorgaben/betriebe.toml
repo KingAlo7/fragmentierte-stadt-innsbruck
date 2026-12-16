@@ -133,3 +133,21 @@ bildung = 0.015
 erholung = 0.004
 barriere = 0.005
 "" = 0.006
+
+[arbeit.de_aufteilung]
+# Zensus-Wirtschaftszweige (am Wohnort) auf ÖNACE/WZ A*10 umgelegt; Sammelgruppen nach den Anteilen der
+# Erwerbstätigenrechnung Deutschlands (Größenordnung, Stufe L): H ≈ 55 % von H+J, L ≈ 8 % von L–N, P–Q ≈ 82 % von P–U
+"A" = {"A" = 1}
+"B-E" = {"B-E" = 1}
+"F" = {"F" = 1}
+"G-I" = {"G-I" = 1}
+"H+J" = {"G-I" = 0.55, "J" = 0.45}
+"K" = {"K" = 1}
+"L-N" = {"L" = 0.08, "M-N" = 0.92}
+"O" = {"O-Q" = 1}
+"P-U" = {"O-Q" = 0.82, "R-U" = 0.18}
+
+[arbeit]
+anker_anteil_max = 0.85          # OSM-Anker decken höchstens diesen Anteil der Arbeitsplätze einer Gemeinde
+mittlere_groesse_ersatz = 8      # Arbeitsplätze je Arbeitsstätte, wenn die amtliche Zahl der Arbeitsstätten fehlt (DE)
+groessen_konzentration = 0.6     # Dirichlet-Parameter für die Aufteilung eines Gebäudes auf Betriebe (< 1: schief, wenige große)

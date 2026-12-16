@@ -432,6 +432,28 @@
    "commit": "5194834+lokal",
    "sekunden": 18.6,
    "zeit": "2026-12-16T06:03:20+00:00"
+  },
+  "betriebe": {
+   "eingaben": {
+    "daten/osm_betriebe.json": "b3fdc2032ff67b3ac8252f31714955caf3c1ef70604d5ab76056efb455995331",
+    "daten/gebaeude.parquet": "c802be8216c63146de18a5b7b8ec0aaa578d8e87960d5886c0126e5ea5be33ff",
+    "daten/gebaeude_wohnen.parquet": "067dd03aee66fc4dfe2363edb79bfe211050f6b7d6505d4896c9a9ebe9acc2bc",
+    "daten/arbeitsmarkt.json": "1d6b4fb7d8d5061acace442ed05566f6542b99691a28cd3f5f856acf6230bd30",
+    "daten/bevoelkerung_gemeinden.json": "435e67b44448627d14d857084b2904928a7d96943c4eff68094545efb773f7e4",
+    "daten/boundaries.geojson": "72c599a32706309938f973a1a6c730483dd635b07beb2faf82b0cf594994d752",
+    "/stadtsim/vorgaben/betriebe.toml": "375c1fb0dfd27df7d63c85884d73034835f6a93ba6a26d095c4657ad70c33b27",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/betriebe.py": "9da165c2558ab255f0c797809acf9f5ff983a95162ecadf392ab190bb4faa6cc"
+   },
+   "ausgaben": {
+    "daten/betriebe.parquet": "b2d994558c9ee919438aeb399428d077c37c93ace19f4e154e8ca85715202b8d",
+    "daten/betriebe_pruefung.json": "250be2c4685d1ee313ed825b61580d1767c717d133280a6b94dcbc20626fa8c9"
+   },
+   "commit": "0d1dfaa+lokal",
+   "sekunden": 3.7,
+   "zeit": "2026-12-16T06:05:42+00:00"
   }
  }
 }

@@ -1,0 +1,196 @@
+"""Betriebe als Agenten: OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche, Summe je Gemeinde amtlich.
+
+Aufruf: python -m stadtsim.schritte.betriebe <stadt>
+    -> daten/betriebe.parquet          id, gebaeude, lon, lat, gemeinde, branche, typ, name, arbeitsplaetze, quelle,
+                                        osm, oeffnungszeiten
+    -> daten/betriebe_pruefung.json    Arbeitsplätze je Gemeinde und Branche gegen die Vorgaben
+
+Verfahren (nach der Betriebssynthese in SimMobility, Le et al. 2016, vereinfacht):
+1. OSM-Betriebe (Schritt osm_betriebe) werden dem Gebäude zugeordnet, in dem sie liegen (sonst dem nächsten im Umkreis
+   von 40 m). Größe = typische Größe der Art, bei flächenabhängigen Arten mindestens Nutzfläche / m² je Beschäftigtem.
+2. Arbeitsplätze je Gemeinde: AT amtlich (Beschäftigte am Arbeitsort, anteilig für Gemeinden, die über das Gebiet
+   hinausreichen). DE: nicht offen verfügbar; Summe = Erwerbstätige mit Wohnort im Gebiet, auf die Gemeinden verteilt
+   nach Anker-Arbeitsplätzen und Nichtwohnfläche (Stufe L).
+3. Was die Anker nicht abdecken, wird auf die Nichtwohnfläche der Gemeinde verteilt (Dichte je Inselnutzung) und dort
+   als Betrieb ohne OSM-Eintrag angelegt. Seine Branche wird nach der Inselnutzung gezogen; die Gewichte werden so
+   angepasst, dass die Branchenstruktur des Gebiets der des Landes folgt (AT: VGR; DE: Zensus am Wohnort).
+4. Ganzzahlig gerundet, so dass die Summe je Gemeinde genau stimmt.
+"""
+import json, tomllib, zlib
+from pathlib import Path
+import numpy as np, pandas as pd, geopandas as gpd, shapely
+from shapely.geometry import shape
+from stadtsim.profil import aus_argv
+
+P = aus_argv()
+V = tomllib.load(open(Path(__file__).resolve().parent.parent / 'vorgaben' / 'betriebe.toml', 'rb'))
+W = P.cfg['wohnen']
+BR = ['A', 'B-E', 'F', 'G-I', 'J', 'K', 'L', 'M-N', 'O-Q', 'R-U']
+rng = np.random.default_rng([P.cfg['synthese']['seed'], zlib.crc32(b'betriebe')])
+
+g = gpd.read_parquet(P.daten('gebaeude.parquet'))
+gw = pd.read_parquet(P.daten('gebaeude_wohnen.parquet'), columns=['id', 'wohnanteil'])
+g = g.merge(gw, on='id', how='left'); g['wohnanteil'] = g['wohnanteil'].fillna(0)
+neben = g['osm_typ'].isin(W['typen_neben']).to_numpy() | (g['flaeche_m2'].to_numpy() < W['min_grundriss_m2'])
+g['nicht_wohn_bgf'] = np.where(neben, 0, g['bgf_m2'] * (1 - g['wohnanteil']))
+# Gemeinde je Gebäude aus den Grenzen
+gem = gpd.GeoDataFrame([{'gemeinde': f['properties']['name'], 'geometry': shape(f['geometry'])} for f in P.json('daten', 'boundaries.geojson')['features']
+                        if f['properties']['kind'] == 'gemeinde'], crs=4326)
+pt = gpd.GeoDataFrame({'id': g['id']}, geometry=gpd.points_from_xy(g['lon'], g['lat']), crs=4326)
+j = gpd.sjoin(pt, gem, how='left', predicate='within').drop_duplicates('id')
+g['gemeinde'] = j.set_index('id')['gemeinde'].reindex(g['id']).to_numpy()
+am = P.json('daten', 'arbeitsmarkt.json')['gemeinden']
+bev = P.json('daten', 'bevoelkerung_gemeinden.json')['gemeinden']
+
+# --- 1. OSM-Anker ------------------------------------------------------------------------------------------
+osm = pd.DataFrame(P.json('daten', 'osm_betriebe.json'))
+ap = gpd.GeoDataFrame(osm, geometry=gpd.points_from_xy(osm['lon'], osm['lat']), crs=4326)
+gm = g.to_crs(P.proj.epsg); apm = ap.to_crs(P.proj.epsg)
+drin = gpd.sjoin(apm[['geometry']], gm[['id', 'geometry']], how='left', predicate='within')
+drin = drin[~drin.index.duplicated()]['id']
+ohne = drin.isna()
+if ohne.any():
+    nah = gpd.sjoin_nearest(apm.loc[ohne, ['geometry']], gm[['id', 'geometry']], how='left', max_distance=40)
+    drin.loc[ohne] = nah[~nah.index.duplicated()]['id'].reindex(drin.index[ohne]).to_numpy()
+osm['gebaeude'] = drin.fillna(-1).astype(np.int64).to_numpy()
+pos = g.set_index('id')
+osm['gemeinde'] = [pos['gemeinde'].get(b) if b >= 0 else None for b in osm['gebaeude']]
+fehlt = osm['gemeinde'].isna()
+if fehlt.any():   # Anker ohne Gebäude: Gemeinde aus der Lage
+    jj = gpd.sjoin(ap.loc[fehlt, ['geometry']], gem, how='left', predicate='within')
+    osm.loc[fehlt, 'gemeinde'] = jj[~jj.index.duplicated()]['gemeinde'].to_numpy()
+osm = osm[osm['gemeinde'].notna()].reset_index(drop=True)
+# flächenabhängige Größe: Nutzfläche des Gebäudes, auf die flächenabhängigen Anker darin aufgeteilt
+flaechig = osm['je_m2'] > 0
+n_flaechig = osm[flaechig & (osm['gebaeude'] >= 0)].groupby('gebaeude').size()
+nutz = np.array([pos['bgf_m2'].get(b, 0) if b >= 0 else 0 for b in osm['gebaeude']], float)
+anteil_n = np.array([n_flaechig.get(b, 1) for b in osm['gebaeude']], float)
+osm['soll'] = np.where(flaechig, np.maximum(osm['groesse'], nutz / anteil_n / osm['je_m2'].where(flaechig, 1)), osm['groesse']).astype(float)
+
+# --- 2. Arbeitsplätze je Gemeinde ----------------------------------------------------------------------------
+dichte = g['nutzung'].map(V['flaeche']).fillna(V['flaeche'].get('', 0.006)).to_numpy()
+g['kapazitaet'] = g['nicht_wohn_bgf'] * dichte
+# Fläche, die schon von Ankern belegt ist, nicht doppelt zählen: je Anker-Arbeitsplatz die Dichte abziehen
+belegt = osm[osm['gebaeude'] >= 0].groupby('gebaeude')['soll'].sum()
+g['kapazitaet'] = np.maximum(0, g['kapazitaet'] - g['id'].map(belegt).fillna(0).to_numpy())
+ziel, herkunft = {}, {}
+for nm in gem['gemeinde']:
+    a, b = am.get(nm, {}), bev.get(nm, {})
+    teil = b.get('einwohner_im_gebiet', 0) / max(b.get('einwohner_raster', 1), 1) if b else 0
+    if a.get('arbeitsplaetze'):
+        ziel[nm] = a['arbeitsplaetze'] * teil; herkunft[nm] = 'amtlich (Beschäftigte am Arbeitsort)' + (f', {teil:.0%} im Gebiet' if teil < 0.995 else '')
+# Gemeinden ohne amtliche Zahl (DE): Erwerbstätige mit Wohnort dort, gesamt verteilt nach Anker-Arbeitsplätzen und Kapazität
+offen = [nm for nm in gem['gemeinde'] if nm not in ziel]
+if offen:
+    erw = 0.0
+    for nm in offen:
+        a, b = am.get(nm), bev.get(nm)
+        if not a or not b: continue
+        teil = b['einwohner_im_gebiet'] / max(b['einwohner_raster'], 1)
+        if 'm' in b['alter']: ew15 = (sum(b['alter']['m'][15:]) + sum(b['alter']['w'][15:])) * teil
+        else: ew15 = sum(v or 0 for v, lo in zip(b['alter']['gesamt'], b['alter']['gruppen']) if lo >= 16) * teil + (b['alter']['gesamt'][3] or 0) * teil / 6
+        erw += ew15 * a.get('erwerbstaetige_anteil_15plus', 0)
+    gew = {nm: osm.loc[osm['gemeinde'] == nm, 'soll'].sum() + g.loc[g['gemeinde'] == nm, 'kapazitaet'].sum() for nm in offen}
+    s = sum(gew.values()) or 1
+    for nm in offen:
+        ziel[nm] = erw * gew[nm] / s; herkunft[nm] = 'geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche'
+
+# --- 3. Branchenziel des Gebiets ------------------------------------------------------------------------------
+land_mix = {}
+if any(a.get('land') == 'AT' for a in am.values()):
+    land_mix = next(a['branchen'] for a in am.values() if a.get('land') == 'AT')
+else:   # DE: Zensus-Wirtschaftszweige am Wohnort, auf A*10 umgelegt (Aufteilung der Sammelgruppen nach [arbeit.de_aufteilung])
+    auf = V['arbeit']['de_aufteilung']
+    summe = {k: 0.0 for k in BR}
+    for a in am.values():
+        if a.get('land') != 'DE': continue
+        for k, v in a['branchen_wohnort'].items():
+            for ziel_k, f in auf[k].items(): summe[ziel_k] += v * f
+    t = sum(summe.values()) or 1
+    land_mix = {k: v / t for k, v in summe.items()}
+J = sum(ziel.values())
+anker_br = osm.groupby('branche')['soll'].sum()
+gewichte = {nu: {k: float(w.get(k, 0)) for k in BR} for nu, w in V['nutzung'].items()}
+nutz_g = g['nutzung'].where(g['nutzung'].isin(list(gewichte)), '')
+
+# --- 4. Je Gemeinde: Anker skalieren, Rest auf die Kapazität ---------------------------------------------------
+KAPPE = V['arbeit']['anker_anteil_max']   # Anker höchstens so viel der Arbeitsplätze, Rest auf die Fläche (überschätzte Großflächen)
+zeilen, pruef = [], {}
+faktor = {k: 1.0 for k in BR}
+for runde in range(8):   # Branchengewichte anpassen, bis die Branchensumme des Gebiets dem Landesmix folgt
+    rest_br = {k: 0.0 for k in BR}; anker_ist = {k: 0.0 for k in BR}
+    for nm, J_g in ziel.items():
+        a = osm[osm['gemeinde'] == nm]; A_g = a['soll'].sum()
+        s = min(1.0, KAPPE * J_g / A_g) if A_g > 0 else 1.0; A_g *= s
+        for br, v in a.groupby('branche')['soll'].sum().items(): anker_ist[br] += v * s
+        R = max(0.0, J_g - A_g)
+        gg = g[(g['gemeinde'] == nm) & (g['kapazitaet'] > 0)]
+        if R <= 0 or gg.empty: continue
+        w = np.array([[gewichte[n][k] * faktor[k] for k in BR] for n in nutz_g.loc[gg.index]])
+        w /= np.maximum(w.sum(1, keepdims=True), 1e-12)
+        jobs = R * gg['kapazitaet'].to_numpy() / gg['kapazitaet'].sum()
+        for i, k in enumerate(BR): rest_br[k] += float((jobs * w[:, i]).sum())
+    ist = {k: anker_ist[k] + rest_br[k] for k in BR}
+    for k in BR:
+        if rest_br[k] > 0 and land_mix.get(k, 0) > 0:
+            faktor[k] *= max(0.05, min(20, (land_mix[k] * J - anker_ist[k]) / rest_br[k])) ** 0.7
+fehler_mix = sum(abs(ist[k] / J - land_mix.get(k, 0)) for k in BR) / 2 if J else 0
+
+
+def runden(x, n):
+    x = np.maximum(np.asarray(x, float), 0); b = np.floor(x).astype(int); r = int(round(n)) - b.sum()
+    if r > 0: b[np.argsort(-(x - b))[:r]] += 1
+    elif r < 0:
+        for i in np.argsort(x - b)[:(-r)]: b[i] = max(0, b[i] - 1)
+    return b
+
+
+for nm, J_g in ziel.items():
+    a = osm[osm['gemeinde'] == nm]; A_g = a['soll'].sum()
+    s = min(1.0, KAPPE * J_g / A_g) if A_g > 0 else 1.0; A_g *= s
+    R = max(0.0, J_g - A_g)
+    gg = g[(g['gemeinde'] == nm) & (g['kapazitaet'] > 0)]
+    werte = list(a['soll'] * s)
+    if R > 0 and not gg.empty: werte += list(R * gg['kapazitaet'].to_numpy() / gg['kapazitaet'].sum())
+    n = runden(werte, round(J_g))
+    na = len(a)
+    for (_, r), k in zip(a.iterrows(), n[:na]):
+        zeilen.append((int(r['gebaeude']), r['lon'], r['lat'], nm, r['branche'], r['typ'], r['name'], max(int(k), 1 if r['groesse'] >= 1 else 0), 'osm',
+                       r['osm'], r['oeffnungszeiten']))
+    if R > 0 and not gg.empty:
+        w = np.array([[gewichte[x][k] * faktor[k] for k in BR] for x in nutz_g.loc[gg.index]])
+        w /= np.maximum(w.sum(1, keepdims=True), 1e-12)
+        jobs = n[na:]
+        # Zahl der Betriebe ohne OSM-Eintrag: amtliche Arbeitsstätten minus Anker (AT), sonst Arbeitsplätze / mittlere Größe
+        ast = am.get(nm, {}).get('arbeitsstaetten')
+        teil = bev.get(nm, {}).get('einwohner_im_gebiet', 0) / max(bev.get(nm, {}).get('einwohner_raster', 1), 1)
+        n_syn = (ast * teil - na) if ast else R / V['arbeit']['mittlere_groesse_ersatz']
+        n_syn = int(max((jobs > 0).sum(), min(jobs.sum(), round(n_syn))))
+        # je Gebäude mindestens ein Betrieb, die übrigen unterproportional zur Arbeitsplatzzahl
+        k_geb = (jobs > 0).astype(int)
+        extra = n_syn - k_geb.sum()
+        if extra > 0:
+            k_geb += np.minimum(runden(jobs.astype(float) ** 0.7, extra), np.maximum(jobs - 1, 0))
+        for (gi, r), kj, kb, p in zip(gg.iterrows(), jobs, k_geb, w):
+            if kj <= 0: continue
+            anteile = rng.dirichlet(np.full(kb, V['arbeit']['groessen_konzentration'])) if kb > 1 else np.array([1.0])
+            for kk in runden(anteile * kj, kj):
+                if kk <= 0: continue
+                br = BR[rng.choice(len(BR), p=p)]
+                zeilen.append((int(r['id']), r['lon'], r['lat'], nm, br, 'Betrieb ohne OSM-Eintrag', '', int(kk), 'synthetisch', '', ''))
+    pruef[nm] = {'arbeitsplaetze_ziel': round(J_g), 'herkunft': herkunft[nm], 'anker': int(len(a)), 'anker_arbeitsplaetze': round(A_g * s),
+                 'arbeitsstaetten_amtlich': am.get(nm, {}).get('arbeitsstaetten')}
+
+b = pd.DataFrame(zeilen, columns=['gebaeude', 'lon', 'lat', 'gemeinde', 'branche', 'typ', 'name', 'arbeitsplaetze', 'quelle', 'osm', 'oeffnungszeiten'])
+b.insert(0, 'id', np.arange(len(b), dtype=np.int64))
+b = b.astype({'gebaeude': 'int64', 'arbeitsplaetze': 'int32'})
+b.to_parquet(P.daten('betriebe.parquet'), compression='zstd', index=False)
+je_g = b.groupby('gemeinde')['arbeitsplaetze'].sum(); n_g = b[b['arbeitsplaetze'] > 0].groupby('gemeinde').size()
+for nm in pruef: pruef[nm].update(arbeitsplaetze=int(je_g.get(nm, 0)), betriebe=int(n_g.get(nm, 0)))
+mix = (b.groupby('branche')['arbeitsplaetze'].sum() / b['arbeitsplaetze'].sum()).reindex(BR).fillna(0)
+pr = {'betriebe': int((b['arbeitsplaetze'] > 0).sum()), 'arbeitsplaetze': int(b['arbeitsplaetze'].sum()), 'aus_osm': int((b['quelle'] == 'osm').sum()),
+      'branchen': {k: round(float(v), 4) for k, v in mix.items()}, 'branchen_ziel': {k: round(v, 4) for k, v in land_mix.items()},
+      'branchen_abweichung': round(float(sum(abs(mix[k] - land_mix.get(k, 0)) for k in BR) / 2), 4), 'gemeinden': pruef}
+json.dump(pr, open(P.daten('betriebe_pruefung.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+print(f"{pr['betriebe']} Betriebe ({pr['aus_osm']} aus OSM), {pr['arbeitsplaetze']} Arbeitsplätze | Branchenmix weicht "
+      f"{100 * pr['branchen_abweichung']:.1f} % vom Ziel ab | " + ', '.join(f'{k} {100 * v:.0f}%' for k, v in mix.items()))

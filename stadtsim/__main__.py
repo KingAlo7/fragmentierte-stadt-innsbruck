@@ -76,6 +76,9 @@ def schritte(P):
         ('erreichbarkeit', ['erreichbarkeit'], [pbf, d('flaechen.json')] + ['?' + g for g in q.get('gtfs', [])], [d('erreichbarkeit.json')], 'rechnen'),
         ('oev_stichprobe', ['oev_stichprobe'], [pbf] + (list(q.get('gtfs', [])) or ['roh/gtfs/*']), [d('oev_stichprobe.json')], 'wenn_vorhanden'),
         ('osm_betriebe', ['osm_betriebe'], [pbf, str(CODE / 'vorgaben' / 'betriebe.toml')], [d('osm_betriebe.json')], 'rechnen'),
+        ('betriebe', ['betriebe'], [d('osm_betriebe.json'), d('gebaeude.parquet'), d('gebaeude_wohnen.parquet'), d('arbeitsmarkt.json'),
+         d('bevoelkerung_gemeinden.json'), d('boundaries.geojson'), str(CODE / 'vorgaben' / 'betriebe.toml')],
+         [d('betriebe.parquet'), d('betriebe_pruefung.json')], 'rechnen'),
         ('gebaeude', ['gebaeude'], [ng, d('flaechen.json'), d('flaechen_wohnen.json'), bld, poi], [d('gebaeude.parquet')], 'rechnen'),
         ('wohnungen', ['wohnungen'], [d('gebaeude.parquet'), d('bevoelkerung_raster.parquet'), d('bevoelkerung_gemeinden.json')]
          + ([str(STAEDTE / '_national' / 'AT' / n) for n in ('wohnungen_bezirk.parquet', 'gebaeude_bezirk.parquet')] if 'AT' in laender else []),
