@@ -4,7 +4,7 @@
  "einwohner": 220318,
  "einwohner_raster": 220318,
  "einwohner_ohne_gebaeude": 0,
- "gebaeude_mit_wohnungen": 30286,
+ "gebaeude_mit_wohnungen": 30276,
  "zellen_an_nachbarn": 105,
  "herkunft_zellen": {
   "at:einwohner*hh*gwz": 5427,
@@ -13,8 +13,8 @@
   "zensus:geb_whg_insgesamt": 1
  },
  "gebaeude_1_2_3plus": [
-  15716,
-  4285,
+  15705,
+  4286,
   10285
  ],
  "zensus_gebaeude_1_2_3plus": [
@@ -24,7 +24,7 @@
  ],
  "kernstadt": {
   "gebaeude_1_2_3plus": [
-   8557,
+   8546,
    2020,
    6969
   ],

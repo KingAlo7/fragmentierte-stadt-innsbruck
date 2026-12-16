@@ -17,6 +17,7 @@ import geopandas as gpd
 import shapely
 from shapely.geometry import shape, Point
 from stadtsim.profil import aus_argv
+from stadtsim import r5
 
 P = aus_argv()
 E = P['erreichbarkeit']
@@ -25,35 +26,11 @@ MAXMIN = E['max_min']
 
 
 def gtfs_dateien():
-    return [P.pfad(g) for g in P['quellen'].get('gtfs', []) if P.pfad(g).exists()]
-
-
-def gtfs_zeitraum(fn):
-    """Erster und letzter Tag, an dem der Feed Fahrten hat (calendar.txt und calendar_dates.txt)."""
-    tage = []
-    with zipfile.ZipFile(fn) as z:
-        namen = set(z.namelist())
-        if 'calendar.txt' in namen:
-            for r in csv.DictReader(io.TextIOWrapper(z.open('calendar.txt'), 'utf-8-sig')):
-                tage += [r['start_date'], r['end_date']]
-        if 'calendar_dates.txt' in namen:
-            for r in csv.DictReader(io.TextIOWrapper(z.open('calendar_dates.txt'), 'utf-8-sig')):
-                if r['exception_type'] == '1': tage.append(r['date'])
-    tage = sorted(tage)
-    d = lambda s: datetime.date(int(s[:4]), int(s[4:6]), int(s[6:]))
-    return d(tage[0]), d(tage[-1])
+    return r5.gtfs_dateien(P)
 
 
 def stichtage(feeds):
-    """Werktag (Dienstag) und Sonntag. Fest im Profil oder: erster Dienstag eine Woche nach Beginn aller Feeds."""
-    if E.get('stichtag'):
-        di = datetime.date.fromisoformat(E['stichtag'])
-    else:
-        beginn = max([gtfs_zeitraum(f)[0] for f in feeds], default=datetime.date.fromisoformat(E['stichtag_ohne_gtfs']))
-        di = beginn + datetime.timedelta(days=7)
-        while di.weekday() != 1: di += datetime.timedelta(days=1)
-    so = di + datetime.timedelta(days=(6 - di.weekday()) % 7)
-    return {'werktag': di, 'sonntag': so}
+    return r5.stichtage(P, feeds)
 
 
 def raster_in(geoms_m, schritt):

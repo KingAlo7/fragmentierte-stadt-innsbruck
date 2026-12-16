@@ -42,7 +42,7 @@
 "amenity=nursing_home" = ["O-Q", "Pflegeheim", 40, 60]
 "amenity=social_facility" = ["O-Q", "Soziale Einrichtung", 15, 80]
 "amenity=veterinary" = ["M-N", "Tierarzt", 4, 0]
-"amenity=school" = ["O-Q", "Schule", 30, 120]
+"amenity=school" = ["O-Q", "Schule", 30, 120]   # Art und Größe genauer nach [schulen]
 "amenity=kindergarten" = ["O-Q", "Kindergarten", 8, 0]
 "amenity=childcare" = ["O-Q", "Kinderbetreuung", 6, 0]
 "amenity=university" = ["O-Q", "Universität/Hochschule", 100, 50]
@@ -112,6 +112,55 @@
 "man_made=works" = ["B-E", "Werk", 60, 100]
 "industrial=*" = ["B-E", "Industriebetrieb", 25, 100]
 "landuse=farmyard" = ["A", "Bauernhof", 2, 0]
+
+[obergrenze]
+# Höchstzahl Beschäftigte, die einem einzelnen OSM-Betrieb aus der Fläche zugeschrieben wird (Stufe S). Ein Punkt in einem
+# großen Gebäude (Einkaufszentrum, Bürohaus) ist oft der einzige erfasste Betrieb darin; der Rest der Fläche geht an
+# Betriebe ohne OSM-Eintrag. Größenordnung: großer Supermarkt/Verbrauchermarkt 100–150, Möbelhaus 300–400.
+"Supermarkt" = 150
+"Kaufhaus" = 300
+"Baumarkt" = 120
+"Möbelhandel" = 350
+"Elektronikhandel" = 80
+"Büro" = 250
+"IT-Büro" = 250
+"Telekommunikation" = 400
+"Zeitung" = 250
+"Versicherung" = 600
+"Finanzdienstleister" = 200
+"Forschung" = 400
+"Bildungseinrichtung" = 150
+"Logistik" = 400
+"Amt" = 800
+"Gemeindeamt" = 150
+"Gericht" = 400
+"Hotel" = 200
+"Klinik/Ambulatorium" = 600
+"Pflegeheim" = 150
+"Soziale Einrichtung" = 150
+"Kinderbetreuung" = 30
+"Forschungseinrichtung" = 600
+"Fachhochschule/Kolleg" = 1500
+"Industriebetrieb" = 2000
+"Werk" = 3000
+
+[schulen]
+# Schulart aus school:AT bzw. dem Namen (erster Treffer, Groß-/Kleinschreibung egal) -> [Bezeichnung, typische Beschäftigte]
+# Größenordnung (Lehrkräfte + Verwaltung/Betreuung) nach den Schulstatistiken Österreichs/Deutschlands: Volksschule rund
+# 15, Mittelschule 35, Gymnasium (AHS) 90, berufsbildende höhere Schule 110, Berufsschule 60. Die Fläche des Schulgeländes
+# (BGF aller Gebäude auf dem Gelände / je_m2) hebt die Größe an, wenn sie mehr ergibt.
+muster = [
+  ["(abendgymnasium|abendschule|kolleg für berufstätige)", "Abendschule", 15],
+  ["(sonderschule|förderschule|sonderpädagog|heilstätten|blinden)", "Sonderschule", 20],
+  ["(musikschule|vhs|volkshochschule)", "Musik-/Volkshochschule", 15],
+  ["(fachberufsschule|berufsschule|landesberufsschule)", "Berufsschule", 60],
+  ["(htl|höhere technische|hak|handelsakademie|hlw|hbla|hlt|tourismusschule|höhere lehranstalt|bildungsanstalt)", "Berufsbildende höhere Schule", 110],
+  ["(gymnasium|\\bbrg\\b|\\bbg\\b|borg|\\bahs\\b|realgymnasium|allgemeinbildende höhere)", "Gymnasium (AHS)", 90],
+  ["(polytechn)", "Polytechnische Schule", 20],
+  ["(mittelschule|hauptschule|\\bnms\\b|\\bms\\b|realschule|gesamtschule|sekundarschule)", "Mittelschule", 35],
+  ["(volksschule|grundschule|\\bvs\\b)", "Volksschule", 15],
+  ["(waldorf|montessori|privatschule|freie schule)", "Privatschule", 25],
+]
 
 [nutzung]
 # Betriebe ohne OSM-Eintrag: Branchenverteilung je Inselnutzung (Gewichte, Stufe S) für die Restbeschäftigten auf

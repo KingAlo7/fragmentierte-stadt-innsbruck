@@ -28,3 +28,17 @@ def test_betriebe_und_arbeit(stadt):
     ap = json.load(open(d / 'arbeit_pruefung.json', encoding='utf8'))
     assert ap['erwerbstaetige_abweichung'] < 0.02
     if 'auspendler_abweichung_pp' in ap: assert ap['auspendler_abweichung_pp'] < 2
+
+
+def test_betriebsgroessen_plausibel():
+    """Größen einzelner Betriebe in Innsbruck: Schulen nach Schulart, große Arbeitgeber nach Geländefläche, keine
+    Ausreißer bei Läden und Büros (Rückmeldung: BRG Innsbruck hatte 30 statt rund 100 Beschäftigte)."""
+    b = pq.read_table(STAEDTE / 'innsbruck' / 'daten' / 'betriebe.parquet').to_pandas()
+    ahs = b[b['typ'] == 'Schule: Gymnasium (AHS)']
+    assert len(ahs) >= 5 and ahs['arbeitsplaetze'].min() >= 60
+    assert b.loc[b['name'] == 'Bundesrealgymnasium Innsbruck', 'arbeitsplaetze'].min() >= 60
+    vs = b[b['typ'] == 'Schule: Volksschule']
+    assert vs['arbeitsplaetze'].median() < ahs['arbeitsplaetze'].median()
+    assert b.loc[b['name'] == 'Universitätsklinik Innsbruck', 'arbeitsplaetze'].max() >= 3000
+    assert b.loc[b['typ'] == 'Supermarkt', 'arbeitsplaetze'].max() <= 150
+    assert b.loc[b['typ'] == 'Büro', 'arbeitsplaetze'].max() <= 250

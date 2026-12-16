@@ -42,6 +42,21 @@ g['gemeinde'] = j.set_index('id')['gemeinde'].reindex(g['id']).to_numpy()
 am = P.json('daten', 'arbeitsmarkt.json')['gemeinden']
 bev = P.json('daten', 'bevoelkerung_gemeinden.json')['gemeinden']
 
+def gelaende_flaechen():
+    """Flächen der OSM-Betriebe (Spalte flaeche) und Schul-, Hochschul- und Klinikflächen der Landnutzung."""
+    zeilen = [{'osm': e['osm'], 'geometry': shapely.from_wkt(e['flaeche'])} for e in P.json('daten', 'osm_betriebe.json') if e.get('flaeche')]
+    for e in P.json('roh', 'osm', 'lu.json')['elements']:
+        t = e.get('tags', {})
+        if t.get('amenity') in ('school', 'university', 'college', 'hospital') or t.get('landuse') == 'education':
+            try: geo = shapely.make_valid(shapely.Polygon([(q['lon'], q['lat']) for q in e['geometry']]))
+            except Exception: continue
+            if not geo.is_empty: zeilen.append({'osm': None, 'geometry': geo})
+    gdf = gpd.GeoDataFrame(zeilen, crs=4326)
+    gdf['gid'] = np.arange(len(gdf))
+    gdf['flaeche_m2'] = gdf.to_crs(P.proj.epsg).area
+    return gdf
+
+
 # --- 1. OSM-Anker ------------------------------------------------------------------------------------------
 osm = pd.DataFrame(P.json('daten', 'osm_betriebe.json'))
 ap = gpd.GeoDataFrame(osm, geometry=gpd.points_from_xy(osm['lon'], osm['lat']), crs=4326)
@@ -60,12 +75,44 @@ if fehlt.any():   # Anker ohne Gebäude: Gemeinde aus der Lage
     jj = gpd.sjoin(ap.loc[fehlt, ['geometry']], gem, how='left', predicate='within')
     osm.loc[fehlt, 'gemeinde'] = jj[~jj.index.duplicated()]['gemeinde'].to_numpy()
 osm = osm[osm['gemeinde'].notna()].reset_index(drop=True)
-# flächenabhängige Größe: Nutzfläche des Gebäudes, auf die flächenabhängigen Anker darin aufgeteilt
+# Gelände: eigene Fläche des OSM-Betriebs oder eine Schul-, Hochschul- oder Klinikfläche der Landnutzung, auf der er liegt.
+# Die Nutzfläche flächenabhängiger Betriebe ist die BGF aller Gebäude auf dem Gelände (nicht nur des einen Gebäudes am
+# Bezugspunkt), geteilt durch die Zahl der flächenabhängigen Betriebe darauf.
+gel = gelaende_flaechen()
+gel_m = gel.to_crs(P.proj.epsg)
+geb_pt = gpd.GeoDataFrame({'id': g['id'], 'bgf': g['bgf_m2']}, geometry=gpd.points_from_xy(g['lon'], g['lat']), crs=4326).to_crs(P.proj.epsg)
+jg = gpd.sjoin(geb_pt, gel_m[['gid', 'geometry']], how='inner', predicate='within')
+gel_bgf = jg.groupby('gid')['bgf'].sum()
+gel_gross = jg.sort_values('bgf').drop_duplicates('gid', keep='last').set_index('gid')['id']   # größtes Gebäude
+eigen = osm['osm'].map(gel.dropna(subset=['osm']).set_index('osm')['gid'])
+lage = gpd.sjoin(apm[['geometry']], gel_m[['gid', 'geometry', 'flaeche_m2']], how='left', predicate='within')
+lage = lage.sort_values('flaeche_m2').loc[lambda d: ~d.index.duplicated(keep='first')]['gid']   # kleinstes umgebendes Gelände
+osm['gelaende'] = eigen.fillna(lage.reindex(osm.index)).to_numpy()
 flaechig = osm['je_m2'] > 0
-n_flaechig = osm[flaechig & (osm['gebaeude'] >= 0)].groupby('gebaeude').size()
-nutz = np.array([pos['bgf_m2'].get(b, 0) if b >= 0 else 0 for b in osm['gebaeude']], float)
-anteil_n = np.array([n_flaechig.get(b, 1) for b in osm['gebaeude']], float)
-osm['soll'] = np.where(flaechig, np.maximum(osm['groesse'], nutz / anteil_n / osm['je_m2'].where(flaechig, 1)), osm['groesse']).astype(float)
+# Doppelungen: Punkt auf dem Gelände eines gleichartigen Flächenobjekts mit gleichem oder leerem Namen
+flaech_obj = osm[osm['osm'].str.startswith(('way', 'relation')) & osm['gelaende'].notna()]
+schluessel = set(zip(flaech_obj['gelaende'], flaech_obj['art'], flaech_obj['name'].str.lower()))
+leer_ok = set(zip(flaech_obj['gelaende'], flaech_obj['art']))
+doppelt = osm['osm'].str.startswith('node').to_numpy() & osm['gelaende'].notna().to_numpy() & np.array([
+    ((ge, a, n.lower()) in schluessel) or (n == '' and (ge, a) in leer_ok) for ge, a, n in zip(osm['gelaende'], osm['art'], osm['name'])], bool)
+osm = osm[~np.asarray(doppelt)].reset_index(drop=True); flaechig = osm['je_m2'] > 0
+# Bezugsgebäude flächenabhängiger Betriebe auf einem Gelände: dessen größtes Gebäude
+mit_gel = flaechig & osm['gelaende'].notna()
+osm.loc[mit_gel, 'gebaeude'] = osm.loc[mit_gel, 'gelaende'].map(gel_gross).fillna(osm.loc[mit_gel, 'gebaeude']).astype(np.int64)
+# Fläche anteilig nach typischer Größe auf alle Betriebe desselben Geländes bzw. Gebäudes; im Gebäude nur die
+# Nichtwohnfläche (Wohngeschoße und die Flächen der anderen Läden im selben Haus zählen nicht mit)
+gew_ = osm['groesse'].clip(lower=1).astype(float)
+summe_gel = gew_[mit_gel].groupby(osm.loc[mit_gel, 'gelaende']).sum()
+im_geb = ~mit_gel & (osm['gebaeude'] >= 0)
+summe_geb = gew_[im_geb].groupby(osm.loc[im_geb, 'gebaeude']).sum()
+nw = pos['nicht_wohn_bgf']
+nutz = np.where(mit_gel, osm['gelaende'].map(gel_bgf).fillna(0) * gew_ / osm['gelaende'].map(summe_gel).fillna(1),
+                [nw.get(b, 0) * w_ / summe_geb.get(b, w_) if b >= 0 else 0 for b, w_ in zip(osm['gebaeude'], gew_)])
+osm['nutzflaeche_m2'] = np.round(nutz)
+obergrenze = osm['typ'].map(V.get('obergrenze', {})).fillna(np.inf).to_numpy()
+osm['soll'] = np.where(flaechig, np.maximum(osm['groesse'], np.minimum(nutz / osm['je_m2'].where(flaechig, 1), obergrenze)), osm['groesse']).astype(float)
+# Gebäude auf einem Gelände tragen keine weiteren Arbeitsplätze ohne OSM-Eintrag (sie sind durch den Anker abgedeckt)
+auf_gelaende = set(jg.loc[jg['gid'].isin(osm.loc[mit_gel, 'gelaende']), 'id'])
 
 # --- 2. Arbeitsplätze je Gemeinde ----------------------------------------------------------------------------
 dichte = g['nutzung'].map(V['flaeche']).fillna(V['flaeche'].get('', 0.006)).to_numpy()
@@ -73,6 +120,7 @@ g['kapazitaet'] = g['nicht_wohn_bgf'] * dichte
 # Fläche, die schon von Ankern belegt ist, nicht doppelt zählen: je Anker-Arbeitsplatz die Dichte abziehen
 belegt = osm[osm['gebaeude'] >= 0].groupby('gebaeude')['soll'].sum()
 g['kapazitaet'] = np.maximum(0, g['kapazitaet'] - g['id'].map(belegt).fillna(0).to_numpy())
+g.loc[g['id'].isin(auf_gelaende), 'kapazitaet'] = 0
 ziel, herkunft = {}, {}
 for nm in gem['gemeinde']:
     a, b = am.get(nm, {}), bev.get(nm, {})

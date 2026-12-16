@@ -122,3 +122,49 @@ V = 0.2
 B_schule = 0.9
 B_kindergarten = 1.5
 B_hochschule = 0.05
+
+[verkehr_zellen]   # Verkehrszellen und Reisezeitmatrizen (Schritt reisezeiten)
+raster_m = 500
+abfahrt = [7, 30]      # Uhrzeit der Matrizen (Morgenspitze)
+fenster_min = 30       # Öffis: Median über die Abfahrten in diesem Fenster
+max_min = 120
+geh_kmh = 4.8          # R5-Vorgabe 3,6 km/h ist für Alltagswege zu langsam
+rad_kmh = 15.0         # R5-Vorgabe 12 km/h
+rad_stress_max = 4     # Radverkehr auf allen Straßen erlaubt (R5-Vorgabe 3 schließt Hauptstraßen aus -> Umwege, Schieben)
+
+[verkehrsmittel]
+# Pkw-Besitz und Verkehrsmittelwahl (Stufe S/L). Österreich hat keine offene Statistik zum Pkw-Bestand je Gemeinde;
+# Größenordnung: Landeshauptstädte rund 400–450 Pkw je 1 000 Einwohner, Umlandgemeinden 600 und mehr.
+pkw_haushalt_kern = 0.62          # Anteil der Haushalte mit mindestens einem Pkw in der Kernstadt
+pkw_haushalt_umland = 0.86
+zweit_pkw_kern = 0.15             # Anteil der Haushalte mit zwei Pkw unter denen mit Pkw und mindestens zwei Erwachsenen
+zweit_pkw_umland = 0.42
+fuehrerschein = 0.86              # Anteil der Erwachsenen (18–79) mit Führerschein; ab 80 die Hälfte davon
+rad_ab_alter = 9                  # jünger: kein Rad allein
+# Multinomiales Logit je Tour: Nutzen = ASC + beta_min · Summe der Wegzeiten (Minuten) der Tour.
+# Zeitwerte in der Größenordnung der Literatur zu Moduswahlmodellen in Mitteleuropa (Axhausen u. a.); ASC = Annahme.
+asc = { fuss = 0.0, rad = -1.3, auto = 0.2, mitfahrer = -2.0, oev = -0.6 }
+# Öffi-Zeit von R5 enthält Zu-/Abgang und Warten, die stärker empfunden werden als Fahrzeit: höheres Gewicht als Auto
+beta_min = { fuss = -0.08, rad = -0.08, auto = -0.06, mitfahrer = -0.06, oev = -0.055 }
+parken_min_kern = 7               # Parksuche und Fußweg vom Auto in der Kernstadt (je Weg)
+parken_min_umland = 2
+binnen_min = { fuss = 6, rad = 3, auto = 4, oev = 8 }   # Wege innerhalb einer Verkehrszelle
+max_min = { fuss = 60, rad = 60 }
+oev_vorteil_min = 3                # Öffis nur, wenn mindestens so viel schneller als Gehen
+aussen = { auto = 0.72, oev = 0.25, rad = 0.03 }        # Wege über die Gebietsgrenze (Ein- und Auspendler)
+# Kalibrierung der ASC auf den Modal Split des Landes (Anteile der Wege am Werktag, gerundet aus den Ergebnisberichten;
+# Stufe B, aus dem Gedächtnis übernommen und bei Gelegenheit gegen den Bericht zu prüfen). Das Gebiet ist städtischer als
+# das Land: die Abweichung der Kernstadt ergibt sich aus Wegelängen und Öffi-Angebot, nicht aus der Kalibrierung.
+kalibrieren = false   # true: ASC auf ziel_split des Landes kalibrieren (für städtische Gebiete ungeeignet, siehe Prüfung)
+[verkehrsmittel.ziel_split.AT]   # Österreich unterwegs 2013/14
+fuss = 0.18
+rad = 0.07
+auto = 0.47
+mitfahrer = 0.10
+oev = 0.18
+[verkehrsmittel.ziel_split.DE]   # Mobilität in Deutschland 2017
+fuss = 0.22
+rad = 0.11
+auto = 0.43
+mitfahrer = 0.14
+oev = 0.10

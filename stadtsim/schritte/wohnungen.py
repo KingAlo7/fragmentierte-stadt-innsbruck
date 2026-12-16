@@ -6,7 +6,7 @@ Aufruf: python -m stadtsim.schritte.wohnungen <stadt>
     -> daten/wohnungen_pruefung.json   Summen und Vergleich mit amtlichen Zahlen
 
 Verfahren (Plan 4.2, "dasymetrische Verteilung"):
-1. Wohnanteil je Gebäude aus dem OSM-Gebäudetyp (Wohngebäude 1, Neben- und Nichtwohngebäude 0); bei unbekanntem
+1. Wohnanteil je Gebäude aus dem OSM-Gebäudetyp (Gebäude auf Schul-, Hochschul- und Klinikgeländen: 0) (Wohngebäude 1, Neben- und Nichtwohngebäude 0); bei unbekanntem
    Typ aus der Nutzung der Insel ([wohnen.wohnanteil_nach_nutzung]). In Mischgebieten bleibt das Erdgeschoß Gewerbe.
    Wohn-BGF = BGF × Wohnanteil; Grundrisse unter [wohnen].min_grundriss_m2 tragen keine Wohnungen.
 2. Wohnungen je 100-m-Zelle: DE aus dem Zensus-Gitter (Stufe A); AT aus den Einwohnern der Zelle über
@@ -38,6 +38,19 @@ anteil[ist_nicht] = 0.0
 gemischt = g['nutzung'].isin(W['erdgeschoss_gewerbe_in']).to_numpy() & (g['geschosse'].to_numpy() >= 2)
 anteil[gemischt & ist_wohn] = 1 - 1 / g['geschosse'].to_numpy()[gemischt & ist_wohn]
 anteil[(g['flaeche_m2'].to_numpy() < W['min_grundriss_m2']) & ~ist_wohn] = 0.0
+# Gebäude auf Schul-, Hochschul- und Klinikgeländen (OSM-Landnutzung) wohnen nicht, außer sie sind als Wohnhaus/Heim getaggt
+import shapely
+gel = []
+for e in P.json('roh', 'osm', 'lu.json')['elements']:
+    t = e.get('tags', {})
+    if t.get('amenity') in ('school', 'university', 'college', 'hospital') or t.get('landuse') == 'education':
+        try: gel.append(shapely.make_valid(shapely.Polygon([(q['lon'], q['lat']) for q in e['geometry']])))
+        except Exception: pass
+if gel:
+    baum_gel = shapely.STRtree(gel)
+    pts = shapely.points(g['lon'].to_numpy(), g['lat'].to_numpy())
+    auf = np.zeros(len(g), bool); auf[np.unique(baum_gel.query(pts, predicate='within')[0])] = True
+    anteil[auf & ~ist_wohn] = 0.0
 wbgf = g['bgf_m2'].to_numpy() * anteil
 # Einfamilienhaus-Kandidaten: als Haus getaggt oder klein und niedrig (nicht als Mehrfamilienhaus getaggt)
 efh = (typ.isin(W['typen_einfamilienhaus']).to_numpy()

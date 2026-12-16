@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-16",
- "commit": "87304f6",
+ "commit": "6cdfdb6",
  "ebenen": [
   {
    "id": "inseln",
@@ -110,7 +110,7 @@
    "art": "pmtiles",
    "layer": "betriebe",
    "titel": "Betriebe",
-   "anzahl": 16009,
+   "anzahl": 15862,
    "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
    "stufe": "A/S"
   },
@@ -199,7 +199,7 @@
    "ebene": "Wohnungen und Einwohner je Gebäude",
    "quelle": "Raster dasymetrisch nach Wohn-BGF verteilt (OSM-Typ, Adressen, Inselnutzung), Wohnungen aus Haushalten und Gebäude- und Wohnungszählung (Bezirk)",
    "stufe": "B/L",
-   "guete": "104531 Wohnungen (Soll 104509) in 19441 Gebäuden; Kernstadt Gebäude mit 1/2/3+ Wohnungen 3230/1112/7205, Register 3053/1188/6456"
+   "guete": "104531 Wohnungen (Soll 104509) in 19426 Gebäuden; Kernstadt Gebäude mit 1/2/3+ Wohnungen 3221/1110/7204, Register 3053/1188/6456"
   },
   {
    "ebene": "Synthetische Bevölkerung",
@@ -217,13 +217,13 @@
    "ebene": "Betriebe",
    "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
    "stufe": "A/S",
-   "guete": "16009 Betriebe (5317 aus OSM), 129212 Arbeitsplätze; Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort); Branchenmix weicht 7.7 % vom Landesmix ab"
+   "guete": "15862 Betriebe (5317 aus OSM), 129212 Arbeitsplätze; Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort); Branchenmix weicht 7.0 % vom Landesmix ab"
   },
   {
    "ebene": "Erwerbsstatus und Jobvergabe",
    "quelle": "Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness)",
    "stufe": "B/L",
-   "guete": "91317 Erwerbstätige (Abweichung 0.4 %), Arbeitsweg Median 2.69 km, 43605 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.44 Prozentpunkte zum amtlichen Wert"
+   "guete": "91317 Erwerbstätige (Abweichung 0.4 %), Arbeitsweg Median 2.7 km, 43605 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.44 Prozentpunkte zum amtlichen Wert"
   },
   {
    "ebene": "Verkehrsmodell (Kfz)",
@@ -270,10 +270,10 @@
   "anteil_hoehe_gemessen": 0.993,
   "wohnungen": 104531,
   "einwohner": 178220,
-  "wohngebaeude": 19441,
+  "wohngebaeude": 19426,
   "personen": 178258,
   "haushalte": 86041,
-  "betriebe": 16009,
+  "betriebe": 15862,
   "arbeitsplaetze": 129212
  }
 }

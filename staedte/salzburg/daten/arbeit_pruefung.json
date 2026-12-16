@@ -14,8 +14,8 @@
  "auspendler_nach_aussen": 7392,
  "arbeitsplaetze": 164749,
  "einpendler_von_aussen": 61483,
- "arbeitsweg_km_median": 3.28,
- "arbeitsweg_km_mittel": 3.83,
+ "arbeitsweg_km_median": 3.27,
+ "arbeitsweg_km_mittel": 3.84,
  "gemeinden": {
   "Salzburg": {
    "erwerbstaetige": 78935,
@@ -32,7 +32,7 @@
    "erwerbstaetige_ziel": 3718,
    "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
    "arbeitslose": 109,
-   "auspendler_anteil": 0.743,
+   "auspendler_anteil": 0.742,
    "auspendler_anteil_amtlich": 0.75
   },
   "Bergheim": {
