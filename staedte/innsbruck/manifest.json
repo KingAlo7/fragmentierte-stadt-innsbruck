@@ -545,6 +545,28 @@
    "commit": "87304f6+lokal",
    "sekunden": 24.1,
    "zeit": "2026-12-16T06:16:47+00:00"
+  },
+  "plaene": {
+   "eingaben": {
+    "daten/personen.parquet": "bcebc30177c5bf6d3f98561c9c70a95e41c91d6b7285653f477726eeb3a2d484",
+    "daten/personen_arbeit.parquet": "3b8115d436ca278a1e07bce2527d92add14dfb8ab5083ead73fcd2318406cfe9",
+    "daten/gebaeude.parquet": "a77c9ce357abdd7cb5ba90756b6ed5fde755fb4a01d67f21c2a34dfe3d70b99c",
+    "daten/gebaeude_wohnen.parquet": "8a70554e0721b3bf302599dda46da944a662eba1e45db7a510dcf6ed16e038c5",
+    "daten/betriebe.parquet": "8a45a26a10cf0270f37a56ad2fe158a120c09d734dfb64ea829261cf6ccd16cd",
+    "daten/betriebe_besetzung.parquet": "e187322f8ffdc2e1fd0adc62c8132567bb04db50730ba73675baab6c848c02ec",
+    "/stadtsim/vorgaben/mobilitaet.toml": "534be3bb4c2c368db36932fce2826ae32c3bd25851c18b1fbcd30e84e44c8a1a",
+    "stadt.toml": "95bd5c4bb024b732d80e7a921d50e4c18bdf40e395810d49007cb05c948102bd",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/plaene.py": "933a8c66c30c8ec5e259bb7a51049c1f7eb94dd0b69c3dea018e83ae903cd0bf"
+   },
+   "ausgaben": {
+    "daten/plaene.parquet": "4146a53fe9c855b5c60539d6bf150c51c08cba1401a9dac27197a2f4e35b59fc",
+    "daten/plaene_pruefung.json": "f2028a62417a4f535e36ae834838bae539d4466ef4a225909f8b5e67e54137a0"
+   },
+   "commit": "6ca2f4b+lokal",
+   "sekunden": 39.2,
+   "zeit": "2026-12-16T06:38:16+00:00"
   }
  }
 }
