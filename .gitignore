@@ -7,3 +7,6 @@ __pycache__/
 staedte/*/roh/
 staedte/_national/DE/
 werkzeuge/
+
+# Routen je Fahrt (groß, beim Bauen neu erzeugt)
+staedte/*/daten/kfz_routen.parquet

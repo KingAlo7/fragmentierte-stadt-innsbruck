@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-16",
- "commit": "7cd84b7",
+ "commit": "52bcb94",
  "ebenen": [
   {
    "id": "inseln",
@@ -222,9 +222,15 @@
   },
   {
    "ebene": "Verkehrssimulation (Kfz)",
-   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Durchgangsverkehr aus Kordonzählstellen",
+   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
    "stufe": "L",
-   "guete": "keine Zählstellen zur Prüfung; 442455 Fahrten, 6503526 Fz-km, mittlere Geschwindigkeit 28.4 km/h"
+   "guete": "keine Zählstellen zur Prüfung; 539719 Fahrten, 7305525 Fz-km, mittlere Geschwindigkeit 20.6 km/h"
+  },
+  {
+   "ebene": "Wirtschaftsverkehr (Pkw, Lieferwagen)",
+   "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
+   "stufe": "S/L",
+   "guete": "23330 Touren, 83062 Fahrten (0.516 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
   },
   {
    "ebene": "Verkehrsmodell (Kfz)",

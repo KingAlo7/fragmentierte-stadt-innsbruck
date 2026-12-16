@@ -12,19 +12,20 @@ Kernstadt ein Zentrum ist. Verfahren (Gravitationsmodell, Stufe L):
 3. Zielwahl je Zone zwischen den Betrieben des Gebiets (Anziehung = Arbeitsplätze der Zielarten, gesammelt je
    Verkehrszelle) und dem Angebot im eigenen Umland (Anziehung = Einwohner der Umlandzonen × Angebot je Einwohner im
    Gebiet): exp(-beta · km) mit den regionalen Werten aus [umland].beta_km.
-4. Anteil mit dem Auto als Lenker [umland].pkw_anteil; Ein- und Ausfahrt über die Randknoten nach Kapazität und Nähe zur
-   Zone; Abfahrtszeiten und Aufenthaltsdauern wie bei den Gebietsbewohnern desselben Zwecks.
+4. Anteil mit dem Auto als Lenker [umland].pkw_anteil; Ein- und Ausfahrt nach der Gesamtfahrzeit Zone–Rand–Ziel
+   (stadtsim.anbindung); Abfahrtszeiten und Aufenthaltsdauern wie bei den Gebietsbewohnern desselben Zwecks.
 """
 import json, tomllib, zlib
 from pathlib import Path
 import numpy as np, pandas as pd
 from stadtsim import umland
+from stadtsim.anbindung import Anbindung
 from stadtsim.umland import zu3035
 from stadtsim.profil import aus_argv
 
 P = aus_argv()
 _d = Path(__file__).resolve().parent.parent / 'vorgaben'
-U = tomllib.load(open(_d / 'verkehr.toml', 'rb'))['umland']; ZIELE = tomllib.load(open(_d / 'mobilitaet.toml', 'rb'))['ziele']
+_vt = tomllib.load(open(_d / 'verkehr.toml', 'rb')); U = _vt['umland']; ZIELE = tomllib.load(open(_d / 'mobilitaet.toml', 'rb'))['ziele']
 rng = np.random.default_rng([P.cfg['synthese']['seed'], zlib.crc32(b'umland')])
 
 # --- 1. Umlandbevölkerung -----------------------------------------------------------------------------------------
@@ -46,9 +47,7 @@ g = pd.read_parquet(P.daten('gebaeude.parquet'), columns=['id', 'lon', 'lat']).m
 ew_gebiet = len(pe)
 zx, zy = zonen['x'].to_numpy(), zonen['y'].to_numpy()
 K = pd.read_parquet(P.daten('strassen_knoten.parquet')); L = pd.read_parquet(P.daten('strassen_links.parquet'))
-kap = np.zeros(len(K)); np.maximum.at(kap, L['von'].to_numpy(), L['kap_h'].to_numpy()); np.maximum.at(kap, L['nach'].to_numpy(), L['kap_h'].to_numpy())
 kx, ky = zu3035.transform(K['lon'].to_numpy(), K['lat'].to_numpy())
-ein_k = np.flatnonzero(K['einfahrt'].to_numpy()); aus_k = np.flatnonzero(K['ausfahrt'].to_numpy())
 # Anschlussknoten im Gebiet (wie kfz_nachfrage)
 from scipy.spatial import cKDTree
 lokal = L[~L['klasse'].isin(['motorway', 'motorway_link', 'trunk_link'])]
@@ -56,10 +55,7 @@ ok = np.zeros(len(K), bool); ok[lokal['von']] = True; ok[lokal['nach']] = True; 
 idx_ok = np.flatnonzero(ok); baum = cKDTree(np.column_stack([np.asarray(kx)[idx_ok], np.asarray(ky)[idx_ok]]))
 
 
-def rand_wahl(kand, x, y):
-    d = np.hypot(x[:, None] - np.asarray(kx)[kand][None, :], y[:, None] - np.asarray(ky)[kand][None, :]) / 1000
-    u = np.log(kap[kand])[None, :] - U['rand_beta_km'] * d + rng.gumbel(size=d.shape)
-    return kand[np.argmax(u, axis=1)]
+A = Anbindung(K, L, kx, ky, _vt['anbindung'], rng)
 
 
 zeilen, pruef = [], {}
@@ -93,7 +89,7 @@ for zweck in ZWECKE:
         ende = stichprobe['ende_min'].to_numpy() * 60 + rng.integers(0, 60, k)
         ziel_k = idx_ok[baum.query(np.column_stack([np.asarray(tx)[j], np.asarray(ty)[j]]))[1]]
         x0 = np.full(k, zx[zi]); y0 = np.full(k, zy[zi])
-        rein = rand_wahl(ein_k, x0, y0); raus = rand_wahl(aus_k, x0, y0)
+        rein = A.einfahrt(ziel_k, x0, y0); raus = A.ausfahrt(ziel_k, x0, y0)
         weg = np.hypot(np.asarray(kx)[rein] - np.asarray(tx)[j], np.asarray(ky)[rein] - np.asarray(ty)[j]) / 1000 / 40 * 3600
         zeilen.append(pd.DataFrame({'person': -2, 'von': rein, 'nach': ziel_k, 'abfahrt_s': np.maximum(0, beginn - weg).astype(np.int32), 'art': 'umland'}))
         zeilen.append(pd.DataFrame({'person': -2, 'von': ziel_k, 'nach': raus, 'abfahrt_s': np.maximum(beginn, ende).astype(np.int32), 'art': 'umland'}))

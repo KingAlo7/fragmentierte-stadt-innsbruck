@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-16",
- "commit": "7cd84b7",
+ "commit": "52bcb94",
  "ebenen": [
   {
    "id": "inseln",
@@ -233,15 +233,21 @@
   },
   {
    "ebene": "Verkehrssimulation (Kfz)",
-   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Durchgangsverkehr aus Kordonzählstellen",
+   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
    "stufe": "L",
-   "guete": "Prüfung ohne Anpassung an 17 Zählstellen: R² 0.203, Korrelation 0.626, mittlere Abweichung 32 %, Summe simuliert/gezählt 0.709; 273323 Fahrten, 3238942 Fz-km, mittlere Geschwindigkeit 33.7 km/h"
+   "guete": "Prüfung ohne Anpassung an 17 Zählstellen (Pkw, Median der Querschnitte entlang des Zählabschnitts): R² 0.757, Korrelation 0.895, mittlere Abweichung 21 %, Summe simuliert/gezählt 0.891; 336700 Fahrten, 3517062 Fz-km, mittlere Geschwindigkeit 30.6 km/h"
   },
   {
    "ebene": "Bekannte Schwäche",
    "quelle": "Verkehrsmenge",
    "stufe": "–",
-   "guete": "Wirtschafts- und Lieferverkehr (Phase E), Touristen und Ausbildungsverkehr aus dem Umland fehlen noch; die simulierte Menge liegt deshalb unter den Zählungen, am stärksten auf den Hauptachsen"
+   "guete": "Touristen und Ausbildungsverkehr aus dem Umland fehlen noch; die simulierte Menge liegt deshalb unter den Zählungen, am stärksten auf den Hauptachsen"
+  },
+  {
+   "ebene": "Wirtschaftsverkehr (Pkw, Lieferwagen)",
+   "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
+   "stufe": "S/L",
+   "guete": "19382 Touren, 69157 Fahrten (0.535 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
   },
   {
    "ebene": "Verkehrsmodell (Kfz)",
