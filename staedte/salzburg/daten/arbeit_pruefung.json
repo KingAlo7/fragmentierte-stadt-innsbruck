@@ -1,0 +1,103 @@
+{
+ "status": {
+  "erwerbstaetig": 110658,
+  "pension": 52202,
+  "schueler": 22254,
+  "haushalt": 12176,
+  "student": 6034,
+  "kindergarten": 5932,
+  "arbeitslos": 5758,
+  "kleinkind": 5368
+ },
+ "erwerbstaetige": 110658,
+ "mit_betrieb_im_gebiet": 103266,
+ "auspendler_nach_aussen": 7392,
+ "arbeitsplaetze": 164749,
+ "einpendler_von_aussen": 61483,
+ "arbeitsweg_km_median": 3.28,
+ "arbeitsweg_km_mittel": 3.83,
+ "gemeinden": {
+  "Salzburg": {
+   "erwerbstaetige": 78935,
+   "erwerbstaetige_vergleich": 76919,
+   "erwerbstaetige_ziel": 77212,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 4753,
+   "auspendler_anteil": 0.307,
+   "auspendler_anteil_amtlich": 0.307
+  },
+  "Grödig": {
+   "erwerbstaetige": 3826,
+   "erwerbstaetige_vergleich": 3725,
+   "erwerbstaetige_ziel": 3718,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 109,
+   "auspendler_anteil": 0.743,
+   "auspendler_anteil_amtlich": 0.75
+  },
+  "Bergheim": {
+   "erwerbstaetige": 2962,
+   "erwerbstaetige_vergleich": 2892,
+   "erwerbstaetige_ziel": 2867,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 84,
+   "auspendler_anteil": 0.752,
+   "auspendler_anteil_amtlich": 0.755
+  },
+  "Wals-Siezenheim": {
+   "erwerbstaetige": 7814,
+   "erwerbstaetige_vergleich": 7625,
+   "erwerbstaetige_ziel": 7684,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 164,
+   "auspendler_anteil": 0.675,
+   "auspendler_anteil_amtlich": 0.68
+  },
+  "Anif": {
+   "erwerbstaetige": 2216,
+   "erwerbstaetige_vergleich": 2147,
+   "erwerbstaetige_ziel": 2146,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 56,
+   "auspendler_anteil": 0.747,
+   "auspendler_anteil_amtlich": 0.748
+  },
+  "Elsbethen": {
+   "erwerbstaetige": 2768,
+   "erwerbstaetige_vergleich": 2685,
+   "erwerbstaetige_ziel": 2644,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 41,
+   "auspendler_anteil": 0.799,
+   "auspendler_anteil_amtlich": 0.7929999999999999
+  },
+  "Koppl": {
+   "erwerbstaetige": 2006,
+   "erwerbstaetige_vergleich": 1957,
+   "erwerbstaetige_ziel": 1954,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 32,
+   "auspendler_anteil": 0.798,
+   "auspendler_anteil_amtlich": 0.797
+  },
+  "Hallwang": {
+   "erwerbstaetige": 2272,
+   "erwerbstaetige_vergleich": 2212,
+   "erwerbstaetige_ziel": 2208,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 42,
+   "auspendler_anteil": 0.776,
+   "auspendler_anteil_amtlich": 0.787
+  },
+  "Freilassing": {
+   "erwerbstaetige": 7859,
+   "erwerbstaetige_vergleich": 7859,
+   "erwerbstaetige_ziel": 7799,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 477,
+   "auspendler_anteil": 0.914
+  }
+ },
+ "auspendler_abweichung_pp": 0.12,
+ "erwerbstaetige_abweichung": 0.0046
+}

@@ -1,4 +1,4 @@
-"""Stadtmodell exportieren: der Vertrag zwischen Datenpipeline, Simulationskern und App (Schema-Version 2).
+"""Stadtmodell exportieren: der Vertrag zwischen Datenpipeline, Simulationskern und App (Schema-Version 3).
 
 Aufruf: python -m stadtsim.schritte.export <stadt>   ->  staedte/<stadt>/modell/
 
@@ -7,7 +7,11 @@ Aufruf: python -m stadtsim.schritte.export <stadt>   ->  staedte/<stadt>/modell/
                         -> Startzustand für den Simulationskern
   gebaeude.pmtiles      Vektorkacheln der Gebäude für die App (Zoom 13–16)
   haushalte.parquet     synthetische Haushalte (id, gemeinde, gebaeude, typ, groesse)          -> Startzustand
-  personen.parquet      synthetische Personen (id, haushalt, gebaeude, alter, geschlecht, rolle) -> Startzustand
+  personen.parquet      synthetische Personen (id, haushalt, gebaeude, alter, geschlecht, rolle, status, betrieb) -> Startzustand
+  betriebe.parquet      Betriebe (id, gebaeude, lon, lat, gemeinde, branche, typ, name, arbeitsplaetze, besetzt, einpendler,
+                        quelle, oeffnungszeiten) -> Startzustand
+  betriebe.pmtiles      Betriebe als Punkte für die Karte
+  arbeit.json           Auswertung je Gemeinde: Arbeitsplätze, Branchen, Erwerbstätige, Pendler; Pendlerströme
   bevoelkerung.json     Auswertung für die App: je Gebiet (gesamt, Gemeinden, Stadtteile) Alterspyramide, Haushalte
                         nach Größe und Typ; 100-m-Raster mit Einwohnern, Anteil unter 18 / ab 65, Durchschnittsalter
   widmung.pmtiles       Flächenwidmung als Vektorkacheln (falls vorhanden)
@@ -24,7 +28,7 @@ import shapely
 from shapely.geometry import shape
 from stadtsim.profil import aus_argv, WURZEL
 
-SCHEMA = 2
+SCHEMA = 3
 P = aus_argv()
 Z = P.pfad('modell'); Z.mkdir(exist_ok=True)
 D = lambda n: P.daten(n)
@@ -71,8 +75,15 @@ def bevoelkerung():
     if not (D('personen.parquet').exists() and D('haushalte.parquet').exists()): return None
     import pandas as pd
     from pyproj import Transformer
-    for n in ('personen.parquet', 'haushalte.parquet'): shutil.copy(D(n), Z / n)
+    shutil.copy(D('haushalte.parquet'), Z / 'haushalte.parquet')
     pe = pd.read_parquet(D('personen.parquet')); hh = pd.read_parquet(D('haushalte.parquet'))
+    if D('personen_arbeit.parquet').exists():   # Erwerbsstatus und Arbeitsplatz (Schritt arbeit)
+        pa_ = pd.read_parquet(D('personen_arbeit.parquet'), columns=['id', 'status', 'betrieb'])
+        pe = pe.merge(pa_, on='id', how='left')
+    else:
+        pe['status'] = ''; pe['betrieb'] = -1
+    pe['betrieb'] = pe['betrieb'].fillna(-1).astype('int64'); pe['status'] = pe['status'].fillna('')
+    pe.to_parquet(Z / 'personen.parquet', compression='zstd', index=False)
     # Gebiet je Gebäude: Gemeinde des Haushalts, Stadtteil aus den Grenzen (Bezugspunkt des Gebäudes)
     pe = pe.merge(hh[['id', 'gemeinde']].rename(columns={'id': 'haushalt'}), on='haushalt', how='left')
     pos = g.set_index('id')[['lon', 'lat']]
@@ -94,7 +105,8 @@ def bevoelkerung():
                 'alter_mittel': round(float(p['alter'].mean()), 1) if len(p) else None,
                 'pyramide': {'m': pyr[0].tolist(), 'w': pyr[1].tolist()},
                 'groessen': np.bincount(np.minimum(hp['groesse'].to_numpy(), 6), minlength=7)[1:].tolist(),
-                'typen': {k: int(v) for k, v in hp['typ'].value_counts().items()}}
+                'typen': {k: int(v) for k, v in hp['typ'].value_counts().items()},
+                'status': {k: int(v) for k, v in p['status'].value_counts().items() if k}}
 
     gebiete = {'gesamt': auswertung(pe, hh)}
     gebiete['gemeinden'] = {n: auswertung(pe[pe['gemeinde'] == n], hh[hh['gemeinde'] == n]) for n in sorted(hh['gemeinde'].dropna().unique())}
@@ -118,6 +130,48 @@ def bevoelkerung():
 bev = bevoelkerung()
 
 
+# --- Betriebe und Arbeit ---
+def arbeit():
+    if not (D('betriebe.parquet').exists() and D('personen_arbeit.parquet').exists()): return None
+    import pandas as pd
+    b = pd.read_parquet(D('betriebe.parquet'))
+    bes = pd.read_parquet(D('betriebe_besetzung.parquet'))
+    b = b.merge(bes, on='id', how='left').fillna({'besetzt': 0, 'einpendler': 0})
+    b = b[b['arbeitsplaetze'] > 0]
+    b = b.astype({'besetzt': 'int32', 'einpendler': 'int32'})
+    b.to_parquet(Z / 'betriebe.parquet', compression='zstd', index=False)
+    bg = gpd.GeoDataFrame(b[['id', 'branche', 'typ', 'name', 'arbeitsplaetze', 'besetzt', 'einpendler', 'quelle', 'oeffnungszeiten', 'gemeinde']],
+                          geometry=gpd.points_from_xy(b['lon'], b['lat']), crs=4326)
+    pmtiles(bg, 'betriebe.pmtiles', 'betriebe', 11, 16)
+    pa_ = pd.read_parquet(D('personen_arbeit.parquet'))
+    pe = pd.read_parquet(D('personen.parquet'), columns=['id', 'haushalt']).merge(
+        pd.read_parquet(D('haushalte.parquet'), columns=['id', 'gemeinde']).rename(columns={'id': 'haushalt'}), on='haushalt')
+    pa_ = pa_.merge(pe[['id', 'gemeinde']], on='id', how='left')
+    et = pa_[pa_['status'] == 'erwerbstaetig']
+    od = et.groupby(['gemeinde', 'arbeitsgemeinde']).size()
+    gem = sorted(set(b['gemeinde']) | set(et['gemeinde'].dropna()))
+    aus = {}
+    for n in gem:
+        bb = b[b['gemeinde'] == n]; ee = et[et['gemeinde'] == n]
+        aus[n] = {'arbeitsplaetze': int(bb['arbeitsplaetze'].sum()), 'betriebe': int(len(bb)), 'betriebe_osm': int((bb['quelle'] == 'osm').sum()),
+                  'branchen': {k: int(v) for k, v in bb.groupby('branche')['arbeitsplaetze'].sum().items()},
+                  'erwerbstaetige': int(len(ee)), 'binnen': int((ee['arbeitsgemeinde'] == n).sum()),
+                  'auspendler_im_gebiet': int(((ee['arbeitsgemeinde'] != n) & (ee['arbeitsgemeinde'] != 'außerhalb')).sum()),
+                  'auspendler_nach_aussen': int((ee['arbeitsgemeinde'] == 'außerhalb').sum()),
+                  'einpendler_im_gebiet': int(((et['arbeitsgemeinde'] == n) & (et['gemeinde'] != n)).sum()),
+                  'einpendler_von_aussen': int(bb['einpendler'].sum()),
+                  'status': {k: int(v) for k, v in pa_[pa_['gemeinde'] == n]['status'].value_counts().items()}}
+    mitte = {n: [float(b.loc[b['gemeinde'] == n, 'lon'].median()), float(b.loc[b['gemeinde'] == n, 'lat'].median())] for n in gem if (b['gemeinde'] == n).any()}
+    stroeme = [{'von': v, 'nach': z, 'personen': int(c)} for (v, z), c in od.items() if v != z and c >= 10]
+    ap = json.load(open(D('arbeit_pruefung.json'), encoding='utf8'))
+    out = {'gemeinden': aus, 'mitte': mitte, 'stroeme': stroeme,
+           'gesamt': {k: ap[k] for k in ('erwerbstaetige', 'mit_betrieb_im_gebiet', 'auspendler_nach_aussen', 'arbeitsplaetze', 'einpendler_von_aussen',
+                                         'arbeitsweg_km_median', 'arbeitsweg_km_mittel', 'status')},
+           'branchen': {k: int(v) for k, v in b.groupby('branche')['arbeitsplaetze'].sum().items()}, 'betriebe': int(len(b))}
+    json.dump(out, open(Z / 'arbeit.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    return out
+
+
 def pmtiles(gdf, name, layer, minz, maxz):
     ziel = Z / name
     if ziel.exists(): ziel.unlink()
@@ -127,6 +181,7 @@ def pmtiles(gdf, name, layer, minz, maxz):
 
 
 pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'wohnungen', 'einwohner', 'hoehe_quelle', 'geometry']], 'gebaeude.pmtiles', 'gebaeude', 13, 16)
+arb = arbeit()
 w = gdf_aus(D('widmung.geojson'))
 if w is not None: pmtiles(w, 'widmung.pmtiles', 'widmung', 11, 15)
 
@@ -167,6 +222,11 @@ if (Z / 'widmung.pmtiles').exists():
     ebenen.append({'id': 'widmung', 'datei': 'widmung.pmtiles', 'art': 'pmtiles', 'layer': 'widmung', 'titel': 'Flächenwidmung', 'quelle': 'amtlich', 'stufe': 'A'})
 if (Z / 'zaehlstellen.json').exists():
     ebenen.append({'id': 'zaehlstellen', 'datei': 'zaehlstellen.json', 'art': 'json', 'titel': 'Verkehrszählstellen', 'quelle': 'Land Tirol, ASFINAG', 'stufe': 'A'})
+if arb:
+    ebenen.append({'id': 'arbeit', 'datei': 'arbeit.json', 'art': 'arbeit-json', 'titel': 'Arbeit und Pendler', 'anzahl': arb['gesamt']['arbeitsplaetze'],
+                   'quelle': quelle('Erwerbsstatus'), 'stufe': stufe('Erwerbsstatus')})
+    ebenen.append({'id': 'betriebe', 'datei': 'betriebe.pmtiles', 'art': 'pmtiles', 'layer': 'betriebe', 'titel': 'Betriebe', 'anzahl': arb['betriebe'],
+                   'quelle': quelle('Betriebe'), 'stufe': stufe('Betriebe')})
 if bev:
     ebenen.append({'id': 'bevoelkerung', 'datei': 'bevoelkerung.json', 'art': 'bevoelkerung-json', 'titel': 'Synthetische Bevölkerung',
                    'anzahl': bev['gesamt']['personen'], 'quelle': quelle('Synthetische Bevölkerung'), 'stufe': stufe('Synthetische Bevölkerung')})
@@ -186,7 +246,8 @@ meta = {'schema': SCHEMA, 'id': P.id, 'name': P['name'], 'kernstadt': P['kernsta
                        'bgf_m2': int(g['bgf_m2'].sum()), 'anteil_hoehe_gemessen': round(float((g['hoehe_quelle'] == 'gemessen').mean()), 3),
                        'wohnungen': int(g['wohnungen'].sum()), 'einwohner': int(g['einwohner'].sum()),
                        'wohngebaeude': int((g['wohnungen'] > 0).sum()),
-                       'personen': bev['gesamt']['personen'] if bev else 0, 'haushalte': bev['gesamt']['haushalte'] if bev else 0}}
+                       'personen': bev['gesamt']['personen'] if bev else 0, 'haushalte': bev['gesamt']['haushalte'] if bev else 0,
+                       'betriebe': arb['betriebe'] if arb else 0, 'arbeitsplaetze': arb['gesamt']['arbeitsplaetze'] if arb else 0}}
 json.dump(meta, open(Z / 'modell.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 # Liste aller Städte mit Modell (für die App, auch statisch auf GitHub Pages)
 liste = []

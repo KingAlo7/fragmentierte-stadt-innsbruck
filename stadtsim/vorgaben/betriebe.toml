@@ -1,0 +1,162 @@
+# Betriebsarten aus OSM-Tags: Branche (ÖNACE 2008, A*10-Abschnitte) und typische Beschäftigtenzahl.
+#
+# Die Beschäftigtenzahlen sind Annahmen (Stufe S) in der Größenordnung der mittleren Beschäftigten je Arbeitsstätte der
+# jeweiligen Branche (Statistik Austria, Leistungs- und Strukturstatistik; Destatis, Unternehmensregister): Einzelhandel
+# klein 3–5, Supermarkt 20–30, Gastronomie 6–10, Hotel 15–40, Büro 5–15. Sie bestimmen nur die Verteilung innerhalb einer
+# Gemeinde: Die Summe je Gemeinde wird anschließend auf die amtlichen Beschäftigten am Arbeitsort skaliert.
+# Bei "je_m2" hängt die Größe von der Nutzfläche (BGF des Gebäudes) ab: Beschäftigte = max(groesse, BGF / je_m2).
+#
+# Format: "schlüssel=wert" = [branche, typ, groesse, je_m2 (0 = fest)]; "schlüssel=*" gilt für alle übrigen Werte.
+
+[arten]
+"shop=supermarket" = ["G-I", "Supermarkt", 25, 60]
+"shop=department_store" = ["G-I", "Kaufhaus", 60, 50]
+"shop=mall" = ["G-I", "Einkaufszentrum (Verwaltung)", 10, 0]
+"shop=convenience" = ["G-I", "Lebensmittel klein", 5, 0]
+"shop=bakery" = ["G-I", "Bäckerei", 5, 0]
+"shop=butcher" = ["G-I", "Fleischerei", 5, 0]
+"shop=car" = ["G-I", "Autohandel", 12, 0]
+"shop=car_repair" = ["G-I", "Kfz-Werkstatt", 8, 0]
+"shop=hairdresser" = ["R-U", "Friseur", 4, 0]
+"shop=beauty" = ["R-U", "Kosmetik", 3, 0]
+"shop=doityourself" = ["G-I", "Baumarkt", 40, 80]
+"shop=furniture" = ["G-I", "Möbelhandel", 15, 120]
+"shop=electronics" = ["G-I", "Elektronikhandel", 8, 80]
+"shop=*" = ["G-I", "Einzelhandel", 4, 0]
+"amenity=restaurant" = ["G-I", "Restaurant", 9, 0]
+"amenity=cafe" = ["G-I", "Café", 6, 0]
+"amenity=fast_food" = ["G-I", "Imbiss", 6, 0]
+"amenity=bar" = ["G-I", "Bar", 5, 0]
+"amenity=pub" = ["G-I", "Lokal", 5, 0]
+"amenity=biergarten" = ["G-I", "Gastgarten", 5, 0]
+"amenity=nightclub" = ["G-I", "Nachtlokal", 8, 0]
+"amenity=ice_cream" = ["G-I", "Eissalon", 4, 0]
+"amenity=fuel" = ["G-I", "Tankstelle", 6, 0]
+"amenity=car_wash" = ["G-I", "Waschanlage", 3, 0]
+"amenity=bank" = ["K", "Bank", 10, 0]
+"amenity=pharmacy" = ["G-I", "Apotheke", 8, 0]
+"amenity=doctors" = ["O-Q", "Arztpraxis", 5, 0]
+"amenity=dentist" = ["O-Q", "Zahnarzt", 5, 0]
+"amenity=clinic" = ["O-Q", "Klinik/Ambulatorium", 30, 60]
+"amenity=hospital" = ["O-Q", "Krankenhaus", 200, 70]
+"amenity=nursing_home" = ["O-Q", "Pflegeheim", 40, 60]
+"amenity=social_facility" = ["O-Q", "Soziale Einrichtung", 15, 80]
+"amenity=veterinary" = ["M-N", "Tierarzt", 4, 0]
+"amenity=school" = ["O-Q", "Schule", 30, 120]
+"amenity=kindergarten" = ["O-Q", "Kindergarten", 8, 0]
+"amenity=childcare" = ["O-Q", "Kinderbetreuung", 6, 0]
+"amenity=university" = ["O-Q", "Universität/Hochschule", 100, 50]
+"amenity=college" = ["O-Q", "Fachhochschule/Kolleg", 40, 60]
+"amenity=research_institute" = ["M-N", "Forschungseinrichtung", 30, 50]
+"amenity=library" = ["R-U", "Bibliothek", 6, 0]
+"amenity=townhall" = ["O-Q", "Gemeindeamt", 25, 50]
+"amenity=courthouse" = ["O-Q", "Gericht", 40, 50]
+"amenity=police" = ["O-Q", "Polizei", 25, 0]
+"amenity=fire_station" = ["O-Q", "Feuerwehr", 10, 0]
+"amenity=post_office" = ["G-I", "Postamt", 8, 0]
+"amenity=cinema" = ["R-U", "Kino", 10, 0]
+"amenity=theatre" = ["R-U", "Theater", 30, 0]
+"amenity=arts_centre" = ["R-U", "Kulturzentrum", 8, 0]
+"amenity=community_centre" = ["R-U", "Gemeinschaftszentrum", 3, 0]
+"amenity=place_of_worship" = ["R-U", "Kirche/Glaubensstätte", 1, 0]
+"amenity=marketplace" = ["G-I", "Markt", 10, 0]
+"amenity=car_rental" = ["M-N", "Autovermietung", 4, 0]
+"amenity=driving_school" = ["O-Q", "Fahrschule", 4, 0]
+"amenity=bus_station" = ["G-I", "Busbahnhof", 5, 0]
+"tourism=hotel" = ["G-I", "Hotel", 20, 40]
+"tourism=guest_house" = ["G-I", "Pension", 4, 0]
+"tourism=hostel" = ["G-I", "Hostel", 5, 0]
+"tourism=apartment" = ["G-I", "Ferienwohnung", 1, 0]
+"tourism=motel" = ["G-I", "Motel", 6, 0]
+"tourism=museum" = ["R-U", "Museum", 12, 0]
+"tourism=attraction" = ["R-U", "Sehenswürdigkeit", 2, 0]
+"tourism=zoo" = ["R-U", "Zoo", 40, 0]
+"tourism=camp_site" = ["G-I", "Campingplatz", 4, 0]
+"healthcare=*" = ["O-Q", "Gesundheitspraxis", 4, 0]
+"leisure=fitness_centre" = ["R-U", "Fitnessstudio", 6, 0]
+"leisure=sports_centre" = ["R-U", "Sportzentrum", 8, 0]
+"leisure=swimming_pool" = ["R-U", "Bad", 0, 0]
+"leisure=stadium" = ["R-U", "Stadion", 10, 0]
+"office=government" = ["O-Q", "Amt", 40, 40]
+"office=company" = ["M-N", "Büro", 12, 40]
+"office=it" = ["J", "IT-Büro", 12, 40]
+"office=telecommunication" = ["J", "Telekommunikation", 15, 40]
+"office=newspaper" = ["J", "Zeitung", 20, 40]
+"office=insurance" = ["K", "Versicherung", 12, 40]
+"office=financial" = ["K", "Finanzdienstleister", 8, 40]
+"office=estate_agent" = ["L", "Immobilienbüro", 4, 0]
+"office=property_management" = ["L", "Hausverwaltung", 6, 0]
+"office=lawyer" = ["M-N", "Rechtsanwalt", 5, 0]
+"office=notary" = ["M-N", "Notar", 6, 0]
+"office=tax_advisor" = ["M-N", "Steuerberatung", 6, 0]
+"office=accountant" = ["M-N", "Buchhaltung", 5, 0]
+"office=architect" = ["M-N", "Architekturbüro", 5, 0]
+"office=engineer" = ["M-N", "Ingenieurbüro", 8, 0]
+"office=research" = ["M-N", "Forschung", 20, 40]
+"office=educational_institution" = ["O-Q", "Bildungseinrichtung", 10, 40]
+"office=employment_agency" = ["M-N", "Arbeitsvermittlung", 8, 0]
+"office=logistics" = ["G-I", "Logistik", 20, 80]
+"office=association" = ["R-U", "Verein/Verband", 3, 0]
+"office=ngo" = ["R-U", "Organisation", 6, 0]
+"office=political_party" = ["R-U", "Partei", 3, 0]
+"office=religion" = ["R-U", "Religionsgemeinschaft", 3, 0]
+"office=travel_agent" = ["M-N", "Reisebüro", 3, 0]
+"office=*" = ["M-N", "Büro", 6, 40]
+"craft=*" = ["F", "Handwerk", 6, 0]
+"craft=brewery" = ["B-E", "Brauerei", 15, 0]
+"craft=bakery" = ["B-E", "Backstube", 10, 0]
+"craft=winery" = ["A", "Weingut", 4, 0]
+"craft=printer" = ["B-E", "Druckerei", 8, 0]
+"craft=metal_construction" = ["B-E", "Metallbau", 10, 0]
+"craft=joiner" = ["B-E", "Tischlerei", 6, 0]
+"man_made=works" = ["B-E", "Werk", 60, 100]
+"industrial=*" = ["B-E", "Industriebetrieb", 25, 100]
+"landuse=farmyard" = ["A", "Bauernhof", 2, 0]
+
+[nutzung]
+# Betriebe ohne OSM-Eintrag: Branchenverteilung je Inselnutzung (Gewichte, Stufe S) für die Restbeschäftigten auf
+# der Nichtwohnfläche. Die Summe der Branchen wird danach an die Branchenstruktur des Landes angeglichen.
+gewerbe = {"B-E" = 4, "F" = 2, "G-I" = 3, "J" = 0.5, "M-N" = 1.5, "L" = 0.2}
+konsum = {"G-I" = 6, "K" = 0.5, "M-N" = 1, "R-U" = 1, "O-Q" = 0.5}
+wohnen = {"G-I" = 2, "M-N" = 2, "O-Q" = 2, "R-U" = 1, "K" = 0.5, "L" = 0.5, "J" = 0.5, "F" = 0.5}
+bildung = {"O-Q" = 8, "M-N" = 1}
+erholung = {"R-U" = 4, "G-I" = 2}
+barriere = {"G-I" = 2, "B-E" = 1}
+"" = {"A" = 3, "F" = 1, "G-I" = 1, "B-E" = 1}
+
+[flaeche]
+# Beschäftigte je m² Nichtwohn-BGF ohne OSM-Eintrag (Dichte, Stufe S); nur das Verhältnis zählt, die Summe wird skaliert
+gewerbe = 0.012
+konsum = 0.02
+wohnen = 0.015
+bildung = 0.015
+erholung = 0.004
+barriere = 0.005
+"" = 0.006
+
+[arbeit.de_aufteilung]
+# Zensus-Wirtschaftszweige (am Wohnort) auf ÖNACE/WZ A*10 umgelegt; Sammelgruppen nach den Anteilen der
+# Erwerbstätigenrechnung Deutschlands (Größenordnung, Stufe L): H ≈ 55 % von H+J, L ≈ 8 % von L–N, P–Q ≈ 82 % von P–U
+"A" = {"A" = 1}
+"B-E" = {"B-E" = 1}
+"F" = {"F" = 1}
+"G-I" = {"G-I" = 1}
+"H+J" = {"G-I" = 0.55, "J" = 0.45}
+"K" = {"K" = 1}
+"L-N" = {"L" = 0.08, "M-N" = 0.92}
+"O" = {"O-Q" = 1}
+"P-U" = {"O-Q" = 0.82, "R-U" = 0.18}
+
+[arbeit]
+anker_anteil_max = 0.85          # OSM-Anker decken höchstens diesen Anteil der Arbeitsplätze einer Gemeinde
+mittlere_groesse_ersatz = 8      # Arbeitsplätze je Arbeitsstätte, wenn die amtliche Zahl der Arbeitsstätten fehlt (DE)
+groessen_konzentration = 0.6     # Dirichlet-Parameter für die Aufteilung eines Gebäudes auf Betriebe (< 1: schief, wenige große)
+
+[pendeln]
+# Gravitationsmodell der Arbeitswege (Stufe L): Gewicht exp(-beta · Entfernung in km). Größenordnung nach
+# Pendeldistanz-Verteilungen in Österreich und Deutschland (Median 10–15 km); innerhalb der Zielgemeinde stärkerer Abfall.
+beta_gemeinden_km = 0.12
+beta_betrieb_km = 0.25
+aussen_entfernung_km = 15        # Entfernung zur Außenzone (Wohn- und Arbeitsorte außerhalb des Gebiets)
+student_alter = [19, 27]         # Nichterwerbspersonen in diesem Alter gelten als Studierende
+pension_ab = 60                  # Nichterwerbspersonen ab diesem Alter gelten als in Pension

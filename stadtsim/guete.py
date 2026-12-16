@@ -75,6 +75,25 @@ def zeilen(P):
         z.append(('Bekannte Schwäche', 'Haushaltstypen', '–', 'Wohngemeinschaften sind in Universitätsstädten unterschätzt '
                   '(P(Typ | Größe) bundesweit geschätzt; Berlin: 1,7 % statt 4,3 % der Haushalte); Anstaltsbewohner sind bis Phase G '
                   'nach dem Restbedarf des Rasters auf Wohngebäude verteilt, nicht auf Heime'))
+    bp = D('betriebe_pruefung.json')
+    if bp:
+        g = bp['gemeinden'].values()
+        amtlich = all(x['herkunft'].startswith('amtlich') for x in g)
+        z.append(('Betriebe', 'OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)',
+                  ('A' if amtlich else 'L') + '/S', f"{bp['betriebe']} Betriebe ({bp['aus_osm']} aus OSM), {bp['arbeitsplaetze']} Arbeitsplätze; "
+                  + ('Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort)' if amtlich else 'Arbeitsplätze geschätzt (keine offenen Daten am Arbeitsort)')
+                  + f"; Branchenmix weicht {100 * bp['branchen_abweichung']:.1f} % vom Landesmix ab"))
+        if not amtlich:
+            z.append(('Bekannte Schwäche', 'Arbeitsplätze DE', '–', 'Beschäftigte am Arbeitsort sind für Deutschland nicht offen abrufbar '
+                      '(Bundesagentur für Arbeit blockt automatische Abrufe); geschätzt aus den Erwerbstätigen am Wohnort. Einpendler '
+                      'von außerhalb und damit die Zentralität der Kernstadt sind unterschätzt'))
+    ap = D('arbeit_pruefung.json')
+    if ap:
+        z.append(('Erwerbsstatus und Jobvergabe', 'Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; '
+                  'doppelt beschränktes Gravitationsmodell der Pendler (Furness)', 'B/L',
+                  f"{ap['erwerbstaetige']} Erwerbstätige (Abweichung {100 * ap['erwerbstaetige_abweichung']:.1f} %), Arbeitsweg Median "
+                  f"{ap['arbeitsweg_km_median']} km, {ap['einpendler_von_aussen']} Arbeitsplätze durch Einpendler von außerhalb"
+                  + (f"; Auspendleranteil je Gemeinde ±{ap['auspendler_abweichung_pp']} Prozentpunkte zum amtlichen Wert" if 'auspendler_abweichung_pp' in ap else '')))
     n = D('netz.json')
     if n:
         m = n['meta']

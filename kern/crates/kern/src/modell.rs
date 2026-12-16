@@ -1,4 +1,4 @@
-//! Stadtmodell laden: `modell.json`, `gebaeude.parquet`, `haushalte.parquet` und `personen.parquet`
+//! Stadtmodell laden: `modell.json`, `gebaeude.parquet`, `haushalte.parquet`, `personen.parquet` und `betriebe.parquet`
 //! aus `staedte/<stadt>/modell/`.
 
 use anyhow::{bail, Context, Result};
@@ -10,7 +10,7 @@ use std::fs::File;
 use std::path::{Path, PathBuf};
 
 /// Version des Stadtmodells, die dieser Kern versteht.
-pub const SCHEMA: u32 = 2;
+pub const SCHEMA: u32 = 3;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Ebene {
@@ -135,6 +135,33 @@ pub struct Person {
     /// 1 = männlich, 2 = weiblich
     pub geschlecht: u8,
     pub rolle: Rolle,
+    /// Erwerbsstatus (erwerbstaetig, arbeitslos, schueler, student, pension, haushalt, kindergarten, kleinkind)
+    pub status: String,
+    /// Arbeitsplatz: Betriebs-ID oder -1 (keiner oder außerhalb des Gebiets)
+    pub betrieb: i64,
+}
+
+/// Ein Betrieb (Arbeitsstätte) im Startzustand.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Betrieb {
+    pub id: i64,
+    /// Gebäude-ID oder -1
+    pub gebaeude: i64,
+    pub lon: f64,
+    pub lat: f64,
+    pub gemeinde: String,
+    /// ÖNACE/WZ-Abschnitt (A*10): A, B-E, F, G-I, J, K, L, M-N, O-Q, R-U
+    pub branche: String,
+    pub typ: String,
+    pub name: String,
+    pub arbeitsplaetze: i32,
+    /// davon mit Personen aus dem Gebiet besetzt
+    pub besetzt: i32,
+    /// davon mit Einpendlern von außerhalb
+    pub einpendler: i32,
+    /// osm oder synthetisch
+    pub quelle: String,
+    pub oeffnungszeiten: String,
 }
 
 pub struct Modell {
@@ -143,6 +170,7 @@ pub struct Modell {
     pub gebaeude: Vec<Gebaeude>,
     pub haushalte: Vec<Haushalt>,
     pub personen: Vec<Person>,
+    pub betriebe: Vec<Betrieb>,
 }
 
 impl Modell {
@@ -158,7 +186,8 @@ impl Modell {
         let gebaeude = gebaeude_laden(&ordner.join("gebaeude.parquet"))?;
         let haushalte = haushalte_laden(&ordner.join("haushalte.parquet"))?;
         let personen = personen_laden(&ordner.join("personen.parquet"))?;
-        Ok(Modell { ordner, meta, gebaeude, haushalte, personen })
+        let betriebe = betriebe_laden(&ordner.join("betriebe.parquet"))?;
+        Ok(Modell { ordner, meta, gebaeude, haushalte, personen, betriebe })
     }
 }
 
@@ -213,13 +242,14 @@ fn haushalte_laden(pfad: &Path) -> Result<Vec<Haushalt>> {
 
 fn personen_laden(pfad: &Path) -> Result<Vec<Person>> {
     let mut out = Vec::new();
-    for batch in lesen(pfad, &["id", "haushalt", "gebaeude", "alter", "geschlecht", "rolle"])? {
+    for batch in lesen(pfad, &["id", "haushalt", "gebaeude", "alter", "geschlecht", "rolle", "status", "betrieb"])? {
         let b = batch?;
         let id = spalte::<Int64Array>(&b, "id")?;
         let hh = spalte::<Int64Array>(&b, "haushalt")?;
         let geb = spalte::<Int64Array>(&b, "gebaeude")?;
         let alter = spalte::<Int8Array>(&b, "alter")?;
         let gs = spalte::<Int8Array>(&b, "geschlecht")?;
+        let bt = spalte::<Int64Array>(&b, "betrieb")?;
         for i in 0..b.num_rows() {
             out.push(Person {
                 id: id.value(i),
@@ -228,6 +258,41 @@ fn personen_laden(pfad: &Path) -> Result<Vec<Person>> {
                 alter: alter.value(i) as u8,
                 geschlecht: gs.value(i) as u8,
                 rolle: Rolle::aus(&text(&b, "rolle", i)?)?,
+                status: text(&b, "status", i)?,
+                betrieb: bt.value(i),
+            });
+        }
+    }
+    Ok(out)
+}
+
+fn betriebe_laden(pfad: &Path) -> Result<Vec<Betrieb>> {
+    let felder = ["id", "gebaeude", "lon", "lat", "gemeinde", "branche", "typ", "name", "arbeitsplaetze", "besetzt", "einpendler", "quelle", "oeffnungszeiten"];
+    let mut out = Vec::new();
+    for batch in lesen(pfad, &felder)? {
+        let b = batch?;
+        let id = spalte::<Int64Array>(&b, "id")?;
+        let geb = spalte::<Int64Array>(&b, "gebaeude")?;
+        let lon = spalte::<Float64Array>(&b, "lon")?;
+        let lat = spalte::<Float64Array>(&b, "lat")?;
+        let ap = spalte::<Int32Array>(&b, "arbeitsplaetze")?;
+        let bs = spalte::<Int32Array>(&b, "besetzt")?;
+        let ep = spalte::<Int32Array>(&b, "einpendler")?;
+        for i in 0..b.num_rows() {
+            out.push(Betrieb {
+                id: id.value(i),
+                gebaeude: geb.value(i),
+                lon: lon.value(i),
+                lat: lat.value(i),
+                gemeinde: text(&b, "gemeinde", i)?,
+                branche: text(&b, "branche", i)?,
+                typ: text(&b, "typ", i)?,
+                name: text(&b, "name", i)?,
+                arbeitsplaetze: ap.value(i),
+                besetzt: bs.value(i),
+                einpendler: ep.value(i),
+                quelle: text(&b, "quelle", i)?,
+                oeffnungszeiten: text(&b, "oeffnungszeiten", i)?,
             });
         }
     }

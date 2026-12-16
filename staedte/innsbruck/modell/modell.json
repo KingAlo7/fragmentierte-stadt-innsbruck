@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "id": "innsbruck",
  "name": "Innsbruck",
  "kernstadt": "Innsbruck",
@@ -15,8 +15,8 @@
   47.2852
  ],
  "epsg": 32632,
- "erstellt": "2026-12-15",
- "commit": "85d70a2",
+ "erstellt": "2026-12-16",
+ "commit": "87304f6",
  "ebenen": [
   {
    "id": "inseln",
@@ -94,6 +94,25 @@
    "titel": "Verkehrszählstellen",
    "quelle": "Land Tirol, ASFINAG",
    "stufe": "A"
+  },
+  {
+   "id": "arbeit",
+   "datei": "arbeit.json",
+   "art": "arbeit-json",
+   "titel": "Arbeit und Pendler",
+   "anzahl": 129212,
+   "quelle": "Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness)",
+   "stufe": "B/L"
+  },
+  {
+   "id": "betriebe",
+   "datei": "betriebe.pmtiles",
+   "art": "pmtiles",
+   "layer": "betriebe",
+   "titel": "Betriebe",
+   "anzahl": 16009,
+   "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
+   "stufe": "A/S"
   },
   {
    "id": "bevoelkerung",
@@ -195,6 +214,18 @@
    "guete": "Wohngemeinschaften sind in Universitätsstädten unterschätzt (P(Typ | Größe) bundesweit geschätzt; Berlin: 1,7 % statt 4,3 % der Haushalte); Anstaltsbewohner sind bis Phase G nach dem Restbedarf des Rasters auf Wohngebäude verteilt, nicht auf Heime"
   },
   {
+   "ebene": "Betriebe",
+   "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
+   "stufe": "A/S",
+   "guete": "16009 Betriebe (5317 aus OSM), 129212 Arbeitsplätze; Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort); Branchenmix weicht 7.7 % vom Landesmix ab"
+  },
+  {
+   "ebene": "Erwerbsstatus und Jobvergabe",
+   "quelle": "Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness)",
+   "stufe": "B/L",
+   "guete": "91317 Erwerbstätige (Abweichung 0.4 %), Arbeitsweg Median 2.69 km, 43605 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.44 Prozentpunkte zum amtlichen Wert"
+  },
+  {
    "ebene": "Verkehrsmodell (Kfz)",
    "quelle": "Gravitationsmodell auf dem OSM-Netz",
    "stufe": "A",
@@ -241,6 +272,8 @@
   "einwohner": 178220,
   "wohngebaeude": 19441,
   "personen": 178258,
-  "haushalte": 86041
+  "haushalte": 86041,
+  "betriebe": 16009,
+  "arbeitsplaetze": 129212
  }
 }

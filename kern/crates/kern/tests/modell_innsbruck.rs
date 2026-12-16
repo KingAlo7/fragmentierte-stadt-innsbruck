@@ -12,7 +12,7 @@ fn ordner() -> PathBuf {
 #[test]
 fn modell_laden() {
     let m = Modell::laden(ordner()).expect("Modell laden");
-    assert_eq!(m.meta.schema, 2);
+    assert_eq!(m.meta.schema, 3);
     assert_eq!(m.meta.name, "Innsbruck");
     let soll = m.meta.kennzahlen["gebaeude"].as_u64().unwrap() as usize;
     assert_eq!(m.gebaeude.len(), soll);
@@ -31,6 +31,14 @@ fn modell_laden() {
     let wohnungen: i64 = m.gebaeude.iter().map(|g| g.wohnungen as i64).sum();
     let privat = m.haushalte.iter().filter(|h| h.typ != HaushaltsTyp::Anstalt).count() as i64;
     assert!(privat <= wohnungen, "nicht mehr Haushalte als Wohnungen");
+    // Phase C: Betriebe, jede Person mit Betrieb arbeitet dort, kein Betrieb ist überbelegt
+    assert_eq!(m.betriebe.len() as u64, m.meta.kennzahlen["betriebe"].as_u64().unwrap());
+    let mut belegt = std::collections::HashMap::new();
+    for p in m.personen.iter().filter(|p| p.betrieb >= 0) {
+        assert_eq!(p.status, "erwerbstaetig");
+        *belegt.entry(p.betrieb).or_insert(0i32) += 1;
+    }
+    assert!(m.betriebe.iter().all(|b| belegt.get(&b.id).copied().unwrap_or(0) == b.besetzt && b.besetzt + b.einpendler == b.arbeitsplaetze));
 }
 
 /// Ein Testsystem, das Zufall verbraucht: gleicher Seed muss gleiche Ergebnisse geben.

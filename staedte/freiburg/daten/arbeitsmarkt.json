@@ -1,0 +1,1050 @@
+{
+ "quellen": {
+  "DE": {
+   "erwerb": "Zensus 2022, Regionaltabelle Bildung und Erwerbstätigkeit (Gemeinde ab 10 000 Einwohnern, sonst Kreis)"
+  }
+ },
+ "gemeinden": {
+  "Freiburg im Breisgau": {
+   "land": "DE",
+   "gkz": "08311000",
+   "bezug": "gemeinde",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5364158759855673,
+   "erwerbslose_anteil_15plus": 0.03648269410664172,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     1370.0,
+     12820.0,
+     15150.0,
+     10010.0,
+     11700.0,
+     5450.0,
+     1900.0
+    ],
+    "w": [
+     1980.0,
+     16150.0,
+     14080.0,
+     10790.0,
+     11920.0,
+     5890.0,
+     1220.0
+    ],
+    "summe": 120420.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.009965122072745391,
+    "B-E": 0.13502740408570005,
+    "F": 0.04019265902673974,
+    "G-I": 0.11659192825112108,
+    "H+J": 0.08586613519348946,
+    "K": 0.020594585617007142,
+    "L-N": 0.09948513535957482,
+    "O": 0.06593589104799867,
+    "P-U": 0.42642418202956317
+   },
+   "schueler_anteil": 0.1051717225711613,
+   "stufe": "A"
+  },
+  "Breisach am Rhein": {
+   "land": "DE",
+   "gkz": "08315015",
+   "bezug": "gemeinde",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5176621708413616,
+   "erwerbslose_anteil_15plus": 0.03147077713551702,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     null,
+     680.0,
+     580.0,
+     990.0,
+     1250.0,
+     360.0,
+     null
+    ],
+    "w": [
+     240.0,
+     550.0,
+     640.0,
+     840.0,
+     1010.0,
+     450.0,
+     null
+    ],
+    "summe": 8060.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.0,
+    "B-E": 0.15260545905707196,
+    "F": 0.07320099255583126,
+    "G-I": 0.16253101736972705,
+    "H+J": 0.09553349875930521,
+    "K": 0.02729528535980149,
+    "L-N": 0.06823821339950373,
+    "O": 0.08560794044665013,
+    "P-U": 0.29156327543424315
+   },
+   "schueler_anteil": 0.13744380218368657,
+   "stufe": "A"
+  },
+  "Merdingen": {
+   "land": "DE",
+   "gkz": "08315072",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Glottertal": {
+   "land": "DE",
+   "gkz": "08315041",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Münstertal/Schwarzwald": {
+   "land": "DE",
+   "gkz": "08315130",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Oberried": {
+   "land": "DE",
+   "gkz": "08315084",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Stegen": {
+   "land": "DE",
+   "gkz": "08315109",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Kirchzarten": {
+   "land": "DE",
+   "gkz": "08315064",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Schallstadt": {
+   "land": "DE",
+   "gkz": "08315098",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Bollschweil": {
+   "land": "DE",
+   "gkz": "08315014",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Ebringen": {
+   "land": "DE",
+   "gkz": "08315028",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Au": {
+   "land": "DE",
+   "gkz": "08315003",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Merzhausen": {
+   "land": "DE",
+   "gkz": "08315073",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Horben": {
+   "land": "DE",
+   "gkz": "08315056",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Gottenheim": {
+   "land": "DE",
+   "gkz": "08315043",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "March": {
+   "land": "DE",
+   "gkz": "08315132",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Umkirch": {
+   "land": "DE",
+   "gkz": "08315115",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5313495072024261,
+   "erwerbslose_anteil_15plus": 0.025815011372251707,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     2630.0,
+     11450.0,
+     14090.0,
+     13700.0,
+     18040.0,
+     8900.0,
+     3320.0
+    ],
+    "w": [
+     2380.0,
+     9890.0,
+     13140.0,
+     13330.0,
+     17930.0,
+     8740.0,
+     2620.0
+    ],
+    "summe": 140170.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.03295997717057858,
+    "B-E": 0.2030391667261183,
+    "F": 0.0688449739601912,
+    "G-I": 0.15980594991795677,
+    "H+J": 0.07448098737247628,
+    "K": 0.025754441035884996,
+    "L-N": 0.06734679317971035,
+    "O": 0.06477848327031462,
+    "P-U": 0.3028465434829136
+   },
+   "schueler_anteil": 0.11243366186504929,
+   "stufe": "B"
+  },
+  "Bad Krozingen": {
+   "land": "DE",
+   "gkz": "08315006",
+   "bezug": "gemeinde",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5252001884126236,
+   "erwerbslose_anteil_15plus": 0.030617051342439944,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     210.0,
+     870.0,
+     1020.0,
+     1550.0,
+     1120.0,
+     660.0,
+     230.0
+    ],
+    "w": [
+     null,
+     830.0,
+     1190.0,
+     1150.0,
+     1370.0,
+     640.0,
+     null
+    ],
+    "summe": 11150.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.019730941704035873,
+    "B-E": 0.16322869955156952,
+    "F": 0.08340807174887892,
+    "G-I": 0.1515695067264574,
+    "H+J": 0.08071748878923767,
+    "K": 0.021524663677130046,
+    "L-N": 0.06905829596412556,
+    "O": 0.06367713004484304,
+    "P-U": 0.347085201793722
+   },
+   "schueler_anteil": 0.10221384832783796,
+   "stufe": "A"
+  },
+  "Gundelfingen": {
+   "land": "DE",
+   "gkz": "08315047",
+   "bezug": "gemeinde",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.4974271012006861,
+   "erwerbslose_anteil_15plus": 0.023156089193825044,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     null,
+     420.0,
+     630.0,
+     650.0,
+     670.0,
+     390.0,
+     null
+    ],
+    "w": [
+     null,
+     450.0,
+     570.0,
+     590.0,
+     740.0,
+     310.0,
+     null
+    ],
+    "summe": 5800.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.0,
+    "B-E": 0.15689655172413794,
+    "F": 0.04310344827586207,
+    "G-I": 0.16206896551724137,
+    "H+J": 0.07931034482758621,
+    "K": 0.0,
+    "L-N": 0.0896551724137931,
+    "O": 0.09482758620689655,
+    "P-U": 0.31724137931034485
+   },
+   "schueler_anteil": 0.09519725557461406,
+   "stufe": "A"
+  },
+  "Vörstetten": {
+   "land": "DE",
+   "gkz": "08316045",
+   "bezug": "kreis",
+   "arbeitsplaetze": null,
+   "erwerbstaetige_anteil_15plus": 0.5265056557627636,
+   "erwerbslose_anteil_15plus": 0.025435646591256498,
+   "erwerbstaetige_nach_alter": {
+    "alter_von": [
+     15,
+     20,
+     30,
+     40,
+     50,
+     60,
+     68
+    ],
+    "m": [
+     1470.0,
+     7170.0,
+     9200.0,
+     8380.0,
+     10950.0,
+     6040.0,
+     1650.0
+    ],
+    "w": [
+     1200.0,
+     6090.0,
+     8360.0,
+     8040.0,
+     11080.0,
+     5260.0,
+     1230.0
+    ],
+    "summe": 86110.0,
+    "hinweis": "Anteile; bei Bezug Kreis auf die Gemeinde zu skalieren"
+   },
+   "branchen_wohnort": {
+    "A": 0.020903495528974567,
+    "B-E": 0.23783532690744397,
+    "F": 0.0782719777029381,
+    "G-I": 0.14028568110556267,
+    "H+J": 0.07711067239577285,
+    "K": 0.027755196841249566,
+    "L-N": 0.06514922773197074,
+    "O": 0.06944605736848218,
+    "P-U": 0.28335849494832194
+   },
+   "schueler_anteil": 0.1108529501681443,
+   "stufe": "B"
+  }
+ },
+ "ohne_angaben": []
+}

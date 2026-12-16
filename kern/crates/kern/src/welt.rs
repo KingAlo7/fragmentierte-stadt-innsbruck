@@ -1,6 +1,6 @@
 //! Die Welt: Zustand aller Agenten, Zeitschleife und Teilsysteme.
 
-use crate::modell::{Gebaeude, Haushalt, Modell, ModellMeta, Person};
+use crate::modell::{Betrieb, Gebaeude, Haushalt, Modell, ModellMeta, Person};
 use crate::zeit::Zeit;
 use rand::SeedableRng;
 use rand_chacha::ChaCha8Rng;
@@ -13,6 +13,7 @@ pub struct WeltZustand {
     pub gebaeude: Vec<Gebaeude>,
     pub haushalte: Vec<Haushalt>,
     pub personen: Vec<Person>,
+    pub betriebe: Vec<Betrieb>,
 }
 
 /// Ein Teilsystem der Simulation (Bevölkerung, Betriebe, Verkehr …). Es bekommt in jedem Schritt den Zustand,
@@ -47,7 +48,7 @@ impl Welt {
     pub fn neu(modell: Modell, seed: u64) -> Welt {
         Welt {
             meta: modell.meta,
-            zustand: WeltZustand { zeit: Zeit::default(), gebaeude: modell.gebaeude, haushalte: modell.haushalte, personen: modell.personen },
+            zustand: WeltZustand { zeit: Zeit::default(), gebaeude: modell.gebaeude, haushalte: modell.haushalte, personen: modell.personen, betriebe: modell.betriebe },
             seed,
             rng: ChaCha8Rng::seed_from_u64(seed),
             systeme: Vec::new(),
@@ -74,6 +75,9 @@ impl Welt {
         werte.insert("wohnungen".into(), z.gebaeude.iter().map(|g| g.wohnungen as f64).sum());
         werte.insert("haushalte".into(), z.haushalte.len() as f64);
         werte.insert("personen".into(), z.personen.len() as f64);
+        werte.insert("betriebe".into(), z.betriebe.len() as f64);
+        werte.insert("arbeitsplaetze".into(), z.betriebe.iter().map(|b| b.arbeitsplaetze as f64).sum());
+        werte.insert("erwerbstaetige".into(), z.personen.iter().filter(|p| p.status == "erwerbstaetig").count() as f64);
         if !z.personen.is_empty() {
             werte.insert("alter_mittel".into(), z.personen.iter().map(|p| p.alter as f64).sum::<f64>() / z.personen.len() as f64);
         }
