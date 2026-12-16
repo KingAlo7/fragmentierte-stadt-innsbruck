@@ -1,0 +1,34 @@
+{
+ "umland_einwohner": 200656,
+ "zonen": 306,
+ "radius_km": 35,
+ "fahrten": 70788,
+ "wege_je_einwohner_gebiet": {
+  "H": 1.27,
+  "A": 0.471,
+  "E": 0.339,
+  "F": 0.291,
+  "B": 0.137,
+  "R": 0.129,
+  "V": 0.096
+ },
+ "zwecke": {
+  "E": {
+   "wege_ins_gebiet_pkw": 12369,
+   "anteil_ins_gebiet_mittel": 0.281
+  },
+  "R": {
+   "wege_ins_gebiet_pkw": 5180,
+   "anteil_ins_gebiet_mittel": 0.317
+  },
+  "F": {
+   "wege_ins_gebiet_pkw": 13401,
+   "anteil_ins_gebiet_mittel": 0.354
+  },
+  "V": {
+   "wege_ins_gebiet_pkw": 4444,
+   "anteil_ins_gebiet_mittel": 0.355
+  }
+ },
+ "stufe": "L"
+}

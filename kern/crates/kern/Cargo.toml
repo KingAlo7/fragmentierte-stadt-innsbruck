@@ -13,3 +13,8 @@ rand.workspace = true
 rand_chacha.workspace = true
 arrow.workspace = true
 parquet.workspace = true
+rayon.workspace = true
+
+[[bin]]
+name = "stadtsim-verkehr"
+path = "src/bin/verkehr.rs"
