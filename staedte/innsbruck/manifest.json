@@ -596,20 +596,20 @@
     "daten/personen.parquet": "560efdfff9fb438b5118c8cf223f611d10d3f0871118de301c3f9507a2d70008",
     "daten/haushalte.parquet": "71e538980f5253b2921d925a7c15638541bc965d3ed9264e53e2c8ee2a1f6417",
     "daten/reisezeiten.npz": "419c7ae09e094a4b71eca2458d5da6d87695b704c105e03f7bc9830968dd648f",
-    "/stadtsim/vorgaben/mobilitaet.toml": "59af71783014b77c716a2df6fdfab562b59261ffb3da42c318473716e18b7c14",
+    "/stadtsim/vorgaben/mobilitaet.toml": "8013a22386aedbc4513e2c49c9db1589b721d3ec9c39becdbfc40886f78558fb",
     "stadt.toml": "95bd5c4bb024b732d80e7a921d50e4c18bdf40e395810d49007cb05c948102bd",
     "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
-    "/stadtsim/schritte/verkehrsmittel.py": "6487725b399ca4327abe68bde47f0a9e448abd7ceea95c4e37dfee966d3b7f0a"
+    "/stadtsim/schritte/verkehrsmittel.py": "68213705c0d8c2d87f283a24eec06c19ce2143910aa75f17277b69ea75821cfb"
    },
    "ausgaben": {
-    "daten/wege.parquet": "bb57e94b829cd0c192031327b8248535c74b8cc0719e2eff239a8e304fb0b00b",
+    "daten/wege.parquet": "7152ee9c7b9dffdc26dc2894cd54d7a6b2760b9d8e77ed82f3c22fb8b0d4e53b",
     "daten/haushalte_pkw.parquet": "20ae83eca92b6472392ddf5f589b4b6a517282af25c28eff67ffca0bb0f9c258",
-    "daten/verkehrsmittel_pruefung.json": "5f069972d5e3b6d294ac2c5a5b724607268b7bfc5d16d631eaa36aa0fddcf046"
+    "daten/verkehrsmittel_pruefung.json": "61c461ad09587efa0ca7befbafd2aa8651dbce66dfb23f838c7985f3879bfedb"
    },
-   "commit": "6cdfdb6+lokal",
-   "sekunden": 39.2,
-   "zeit": "2026-12-16T07:11:24+00:00"
+   "commit": "dbaf0cb+lokal",
+   "sekunden": 39.1,
+   "zeit": "2026-12-16T08:53:09+00:00"
   }
  }
 }
