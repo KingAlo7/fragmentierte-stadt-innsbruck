@@ -2,25 +2,48 @@
 # Änderungen hier nicht die Tagespläne und die Verkehrsmittelwahl neu rechnen lassen.
 
 [verkehr_sim]   # Verkehrssimulation (Phase D3)
-rand_beta_km = 0.05        # Wahl der Ein-/Ausfahrt am Netzrand: Kapazität · exp(-beta · Entfernung zum Ort im Gebiet)
 durchlaeufe = 10           # Durchläufe bis zum (annähernden) Gleichgewicht der Routenwahl
 rand_klassen = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'motorway_link', 'trunk_link', 'primary_link',
                 'secondary_link', 'tertiary_link']   # Straßen, über die Außenverkehr ins Gebiet kommt (nicht Wohnstraßen)
+abschnitt_m = 1000         # Vergleich: Querschnitte des Zählabschnitts bis so weit vom Standort der Zählstelle
 kordon_max_km = 12         # Autobahn-Zählstelle gilt als Kordonquerschnitt eines Autobahnendes, wenn so nah am Netzrand
+
+[anbindung]   # Ein-/Ausfahrt der Außenzonen nach Gesamtfahrzeit (stadtsim.anbindung), Stufe L/S
+umweg = 1.3                # Straßenlänge / Luftlinie außerhalb des Netzes
+streuung_min = 5.0         # Logit-Streuung der Wahl (Minuten): kleine Zeitunterschiede verteilen sich auf mehrere Einfahrten
+tempo_aussen_kmh = { motorway = 100, trunk = 80, primary = 60, secondary = 50, tertiary = 45, sonst = 40 }
 
 [umland]   # Regionalverkehr der Umlandbewohner ins Gebiet (Schritt umland_nachfrage), Stufe L
 radius_km = 35
 zone_km = 2
 pkw_anteil = 0.65          # Anteil dieser Wege als Pkw-Lenker (Umland: deutlich autoorientierter als die Kernstadt)
-rand_beta_km = 0.15        # Wahl der Einfahrt nach Nähe zur Umlandzone
 # Entfernungsabfall für Autofahrten im Regionalverkehr (je km); deutlich flacher als für Wege im Gebiet
 beta_km = { E = 0.12, R = 0.10, F = 0.08, V = 0.08 }
 # Herkunft bzw. Ziel der Wege über die Gebietsgrenze (Ein- und Auspendler, sonstige Wege nach außen): Umlandzone
-# ∝ Einwohner · exp(-beta · km bis zum Ort im Gebiet); danach Ein-/Ausfahrt nahe der Zone (rand_beta_km)
+# ∝ Einwohner · exp(-beta · km bis zum Ort im Gebiet); danach Ein-/Ausfahrt nach [anbindung]
 pendel_beta_km = 0.08
 # Grenzeffekt (Stufe S): Gewicht von Zonen jenseits der Staatsgrenze. Die Pendlerstatistik zählt nur Personen mit
 # Wohnsitz im Inland; Einkaufs- und Freizeitverkehr über die Grenze gibt es, aber weit weniger als im Inland.
 grenze_faktor = 0.2
+
+[wirtschaftsverkehr]   # Pkw und Lieferwagen bis 3,5 t im Wirtschaftsverkehr (Schritt wirtschaftsverkehr), Stufe S/L
+# Fahrten je Arbeitsplatz und Werktag nach Branche (ÖNACE A*10 bzw. WZ-Gruppen): Größenordnung nach KiD 2010
+# (Kraftfahrzeugverkehr in Deutschland), Bau, Handel/Verkehr und Unternehmensdienste mit den meisten Fahrten.
+# Annahme, nicht an einer Quelle je Branche nachgeprüft.
+fahrten_je_ap = { A = 0.8, "B-E" = 0.4, F = 1.2, "G-I" = 0.6, J = 0.2, K = 0.2, L = 0.3, "M-N" = 0.5, "O-Q" = 0.25, "R-U" = 0.3 }
+fahrten_je_ap_sonst = 0.4
+stopps_je_tour = 2.0         # mittlere Zahl der Halte je Tour
+anteil_haushalte = 0.3       # Anteil der Halte bei Haushalten (Service, Handwerk, Zustellung), sonst bei Betrieben
+anteil_umland = 0.15         # Anteil der Halte im Umland
+spiegel_faktor = 1.0         # Besuche von Umlandbetrieben im Gebiet je Halt der Gebietsbetriebe im Umland
+beta_km = 0.15               # Entfernungsabfall der Halte im Gebiet
+beta_aussen_km = 0.08        # Entfernungsabfall der Halte im Umland
+aufenthalt_min = 25          # mittlere Dauer je Halt
+tempo_kmh = 30               # grobe Fahrzeit zwischen Halten (nur für die Zeitfolge der Tour)
+radius_km = 30
+# Tourbeginne je Stunde 0–23 (Tagesgang des Wirtschaftsverkehrs: früher Beginn, breiter Vormittag, wenig am Abend)
+tagesgang = [0, 0, 0, 0, 0.5, 2, 6, 10, 12, 12, 11, 9, 7, 8, 8, 6, 4, 2, 1, 0.5, 0.3, 0.2, 0, 0]
+
 [verkehr_sim.kapazitaet_je_streifen]
 # Abflusskapazität im Warteschlangenmodell, Kfz/h je Fahrstreifen (Stufe L): Sättigungsverkehrsstärke abzüglich
 # Knotenverluste, in der Größenordnung üblicher mesoskopischer Modelle (MATSim-Netze, HBS). Die Werte in

@@ -107,13 +107,15 @@ def zeilen(P):
     if vs:
         sim = vs['simulation']
         z.append(('Verkehrssimulation (Kfz)', 'Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); '
-                  'Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Durchgangsverkehr aus Kordonzählstellen', 'L',
-                  (f"Prüfung ohne Anpassung an {vs['pruefstellen']} Zählstellen: R² {vs['r2']}, Korrelation {vs['korrelation']}, mittlere Abweichung "
+                  'Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), '
+                  'Durchgangsverkehr aus Kordonzählstellen', 'L',
+                  (f"Prüfung ohne Anpassung an {vs['pruefstellen']} Zählstellen (Pkw, Median der Querschnitte entlang des Zählabschnitts): "
+                   f"R² {vs['r2']}, Korrelation {vs['korrelation']}, mittlere Abweichung "
                    f"{100 * vs['mittlere_abweichung']:.0f} %, Summe simuliert/gezählt {vs['summe_simuliert_zu_gezaehlt']}" if vs['pruefstellen'] else 'keine Zählstellen zur Prüfung')
                   + f"; {sim['angekommen']} Fahrten, {sim['fahrzeug_km']:.0f} Fz-km, mittlere Geschwindigkeit {sim['v_mittel_kmh']} km/h"))
         if vs['pruefstellen'] and (vs['summe_simuliert_zu_gezaehlt'] or 1) < 0.9:
-            z.append(('Bekannte Schwäche', 'Verkehrsmenge', '–', 'Wirtschafts- und Lieferverkehr (Phase E), Touristen und Ausbildungsverkehr aus '
-                      'dem Umland fehlen noch; die simulierte Menge liegt deshalb unter den Zählungen, am stärksten auf den Hauptachsen'))
+            z.append(('Bekannte Schwäche', 'Verkehrsmenge', '–', 'Touristen und Ausbildungsverkehr aus dem Umland fehlen noch; die '
+                      'simulierte Menge liegt deshalb unter den Zählungen, am stärksten auf den Hauptachsen'))
         grenz = D('boundaries.geojson')
         fremd = [f['properties'].get('name') for f in (grenz or {}).get('features', []) if f['properties'].get('kind') == 'gemeinde'
                  and {5: 'AT', 8: 'DE'}.get(len(f['properties'].get('gkz') or '')) not in (None, P.cfg.get('land'))]
@@ -121,6 +123,11 @@ def zeilen(P):
             z.append(('Bekannte Schwäche', 'Staatsgrenze im Gebiet', '–', f"{', '.join(fremd)} liegt jenseits der Staatsgrenze im Gebiet; "
                       'die Zielwahl der Bewohner kennt die Grenze nicht, der Verkehr über die Grenzbrücken ist deshalb eher zu hoch '
                       '(für Pendler und Umland ist der Grenzeffekt berücksichtigt)'))
+    wv = D('wirtschaftsverkehr_pruefung.json')
+    if wv:
+        z.append(('Wirtschaftsverkehr (Pkw, Lieferwagen)', 'Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)', 'S/L',
+                  f"{wv['touren']} Touren, {wv['fahrten']} Fahrten ({wv['fahrten_je_arbeitsplatz']} je Arbeitsplatz); Raten je Branche angenommen, "
+                  'nicht an einer Erhebung der Stadt geprüft'))
     n = D('netz.json')
     if n:
         m = n['meta']

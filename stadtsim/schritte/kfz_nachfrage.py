@@ -6,8 +6,8 @@ Aufruf: python -m stadtsim.schritte.kfz_nachfrage <stadt>   ->  daten/kfz_fahrte
 - Fahrten mit Verkehrsmittel auto (Lenker; Mitfahrer bringen kein Fahrzeug mit).
 - Orte im Gebiet: nächster Knoten des Netzes, der nicht nur an Autobahnen liegt.
 - Wege über die Gebietsgrenze: zuerst eine Umlandzone als Herkunft bzw. Ziel außen (Einwohner · exp(-beta · km bis zum
-  Ort im Gebiet), [umland].pendel_beta_km; Zonen jenseits der Staatsgrenze mit [umland].grenze_faktor), dann Ein- bzw.
-  Ausfahrt am Netzrand nach Kapazität der Randstraße und Nähe zur Zone ([umland].rand_beta_km).
+  Ort im Gebiet), [umland].pendel_beta_km; Zonen jenseits der Staatsgrenze mit [umland].grenze_faktor; je Person eine
+  Zone), dann Ein- bzw. Ausfahrt nach der Gesamtfahrzeit Zone–Rand–Ort (stadtsim.anbindung, [anbindung]).
 Durchgangsverkehr (Rand zu Rand) ergänzt der Schritt verkehr_sim aus den Zählstellen an der Autobahn (Kordonzählung).
 """
 import tomllib, zlib
@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from scipy.spatial import cKDTree
 from stadtsim import umland
+from stadtsim.anbindung import Anbindung
 from stadtsim.umland import zu3035
 from stadtsim.profil import aus_argv
 
@@ -39,43 +40,40 @@ def knoten(lon, lat):
     return idx_ok[j]
 
 
-# Randknoten mit Gewicht = größte Kapazität einer anschließenden Strecke
-kap = np.zeros(len(K))
-np.maximum.at(kap, L['von'].to_numpy(), L['kap_h'].to_numpy()); np.maximum.at(kap, L['nach'].to_numpy(), L['kap_h'].to_numpy())
-ein_k = np.flatnonzero(K['einfahrt'].to_numpy()); aus_k = np.flatnonzero(K['ausfahrt'].to_numpy())
-
-
-# Umlandzonen als Herkunft bzw. Ziel außen
+# Umlandzonen als Herkunft bzw. Ziel außen (je Person eine Zone: Hin- und Rückweg eines Pendlers gehören zusammen)
 Z = umland.zonen(P, U['radius_km'], U['zone_km'])
 zx3, zy3 = Z['x'].to_numpy(), Z['y'].to_numpy()
 zgew = Z['ew'].to_numpy(float) * np.where(Z['land'].to_numpy() == P.cfg.get('land'), 1.0, U['grenze_faktor'])
 kx3, ky3 = (np.asarray(a) for a in zu3035.transform(K['lon'].to_numpy(), K['lat'].to_numpy()))
+A = Anbindung(K, L, kx3, ky3, _vt['anbindung'], rng)
 
 
-def randknoten(kand, lon, lat):
-    """Randknoten für Wege über die Gebietsgrenze, deren anderes Ende im Gebiet bei (lon, lat) liegt."""
+def zonen_waehlen(lon, lat):
+    """Umlandzone für Wege, deren Ende im Gebiet bei (lon, lat) liegt: Einwohner · exp(-beta · km)."""
     x, y = (np.asarray(a) for a in zu3035.transform(np.asarray(lon, float), np.asarray(lat, float)))
-    aus_ = np.empty(len(x), np.int64)
-    for a in range(0, len(x), 5000):   # in Blöcken (Matrix Wege × Zonen)
-        xs, ys = x[a:a + 5000], y[a:a + 5000]
-        if len(Z):
-            d = np.hypot(xs[:, None] - zx3[None, :], ys[:, None] - zy3[None, :]) / 1000
-            u = np.log(zgew)[None, :] - U['pendel_beta_km'] * d + rng.gumbel(size=d.shape)
-            z = np.argmax(u, axis=1); qx, qy = zx3[z], zy3[z]; beta = U['rand_beta_km']
-        else:   # keine Umlanddaten: Rand nahe dem Ort im Gebiet
-            qx, qy, beta = xs, ys, V['rand_beta_km']
-        d = np.hypot(qx[:, None] - kx3[kand][None, :], qy[:, None] - ky3[kand][None, :]) / 1000
-        u = np.log(kap[kand])[None, :] - beta * d + rng.gumbel(size=d.shape)
-        aus_[a:a + 5000] = kand[np.argmax(u, axis=1)]
-    return aus_
+    if not len(Z): return x, y   # keine Umlanddaten: Zone = Ort im Gebiet
+    qx, qy = np.empty(len(x)), np.empty(len(x))
+    for a in range(0, len(x), 5000):
+        d = np.hypot(x[a:a + 5000, None] - zx3[None, :], y[a:a + 5000, None] - zy3[None, :]) / 1000
+        z = np.argmax(np.log(zgew)[None, :] - U['pendel_beta_km'] * d + rng.gumbel(size=d.shape), axis=1)
+        qx[a:a + 5000], qy[a:a + 5000] = zx3[z], zy3[z]
+    return qx, qy
 
 
 von = np.full(len(w), -1, np.int64); nach = np.full(len(w), -1, np.int64)
 v_in = w['von_lon'].notna().to_numpy(); n_in = w['nach_lon'].notna().to_numpy()
 von[v_in] = knoten(w.loc[v_in, 'von_lon'], w.loc[v_in, 'von_lat']); nach[n_in] = knoten(w.loc[n_in, 'nach_lon'], w.loc[n_in, 'nach_lat'])
 ein = ~v_in & n_in; aus = v_in & ~n_in
-if ein.any(): von[ein] = randknoten(ein_k, w.loc[ein, 'nach_lon'], w.loc[ein, 'nach_lat'])
-if aus.any(): nach[aus] = randknoten(aus_k, w.loc[aus, 'von_lon'], w.loc[aus, 'von_lat'])
+grenz = ein | aus
+if grenz.any():
+    innen_lon = np.where(ein, w['nach_lon'], w['von_lon'])[grenz]; innen_lat = np.where(ein, w['nach_lat'], w['von_lat'])[grenz]
+    pers = w['person'].to_numpy()[grenz]
+    erste = pd.Series(np.arange(len(pers))).groupby(pers).transform('first').to_numpy()   # erster Grenzweg der Person
+    qx, qy = zonen_waehlen(innen_lon[erste], innen_lat[erste])   # je Weg gezogen, aber nur der erste je Person zählt
+    qx, qy = qx[erste], qy[erste]
+    gi = np.flatnonzero(grenz); e_ = ein[gi]
+    if e_.any(): von[gi[e_]] = A.einfahrt(nach[gi[e_]], qx[e_], qy[e_])
+    if (~e_).any(): nach[gi[~e_]] = A.ausfahrt(von[gi[~e_]], qx[~e_], qy[~e_])
 art = np.where(ein, 'ein', np.where(aus, 'aus', 'binnen'))
 # Abfahrt in Sekunden, innerhalb der Minute gleichverteilt (sonst starten alle zur vollen Minute)
 abf = (w['abfahrt_min'].clip(lower=0).to_numpy().astype(np.int64) * 60 + rng.integers(0, 60, len(w))).astype(np.int32)   # int16-Minuten erst erweitern (sonst Überlauf)

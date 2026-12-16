@@ -1,103 +1,103 @@
 {
- "fahrten": 281171,
- "durchgang": 23536,
+ "fahrten": 336762,
+ "durchgang": 9970,
  "kordon": [
   "A 13 Zählstelle Gärberbach",
   "A 12 Zählstelle Hall-Mitte",
   "A 12 Zählstelle Kematen"
  ],
  "pruefstellen": 17,
- "r2": 0.203,
- "korrelation": 0.626,
- "mittlere_abweichung": 0.321,
- "summe_simuliert_zu_gezaehlt": 0.709,
+ "r2": 0.757,
+ "korrelation": 0.895,
+ "mittlere_abweichung": 0.207,
+ "summe_simuliert_zu_gezaehlt": 0.891,
  "simulation": {
-  "angekommen": 273323,
+  "angekommen": 336700,
   "nicht_angekommen": 0,
-  "durchgelassen": 391623,
-  "fahrzeug_km": 3238942.0,
-  "fahrzeug_h": 96033.0,
-  "v_mittel_kmh": 33.7,
-  "sekunden": 64.0,
+  "durchgelassen": 569214,
+  "fahrzeug_km": 3517062.0,
+  "fahrzeug_h": 114912.0,
+  "v_mittel_kmh": 30.6,
+  "sekunden": 76.0,
   "durchlaeufe": [
    {
-    "angekommen": 273323,
-    "durchgelassen": 1625411,
+    "angekommen": 336700,
+    "durchgelassen": 2612039,
     "durchlauf": 1,
-    "fahrzeug_h": 176901.0,
-    "fahrzeug_km": 3165753.0,
+    "fahrzeug_h": 239472.0,
+    "fahrzeug_km": 3359359.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 273323,
-    "durchgelassen": 905987,
+    "angekommen": 336700,
+    "durchgelassen": 1494729,
     "durchlauf": 2,
-    "fahrzeug_h": 122940.0,
-    "fahrzeug_km": 3181776.0,
+    "fahrzeug_h": 157988.0,
+    "fahrzeug_km": 3396211.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 273323,
-    "durchgelassen": 782142,
+    "angekommen": 336700,
+    "durchgelassen": 1287625,
     "durchlauf": 3,
-    "fahrzeug_h": 115159.0,
-    "fahrzeug_km": 3211809.0,
+    "fahrzeug_h": 151169.0,
+    "fahrzeug_km": 3444050.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 273323,
-    "durchgelassen": 717804,
+    "angekommen": 336700,
+    "durchgelassen": 1003503,
     "durchlauf": 4,
-    "fahrzeug_h": 111723.0,
-    "fahrzeug_km": 3225392.0,
+    "fahrzeug_h": 140184.0,
+    "fahrzeug_km": 3491634.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 273323,
-    "durchgelassen": 658399,
+    "angekommen": 336700,
+    "durchgelassen": 920508,
     "durchlauf": 5,
-    "fahrzeug_h": 109943.0,
-    "fahrzeug_km": 3231760.0,
+    "fahrzeug_h": 133812.0,
+    "fahrzeug_km": 3517720.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 273323,
-    "durchgelassen": 496094,
+    "angekommen": 336700,
+    "durchgelassen": 755430,
     "durchlauf": 6,
-    "fahrzeug_h": 105006.0,
-    "fahrzeug_km": 3237325.0,
+    "fahrzeug_h": 129143.0,
+    "fahrzeug_km": 3533831.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 273323,
-    "durchgelassen": 491916,
+    "angekommen": 336700,
+    "durchgelassen": 635363,
     "durchlauf": 7,
-    "fahrzeug_h": 103165.0,
-    "fahrzeug_km": 3238514.0,
+    "fahrzeug_h": 121655.0,
+    "fahrzeug_km": 3537517.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 273323,
-    "durchgelassen": 430545,
+    "angekommen": 336700,
+    "durchgelassen": 607959,
     "durchlauf": 8,
-    "fahrzeug_h": 99410.0,
-    "fahrzeug_km": 3238877.0,
+    "fahrzeug_h": 117283.0,
+    "fahrzeug_km": 3532760.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 273323,
-    "durchgelassen": 437522,
+    "angekommen": 336700,
+    "durchgelassen": 662843,
     "durchlauf": 9,
-    "fahrzeug_h": 100493.0,
-    "fahrzeug_km": 3239016.0,
+    "fahrzeug_h": 118248.0,
+    "fahrzeug_km": 3524510.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 273323,
-    "durchgelassen": 391623,
+    "angekommen": 336700,
+    "durchgelassen": 569214,
     "durchlauf": 10,
-    "fahrzeug_h": 96033.0,
-    "fahrzeug_km": 3238942.0,
+    "fahrzeug_h": 114912.0,
+    "fahrzeug_km": 3517062.0,
     "nicht_angekommen": 0
    }
   ]
@@ -108,242 +108,262 @@
    "name": "Innsbruck-Völs",
    "road": "L 11 Völser Straße",
    "gezaehlt_pkw": 8339,
-   "simuliert": 6067,
+   "simuliert": 6014,
    "kordon": false,
    "strecken": [
     9939,
     9938
-   ]
+   ],
+   "querschnitte": 27
   },
   {
    "id": "8853",
    "name": "Innsbruck-Justizanstalt",
    "road": "L 11 Völser Straße",
    "gezaehlt_pkw": 11541,
-   "simuliert": 12083,
+   "simuliert": 13958,
    "kordon": false,
    "strecken": [
     9933,
     9932
-   ]
+   ],
+   "querschnitte": 6
   },
   {
    "id": "8882",
    "name": "Innsbruck-Innrain",
    "road": "L 11 Innrain",
    "gezaehlt_pkw": 11765,
-   "simuliert": 10224,
+   "simuliert": 10965,
    "kordon": false,
    "strecken": [
     10459,
     10460
-   ]
+   ],
+   "querschnitte": 32
   },
   {
    "id": "8852",
    "name": "Innsbruck-Götzens",
    "road": "L 12 Götzner Straße",
    "gezaehlt_pkw": 8118,
-   "simuliert": 4932,
+   "simuliert": 6122,
    "kordon": false,
    "strecken": [
     4019,
     4020
-   ]
+   ],
+   "querschnitte": 4
   },
   {
    "id": "8881",
    "name": "Innsbruck-Technik",
    "road": "B 171 Kranebitter Allee",
    "gezaehlt_pkw": 15421,
-   "simuliert": 11880,
+   "simuliert": 14486,
    "kordon": false,
    "strecken": [
     9941,
     9940
-   ]
+   ],
+   "querschnitte": 20
   },
   {
    "id": "8157",
    "name": "Innsbruck-Haller Straße",
    "road": "B 171 Haller Straße",
    "gezaehlt_pkw": 16895,
-   "simuliert": 12260,
+   "simuliert": 16318,
    "kordon": false,
    "strecken": [
     7052,
     9744
-   ]
+   ],
+   "querschnitte": 33
   },
   {
    "id": "8155",
    "name": "Thaur",
    "road": "B 171 Tiroler Straße",
    "gezaehlt_pkw": 28198,
-   "simuliert": 16211,
+   "simuliert": 20139,
    "kordon": false,
    "strecken": [
     10186,
-    6655
-   ]
+    10248
+   ],
+   "querschnitte": 27
   },
   {
    "id": "8883",
    "name": "Innsbruck-Egger-Lienz-Straße",
    "road": "B 174 Egger-Lienz-Straße",
    "gezaehlt_pkw": 30799,
-   "simuliert": 15019,
+   "simuliert": 18981,
    "kordon": false,
    "strecken": [
     10430,
     9658
-   ]
+   ],
+   "querschnitte": 45
   },
   {
    "id": "8884",
    "name": "Innsbruck-Mitte",
    "road": "B 174 Olympiastraße",
    "gezaehlt_pkw": 24099,
-   "simuliert": 23818,
+   "simuliert": 28876,
    "kordon": false,
    "strecken": [
     5241,
     5242
-   ]
+   ],
+   "querschnitte": 37
   },
   {
    "id": "8885",
    "name": "Innsbruck-Ost",
    "road": "B 174 Amraser-See-Straße",
    "gezaehlt_pkw": 37926,
-   "simuliert": 9977,
+   "simuliert": 26669,
    "kordon": false,
    "strecken": [
     10742,
     9131
-   ]
+   ],
+   "querschnitte": 31
   },
   {
    "id": "8246",
    "name": "Rum",
    "road": "L 8 Rumer Straße",
    "gezaehlt_pkw": 5971,
-   "simuliert": 5425,
+   "simuliert": 6633,
    "kordon": false,
    "strecken": [
     7656,
     7657
-   ]
+   ],
+   "querschnitte": 23
   },
   {
    "id": "8213",
    "name": "Innsbruck-Vill",
    "road": "L 9 Igler Straße",
    "gezaehlt_pkw": 5821,
-   "simuliert": 6583,
+   "simuliert": 7122,
    "kordon": false,
    "strecken": [
     10840,
     10839
-   ]
+   ],
+   "querschnitte": 14
   },
   {
    "id": "8158",
    "name": "Innsbruck-Süd",
    "road": "B 182 Brennerstraße",
    "gezaehlt_pkw": 7988,
-   "simuliert": 15732,
+   "simuliert": 12789,
    "kordon": false,
    "strecken": [
     9034,
     9033
-   ]
+   ],
+   "querschnitte": 47
   },
   {
    "id": "8208",
    "name": "Innsbruck-Schloss Ambras",
    "road": "L 32 Aldranser Straße",
    "gezaehlt_pkw": 6794,
-   "simuliert": 4392,
+   "simuliert": 6460,
    "kordon": false,
    "strecken": [
     10655,
     10654
-   ]
+   ],
+   "querschnitte": 11
   },
   {
    "id": "8237",
    "name": "Natters",
    "road": "L 226 Natterer Straße",
    "gezaehlt_pkw": 4205,
-   "simuliert": 2405,
+   "simuliert": 2946,
    "kordon": false,
    "strecken": [
     9568,
     9567
-   ]
+   ],
+   "querschnitte": 20
   },
   {
    "id": "8238",
    "name": "Mutters",
    "road": "L 227 Mutterer Straße",
    "gezaehlt_pkw": 5413,
-   "simuliert": 4070,
+   "simuliert": 4639,
    "kordon": false,
    "strecken": [
     9036,
     9035
-   ]
+   ],
+   "querschnitte": 14
   },
   {
    "id": "A557",
    "name": "A 12 Zählstelle Kematen",
    "road": "A 12 Inntal Autobahn (westlich Innsbruck)",
    "gezaehlt_pkw": 60819,
-   "simuliert": 58904,
+   "simuliert": 59469,
    "kordon": true,
    "strecken": [
     8747,
     8776
-   ]
+   ],
+   "querschnitte": 4
   },
   {
    "id": "A464",
    "name": "A 12 Zählstelle Hall-Mitte",
    "road": "A 12 Inntal Autobahn (östlich Innsbruck)",
    "gezaehlt_pkw": 51809,
-   "simuliert": 49193,
+   "simuliert": 50676,
    "kordon": true,
    "strecken": [
     8574,
-    8587
-   ]
+    8573
+   ],
+   "querschnitte": 17
   },
   {
    "id": "A183",
    "name": "A 13 Zählstelle Gärberbach",
    "road": "A 13 Brenner Autobahn",
    "gezaehlt_pkw": 40336,
-   "simuliert": 39393,
+   "simuliert": 40419,
    "kordon": true,
    "strecken": [
     9428,
-    9125
-   ]
+    13322
+   ],
+   "querschnitte": 24
   },
   {
    "id": "A521",
    "name": "A 13 Zählstelle Westast",
    "road": "A 13 Westast Innsbruck",
    "gezaehlt_pkw": 17644,
-   "simuliert": 13975,
+   "simuliert": 17026,
    "kordon": false,
    "strecken": [
     4097,
     8191
-   ]
+   ],
+   "querschnitte": 5
   }
  ],
  "stufe": "L",
- "hinweis": "Pkw je Werktag; Kordonstellen sind Randbedingung, nicht Prüfung; ohne Lkw und Lieferverkehr"
+ "hinweis": "Pkw je Werktag (Kfz ohne Lkw; Lieferwagen bis 3,5 t im Wirtschaftsverkehr); simuliert = Median der Querschnitte entlang des Zählabschnitts; Kordonstellen sind Randbedingung, nicht Prüfung"
 }

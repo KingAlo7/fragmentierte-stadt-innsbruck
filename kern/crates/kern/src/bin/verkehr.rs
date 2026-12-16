@@ -1,12 +1,13 @@
 //! stadtsim-verkehr: Verkehrssimulation eines Stadtgebiets.
 //!
 //!     stadtsim-verkehr <strassen_links.parquet> <kfz_fahrten.parquet> <ausgabe.parquet> [--durchlaeufe 5] [--neuwahl 0.3] [--seed 1]
+//!                      [--routen routen.parquet]
 //!
 //! Schreibt je Strecke die Einfahrten und die mittlere Fahrzeit je Stunde (Spalten id, b0..b23, t0..t23) und gibt eine
-//! Zusammenfassung als JSON auf stdout aus.
+//! Zusammenfassung als JSON auf stdout aus. Mit --routen zusätzlich je Fahrt die Strecken der Route (Spalten id, strecken).
 
 use anyhow::{Context, Result};
-use arrow::array::{Array, ArrayRef, Float32Array, Int16Array, Int32Array, Int64Array, UInt32Array};
+use arrow::array::{Array, ArrayRef, ListBuilder, UInt32Builder, Float32Array, Int16Array, Int32Array, Int64Array, UInt32Array};
 use arrow::datatypes::{DataType, Field, Schema};
 use arrow::record_batch::RecordBatch;
 use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
@@ -81,6 +82,20 @@ fn main() -> Result<()> {
     let mut w = ArrowWriter::try_new(File::create(&a[3])?, batch.schema(), None)?;
     w.write(&batch)?;
     w.close()?;
+    if let Some(datei) = arg("--routen") {
+        let mut lb = ListBuilder::new(UInt32Builder::new());
+        for r in &routen {
+            lb.values().append_slice(r);
+            lb.append(true);
+        }
+        let felder = vec![Field::new("id", DataType::Int64, false), Field::new("strecken", DataType::List(Arc::new(Field::new("item", DataType::UInt32, true))), true)];
+        let spalten: Vec<ArrayRef> = vec![Arc::new(Int64Array::from_iter_values(fahrten.iter().map(|f| f.id))), Arc::new(lb.finish())];
+        let batch = RecordBatch::try_new(Arc::new(Schema::new(felder)), spalten)?;
+        let props = parquet::file::properties::WriterProperties::builder().set_compression(parquet::basic::Compression::SNAPPY).build();
+        let mut w = ArrowWriter::try_new(File::create(&datei)?, batch.schema(), Some(props))?;
+        w.write(&batch)?;
+        w.close()?;
+    }
     let mit_route = routen.iter().filter(|r| !r.is_empty()).count();
     println!(
         "{}",
