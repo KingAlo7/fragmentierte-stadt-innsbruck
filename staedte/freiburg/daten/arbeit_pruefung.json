@@ -10,12 +10,12 @@
   "arbeitslos": 9984
  },
  "erwerbstaetige": 161421,
- "mit_betrieb_im_gebiet": 137406,
- "auspendler_nach_aussen": 24015,
+ "mit_betrieb_im_gebiet": 137410,
+ "auspendler_nach_aussen": 24011,
  "arbeitsplaetze": 160850,
- "einpendler_von_aussen": 23444,
- "arbeitsweg_km_median": 4.02,
- "arbeitsweg_km_mittel": 5.61,
+ "einpendler_von_aussen": 23440,
+ "arbeitsweg_km_median": 4.01,
+ "arbeitsweg_km_mittel": 5.6,
  "gemeinden": {
   "Freiburg im Breisgau": {
    "erwerbstaetige": 108157,
@@ -23,7 +23,7 @@
    "erwerbstaetige_ziel": 108031,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 7235,
-   "auspendler_anteil": 0.27
+   "auspendler_anteil": 0.268
   },
   "Breisach am Rhein": {
    "erwerbstaetige": 7002,
@@ -31,7 +31,7 @@
    "erwerbstaetige_ziel": 6961,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 390,
-   "auspendler_anteil": 0.608
+   "auspendler_anteil": 0.605
   },
   "Merdingen": {
    "erwerbstaetige": 1204,
@@ -39,7 +39,7 @@
    "erwerbstaetige_ziel": 1197,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 59,
-   "auspendler_anteil": 0.96
+   "auspendler_anteil": 0.958
   },
   "Glottertal": {
    "erwerbstaetige": 1491,
@@ -47,7 +47,7 @@
    "erwerbstaetige_ziel": 1476,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 74,
-   "auspendler_anteil": 0.958
+   "auspendler_anteil": 0.956
   },
   "Münstertal/Schwarzwald": {
    "erwerbstaetige": 2383,
@@ -63,7 +63,7 @@
    "erwerbstaetige_ziel": 1305,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 65,
-   "auspendler_anteil": 0.966
+   "auspendler_anteil": 0.967
   },
   "Stegen": {
    "erwerbstaetige": 2038,
@@ -71,7 +71,7 @@
    "erwerbstaetige_ziel": 1956,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 82,
-   "auspendler_anteil": 0.959
+   "auspendler_anteil": 0.961
   },
   "Kirchzarten": {
    "erwerbstaetige": 4576,
@@ -87,7 +87,7 @@
    "erwerbstaetige_ziel": 2843,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 129,
-   "auspendler_anteil": 0.974
+   "auspendler_anteil": 0.973
   },
   "Bollschweil": {
    "erwerbstaetige": 1065,
@@ -95,7 +95,7 @@
    "erwerbstaetige_ziel": 1035,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 56,
-   "auspendler_anteil": 0.987
+   "auspendler_anteil": 0.988
   },
   "Ebringen": {
    "erwerbstaetige": 1269,
@@ -103,7 +103,7 @@
    "erwerbstaetige_ziel": 1269,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 72,
-   "auspendler_anteil": 0.991
+   "auspendler_anteil": 0.993
   },
   "Au": {
    "erwerbstaetige": 619,
@@ -119,7 +119,7 @@
    "erwerbstaetige_ziel": 2377,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 115,
-   "auspendler_anteil": 0.989
+   "auspendler_anteil": 0.988
   },
   "Horben": {
    "erwerbstaetige": 514,
@@ -127,7 +127,7 @@
    "erwerbstaetige_ziel": 518,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 24,
-   "auspendler_anteil": 0.998
+   "auspendler_anteil": 0.996
   },
   "Gottenheim": {
    "erwerbstaetige": 1408,
@@ -143,7 +143,7 @@
    "erwerbstaetige_ziel": 4135,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 191,
-   "auspendler_anteil": 0.906
+   "auspendler_anteil": 0.908
   },
   "Umkirch": {
    "erwerbstaetige": 2558,
@@ -151,7 +151,7 @@
    "erwerbstaetige_ziel": 2541,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 123,
-   "auspendler_anteil": 0.951
+   "auspendler_anteil": 0.95
   },
   "Bad Krozingen": {
    "erwerbstaetige": 9874,
@@ -159,7 +159,7 @@
    "erwerbstaetige_ziel": 9903,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 613,
-   "auspendler_anteil": 0.778
+   "auspendler_anteil": 0.787
   },
   "Gundelfingen": {
    "erwerbstaetige": 5086,
@@ -167,7 +167,7 @@
    "erwerbstaetige_ziel": 5143,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 254,
-   "auspendler_anteil": 0.942
+   "auspendler_anteil": 0.947
   },
   "Vörstetten": {
    "erwerbstaetige": 1402,
@@ -175,7 +175,7 @@
    "erwerbstaetige_ziel": 1406,
    "bezug": "Erwerbstätige ab 15 (Zensus)",
    "arbeitslose": 69,
-   "auspendler_anteil": 0.982
+   "auspendler_anteil": 0.983
   }
  },
  "erwerbstaetige_abweichung": 0.0046

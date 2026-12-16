@@ -6,13 +6,16 @@ Die Zuordnung von Tags zu Branche und typischer Größe steht in stadtsim/vorgab
 Flächen (Gebäude oder Grundstücke mit Betriebs-Tag) werden durch ihren Mittelpunkt vertreten.
 """
 import json, tomllib
-import osmium
+import osmium, shapely
 from pathlib import Path
 from stadtsim.profil import aus_argv
 
 P = aus_argv()
 S, W, N, E = P.bbox
-ARTEN = tomllib.load(open(Path(__file__).resolve().parent.parent / 'vorgaben' / 'betriebe.toml', 'rb'))['arten']
+_V = tomllib.load(open(Path(__file__).resolve().parent.parent / 'vorgaben' / 'betriebe.toml', 'rb'))
+ARTEN = _V['arten']
+import re
+SCHULEN = [(re.compile(m, re.I), name, groesse) for m, name, groesse in _V['schulen']['muster']]
 SCHLUESSEL = sorted({k.split('=')[0] for k in ARTEN})
 
 
@@ -26,14 +29,18 @@ def art(t):
     return None
 
 
-def eintrag(t, lat, lon, typ, osm_id):
+def eintrag(t, lat, lon, typ, osm_id, flaeche=None):
     a = art(t)
     if not a or not (S <= lat <= N and W <= lon <= E): return None
     br, name, groesse, je_m2 = ARTEN[a]
+    if a == 'amenity=school':   # Schulart aus school:AT bzw. Name
+        text = ' '.join(t.get(k, '') for k in ('school:AT', 'name', 'official_name', 'school'))
+        for rx, n_, g_ in SCHULEN:
+            if rx.search(text): name, groesse = f'Schule: {n_}', g_; break
     if groesse <= 0 and je_m2 <= 0: return None
     return {'osm': f'{typ}/{osm_id}', 'lat': round(lat, 7), 'lon': round(lon, 7), 'art': a, 'branche': br, 'typ': name,
             'groesse': groesse, 'je_m2': je_m2, 'name': t.get('name', ''), 'oeffnungszeiten': t.get('opening_hours', ''),
-            'beschaeftigte_osm': t.get('employees', '')}
+            'beschaeftigte_osm': t.get('employees', ''), 'flaeche': flaeche}
 
 
 class H(osmium.SimpleHandler):
@@ -49,12 +56,19 @@ class H(osmium.SimpleHandler):
         t = {k.k: k.v for k in a.tags}
         if not art(t): return
         try:
-            r = next(iter(a.outer_rings()))
-            pts = [(nd.lat, nd.lon) for nd in r]
+            ringe = [[(nd.lon, nd.lat) for nd in r] for r in a.outer_rings()]
         except Exception:
             return
-        if len(pts) < 3: return
-        e = eintrag(t, sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts), 'way' if a.from_way() else 'relation', a.orig_id())
+        ringe = [r for r in ringe if len(r) >= 4]
+        if not ringe: return
+        pts = ringe[0]
+        # Fläche des Geländes (vereinfacht, ~1 m) für die Gebäude darauf; nur für flächenabhängige Arten
+        poly = None
+        a_ = art(t)
+        if a_ and ARTEN[a_][3] > 0:
+            g = shapely.MultiPolygon([shapely.Polygon(r) for r in ringe]).buffer(0).simplify(1e-5)
+            if not g.is_empty: poly = shapely.to_wkt(g, rounding_precision=6)
+        e = eintrag(t, sum(p[1] for p in pts) / len(pts), sum(p[0] for p in pts) / len(pts), 'way' if a.from_way() else 'relation', a.orig_id(), poly)
         if e: s.out.append(e)
 
 

@@ -76,11 +76,11 @@ def schritte(P):
         ('erreichbarkeit', ['erreichbarkeit'], [pbf, d('flaechen.json')] + ['?' + g for g in q.get('gtfs', [])], [d('erreichbarkeit.json')], 'rechnen'),
         ('oev_stichprobe', ['oev_stichprobe'], [pbf] + (list(q.get('gtfs', [])) or ['roh/gtfs/*']), [d('oev_stichprobe.json')], 'wenn_vorhanden'),
         ('gebaeude', ['gebaeude'], [ng, d('flaechen.json'), d('flaechen_wohnen.json'), bld, poi], [d('gebaeude.parquet')], 'rechnen'),
-        ('wohnungen', ['wohnungen'], [d('gebaeude.parquet'), d('bevoelkerung_raster.parquet'), d('bevoelkerung_gemeinden.json')]
+        ('wohnungen', ['wohnungen'], [lu, d('gebaeude.parquet'), d('bevoelkerung_raster.parquet'), d('bevoelkerung_gemeinden.json')]
          + ([str(STAEDTE / '_national' / 'AT' / n) for n in ('wohnungen_bezirk.parquet', 'gebaeude_bezirk.parquet')] if 'AT' in laender else []),
          [d('gebaeude_wohnen.parquet'), d('wohnungen_pruefung.json')], 'rechnen'),
         ('osm_betriebe', ['osm_betriebe'], [pbf, str(CODE / 'vorgaben' / 'betriebe.toml')], [d('osm_betriebe.json')], 'rechnen'),
-        ('betriebe', ['betriebe'], [d('osm_betriebe.json'), d('gebaeude.parquet'), d('gebaeude_wohnen.parquet'), d('arbeitsmarkt.json'),
+        ('betriebe', ['betriebe'], [lu, d('osm_betriebe.json'), d('gebaeude.parquet'), d('gebaeude_wohnen.parquet'), d('arbeitsmarkt.json'),
          d('bevoelkerung_gemeinden.json'), d('boundaries.geojson'), str(CODE / 'vorgaben' / 'betriebe.toml')],
          [d('betriebe.parquet'), d('betriebe_pruefung.json')], 'rechnen'),
         ('synthese', ['synthese'], [d('bevoelkerung_gemeinden.json'), d('bevoelkerung_raster.parquet'), d('gebaeude_wohnen.parquet')],
@@ -90,6 +90,10 @@ def schritte(P):
         ('plaene', ['plaene'], [d('personen.parquet'), d('personen_arbeit.parquet'), d('gebaeude.parquet'), d('gebaeude_wohnen.parquet'),
          d('betriebe.parquet'), d('betriebe_besetzung.parquet'), str(CODE / 'vorgaben' / 'mobilitaet.toml')],
          [d('plaene.parquet'), d('plaene_pruefung.json')], 'rechnen'),
+        ('reisezeiten', ['reisezeiten'], [pbf, d('plaene.parquet'), str(CODE / 'vorgaben' / 'mobilitaet.toml')] + ['?' + g for g in q.get('gtfs', [])],
+         [d('reisezeiten.npz')], 'rechnen'),
+        ('verkehrsmittel', ['verkehrsmittel'], [d('plaene.parquet'), d('personen.parquet'), d('haushalte.parquet'), d('reisezeiten.npz'),
+         str(CODE / 'vorgaben' / 'mobilitaet.toml')], [d('wege.parquet'), d('haushalte_pkw.parquet'), d('verkehrsmittel_pruefung.json')], 'rechnen'),
         ('guete', ['guete_schritt'], [d('boundaries.geojson'), d('netz.json'), d('flaechen.json'), '?' + d('erreichbarkeit.json'),
          '?' + d('oev_stichprobe.json'), '?' + d('herkunft.json'), '?' + q['gemeinden_statistik'],
          '?' + d('bevoelkerung_gemeinden.json'), '?' + d('wohnungen_pruefung.json'), '?' + d('synthese_pruefung.json'),
@@ -147,6 +151,7 @@ def _schluessel(P, modul, eing):
     if modul:
         s[_rel(P, CODE / 'schritte' / (modul[0] + '.py'))] = sha(CODE / 'schritte' / (modul[0] + '.py'))
         if modul[0] == 'seite': s[_rel(P, CODE / 'vorlage.html')] = sha(CODE / 'vorlage.html')
+        if modul[0] == 'guete_schritt': s[_rel(P, CODE / 'guete.py')] = sha(CODE / 'guete.py')   # eigentlicher Code der Gütetabelle
     return s
 
 

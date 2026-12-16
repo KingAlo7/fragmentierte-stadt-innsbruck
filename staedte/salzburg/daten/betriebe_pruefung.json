@@ -1,18 +1,18 @@
 {
- "betriebe": 21190,
+ "betriebe": 21684,
  "arbeitsplaetze": 164749,
  "aus_osm": 5722,
  "branchen": {
-  "A": 0.0092,
-  "B-E": 0.1604,
-  "F": 0.0695,
-  "G-I": 0.2524,
-  "J": 0.0343,
-  "K": 0.0283,
-  "L": 0.0165,
-  "M-N": 0.1293,
-  "O-Q": 0.2494,
-  "R-U": 0.0507
+  "A": 0.0104,
+  "B-E": 0.1506,
+  "F": 0.0675,
+  "G-I": 0.2589,
+  "J": 0.0355,
+  "K": 0.0278,
+  "L": 0.0166,
+  "M-N": 0.1375,
+  "O-Q": 0.2441,
+  "R-U": 0.051
  },
  "branchen_ziel": {
   "A": 0.0367,
@@ -32,82 +32,82 @@
    "arbeitsplaetze_ziel": 122730,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 4411,
-   "anker_arbeitsplaetze": 72049,
+   "anker_arbeitsplaetze": 68703,
    "arbeitsstaetten_amtlich": 17267,
    "arbeitsplaetze": 122730,
-   "betriebe": 15867
+   "betriebe": 15917
   },
   "Grödig": {
    "arbeitsplaetze_ziel": 3875,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 152,
-   "anker_arbeitsplaetze": 2886,
+   "anker_arbeitsplaetze": 2657,
    "arbeitsstaetten_amtlich": 611,
    "arbeitsplaetze": 3875,
-   "betriebe": 557
+   "betriebe": 610
   },
   "Bergheim": {
    "arbeitsplaetze_ziel": 5165,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 138,
-   "anker_arbeitsplaetze": 4119,
+   "anker_arbeitsplaetze": 3313,
    "arbeitsstaetten_amtlich": 730,
    "arbeitsplaetze": 5165,
-   "betriebe": 491
+   "betriebe": 732
   },
   "Wals-Siezenheim": {
    "arbeitsplaetze_ziel": 15472,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 221,
-   "anker_arbeitsplaetze": 7155,
+   "anker_arbeitsplaetze": 6418,
    "arbeitsstaetten_amtlich": 1592,
    "arbeitsplaetze": 15472,
-   "betriebe": 1924
+   "betriebe": 2024
   },
   "Anif": {
    "arbeitsplaetze_ziel": 3160,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 139,
-   "anker_arbeitsplaetze": 1962,
+   "anker_arbeitsplaetze": 2017,
    "arbeitsstaetten_amtlich": 553,
    "arbeitsplaetze": 3160,
-   "betriebe": 332
+   "betriebe": 440
   },
   "Elsbethen": {
    "arbeitsplaetze_ziel": 3149,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 148,
-   "anker_arbeitsplaetze": 967,
+   "anker_arbeitsplaetze": 1004,
    "arbeitsstaetten_amtlich": 524,
    "arbeitsplaetze": 3149,
-   "betriebe": 735
+   "betriebe": 704
   },
   "Koppl": {
    "arbeitsplaetze_ziel": 1112,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 85,
-   "anker_arbeitsplaetze": 563,
+   "anker_arbeitsplaetze": 515,
    "arbeitsstaetten_amtlich": 400,
    "arbeitsplaetze": 1112,
-   "betriebe": 260
+   "betriebe": 256
   },
   "Hallwang": {
    "arbeitsplaetze_ziel": 2287,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 85,
-   "anker_arbeitsplaetze": 1215,
+   "anker_arbeitsplaetze": 1244,
    "arbeitsstaetten_amtlich": 499,
    "arbeitsplaetze": 2287,
-   "betriebe": 475
+   "betriebe": 474
   },
   "Freilassing": {
    "arbeitsplaetze_ziel": 7799,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 343,
-   "anker_arbeitsplaetze": 6603,
+   "anker_arbeitsplaetze": 6558,
    "arbeitsstaetten_amtlich": null,
    "arbeitsplaetze": 7799,
-   "betriebe": 549
+   "betriebe": 527
   }
  }
 }

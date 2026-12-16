@@ -77,13 +77,16 @@ def zeilen(P):
                   'nach dem Restbedarf des Rasters auf Wohngebäude verteilt, nicht auf Heime'))
     bp = D('betriebe_pruefung.json')
     if bp:
-        g = bp['gemeinden'].values()
-        amtlich = all(x['herkunft'].startswith('amtlich') for x in g)
+        g = list(bp['gemeinden'].values())
+        geschaetzt = [n for n, x in bp['gemeinden'].items() if not x['herkunft'].startswith('amtlich')]
+        anteil_amtlich = sum(x['arbeitsplaetze'] for x in g if x['herkunft'].startswith('amtlich')) / max(sum(x['arbeitsplaetze'] for x in g), 1)
+        amtlich = anteil_amtlich >= 0.5
         z.append(('Betriebe', 'OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)',
                   ('A' if amtlich else 'L') + '/S', f"{bp['betriebe']} Betriebe ({bp['aus_osm']} aus OSM), {bp['arbeitsplaetze']} Arbeitsplätze; "
-                  + ('Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort)' if amtlich else 'Arbeitsplätze geschätzt (keine offenen Daten am Arbeitsort)')
+                  + ('Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort)' + (f", geschätzt für {', '.join(geschaetzt)}" if geschaetzt else '')
+                     if amtlich else 'Arbeitsplätze geschätzt (keine offenen Daten am Arbeitsort)')
                   + f"; Branchenmix weicht {100 * bp['branchen_abweichung']:.1f} % vom Landesmix ab"))
-        if not amtlich:
+        if geschaetzt and not amtlich:
             z.append(('Bekannte Schwäche', 'Arbeitsplätze DE', '–', 'Beschäftigte am Arbeitsort sind für Deutschland nicht offen abrufbar '
                       '(Bundesagentur für Arbeit blockt automatische Abrufe); geschätzt aus den Erwerbstätigen am Wohnort. Einpendler '
                       'von außerhalb und damit die Zentralität der Kernstadt sind unterschätzt'))

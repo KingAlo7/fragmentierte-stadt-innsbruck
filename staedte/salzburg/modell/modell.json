@@ -16,7 +16,7 @@
  ],
  "epsg": 32633,
  "erstellt": "2026-12-16",
- "commit": "87304f6",
+ "commit": "6cdfdb6",
  "ebenen": [
   {
    "id": "inseln",
@@ -93,9 +93,9 @@
    "art": "pmtiles",
    "layer": "betriebe",
    "titel": "Betriebe",
-   "anzahl": 21190,
+   "anzahl": 21684,
    "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
-   "stufe": "L/S"
+   "stufe": "A/S"
   },
   {
    "id": "bevoelkerung",
@@ -194,13 +194,13 @@
    "ebene": "Wohnungen und Einwohner je Gebäude",
    "quelle": "Raster dasymetrisch nach Wohn-BGF verteilt (OSM-Typ, Adressen, Inselnutzung), Zensus-Gebäudeklassen je Zelle",
    "stufe": "A/L",
-   "guete": "124459 Wohnungen (Soll 124266) in 30286 Gebäuden; Kernstadt Gebäude mit 1/2/3+ Wohnungen 8557/2020/6969, Register 8574/2449/7468; Gebäude 1/2/3+ 15716/4285/10285, Zensus 1746/340/872"
+   "guete": "124459 Wohnungen (Soll 124266) in 30276 Gebäuden; Kernstadt Gebäude mit 1/2/3+ Wohnungen 8546/2020/6969, Register 8574/2449/7468; Gebäude 1/2/3+ 15705/4286/10285, Zensus 1746/340/872"
   },
   {
    "ebene": "Synthetische Bevölkerung",
    "quelle": "iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, Seed 1",
    "stufe": "L",
-   "guete": "220382 Personen, 105640 Haushalte, 5481 in Anstalten; Abweichung Alter×Geschlecht 0.00 %, Haushaltsgrößen 0.02 %, Personen je Gebäude 4.0 %, je 100-m-Zelle 0.6 %"
+   "guete": "220382 Personen, 105640 Haushalte, 5481 in Anstalten; Abweichung Alter×Geschlecht 0.00 %, Haushaltsgrößen 0.02 %, Personen je Gebäude 4.1 %, je 100-m-Zelle 0.6 %"
   },
   {
    "ebene": "Bekannte Schwäche",
@@ -211,20 +211,14 @@
   {
    "ebene": "Betriebe",
    "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
-   "stufe": "L/S",
-   "guete": "21190 Betriebe (5722 aus OSM), 164749 Arbeitsplätze; Arbeitsplätze geschätzt (keine offenen Daten am Arbeitsort); Branchenmix weicht 2.8 % vom Landesmix ab"
-  },
-  {
-   "ebene": "Bekannte Schwäche",
-   "quelle": "Arbeitsplätze DE",
-   "stufe": "–",
-   "guete": "Beschäftigte am Arbeitsort sind für Deutschland nicht offen abrufbar (Bundesagentur für Arbeit blockt automatische Abrufe); geschätzt aus den Erwerbstätigen am Wohnort. Einpendler von außerhalb und damit die Zentralität der Kernstadt sind unterschätzt"
+   "stufe": "A/S",
+   "guete": "21684 Betriebe (5722 aus OSM), 164749 Arbeitsplätze; Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort), geschätzt für Freilassing; Branchenmix weicht 2.8 % vom Landesmix ab"
   },
   {
    "ebene": "Erwerbsstatus und Jobvergabe",
    "quelle": "Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness)",
    "stufe": "B/L",
-   "guete": "110658 Erwerbstätige (Abweichung 0.5 %), Arbeitsweg Median 3.28 km, 61483 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.12 Prozentpunkte zum amtlichen Wert"
+   "guete": "110658 Erwerbstätige (Abweichung 0.5 %), Arbeitsweg Median 3.27 km, 61483 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.12 Prozentpunkte zum amtlichen Wert"
   },
   {
    "ebene": "Verkehrsmodell (Kfz)",
@@ -281,10 +275,10 @@
   "anteil_hoehe_gemessen": 0.51,
   "wohnungen": 124459,
   "einwohner": 220318,
-  "wohngebaeude": 30286,
+  "wohngebaeude": 30276,
   "personen": 220382,
   "haushalte": 105640,
-  "betriebe": 21190,
+  "betriebe": 21684,
   "arbeitsplaetze": 164749
  }
 }
