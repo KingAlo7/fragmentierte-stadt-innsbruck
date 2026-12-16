@@ -151,6 +151,11 @@ parken_min_umland = 2
 binnen_min = { fuss = 6, rad = 3, auto = 4, oev = 8 }   # Wege innerhalb einer Verkehrszelle
 max_min = { fuss = 60, rad = 60 }
 oev_vorteil_min = 3                # Öffis nur, wenn mindestens so viel schneller als Gehen
+# Kurze Wege: Zeiten aus der Luftlinie zwischen den echten Orten statt aus den Zellmittelpunkten (500-m-Zellen machen aus
+# 300 m leicht 800 m). Umwegfaktor Netz/Luftlinie und Tempo; Auto mit Zeit zum und vom Fahrzeug.
+kurz_km = 2.5
+kurz = { fuss = [1.3, 4.8, 0.5], rad = [1.3, 15.0, 1.5], auto = [1.4, 24.0, 2.0] }   # [Umweg, km/h, Zuschlag min]
+oev_ab_km = 1.0                    # kürzer: keine Öffis
 aussen = { auto = 0.72, oev = 0.25, rad = 0.03 }        # Wege über die Gebietsgrenze (Ein- und Auspendler)
 # Kalibrierung der ASC auf den Modal Split des Landes (Anteile der Wege am Werktag, gerundet aus den Ergebnisberichten;
 # Stufe B, aus dem Gedächtnis übernommen und bei Gelegenheit gegen den Bericht zu prüfen). Das Gebiet ist städtischer als
