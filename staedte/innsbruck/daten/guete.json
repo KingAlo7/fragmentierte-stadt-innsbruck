@@ -78,6 +78,12 @@
   "guete": "91317 Erwerbstätige (Abweichung 0.4 %), Arbeitsweg Median 2.7 km, 43605 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.44 Prozentpunkte zum amtlichen Wert"
  },
  {
+  "ebene": "Verkehrsmittelwahl",
+  "quelle": "verschachteltes Logit (Fahrzeug je Tour, Gehen/Öffis/Mitfahren je Weg) auf R5-Reisezeiten",
+  "stufe": "S/L",
+  "guete": "Modal Split (Wege der Einwohner) oev 26 %, auto 26 %, rad 23 %, fuss 18 %, mitfahrer 8 %; Pkw je 1 000 Einwohner 366 (Annahme); Konstanten geschätzt, noch nicht an einem amtlichen Modal Split der Stadt geprüft"
+ },
+ {
   "ebene": "Verkehrsmodell (Kfz)",
   "quelle": "Gravitationsmodell auf dem OSM-Netz",
   "stufe": "A",

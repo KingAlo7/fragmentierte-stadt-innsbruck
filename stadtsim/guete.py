@@ -97,6 +97,12 @@ def zeilen(P):
                   f"{ap['erwerbstaetige']} Erwerbstätige (Abweichung {100 * ap['erwerbstaetige_abweichung']:.1f} %), Arbeitsweg Median "
                   f"{ap['arbeitsweg_km_median']} km, {ap['einpendler_von_aussen']} Arbeitsplätze durch Einpendler von außerhalb"
                   + (f"; Auspendleranteil je Gemeinde ±{ap['auspendler_abweichung_pp']} Prozentpunkte zum amtlichen Wert" if 'auspendler_abweichung_pp' in ap else '')))
+    vm = D('verkehrsmittel_pruefung.json')
+    if vm:
+        sp = ', '.join(f"{m} {100 * v:.0f} %" for m, v in vm['modal_split'].items())
+        z.append(('Verkehrsmittelwahl', 'verschachteltes Logit (Fahrzeug je Tour, Gehen/Öffis/Mitfahren je Weg) auf R5-Reisezeiten', 'S/L',
+                  f"Modal Split (Wege der Einwohner) {sp}; Pkw je 1 000 Einwohner {vm['pkw_je_1000']} (Annahme); "
+                  'Konstanten geschätzt, noch nicht an einem amtlichen Modal Split der Stadt geprüft'))
     n = D('netz.json')
     if n:
         m = n['meta']

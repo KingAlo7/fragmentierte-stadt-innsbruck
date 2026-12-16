@@ -1,0 +1,208 @@
+{
+ "stichtag": "2027-01-19",
+ "toleranz_min": 2,
+ "paare": [
+  {
+   "von": "Salzburg Schmiedingerstraße",
+   "nach": "Salzburg Minnesheimstraße",
+   "linie": "4",
+   "ab": "11:44",
+   "fahrt_ab": "11:46",
+   "fahrplan_min": 29.5,
+   "r5_min": 29,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Richard-Knoller-Straße",
+   "nach": "Wals Walserfeld Schule",
+   "linie": "27",
+   "ab": "16:03",
+   "fahrt_ab": "16:05",
+   "fahrplan_min": 19.0,
+   "r5_min": 19,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Wartbergweg",
+   "nach": "Salzburg Sandor-Vegh-Straße",
+   "linie": "22",
+   "ab": "18:04",
+   "fahrt_ab": "18:06",
+   "fahrplan_min": 4.0,
+   "r5_min": 4,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Hofhaymer-Allee",
+   "nach": "Salzburg Flurweg",
+   "linie": "25",
+   "ab": "06:20",
+   "fahrt_ab": "06:22",
+   "fahrplan_min": 4.0,
+   "r5_min": 4,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Itzling Pflanzmann",
+   "nach": "Salzburg Dossenweg",
+   "linie": "5",
+   "ab": "07:09",
+   "fahrt_ab": "07:11",
+   "fahrplan_min": 33.0,
+   "r5_min": 33,
+   "ok": true
+  },
+  {
+   "von": "Salzburg General-Arnold-Straße",
+   "nach": "Salzburg Gnigl S-Bahn",
+   "linie": "4",
+   "ab": "06:14",
+   "fahrt_ab": "06:16",
+   "fahrplan_min": 23.5,
+   "r5_min": 23,
+   "ok": true
+  },
+  {
+   "von": "Plainfeld Ortsmitte",
+   "nach": "Oberplainfeld Lacknerwinkel",
+   "linie": "153",
+   "ab": "19:00",
+   "fahrt_ab": "19:02",
+   "fahrplan_min": 6.0,
+   "r5_min": 6,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Bärenwirt",
+   "nach": "Salzburg Fasaneriestraße",
+   "linie": "1",
+   "ab": "16:26",
+   "fahrt_ab": "16:28",
+   "fahrplan_min": 22.5,
+   "r5_min": 17,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Lankessiedlung",
+   "nach": "Salzburg Airport Terminal",
+   "linie": "10",
+   "ab": "14:37",
+   "fahrt_ab": "14:39",
+   "fahrplan_min": 40.5,
+   "r5_min": 41,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Esshaverstraße",
+   "nach": "Salzburg Siebenbürgerstraße",
+   "linie": "4",
+   "ab": "13:47",
+   "fahrt_ab": "13:49",
+   "fahrplan_min": 6.0,
+   "r5_min": 6,
+   "ok": true
+  },
+  {
+   "von": "Bergheim Fischach",
+   "nach": "Salzburg Firmianstraße",
+   "linie": "21",
+   "ab": "11:48",
+   "fahrt_ab": "11:50",
+   "fahrplan_min": 42.5,
+   "r5_min": 42,
+   "ok": true
+  },
+  {
+   "von": "Krispl Hinterhof",
+   "nach": "Adnet Schorn",
+   "linie": "450",
+   "ab": "16:36",
+   "fahrt_ab": "16:38",
+   "fahrplan_min": 5.0,
+   "r5_min": 5,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Auerspergstraße",
+   "nach": "Salzburg Gnigler Straße",
+   "linie": "21",
+   "ab": "13:31",
+   "fahrt_ab": "13:33",
+   "fahrplan_min": 7.0,
+   "r5_min": 7,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Beethovenstraße",
+   "nach": "Salzburg Neue Mitte Lehen",
+   "linie": "11",
+   "ab": "14:00",
+   "fahrt_ab": "14:02",
+   "fahrplan_min": 15.0,
+   "r5_min": 15,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Messe",
+   "nach": "Salzburg Peter-Pfenninger-Straße",
+   "linie": "1",
+   "ab": "16:49",
+   "fahrt_ab": "16:51",
+   "fahrplan_min": 45.5,
+   "r5_min": 24,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Gsengerweg",
+   "nach": "Salzburg Mörkweg",
+   "linie": "21",
+   "ab": "16:10",
+   "fahrt_ab": "16:12",
+   "fahrplan_min": 4.5,
+   "r5_min": 5,
+   "ok": true
+  },
+  {
+   "von": "Fürstenbrunn Volksschule",
+   "nach": "Salzburg Paracelsusstraße",
+   "linie": "21",
+   "ab": "09:27",
+   "fahrt_ab": "09:29",
+   "fahrplan_min": 37.0,
+   "r5_min": 37,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Nußdorfer Straße",
+   "nach": "Salzburg Sinnhubstraße",
+   "linie": "22",
+   "ab": "11:10",
+   "fahrt_ab": "11:12",
+   "fahrplan_min": 4.0,
+   "r5_min": 4,
+   "ok": true
+  },
+  {
+   "von": "Salzburg Gaswerkgasse",
+   "nach": "Salzburg Aiglhof S-Bahn",
+   "linie": "181",
+   "ab": "09:23",
+   "fahrt_ab": "09:25",
+   "fahrplan_min": 8.0,
+   "r5_min": 8,
+   "ok": true
+  },
+  {
+   "von": "Walserberg Mundiglerweg",
+   "nach": "Salzburg Europark",
+   "linie": "36",
+   "ab": "13:37",
+   "fahrt_ab": "13:39",
+   "fahrplan_min": 21.0,
+   "r5_min": 21,
+   "ok": true
+  }
+ ],
+ "ok": 20,
+ "n": 20
+}

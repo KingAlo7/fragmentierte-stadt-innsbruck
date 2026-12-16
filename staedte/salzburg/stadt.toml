@@ -15,6 +15,11 @@ nachbarn = true
 osm_pbf = "roh/Salzburg.osm.pbf"
 osm_url = "https://download.bbbike.org/osm/bbbike/Salzburg/Salzburg.osm.pbf"
 osm_name = "BBBike-Auszug Salzburg"
+# Fahrpläne (GTFS), Mobilitätsverbünde Österreich OG (data.mobilitaetsverbuende.at), gültig 13.12.2026–11.12.2027:
+# Salzburg Verkehr (O-Bus, Albus, Postbus, Lokalbahnen; Export 16.12.2026) und Eisenbahn (wie Innsbruck, Release gtfs-2026-12).
+# salzburgverkehr.zip liegt nicht im Repo (Lizenz mit Konto); Prüfsumme im Manifest.
+gtfs = ["roh/gtfs/salzburgverkehr.zip", "roh/gtfs/bahn.zip"]
+gtfs_url = { "roh/gtfs/bahn.zip" = "https://github.com/KingAlo7/fragmentierte-stadt-innsbruck/releases/download/gtfs-2026-12/bahn.zip" }
 
 [barrieren]
 fluesse = ["Salzach"]
@@ -24,3 +29,6 @@ titel = "Fragmentierte Stadt Salzburg"
 
 [verkehr]
 autobahnen = ["A1", "A10"]
+
+[erreichbarkeit]
+stichtag = "2027-01-19"   # Dienstag außerhalb der Ferien, im Gültigkeitszeitraum der Fahrpläne

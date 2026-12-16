@@ -16,7 +16,7 @@
  ],
  "epsg": 32633,
  "erstellt": "2026-12-16",
- "commit": "6cdfdb6",
+ "commit": "63aead3",
  "ebenen": [
   {
    "id": "inseln",
@@ -75,8 +75,8 @@
    "datei": "netz.json",
    "art": "netz-json",
    "titel": "Kfz-Verkehr (Gravitationsmodell)",
-   "quelle": "Gravitationsmodell auf dem OSM-Netz",
-   "stufe": "C"
+   "quelle": "verschachteltes Logit (Fahrzeug je Tour, Gehen/Öffis/Mitfahren je Weg) auf R5-Reisezeiten",
+   "stufe": "S/L"
   },
   {
    "id": "arbeit",
@@ -125,8 +125,8 @@
    "datei": "erreichbarkeit.json",
    "art": "erreichbarkeit-json",
    "titel": "Erreichbarkeit der Inseln",
-   "quelle": "R5 auf OSM-Netz",
-   "stufe": "C"
+   "quelle": "R5 auf OSM-Netz + Fahrplan salzburgverkehr.zip, bahn.zip",
+   "stufe": "A"
   }
  ],
  "guete": [
@@ -221,6 +221,12 @@
    "guete": "110658 Erwerbstätige (Abweichung 0.5 %), Arbeitsweg Median 3.27 km, 61483 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.12 Prozentpunkte zum amtlichen Wert"
   },
   {
+   "ebene": "Verkehrsmittelwahl",
+   "quelle": "verschachteltes Logit (Fahrzeug je Tour, Gehen/Öffis/Mitfahren je Weg) auf R5-Reisezeiten",
+   "stufe": "S/L",
+   "guete": "Modal Split (Wege der Einwohner) auto 27 %, rad 25 %, oev 24 %, fuss 15 %, mitfahrer 9 %; Pkw je 1 000 Einwohner 370 (Annahme); Konstanten geschätzt, noch nicht an einem amtlichen Modal Split der Stadt geprüft"
+  },
+  {
    "ebene": "Verkehrsmodell (Kfz)",
    "quelle": "Gravitationsmodell auf dem OSM-Netz",
    "stufe": "C",
@@ -234,9 +240,15 @@
   },
   {
    "ebene": "Erreichbarkeit",
-   "quelle": "R5 auf OSM-Netz",
-   "stufe": "C",
-   "guete": "753 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR; ohne Öffis (kein Fahrplan)"
+   "quelle": "R5 auf OSM-Netz + Fahrplan salzburgverkehr.zip, bahn.zip",
+   "stufe": "A",
+   "guete": "753 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR, TRANSIT"
+  },
+  {
+   "ebene": "Prüfung Öffi-Reisezeiten",
+   "quelle": "eigene Auswertung von stop_times.txt gegen R5",
+   "stufe": "–",
+   "guete": "20 von 20 innerhalb ±2 min"
   }
  ],
  "herkunft": {
