@@ -21,4 +21,5 @@ Automatisch erzeugt (`python -m stadtsim guete`). Stufe: A = lokal/amtlich, B = 
 | Erwerbsstatus und Jobvergabe | Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness) | B/L | 110658 Erwerbstätige (Abweichung 0.5 %), Arbeitsweg Median 3.27 km, 61483 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.12 Prozentpunkte zum amtlichen Wert |
 | Verkehrsmodell (Kfz) | Gravitationsmodell auf dem OSM-Netz | C | nicht kalibriert: keine Zählstellen; Faktoren aus Innsbruck übertragen (nur Größenordnung) |
 | Bekannte Schwäche | OSM-Rückfall | – | 15 Konsuminseln: Ortszentren und Fachmärkte (in OSM oft als Gewerbe erfasst) fehlen häufig, die Wege zum nächsten Konsum sind deshalb eher zu lang |
-| Erreichbarkeit | R5 auf OSM-Netz | C | 753 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR; ohne Öffis (kein Fahrplan) |
+| Erreichbarkeit | R5 auf OSM-Netz + Fahrplan salzburgverkehr.zip, bahn.zip | A | 753 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR, TRANSIT |
+| Prüfung Öffi-Reisezeiten | eigene Auswertung von stop_times.txt gegen R5 | – | 20 von 20 innerhalb ±2 min |

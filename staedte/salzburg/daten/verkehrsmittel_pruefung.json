@@ -2,18 +2,18 @@
  "wege": 724033,
  "wege_einwohner": 601067,
  "modal_split": {
-  "rad": 0.454,
-  "auto": 0.288,
-  "fuss": 0.142,
-  "mitfahrer": 0.11,
-  "oev": 0.006
+  "auto": 0.27,
+  "rad": 0.252,
+  "oev": 0.244,
+  "fuss": 0.147,
+  "mitfahrer": 0.086
  },
  "modal_split_kernstadt": {
-  "rad": 0.511,
-  "auto": 0.247,
-  "fuss": 0.16,
-  "mitfahrer": 0.076,
-  "oev": 0.006
+  "rad": 0.288,
+  "oev": 0.253,
+  "auto": 0.227,
+  "fuss": 0.169,
+  "mitfahrer": 0.064
  },
  "pkw_je_1000": 370,
  "haushalte_mit_pkw": 0.647,
@@ -34,10 +34,10 @@
  "kalibrierung_abweichung": null,
  "kalibrierung_runden": 0,
  "dauer_median_min": {
-  "rad": 15.0,
   "auto": 17.0,
-  "fuss": 18.0,
-  "mitfahrer": 16.0,
-  "oev": 30.0
+  "rad": 13.0,
+  "oev": 30.0,
+  "fuss": 17.0,
+  "mitfahrer": 15.0
  }
 }

@@ -16,7 +16,7 @@
  ],
  "epsg": 32633,
  "erstellt": "2026-12-16",
- "commit": "6cdfdb6",
+ "commit": "9536125",
  "ebenen": [
   {
    "id": "inseln",
@@ -125,8 +125,8 @@
    "datei": "erreichbarkeit.json",
    "art": "erreichbarkeit-json",
    "titel": "Erreichbarkeit der Inseln",
-   "quelle": "R5 auf OSM-Netz",
-   "stufe": "C"
+   "quelle": "R5 auf OSM-Netz + Fahrplan salzburgverkehr.zip, bahn.zip",
+   "stufe": "A"
   }
  ],
  "guete": [
@@ -234,9 +234,15 @@
   },
   {
    "ebene": "Erreichbarkeit",
-   "quelle": "R5 auf OSM-Netz",
-   "stufe": "C",
-   "guete": "753 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR; ohne Öffis (kein Fahrplan)"
+   "quelle": "R5 auf OSM-Netz + Fahrplan salzburgverkehr.zip, bahn.zip",
+   "stufe": "A",
+   "guete": "753 Wohnlagen; Verkehrsmittel WALK, BICYCLE, CAR, TRANSIT"
+  },
+  {
+   "ebene": "Prüfung Öffi-Reisezeiten",
+   "quelle": "eigene Auswertung von stop_times.txt gegen R5",
+   "stufe": "–",
+   "guete": "20 von 20 innerhalb ±2 min"
   }
  ],
  "herkunft": {
