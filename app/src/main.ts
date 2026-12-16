@@ -10,10 +10,11 @@ import { heatmap } from './ansichten/heatmap';
 import { verkehr } from './ansichten/verkehr';
 import { erreichbarkeit } from './ansichten/erreichbarkeit';
 import { bevoelkerung } from './ansichten/bevoelkerung';
+import { arbeit } from './ansichten/arbeit';
 import { OVERLAYS } from './ansichten/ebenen';
 import { simPanel } from './sim';
 
-const ANSICHTEN: Ansicht[] = [bevoelkerung, inseln, wohnen, heatmap, verkehr, erreichbarkeit];
+const ANSICHTEN: Ansicht[] = [bevoelkerung, arbeit, inseln, wohnen, heatmap, verkehr, erreichbarkeit];
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 
 maplibregl.addProtocol('pmtiles', new Protocol().tile);
@@ -42,7 +43,7 @@ async function ansichtWaehlen(a: Ansicht) {
 
 function stufe(ebeneId: string) {
   const e = m.ebenen.find((x) => x.id === ebeneId);
-  return e?.stufe ? `<span class="stufe s-${esc(e.stufe)}" title="${esc(STUFE[e.stufe] ?? '')}: ${esc(e.quelle ?? '')}">${esc(e.stufe)}</span>` : '';
+  return e?.stufe ? `<span class="stufe s-${esc(e.stufe[0])}" title="${esc(STUFE[e.stufe] ?? '')}: ${esc(e.quelle ?? '')}">${esc(e.stufe)}</span>` : '';
 }
 
 async function stadtLaden(id: string, ansicht?: string) {
@@ -71,7 +72,7 @@ async function stadtLaden(id: string, ansicht?: string) {
   }
   OVERLAYS.forEach((o) => o.aus(karte));
   // Gütetabelle
-  $('#guete').innerHTML = '<table class="tab guete">' + m.guete.map((g) => `<tr><td>${esc(g.ebene)}</td><td><span class="stufe s-${esc(g.stufe)}" title="${esc(STUFE[g.stufe] ?? '')}">${esc(g.stufe)}</span></td><td>${esc(g.quelle)}<div class="klein">${esc(g.guete)}</div></td></tr>`).join('') + '</table>'
+  $('#guete').innerHTML = '<table class="tab guete">' + m.guete.map((g) => `<tr><td>${esc(g.ebene)}</td><td><span class="stufe s-${esc(g.stufe[0])}" title="${esc(STUFE[g.stufe] ?? '')}">${esc(g.stufe)}</span></td><td>${esc(g.quelle)}<div class="klein">${esc(g.guete)}</div></td></tr>`).join('') + '</table>'
     + `<p class="klein">Stadtmodell Schema ${m.schema}, erstellt ${esc(m.erstellt)} (${esc(m.commit)}). A amtlich · B national · C global · L Literatur · S Spielmechanik</p>`;
   if (!$('#sim').hidden) simPanel($('#sim-inhalt'), m.id);
   await ansichtWaehlen(av.find((a) => a.id === ansicht) ?? av[0]);

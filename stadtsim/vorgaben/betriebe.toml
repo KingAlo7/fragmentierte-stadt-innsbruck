@@ -151,3 +151,12 @@ barriere = 0.005
 anker_anteil_max = 0.85          # OSM-Anker decken höchstens diesen Anteil der Arbeitsplätze einer Gemeinde
 mittlere_groesse_ersatz = 8      # Arbeitsplätze je Arbeitsstätte, wenn die amtliche Zahl der Arbeitsstätten fehlt (DE)
 groessen_konzentration = 0.6     # Dirichlet-Parameter für die Aufteilung eines Gebäudes auf Betriebe (< 1: schief, wenige große)
+
+[pendeln]
+# Gravitationsmodell der Arbeitswege (Stufe L): Gewicht exp(-beta · Entfernung in km). Größenordnung nach
+# Pendeldistanz-Verteilungen in Österreich und Deutschland (Median 10–15 km); innerhalb der Zielgemeinde stärkerer Abfall.
+beta_gemeinden_km = 0.12
+beta_betrieb_km = 0.25
+aussen_entfernung_km = 15        # Entfernung zur Außenzone (Wohn- und Arbeitsorte außerhalb des Gebiets)
+student_alter = [19, 27]         # Nichterwerbspersonen in diesem Alter gelten als Studierende
+pension_ab = 60                  # Nichterwerbspersonen ab diesem Alter gelten als in Pension

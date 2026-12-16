@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "id": "salzburg",
  "name": "Salzburg",
  "kernstadt": "Salzburg",
@@ -15,8 +15,8 @@
   47.8031
  ],
  "epsg": 32633,
- "erstellt": "2026-12-15",
- "commit": "85d70a2",
+ "erstellt": "2026-12-16",
+ "commit": "87304f6",
  "ebenen": [
   {
    "id": "inseln",
@@ -77,6 +77,25 @@
    "titel": "Kfz-Verkehr (Gravitationsmodell)",
    "quelle": "Gravitationsmodell auf dem OSM-Netz",
    "stufe": "C"
+  },
+  {
+   "id": "arbeit",
+   "datei": "arbeit.json",
+   "art": "arbeit-json",
+   "titel": "Arbeit und Pendler",
+   "anzahl": 164749,
+   "quelle": "Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness)",
+   "stufe": "B/L"
+  },
+  {
+   "id": "betriebe",
+   "datei": "betriebe.pmtiles",
+   "art": "pmtiles",
+   "layer": "betriebe",
+   "titel": "Betriebe",
+   "anzahl": 21190,
+   "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
+   "stufe": "L/S"
   },
   {
    "id": "bevoelkerung",
@@ -190,6 +209,24 @@
    "guete": "Wohngemeinschaften sind in Universitätsstädten unterschätzt (P(Typ | Größe) bundesweit geschätzt; Berlin: 1,7 % statt 4,3 % der Haushalte); Anstaltsbewohner sind bis Phase G nach dem Restbedarf des Rasters auf Wohngebäude verteilt, nicht auf Heime"
   },
   {
+   "ebene": "Betriebe",
+   "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
+   "stufe": "L/S",
+   "guete": "21190 Betriebe (5722 aus OSM), 164749 Arbeitsplätze; Arbeitsplätze geschätzt (keine offenen Daten am Arbeitsort); Branchenmix weicht 2.8 % vom Landesmix ab"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Arbeitsplätze DE",
+   "stufe": "–",
+   "guete": "Beschäftigte am Arbeitsort sind für Deutschland nicht offen abrufbar (Bundesagentur für Arbeit blockt automatische Abrufe); geschätzt aus den Erwerbstätigen am Wohnort. Einpendler von außerhalb und damit die Zentralität der Kernstadt sind unterschätzt"
+  },
+  {
+   "ebene": "Erwerbsstatus und Jobvergabe",
+   "quelle": "Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness)",
+   "stufe": "B/L",
+   "guete": "110658 Erwerbstätige (Abweichung 0.5 %), Arbeitsweg Median 3.28 km, 61483 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.12 Prozentpunkte zum amtlichen Wert"
+  },
+  {
    "ebene": "Verkehrsmodell (Kfz)",
    "quelle": "Gravitationsmodell auf dem OSM-Netz",
    "stufe": "C",
@@ -246,6 +283,8 @@
   "einwohner": 220318,
   "wohngebaeude": 30286,
   "personen": 220382,
-  "haushalte": 105640
+  "haushalte": 105640,
+  "betriebe": 21190,
+  "arbeitsplaetze": 164749
  }
 }

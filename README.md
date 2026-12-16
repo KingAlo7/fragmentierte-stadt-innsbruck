@@ -133,7 +133,7 @@ Das Projekt wird zu einem agentenbasierten Stadtsimulator ausgebaut (siehe [`PLA
 
 | Teil | Ordner | Aufgabe |
 |---|---|---|
-| Datenpipeline (Python) | `stadtsim/` | Rohdaten → Stadtmodell `staedte/<stadt>/modell/` (Schema 2: `modell.json`, `gebaeude.parquet` mit Wohnungen und Einwohnern, `haushalte.parquet`, `personen.parquet`, PMTiles, GeoJSON) |
+| Datenpipeline (Python) | `stadtsim/` | Rohdaten → Stadtmodell `staedte/<stadt>/modell/` (Schema 3: `modell.json`, `gebaeude.parquet` mit Wohnungen und Einwohnern, `haushalte.parquet`, `personen.parquet` mit Erwerbsstatus und Arbeitsplatz, `betriebe.parquet`, PMTiles, GeoJSON) |
 | Simulationskern und Server (Rust) | `kern/` | lädt das Stadtmodell, rechnet in Zeitschritten mit festem Seed; der Server liefert App und Modelle und rechnet Läufe live (WebSocket) |
 | App (TypeScript, MapLibre) | `app/` | Stadtwahl, Ansichten, Ebenen, Inspektor, Herkunft jeder Ebene, Live-Simulation |
 
@@ -157,6 +157,23 @@ Jede Person im Gebiet ist ein Datensatz mit Alter, Geschlecht, Haushalt und Wohn
 3. `synthese`: iterative Haushaltsbildung nach Gargiulo et al. (2010). Familien entstehen über den Altersabstand Mutter–Kind, Paare über den Altersabstand der Partner, dann folgen Wohngemeinschaften und Alleinlebende. Anstaltsbewohner (Heime, Studentenheime) werden mit eigenem Altersprofil gezogen. Danach werden die Haushalte auf die Wohnungen gesetzt.
 
 Ergebnis (Abnahme Phase B): Alter × Geschlecht und Haushaltsgrößen treffen die Gemeindezahlen, Abweichung unter 0,2 %. Gegen das amtliche Raster sitzen 1–2 % der Personen in einer anderen 100-m-Zelle. Die nationalen Grunddaten bereiten `python -m stadtsim.national_at <rohordner>` und `python -m stadtsim.national_de <rohordner>` auf: AT liegt im Repo, DE (rund 75 MB) wird bei Bedarf neu erzeugt.
+
+### Betriebe und Arbeitsmarkt (Phase C)
+
+Jeder Betrieb ist ein Agent mit Branche (ÖNACE/WZ A*10), Arbeitsplätzen, Gebäude und Öffnungszeiten. Jede erwerbstätige Person hat einen Arbeitsplatz.
+
+1. `arbeitsmarkt`: je Gemeinde Erwerbsbeteiligung, Arbeitsplätze und Pendler.
+   - Österreich: Gemeindetabelle von Statistik Austria (Beschäftigte am Arbeitsort, Arbeitsstätten, Erwerbstätigen-, Arbeitslosen- und Auspendlerquote), Erwerbsquoten aus der Erwerbsprognose, Branchenstruktur aus der VGR.
+   - Deutschland: Zensus 2022 zu Erwerbstätigkeit.
+2. `osm_betriebe` und `betriebe`:
+   - Anker: Jeder Laden, jedes Lokal, jede Praxis, jedes Büro und jede Werkstatt aus OSM wird ein Betrieb. Die Zuordnung zu Branche und typischer Größe steht in `stadtsim/vorgaben/betriebe.toml`.
+   - Rest: Die übrigen Arbeitsplätze gehen auf die Nichtwohnfläche, die Summe je Gemeinde ist amtlich. Die Zahl der Betriebe folgt den amtlichen Arbeitsstätten.
+3. `arbeit`:
+   - Erwerbsstatus je Person, mit Abweichung zur amtlichen Erwerbstätigenzahl unter 0,5 %.
+   - Pendlerströme aus einem doppelt beschränkten Gravitationsmodell mit Außenzone. Der Auspendleranteil je Gemeinde trifft die amtlichen Werte auf weniger als 0,5 Prozentpunkte.
+   - Jede erwerbstätige Person bekommt einen Betrieb, gewählt nach Entfernung und freien Plätzen.
+
+Für Deutschland sind die Beschäftigten am Arbeitsort nicht offen abrufbar. Sie werden aus den Erwerbstätigen am Wohnort geschätzt, deshalb sind Einpendler in die Kernstadt unterschätzt.
 
 ## Neu bauen
 

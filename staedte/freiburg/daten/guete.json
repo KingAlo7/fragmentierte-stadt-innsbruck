@@ -66,6 +66,24 @@
   "guete": "Wohngemeinschaften sind in Universitätsstädten unterschätzt (P(Typ | Größe) bundesweit geschätzt; Berlin: 1,7 % statt 4,3 % der Haushalte); Anstaltsbewohner sind bis Phase G nach dem Restbedarf des Rasters auf Wohngebäude verteilt, nicht auf Heime"
  },
  {
+  "ebene": "Betriebe",
+  "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
+  "stufe": "L/S",
+  "guete": "15371 Betriebe (7862 aus OSM), 160850 Arbeitsplätze; Arbeitsplätze geschätzt (keine offenen Daten am Arbeitsort); Branchenmix weicht 15.7 % vom Landesmix ab"
+ },
+ {
+  "ebene": "Bekannte Schwäche",
+  "quelle": "Arbeitsplätze DE",
+  "stufe": "–",
+  "guete": "Beschäftigte am Arbeitsort sind für Deutschland nicht offen abrufbar (Bundesagentur für Arbeit blockt automatische Abrufe); geschätzt aus den Erwerbstätigen am Wohnort. Einpendler von außerhalb und damit die Zentralität der Kernstadt sind unterschätzt"
+ },
+ {
+  "ebene": "Erwerbsstatus und Jobvergabe",
+  "quelle": "Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness)",
+  "stufe": "B/L",
+  "guete": "161421 Erwerbstätige (Abweichung 0.5 %), Arbeitsweg Median 4.02 km, 23444 Arbeitsplätze durch Einpendler von außerhalb"
+ },
+ {
   "ebene": "Verkehrsmodell (Kfz)",
   "quelle": "Gravitationsmodell auf dem OSM-Netz",
   "stufe": "C",

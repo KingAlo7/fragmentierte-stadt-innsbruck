@@ -154,8 +154,15 @@ for nm, J_g in ziel.items():
     if R > 0 and not gg.empty: werte += list(R * gg['kapazitaet'].to_numpy() / gg['kapazitaet'].sum())
     n = runden(werte, round(J_g))
     na = len(a)
+    # jeder OSM-Betrieb mindestens ein Arbeitsplatz; der Überschuss geht bei den größten Einträgen ab
+    n[:na] = np.where(a['groesse'].to_numpy() >= 1, np.maximum(n[:na], 1), n[:na])
+    ueber = int(n.sum() - round(J_g))
+    while ueber > 0:
+        i = int(np.argmax(n)); weg = min(ueber, max(n[i] - 1, 0))
+        if weg <= 0: break
+        n[i] -= weg; ueber -= weg
     for (_, r), k in zip(a.iterrows(), n[:na]):
-        zeilen.append((int(r['gebaeude']), r['lon'], r['lat'], nm, r['branche'], r['typ'], r['name'], max(int(k), 1 if r['groesse'] >= 1 else 0), 'osm',
+        zeilen.append((int(r['gebaeude']), r['lon'], r['lat'], nm, r['branche'], r['typ'], r['name'], int(k), 'osm',
                        r['osm'], r['oeffnungszeiten']))
     if R > 0 and not gg.empty:
         w = np.array([[gewichte[x][k] * faktor[k] for k in BR] for x in nutz_g.loc[gg.index]])

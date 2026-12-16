@@ -1,6 +1,6 @@
-// Zugriff auf die Stadtmodelle (staedte/<id>/modell/, Schema 2). Alle Pfade relativ: gleich für lokalen Server und GitHub Pages.
+// Zugriff auf die Stadtmodelle (staedte/<id>/modell/, Schema 3). Alle Pfade relativ: gleich für lokalen Server und GitHub Pages.
 
-export const SCHEMA = 2;
+export const SCHEMA = 3;
 
 export interface Ebene { id: string; datei: string; art: string; titel: string; quelle?: string; stufe?: string; layer?: string; anzahl?: number }
 export interface GueteZeile { ebene: string; quelle: string; stufe: string; guete: string }

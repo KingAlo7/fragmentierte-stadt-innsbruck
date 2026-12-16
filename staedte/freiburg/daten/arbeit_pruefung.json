@@ -1,0 +1,182 @@
+{
+ "status": {
+  "erwerbstaetig": 161421,
+  "pension": 66951,
+  "schueler": 37519,
+  "haushalt": 36158,
+  "student": 18505,
+  "kleinkind": 10564,
+  "kindergarten": 10390,
+  "arbeitslos": 9984
+ },
+ "erwerbstaetige": 161421,
+ "mit_betrieb_im_gebiet": 137406,
+ "auspendler_nach_aussen": 24015,
+ "arbeitsplaetze": 160850,
+ "einpendler_von_aussen": 23444,
+ "arbeitsweg_km_median": 4.02,
+ "arbeitsweg_km_mittel": 5.61,
+ "gemeinden": {
+  "Freiburg im Breisgau": {
+   "erwerbstaetige": 108157,
+   "erwerbstaetige_vergleich": 108157,
+   "erwerbstaetige_ziel": 108031,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 7235,
+   "auspendler_anteil": 0.27
+  },
+  "Breisach am Rhein": {
+   "erwerbstaetige": 7002,
+   "erwerbstaetige_vergleich": 7002,
+   "erwerbstaetige_ziel": 6961,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 390,
+   "auspendler_anteil": 0.608
+  },
+  "Merdingen": {
+   "erwerbstaetige": 1204,
+   "erwerbstaetige_vergleich": 1204,
+   "erwerbstaetige_ziel": 1197,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 59,
+   "auspendler_anteil": 0.96
+  },
+  "Glottertal": {
+   "erwerbstaetige": 1491,
+   "erwerbstaetige_vergleich": 1491,
+   "erwerbstaetige_ziel": 1476,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 74,
+   "auspendler_anteil": 0.958
+  },
+  "Münstertal/Schwarzwald": {
+   "erwerbstaetige": 2383,
+   "erwerbstaetige_vergleich": 2383,
+   "erwerbstaetige_ziel": 2347,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 117,
+   "auspendler_anteil": 0.934
+  },
+  "Oberried": {
+   "erwerbstaetige": 1289,
+   "erwerbstaetige_vergleich": 1289,
+   "erwerbstaetige_ziel": 1305,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 65,
+   "auspendler_anteil": 0.966
+  },
+  "Stegen": {
+   "erwerbstaetige": 2038,
+   "erwerbstaetige_vergleich": 2038,
+   "erwerbstaetige_ziel": 1956,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 82,
+   "auspendler_anteil": 0.959
+  },
+  "Kirchzarten": {
+   "erwerbstaetige": 4576,
+   "erwerbstaetige_vergleich": 4576,
+   "erwerbstaetige_ziel": 4535,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 229,
+   "auspendler_anteil": 0.894
+  },
+  "Schallstadt": {
+   "erwerbstaetige": 2939,
+   "erwerbstaetige_vergleich": 2939,
+   "erwerbstaetige_ziel": 2843,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 129,
+   "auspendler_anteil": 0.974
+  },
+  "Bollschweil": {
+   "erwerbstaetige": 1065,
+   "erwerbstaetige_vergleich": 1065,
+   "erwerbstaetige_ziel": 1035,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 56,
+   "auspendler_anteil": 0.987
+  },
+  "Ebringen": {
+   "erwerbstaetige": 1269,
+   "erwerbstaetige_vergleich": 1269,
+   "erwerbstaetige_ziel": 1269,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 72,
+   "auspendler_anteil": 0.991
+  },
+  "Au": {
+   "erwerbstaetige": 619,
+   "erwerbstaetige_vergleich": 619,
+   "erwerbstaetige_ziel": 658,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 33,
+   "auspendler_anteil": 0.997
+  },
+  "Merzhausen": {
+   "erwerbstaetige": 2376,
+   "erwerbstaetige_vergleich": 2376,
+   "erwerbstaetige_ziel": 2377,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 115,
+   "auspendler_anteil": 0.989
+  },
+  "Horben": {
+   "erwerbstaetige": 514,
+   "erwerbstaetige_vergleich": 514,
+   "erwerbstaetige_ziel": 518,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 24,
+   "auspendler_anteil": 0.998
+  },
+  "Gottenheim": {
+   "erwerbstaetige": 1408,
+   "erwerbstaetige_vergleich": 1408,
+   "erwerbstaetige_ziel": 1339,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 54,
+   "auspendler_anteil": 0.982
+  },
+  "March": {
+   "erwerbstaetige": 4171,
+   "erwerbstaetige_vergleich": 4171,
+   "erwerbstaetige_ziel": 4135,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 191,
+   "auspendler_anteil": 0.906
+  },
+  "Umkirch": {
+   "erwerbstaetige": 2558,
+   "erwerbstaetige_vergleich": 2558,
+   "erwerbstaetige_ziel": 2541,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 123,
+   "auspendler_anteil": 0.951
+  },
+  "Bad Krozingen": {
+   "erwerbstaetige": 9874,
+   "erwerbstaetige_vergleich": 9874,
+   "erwerbstaetige_ziel": 9903,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 613,
+   "auspendler_anteil": 0.778
+  },
+  "Gundelfingen": {
+   "erwerbstaetige": 5086,
+   "erwerbstaetige_vergleich": 5086,
+   "erwerbstaetige_ziel": 5143,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 254,
+   "auspendler_anteil": 0.942
+  },
+  "Vörstetten": {
+   "erwerbstaetige": 1402,
+   "erwerbstaetige_vergleich": 1402,
+   "erwerbstaetige_ziel": 1406,
+   "bezug": "Erwerbstätige ab 15 (Zensus)",
+   "arbeitslose": 69,
+   "auspendler_anteil": 0.982
+  }
+ },
+ "erwerbstaetige_abweichung": 0.0046
+}

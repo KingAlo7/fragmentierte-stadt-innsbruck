@@ -1,0 +1,140 @@
+{
+ "status": {
+  "erwerbstaetig": 91317,
+  "pension": 39363,
+  "schueler": 16979,
+  "haushalt": 11671,
+  "student": 5893,
+  "kindergarten": 4534,
+  "arbeitslos": 4314,
+  "kleinkind": 4187
+ },
+ "erwerbstaetige": 91317,
+ "mit_betrieb_im_gebiet": 85607,
+ "auspendler_nach_aussen": 5710,
+ "arbeitsplaetze": 129212,
+ "einpendler_von_aussen": 43605,
+ "arbeitsweg_km_median": 2.69,
+ "arbeitsweg_km_mittel": 3.58,
+ "gemeinden": {
+  "Völs": {
+   "erwerbstaetige": 3605,
+   "erwerbstaetige_vergleich": 3516,
+   "erwerbstaetige_ziel": 3497,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 122,
+   "auspendler_anteil": 0.827,
+   "auspendler_anteil_amtlich": 0.813
+  },
+  "Götzens": {
+   "erwerbstaetige": 2248,
+   "erwerbstaetige_vergleich": 2174,
+   "erwerbstaetige_ziel": 2179,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 35,
+   "auspendler_anteil": 0.8,
+   "auspendler_anteil_amtlich": 0.816
+  },
+  "Rum": {
+   "erwerbstaetige": 4882,
+   "erwerbstaetige_vergleich": 4786,
+   "erwerbstaetige_ziel": 4802,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 185,
+   "auspendler_anteil": 0.821,
+   "auspendler_anteil_amtlich": 0.831
+  },
+  "Innsbruck": {
+   "erwerbstaetige": 67463,
+   "erwerbstaetige_vergleich": 66025,
+   "erwerbstaetige_ziel": 65882,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 3664,
+   "auspendler_anteil": 0.281,
+   "auspendler_anteil_amtlich": 0.28300000000000003
+  },
+  "Schönberg im Stubaital": {
+   "erwerbstaetige": 570,
+   "erwerbstaetige_vergleich": 553,
+   "erwerbstaetige_ziel": 566,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 33,
+   "auspendler_anteil": 0.772,
+   "auspendler_anteil_amtlich": 0.759
+  },
+  "Patsch": {
+   "erwerbstaetige": 618,
+   "erwerbstaetige_vergleich": 608,
+   "erwerbstaetige_ziel": 607,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 18,
+   "auspendler_anteil": 0.833,
+   "auspendler_anteil_amtlich": 0.841
+  },
+  "Lans": {
+   "erwerbstaetige": 644,
+   "erwerbstaetige_vergleich": 624,
+   "erwerbstaetige_ziel": 634,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 14,
+   "auspendler_anteil": 0.806,
+   "auspendler_anteil_amtlich": 0.768
+  },
+  "Aldrans": {
+   "erwerbstaetige": 1527,
+   "erwerbstaetige_vergleich": 1492,
+   "erwerbstaetige_ziel": 1464,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 28,
+   "auspendler_anteil": 0.833,
+   "auspendler_anteil_amtlich": 0.8170000000000001
+  },
+  "Zirl": {
+   "erwerbstaetige": 3962,
+   "erwerbstaetige_vergleich": 3877,
+   "erwerbstaetige_ziel": 3922,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 81,
+   "auspendler_anteil": 0.775,
+   "auspendler_anteil_amtlich": 0.765
+  },
+  "Natters": {
+   "erwerbstaetige": 1075,
+   "erwerbstaetige_vergleich": 1050,
+   "erwerbstaetige_ziel": 1072,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 32,
+   "auspendler_anteil": 0.78,
+   "auspendler_anteil_amtlich": 0.7759999999999999
+  },
+  "Mutters": {
+   "erwerbstaetige": 1223,
+   "erwerbstaetige_vergleich": 1184,
+   "erwerbstaetige_ziel": 1179,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 38,
+   "auspendler_anteil": 0.786,
+   "auspendler_anteil_amtlich": 0.7979999999999999
+  },
+  "Thaur": {
+   "erwerbstaetige": 2472,
+   "erwerbstaetige_vergleich": 2409,
+   "erwerbstaetige_ziel": 2390,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 39,
+   "auspendler_anteil": 0.78,
+   "auspendler_anteil_amtlich": 0.7759999999999999
+  },
+  "Ampass": {
+   "erwerbstaetige": 1028,
+   "erwerbstaetige_vergleich": 1003,
+   "erwerbstaetige_ziel": 1025,
+   "bezug": "Erwerbstätige 15–64 (amtliche Quote)",
+   "arbeitslose": 25,
+   "auspendler_anteil": 0.82,
+   "auspendler_anteil_amtlich": 0.815
+  }
+ },
+ "auspendler_abweichung_pp": 0.44,
+ "erwerbstaetige_abweichung": 0.0039
+}

@@ -7,6 +7,7 @@
 //! GET  /api/staedte               Liste der Städte mit Modell (aus modell.json)
 //! GET  /api/status                Version und Schema
 //! GET  /api/gebaeude/<id>/<nr>     ein Gebäude mit Haushalten und Personen (Inspektor)
+//! GET  /api/betrieb/<id>/<nr>      ein Betrieb mit seinen Beschäftigten aus dem Gebiet (Inspektor)
 //! WS   /api/sim/<id>?seed=1&dt=15  Simulationslauf: sendet nach jedem Schritt die Kennzahlen als JSON;
 //!                                 Nachrichten vom Client: "start", "pause", "schritt", "stopp"
 
@@ -37,6 +38,8 @@ struct Bestand {
     modell: Modell,
     hh_je_gebaeude: HashMap<i64, Vec<usize>>,
     pers_je_haushalt: HashMap<i64, Vec<usize>>,
+    pers_je_betrieb: HashMap<i64, Vec<usize>>,
+    hh_gebaeude: HashMap<i64, i64>,
 }
 
 impl Bestand {
@@ -49,7 +52,14 @@ impl Bestand {
         for (i, p) in modell.personen.iter().enumerate() {
             pers_je_haushalt.entry(p.haushalt).or_default().push(i);
         }
-        Bestand { modell, hh_je_gebaeude, pers_je_haushalt }
+        let mut pers_je_betrieb: HashMap<i64, Vec<usize>> = HashMap::new();
+        for (i, p) in modell.personen.iter().enumerate() {
+            if p.betrieb >= 0 {
+                pers_je_betrieb.entry(p.betrieb).or_default().push(i);
+            }
+        }
+        let hh_gebaeude = modell.haushalte.iter().map(|h| (h.id, h.gebaeude)).collect();
+        Bestand { modell, hh_je_gebaeude, pers_je_haushalt, pers_je_betrieb, hh_gebaeude }
     }
 }
 
@@ -76,6 +86,7 @@ fn router(wurzel: PathBuf) -> Router {
         .route("/api/staedte", get(staedte))
         .route("/api/sim/{id}", get(sim))
         .route("/api/gebaeude/{id}/{nr}", get(gebaeude))
+        .route("/api/betrieb/{id}/{nr}", get(betrieb))
         .nest_service("/staedte", ServeDir::new(wurzel.join("staedte")))
         .fallback_service(ServeDir::new(&dist).fallback(ServeFile::new(dist.join("index.html"))))
         .layer(CorsLayer::permissive())
@@ -147,6 +158,31 @@ async fn gebaeude(Path((id, nr)): Path<(String, i64)>, State(app): State<App>) -
         })
         .unwrap_or_default();
     Json(serde_json::json!({"gebaeude": g, "haushalte": hh})).into_response()
+}
+
+/// Ein Betrieb mit den Personen aus dem Gebiet, die dort arbeiten (Alter, Geschlecht, Wohngebäude).
+async fn betrieb(Path((id, nr)): Path<(String, i64)>, State(app): State<App>) -> impl IntoResponse {
+    let b = match bestand(&app, &id).await {
+        Ok(b) => b,
+        Err(e) => return (axum::http::StatusCode::NOT_FOUND, Json(serde_json::json!({"fehler": e}))).into_response(),
+    };
+    let m = &b.modell;
+    let Some(bt) = m.betriebe.iter().find(|x| x.id == nr) else {
+        return (axum::http::StatusCode::NOT_FOUND, Json(serde_json::json!({"fehler": "kein solcher Betrieb"}))).into_response();
+    };
+    let leute: Vec<serde_json::Value> = b
+        .pers_je_betrieb
+        .get(&nr)
+        .map(|v| {
+            v.iter()
+                .map(|&i| {
+                    let p = &m.personen[i];
+                    serde_json::json!({"alter": p.alter, "geschlecht": p.geschlecht, "wohngebaeude": b.hh_gebaeude.get(&p.haushalt).copied().unwrap_or(-1)})
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    Json(serde_json::json!({"betrieb": bt, "beschaeftigte": leute})).into_response()
 }
 
 #[derive(Deserialize)]
