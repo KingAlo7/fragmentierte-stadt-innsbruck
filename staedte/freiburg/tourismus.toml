@@ -1,0 +1,7 @@
+# Tourismus der Kernstadt (Stufe B, unsicher): Gemeinderatsvorlage der Stadt Freiburg zum Tourismus 2025 nennt
+# 1,51 Mio. Übernachtungen; die Abgrenzung ist unklar (FWTM nannte für 2023 2,1 Mio. einschließlich weiterer
+# Unterkunftsarten). Ankünfte nicht gefunden: aus der Aufenthaltsdauer deutscher Städte (rund 1,8 Nächte) geschätzt.
+jahr = 2025
+naechtigungen = 1510000
+ankuenfte = 840000
+quelle = "Stadt Freiburg, Gemeinderatsvorlage Tourismus 2025 (Abgrenzung unklar); Ankünfte geschätzt"

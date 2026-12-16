@@ -99,7 +99,7 @@
   "ebene": "Verkehrssimulation (Kfz)",
   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
   "stufe": "L",
-  "guete": "keine Zählstellen zur Prüfung; 445015 Fahrten, 5430985 Fz-km, mittlere Geschwindigkeit 23.0 km/h"
+  "guete": "keine Zählstellen zur Prüfung; 455953 Fahrten, 5665142 Fz-km, mittlere Geschwindigkeit 22.5 km/h"
  },
  {
   "ebene": "Bekannte Schwäche",
@@ -112,6 +112,12 @@
   "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
   "stufe": "S/L",
   "guete": "25686 Touren, 92457 Fahrten (0.561 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+ },
+ {
+  "ebene": "Touristenverkehr (Pkw)",
+  "quelle": "Gäste und Ankünfte: Stadt Salzburg, Tourismusstatistik 2025; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen",
+  "stufe": "A/S",
+  "guete": "9010 Gäste je Nacht, 5032 Ankünfte je Tag, 6714 Pkw-Fahrten (Anreise 967, Ausflüge 995, Tagesgäste 1395)"
  },
  {
   "ebene": "Verkehrsmodell (Kfz)",

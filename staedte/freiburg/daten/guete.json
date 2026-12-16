@@ -93,13 +93,19 @@
   "ebene": "Verkehrssimulation (Kfz)",
   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
   "stufe": "L",
-  "guete": "keine Zählstellen zur Prüfung; 539719 Fahrten, 7305525 Fz-km, mittlere Geschwindigkeit 20.6 km/h"
+  "guete": "keine Zählstellen zur Prüfung; 550073 Fahrten, 7573433 Fz-km, mittlere Geschwindigkeit 18.2 km/h"
  },
  {
   "ebene": "Wirtschaftsverkehr (Pkw, Lieferwagen)",
   "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
   "stufe": "S/L",
   "guete": "23330 Touren, 83062 Fahrten (0.516 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+ },
+ {
+  "ebene": "Touristenverkehr (Pkw)",
+  "quelle": "Gäste und Ankünfte: Stadt Freiburg, Gemeinderatsvorlage Tourismus 2025 (Abgrenzung unklar); Ankünfte geschätzt; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen",
+  "stufe": "A/S",
+  "guete": "4137 Gäste je Nacht, 2301 Ankünfte je Tag, 3174 Pkw-Fahrten (Anreise 429, Ausflüge 517, Tagesgäste 642)"
  },
  {
   "ebene": "Verkehrsmodell (Kfz)",

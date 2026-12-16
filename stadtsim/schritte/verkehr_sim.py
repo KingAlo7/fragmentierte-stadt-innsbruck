@@ -29,8 +29,8 @@ if shutil.which('cargo'):   # baut nur neu, wenn sich der Kern geändert hat
     subprocess.run(['cargo', 'build', '--release', '--quiet', '--bin', 'stadtsim-verkehr'], cwd=WURZEL / 'kern', check=True)
 K = pd.read_parquet(P.daten('strassen_knoten.parquet')); L = pd.read_parquet(P.daten('strassen_links.parquet'))
 F = pd.read_parquet(P.daten('kfz_fahrten.parquet'))
-# Regionalverkehr der Umlandbewohner (umland_nachfrage) und Wirtschaftsverkehr (wirtschaftsverkehr), soweit gebaut
-for zusatz in ('kfz_umland.parquet', 'kfz_wirtschaft.parquet'):
+# Regionalverkehr der Umlandbewohner (umland_nachfrage), Wirtschaftsverkehr und Touristen, soweit gebaut
+for zusatz in ('kfz_umland.parquet', 'kfz_wirtschaft.parquet', 'kfz_touristen.parquet'):
     if P.daten(zusatz).exists():
         F = pd.concat([F, pd.read_parquet(P.daten(zusatz))], ignore_index=True)
 F['id'] = np.arange(len(F), dtype=np.int64)

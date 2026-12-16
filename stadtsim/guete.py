@@ -114,8 +114,8 @@ def zeilen(P):
                    f"{100 * vs['mittlere_abweichung']:.0f} %, Summe simuliert/gezählt {vs['summe_simuliert_zu_gezaehlt']}" if vs['pruefstellen'] else 'keine Zählstellen zur Prüfung')
                   + f"; {sim['angekommen']} Fahrten, {sim['fahrzeug_km']:.0f} Fz-km, mittlere Geschwindigkeit {sim['v_mittel_kmh']} km/h"))
         if vs['pruefstellen'] and (vs['summe_simuliert_zu_gezaehlt'] or 1) < 0.9:
-            z.append(('Bekannte Schwäche', 'Verkehrsmenge', '–', 'Touristen und Ausbildungsverkehr aus dem Umland fehlen noch; die '
-                      'simulierte Menge liegt deshalb unter den Zählungen, am stärksten auf den Hauptachsen'))
+            z.append(('Bekannte Schwäche', 'Verkehrsmenge', '–', 'die simulierte Menge liegt unter den Zählungen, am stärksten auf den '
+                      'Hauptachsen; Raten des Wirtschafts- und Touristenverkehrs sind angenommen'))
         grenz = D('boundaries.geojson')
         fremd = [f['properties'].get('name') for f in (grenz or {}).get('features', []) if f['properties'].get('kind') == 'gemeinde'
                  and {5: 'AT', 8: 'DE'}.get(len(f['properties'].get('gkz') or '')) not in (None, P.cfg.get('land'))]
@@ -128,6 +128,11 @@ def zeilen(P):
         z.append(('Wirtschaftsverkehr (Pkw, Lieferwagen)', 'Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)', 'S/L',
                   f"{wv['touren']} Touren, {wv['fahrten']} Fahrten ({wv['fahrten_je_arbeitsplatz']} je Arbeitsplatz); Raten je Branche angenommen, "
                   'nicht an einer Erhebung der Stadt geprüft'))
+    tp = D('touristen_pruefung.json')
+    if tp and 'fahrten' in tp:
+        z.append(('Touristenverkehr (Pkw)', f"Gäste und Ankünfte: {tp['quelle']}; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen", 'A/S',
+                  f"{tp['gaeste_je_nacht']} Gäste je Nacht, {tp['ankuenfte_je_tag']} Ankünfte je Tag, {tp['fahrten']} Pkw-Fahrten "
+                  f"(Anreise {tp.get('anreise_pkw', 0)}, Ausflüge {tp.get('ausfluege_pkw', 0)}, Tagesgäste {tp.get('tagesgaeste_pkw', 0)})"))
     n = D('netz.json')
     if n:
         m = n['meta']

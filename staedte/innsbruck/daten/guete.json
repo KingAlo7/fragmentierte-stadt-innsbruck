@@ -87,19 +87,25 @@
   "ebene": "Verkehrssimulation (Kfz)",
   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
   "stufe": "L",
-  "guete": "Prüfung ohne Anpassung an 17 Zählstellen (Pkw, Median der Querschnitte entlang des Zählabschnitts): R² 0.757, Korrelation 0.895, mittlere Abweichung 21 %, Summe simuliert/gezählt 0.891; 336700 Fahrten, 3517062 Fz-km, mittlere Geschwindigkeit 30.6 km/h"
+  "guete": "Prüfung ohne Anpassung an 17 Zählstellen (Pkw, Median der Querschnitte entlang des Zählabschnitts): R² 0.751, Korrelation 0.893, mittlere Abweichung 18 %, Summe simuliert/gezählt 0.894; 342793 Fahrten, 3601912 Fz-km, mittlere Geschwindigkeit 29.9 km/h"
  },
  {
   "ebene": "Bekannte Schwäche",
   "quelle": "Verkehrsmenge",
   "stufe": "–",
-  "guete": "Touristen und Ausbildungsverkehr aus dem Umland fehlen noch; die simulierte Menge liegt deshalb unter den Zählungen, am stärksten auf den Hauptachsen"
+  "guete": "die simulierte Menge liegt unter den Zählungen, am stärksten auf den Hauptachsen; Raten des Wirtschafts- und Touristenverkehrs sind angenommen"
  },
  {
   "ebene": "Wirtschaftsverkehr (Pkw, Lieferwagen)",
   "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
   "stufe": "S/L",
   "guete": "19382 Touren, 69157 Fahrten (0.535 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+ },
+ {
+  "ebene": "Touristenverkehr (Pkw)",
+  "quelle": "Gäste und Ankünfte: Stadt Innsbruck, Beherbergungsstatistik 2025; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen",
+  "stufe": "A/S",
+  "guete": "5397 Gäste je Nacht, 2934 Ankünfte je Tag, 3978 Pkw-Fahrten (Anreise 553, Ausflüge 604, Tagesgäste 832)"
  },
  {
   "ebene": "Verkehrsmodell (Kfz)",

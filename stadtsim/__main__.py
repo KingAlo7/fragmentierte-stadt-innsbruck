@@ -106,14 +106,17 @@ def schritte(P):
         ('wirtschaftsverkehr', ['wirtschaftsverkehr'], [d('betriebe.parquet'), d('gebaeude.parquet'), d('gebaeude_wohnen.parquet'),
          d('strassen_knoten.parquet'), d('strassen_links.parquet'), str(CODE / 'vorgaben' / 'verkehr.toml'), str(CODE / 'umland.py'),
          str(CODE / 'anbindung.py')] + umland_raster, [d('kfz_wirtschaft.parquet'), d('wirtschaftsverkehr_pruefung.json')], 'rechnen'),
+        ('touristen', ['touristen'], [d('betriebe.parquet'), d('strassen_knoten.parquet'), d('strassen_links.parquet'), '?' + str(P.pfad('tourismus.toml')),
+         str(CODE / 'vorgaben' / 'verkehr.toml'), str(CODE / 'vorgaben' / 'mobilitaet.toml'), str(CODE / 'umland.py'), str(CODE / 'anbindung.py')]
+         + umland_raster, [d('kfz_touristen.parquet'), d('touristen_pruefung.json')], 'rechnen'),
         ('verkehr_sim', ['verkehr_sim'], [d('strassen_knoten.parquet'), d('strassen_links.parquet'), d('kfz_fahrten.parquet'), '?' + d('kfz_umland.parquet'),
-         '?' + d('kfz_wirtschaft.parquet'),
+         '?' + d('kfz_wirtschaft.parquet'), '?' + d('kfz_touristen.parquet'),
          '?' + d('traffic.json'), str(CODE / 'vorgaben' / 'verkehr.toml'), str(WURZEL / 'kern' / 'crates' / 'kern' / 'src' / 'verkehr.rs'),
          str(WURZEL / 'kern' / 'crates' / 'kern' / 'src' / 'bin' / 'verkehr.rs')],
          [d('verkehr_sim.parquet'), d('verkehr_pruefung.json'), d('kfz_routen.parquet')], 'rechnen'),
         ('guete', ['guete_schritt'], [d('boundaries.geojson'), d('netz.json'), d('flaechen.json'), '?' + d('erreichbarkeit.json'),
          '?' + d('oev_stichprobe.json'), '?' + d('herkunft.json'), '?' + q['gemeinden_statistik'],
-         '?' + d('bevoelkerung_gemeinden.json'), '?' + d('wohnungen_pruefung.json'), '?' + d('synthese_pruefung.json'), '?' + d('wirtschaftsverkehr_pruefung.json'),
+         '?' + d('bevoelkerung_gemeinden.json'), '?' + d('wohnungen_pruefung.json'), '?' + d('synthese_pruefung.json'), '?' + d('wirtschaftsverkehr_pruefung.json'), '?' + d('touristen_pruefung.json'),
          '?' + d('betriebe_pruefung.json'), '?' + d('arbeit_pruefung.json'), '?' + d('verkehrsmittel_pruefung.json'), '?' + d('verkehr_pruefung.json')], [d('guete.json'), 'GUETE.md'], 'rechnen'),
         ('export', ['export'], [d('gebaeude.parquet'), '?' + d('gebaeude_wohnen.parquet'), '?' + d('haushalte.parquet'), '?' + d('personen.parquet'),
          '?' + d('betriebe.parquet'), '?' + d('betriebe_besetzung.parquet'), '?' + d('personen_arbeit.parquet'), '?' + d('arbeit_pruefung.json'),
@@ -228,7 +231,7 @@ def zeigen(P):
     for name, modul, eing, ausg, art in schritte(P):
         st = 'fehlt' if any(not P.pfad(a).exists() for a in ausg) else (man['schritte'].get(name, {}).get('zeit') or man['schritte'].get(name, {}).get('abgerufen') or 'ohne Manifest')
         print(f'{name:18} {art:8} {st}')
-        for e in eing: print(f'    ← {e}{"" if "*" not in e and P.pfad(e).exists() else "  (fehlt)"}')
+        for e in eing: print(f'    ← {e}{"" if "*" not in e and P.pfad(e.lstrip("?")).exists() else "  (fehlt)"}')
         for a in ausg: print(f'    → {a}')
 
 
