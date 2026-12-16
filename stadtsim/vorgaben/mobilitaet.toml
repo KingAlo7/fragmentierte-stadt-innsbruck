@@ -1,0 +1,124 @@
+# Tagespläne (Phase D): Aktivitätenketten, Zeiten, Ziele. Werktag (Dienstag bis Donnerstag).
+#
+# Herkunft: Annahmen in der Größenordnung der großen Mobilitätserhebungen ("Österreich unterwegs 2013/14", "Mobilität in
+# Deutschland 2017"): rund 3 Wege je Person und Tag, gut 85 % der Personen außer Haus, Arbeit und Ausbildung als Anker
+# des Tages, Einkauf und Freizeit als häufigste Zwecke danach. Die Erhebungen selbst sind auf Antrag bzw. nicht maschinell
+# abrufbar; die Werte sind deshalb Stufe S und werden in Phase D an Zählstellen und, wo vorhanden, am Modal Split geprüft.
+#
+# Kettenschreibweise: H Wohnung, A Arbeit, B Ausbildung (Schule, Kindergarten, Hochschule), E Einkauf, R Erledigung
+# (Arzt, Bank, Amt, Friseur), F Freizeit (Gastronomie, Sport, Kultur), V Besuch (Wohngebäude). Jede Kette beginnt und
+# endet zu Hause.
+
+[aussen_haus]   # Anteil der Personen, die am Werktag das Haus verlassen
+erwerbstaetig = 0.92
+schueler = 0.93
+kindergarten = 0.85
+student = 0.88
+arbeitslos = 0.8
+haushalt = 0.8
+pension = 0.72
+kleinkind = 0.5
+
+[ketten.erwerbstaetig]
+"H-A-H" = 0.50
+"H-A-E-H" = 0.16
+"H-A-H-F-H" = 0.10
+"H-A-F-H" = 0.07
+"H-A-R-H" = 0.06
+"H-E-A-H" = 0.04
+"H-A-H-E-H" = 0.04
+"H-A-H-V-H" = 0.03
+[ketten.schueler]
+"H-B-H" = 0.62
+"H-B-H-F-H" = 0.22
+"H-B-F-H" = 0.08
+"H-B-H-E-H" = 0.08
+[ketten.kindergarten]
+"H-B-H" = 0.88
+"H-B-H-F-H" = 0.12
+[ketten.student]
+"H-B-H" = 0.42
+"H-B-F-H" = 0.22
+"H-B-H-F-H" = 0.16
+"H-B-E-H" = 0.12
+"H-F-H" = 0.08
+[ketten.arbeitslos]
+"H-E-H" = 0.30
+"H-R-H" = 0.25
+"H-F-H" = 0.20
+"H-E-H-F-H" = 0.10
+"H-V-H" = 0.15
+[ketten.haushalt]
+"H-E-H" = 0.34
+"H-R-H" = 0.16
+"H-F-H" = 0.16
+"H-E-R-H" = 0.10
+"H-E-H-F-H" = 0.10
+"H-V-H" = 0.14
+[ketten.pension]
+"H-E-H" = 0.34
+"H-R-H" = 0.20
+"H-F-H" = 0.16
+"H-E-R-H" = 0.10
+"H-E-H-F-H" = 0.06
+"H-V-H" = 0.14
+[ketten.kleinkind]
+"H-F-H" = 0.6
+"H-V-H" = 0.4
+
+[zusatztour]   # Wahrscheinlichkeit einer weiteren Tour H-X-H am Nachmittag/Abend (zusätzlich zur Kette), und Zweck X
+erwerbstaetig = 0.28
+schueler = 0.35
+kindergarten = 0.2
+student = 0.45
+arbeitslos = 0.45
+haushalt = 0.5
+pension = 0.45
+kleinkind = 0.2
+[zusatztour.zweck]
+E = 0.35
+F = 0.38
+V = 0.15
+R = 0.12
+
+[zeiten]   # [Mittel, Streuung] in Stunden; Beginn der ersten Aktivität bzw. Dauer
+arbeit_beginn = [7.75, 1.25]
+arbeit_beginn_gastro_handel = [9.0, 2.0]   # Branche G-I und R-U: später und breiter gestreut
+arbeit_dauer_voll = [8.75, 1.0]
+arbeit_dauer_teil = [4.75, 1.0]
+teilzeit_anteil_frauen = 0.48
+teilzeit_anteil_maenner = 0.11
+schule_beginn = [7.75, 0.25]
+schule_dauer = [6.0, 1.5]
+kindergarten_beginn = [7.75, 0.5]
+kindergarten_dauer = [6.5, 2.0]
+hochschule_beginn = [9.5, 1.5]
+hochschule_dauer = [5.0, 2.0]
+erster_ausgang_ohne_anker = [9.75, 1.5]   # wer weder arbeitet noch lernt: Beginn der ersten Aktivität
+abend_ausgang = [18.75, 1.0]             # zweite Tour (H-…-H-F-H): Beginn der Freizeit
+E = [0.5, 0.25]
+R = [0.6, 0.3]
+F = [1.75, 0.75]
+V = [2.0, 1.0]
+weg_kmh = 18      # vorläufige Wegdauer für die Zeitplanung (Luftlinie); die Verkehrsmittelwahl ersetzt sie in D2
+
+[ziele]   # Betriebsarten (typ aus betriebe.parquet) je Zweck; Anziehung ∝ Arbeitsplätze; Abfall exp(-beta · km)
+E = ["Supermarkt", "Lebensmittel klein", "Einzelhandel", "Bäckerei", "Fleischerei", "Kaufhaus", "Apotheke", "Baumarkt",
+     "Möbelhandel", "Elektronikhandel", "Markt", "Autohandel"]
+R = ["Arztpraxis", "Zahnarzt", "Gesundheitspraxis", "Bank", "Postamt", "Amt", "Gemeindeamt", "Friseur", "Kosmetik",
+     "Kfz-Werkstatt", "Tankstelle", "Klinik/Ambulatorium", "Krankenhaus", "Versicherung", "Rechtsanwalt", "Notar",
+     "Steuerberatung", "Tierarzt", "Reisebüro"]
+F = ["Restaurant", "Café", "Imbiss", "Bar", "Lokal", "Gastgarten", "Nachtlokal", "Eissalon", "Kino", "Theater", "Museum",
+     "Sportzentrum", "Fitnessstudio", "Stadion", "Bibliothek", "Kulturzentrum", "Gemeinschaftszentrum", "Verein/Verband",
+     "Kirche/Glaubensstätte", "Zoo", "Sehenswürdigkeit"]
+B_schule = ["Schule"]
+B_kindergarten = ["Kindergarten", "Kinderbetreuung"]
+B_hochschule = ["Universität/Hochschule", "Fachhochschule/Kolleg"]
+[ziele.beta_km]
+E = 0.6
+R = 0.35
+F = 0.25
+V = 0.2
+B_schule = 0.9
+B_kindergarten = 1.5
+B_hochschule = 0.05
