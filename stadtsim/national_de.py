@@ -6,6 +6,7 @@ Ergebnis unter staedte/_national/DE/ (nicht im Repo, zu groß; mit diesem Befehl
 
 gitter     100-m-Gitter ETRS89-LAEA, je Merkmal eine Datei gitter_<merkmal>.parquet mit n, e (Ecke unten links, EPSG:3035)
            und den Spalten des Zensus. Gesperrte Felder ("–") sind leer (null).
+erwerb     Erwerbsstatus, Erwerbstätige nach Alter und Wirtschaftszweig (Gemeinden ab 10 000 Einwohnern, Kreise) -> erwerb.parquet
 gemeinden  Regionaltabellen auf Gemeindeebene -> gemeinden.parquet (ags 8-stellig, name, einwohner, Geschlecht,
            Altersgruppen, Haushaltsgrößen, Haushaltstypen)
 
@@ -37,6 +38,18 @@ TABELLEN = {   # Datei, Blatt, Spalten-Umbenennung (Präfix-Ersetzung)
                    {'0_Insgesamt_': 'einwohner_demografie', 'GESCHLECHT__1': 'maennlich', 'GESCHLECHT__2': 'weiblich', 'Alter_infr__': 'alter_'}),
     'haushalte': ('Regionaltabelle_Haushalte.xlsx', 'CSV-Haushalte', {'0_Insgesamt_': 'hh_insgesamt', 'HH_SIZE_NAT__': 'hh_groesse_', 'HHTYP_FAM__': 'hh_typ_'}),
 }
+# Erwerbstätigkeit (Zensus-Haushaltsstichprobe: nur Gemeinden ab 10 000 Einwohnern und alle Kreise; gerundet auf 10)
+ERWERB = ('Regionaltabelle_Bildung_Erwerbstaetigkeit.xlsx', {
+    'CSV-Erwerbsstatus': {'ERWERBSTAT_KURZ_STP': 'ew15', 'ERWERBSTAT_KURZ_STP__1': 'erwerbspersonen', 'ERWERBSTAT_KURZ_STP__11': 'erwerbstaetige',
+                          'ERWERBSTAT_KURZ_STP__11_M': 'erwerbstaetige_m', 'ERWERBSTAT_KURZ_STP__11_W': 'erwerbstaetige_w',
+                          'ERWERBSTAT_KURZ_STP__12': 'erwerbslose', 'ERWERBSTAT_KURZ_STP__2': 'nichterwerbspersonen'},
+    'CSV-ET_Alter': {f'ET_ALTER_ERW__{i}_{g}': f'et_alter{i}_{g.lower()}' for i in range(1, 8) for g in 'MW'},
+    'CSV-ET_Wirtschaftszweig': {'ET_WIRTSZWG_STP__1': 'wz_A', 'ET_WIRTSZWG_STP__21': 'wz_BC', 'ET_WIRTSZWG_STP__22': 'wz_DE',
+                                'ET_WIRTSZWG_STP__23': 'wz_F', 'ET_WIRTSZWG_STP__31': 'wz_G_I', 'ET_WIRTSZWG_STP__32': 'wz_H_J',
+                                'ET_WIRTSZWG_STP__33': 'wz_K', 'ET_WIRTSZWG_STP__34': 'wz_L_N', 'ET_WIRTSZWG_STP__35': 'wz_O',
+                                'ET_WIRTSZWG_STP__36': 'wz_P_U'},
+    'CSV-Klassenstufe': {'SCHUELER_KLSS_STP': 'schueler'}})
+ET_ALTER = [15, 20, 30, 40, 50, 60, 68]   # untere Grenzen der Altersklassen (Erwerbstätige)
 # Altersgruppen der Regionaltabelle (Alter_infr__01..11), untere Grenzen in Jahren
 ALTER_GRUPPEN = [0, 3, 6, 10, 16, 19, 25, 40, 60, 67, 75]
 
@@ -103,6 +116,37 @@ def gemeinden(roh):
     print('gemeinden.parquet', t.num_rows, 'Gemeinden')
 
 
+def erwerb(roh):
+    """Erwerbsstatus, Erwerbstätige nach Alter und Wirtschaftszweig je Gemeinde (ab 10 000 Einwohnern) und Kreis
+    -> erwerb.parquet (ars, ebene, name, Spalten wie ERWERB; fehlend = null)."""
+    import openpyxl
+    datei, blaetter = ERWERB
+    wb = openpyxl.load_workbook(holen(roh, datei), read_only=True)
+    daten = {}
+    for blatt, spalten in blaetter.items():
+        ws = wb[blatt]; ws.reset_dimensions()
+        zeilen = ws.iter_rows(values_only=True); kopf = next(zeilen)
+        idx = {k: kopf.index(k) for k in spalten if k in kopf}
+        for z in zeilen:
+            if not z or not z[1]: continue
+            ars = str(z[1]); ebene = 'gemeinde' if len(ars) == 12 else 'kreis' if len(ars) == 5 else None
+            if not ebene: continue
+            d = daten.setdefault(ars, {'ars': ars, 'ags': ars[:5] + ars[9:] if ebene == 'gemeinde' else ars, 'ebene': ebene, 'name': z[2]})
+            for k, i in idx.items():
+                try: d[spalten[k]] = int(z[i])
+                except (TypeError, ValueError): d[spalten[k]] = None
+    alle = [v for bl in blaetter.values() for v in bl.values()]
+    t = pa.table({'ars': [d['ars'] for d in daten.values()], 'ags': [d['ags'] for d in daten.values()], 'ebene': [d['ebene'] for d in daten.values()],
+                  'name': [d['name'] for d in daten.values()], **{k: pa.array([d.get(k) for d in daten.values()], pa.int32()) for k in alle}})
+    t = t.replace_schema_metadata({'quelle': QUELLE + ', Regionaltabelle Bildung und Erwerbstätigkeit (Haushaltsstichprobe)', 'url': BASIS + datei,
+                                   'stand': STAND, 'et_alter_untergrenze': ','.join(map(str, ET_ALTER)),
+                                   'hinweis': 'hochgerechnet, auf 10 gerundet; Gemeinden nur ab 10 000 Einwohnern, sonst Kreis verwenden; '
+                                              'ohne Gemeinschaftsunterkünfte; Wirtschaftszweig am Wohnort'})
+    ZIEL.mkdir(parents=True, exist_ok=True)
+    pq.write_table(t, ZIEL / 'erwerb.parquet', compression='zstd')
+    print('erwerb.parquet', t.num_rows, 'Gebiete')
+
+
 if __name__ == '__main__':
     roh = Path(sys.argv[1]); roh.mkdir(parents=True, exist_ok=True)
-    for w in sys.argv[2:] or ['gitter', 'gemeinden']: globals()[w](roh)
+    for w in sys.argv[2:] or ['gitter', 'gemeinden', 'erwerb']: globals()[w](roh)

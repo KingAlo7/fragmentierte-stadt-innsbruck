@@ -47,7 +47,11 @@ def schritte(P):
                  + ['gemeinden.parquet']}
     nat_ein = [str(STAEDTE / '_national' / l / n) for l in sorted(x for x in laender if x in nat) for n in nat[l]]
     out += [('bevoelkerung', ['bevoelkerung'], [d('boundaries.geojson'), '?' + q['gemeinden_statistik']] + nat_ein,
-             [d('bevoelkerung_raster.parquet'), d('bevoelkerung_gemeinden.json')], 'rechnen')]
+             [d('bevoelkerung_raster.parquet'), d('bevoelkerung_gemeinden.json')], 'rechnen'),
+            ('arbeitsmarkt', ['arbeitsmarkt'], [d('bevoelkerung_gemeinden.json')]
+             + [str(STAEDTE / '_national' / l / n) for l, n in (('AT', 'statistik_austria_gemtab.csv'), ('AT', 'erwerbsquoten.parquet'),
+                                                                ('AT', 'branchen.parquet'), ('DE', 'erwerb.parquet')) if l in laender],
+             [d('arbeitsmarkt.json')], 'rechnen')]
     nl, ng = 'roh/norm/landnutzung.geojson', 'roh/norm/gebaeude.geojson'
     tir = P.cfg.get('region') == 'AT-7'
     out += [
@@ -71,6 +75,7 @@ def schritte(P):
          [d('flaechen.json'), d('flaechen_wohnen.json')], 'rechnen'),
         ('erreichbarkeit', ['erreichbarkeit'], [pbf, d('flaechen.json')] + ['?' + g for g in q.get('gtfs', [])], [d('erreichbarkeit.json')], 'rechnen'),
         ('oev_stichprobe', ['oev_stichprobe'], [pbf] + (list(q.get('gtfs', [])) or ['roh/gtfs/*']), [d('oev_stichprobe.json')], 'wenn_vorhanden'),
+        ('osm_betriebe', ['osm_betriebe'], [pbf, str(CODE / 'vorgaben' / 'betriebe.toml')], [d('osm_betriebe.json')], 'rechnen'),
         ('gebaeude', ['gebaeude'], [ng, d('flaechen.json'), d('flaechen_wohnen.json'), bld, poi], [d('gebaeude.parquet')], 'rechnen'),
         ('wohnungen', ['wohnungen'], [d('gebaeude.parquet'), d('bevoelkerung_raster.parquet'), d('bevoelkerung_gemeinden.json')]
          + ([str(STAEDTE / '_national' / 'AT' / n) for n in ('wohnungen_bezirk.parquet', 'gebaeude_bezirk.parquet')] if 'AT' in laender else []),

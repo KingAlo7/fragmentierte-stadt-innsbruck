@@ -406,6 +406,41 @@
    "commit": "85d70a2+lokal",
    "sekunden": 5.1,
    "zeit": "2026-12-15T21:21:04+00:00"
+  },
+  "arbeitsmarkt": {
+   "eingaben": {
+    "daten/bevoelkerung_gemeinden.json": "b6161c792f24fdee7f6ca1c48100fe5553df2605a79ae223a4e6188800d2c30f",
+    "/staedte/_national/AT/statistik_austria_gemtab.csv": "3b90ef01aa8a4c11f360a9237d9d7f6c9182d457db68dc926fc1627ca13da191",
+    "/staedte/_national/AT/erwerbsquoten.parquet": "6b30935db5f1ea3ae2707b186b4d9ebc0d55d1f8ae708223d7ad1aa471ea765e",
+    "/staedte/_national/AT/branchen.parquet": "da42b47123d6e5e89010ab2b55f084dae8bd9f9414d61bf35b6e0ce75855d245",
+    "/staedte/_national/DE/erwerb.parquet": "e1ed26ced3e0964e204531cd38d078569b96986d53c80fb1f1e7ae9ed614605c",
+    "stadt.toml": "360ee60494ed472753febffeb661ea4b0880d62062d8cd9762b98e8a9e5fb812",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/arbeitsmarkt.py": "aaaca7ac5ffb51ea8aa2ad2623791a77d4b3e11ae90d5afbcd27107dd5990447"
+   },
+   "ausgaben": {
+    "daten/arbeitsmarkt.json": "a2b79c83df736e19112be455fa00440cfafc8b4ea8a516c3221eada6914011f5"
+   },
+   "commit": "5194834+lokal",
+   "sekunden": 0.6,
+   "zeit": "2026-12-16T06:02:44+00:00"
+  },
+  "osm_betriebe": {
+   "eingaben": {
+    "/home/user/roh_neu/Salzburg.osm.pbf": "16549bd9a5660d4b5dbdbbdb153cbc2aaff70e76460980c3fcac64508d184223",
+    "/stadtsim/vorgaben/betriebe.toml": "d1f1f67cf3a877b7c2f2335db1ce8b7427cd5db22c0c99148452ceb612b4879d",
+    "stadt.toml": "360ee60494ed472753febffeb661ea4b0880d62062d8cd9762b98e8a9e5fb812",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/osm_betriebe.py": "5277998df516b62a9e59e5299985c1aaa8c9579dd1d5e2f26599c4df3da3f1ba"
+   },
+   "ausgaben": {
+    "daten/osm_betriebe.json": "7f810f66f99ad0300925cb031e3ef81f986f03f9bcacd9f6b849249be1940e1f"
+   },
+   "commit": "5194834+lokal",
+   "sekunden": 16.9,
+   "zeit": "2026-12-16T06:03:01+00:00"
   }
  }
 }

@@ -400,6 +400,38 @@
    "commit": "85d70a2+lokal",
    "sekunden": 20.7,
    "zeit": "2026-12-15T21:20:13+00:00"
+  },
+  "arbeitsmarkt": {
+   "eingaben": {
+    "daten/bevoelkerung_gemeinden.json": "435e67b44448627d14d857084b2904928a7d96943c4eff68094545efb773f7e4",
+    "/staedte/_national/DE/erwerb.parquet": "e1ed26ced3e0964e204531cd38d078569b96986d53c80fb1f1e7ae9ed614605c",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/arbeitsmarkt.py": "aaaca7ac5ffb51ea8aa2ad2623791a77d4b3e11ae90d5afbcd27107dd5990447"
+   },
+   "ausgaben": {
+    "daten/arbeitsmarkt.json": "1d6b4fb7d8d5061acace442ed05566f6542b99691a28cd3f5f856acf6230bd30"
+   },
+   "commit": "5194834+lokal",
+   "sekunden": 0.5,
+   "zeit": "2026-12-16T06:03:01+00:00"
+  },
+  "osm_betriebe": {
+   "eingaben": {
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182",
+    "/stadtsim/vorgaben/betriebe.toml": "d1f1f67cf3a877b7c2f2335db1ce8b7427cd5db22c0c99148452ceb612b4879d",
+    "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/osm_betriebe.py": "5277998df516b62a9e59e5299985c1aaa8c9579dd1d5e2f26599c4df3da3f1ba"
+   },
+   "ausgaben": {
+    "daten/osm_betriebe.json": "b3fdc2032ff67b3ac8252f31714955caf3c1ef70604d5ab76056efb455995331"
+   },
+   "commit": "5194834+lokal",
+   "sekunden": 18.6,
+   "zeit": "2026-12-16T06:03:20+00:00"
   }
  }
 }

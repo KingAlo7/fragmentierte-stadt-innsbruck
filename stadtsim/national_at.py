@@ -11,6 +11,11 @@ alter      Bevölkerung am Jahresanfang nach Gemeinde, Geschlecht und Einzelalte
 wohnungen  Gebäude- und Wohnungszählung (Registerzählung), Bezirke: Wohnungen mit/ohne Hauptwohnsitz -> wohnungen_bezirk.parquet
            (bezirk, jahr, gesamt, mit_hws); Gebäude nach Typ -> gebaeude_bezirk.parquet (bezirk, jahr, typ, n;
            typ 1 = eine Wohnung, 2 = zwei, 3 = drei und mehr, 4 = Gemeinschaften, 5 = Nicht-Wohngebäude)
+erwerb     Erwerbsquoten (Erwerbspersonen ohne geringfügig Beschäftigte / Bevölkerung) nach Bundesland, Alter (5 J.)
+           und Geschlecht aus der Erwerbsprognose (Trendszenario, laufendes Jahr) -> erwerbsquoten.parquet
+           (bundesland, alter_von, geschlecht, quote); Geschlecht über das Verhältnis der Quoten in Österreich
+branchen   Beschäftigungsverhältnisse nach ÖNACE A*10, Mittel der letzten vier Quartale (VGR) -> branchen.parquet
+           (branche, jobs, anteil)
 haushalte  Privathaushalte nach Größe je Bundesland, Haushaltsprognose (OGD HH_Proj) -> haushalte_bundesland.parquet
            (bundesland, jahr, groesse 1..6 [6 = 6+], n)
 """
@@ -25,6 +30,12 @@ RASTER_URL = 'https://www.statistik.at/gs-inspire/www/inspire2/download/daten/pd
 BEVSTAND = 'OGD_bevstandjbab2002_BevStand_2026'
 HHPROJ = 'OGD_f1741_HH_Proj_202301'
 GWZ_WHG = 'OGD_rzgwz_gwz_zr_whg_GWZ_WHG_1'
+ERW_BL = 'OGD_f1333_PR_ERW_3'     # Erwerbsprognose: Bundesland × Alter (5 J.) × Erwerbsperson
+ERW_AT = 'OGD_f1333_PR_ERW_2'     # Erwerbsprognose: Österreich × Alter (5 J.) × Geschlecht × Erwerbsperson
+VGR_ERW = 'OGD_vgr109_VGR_Erwerb_1'   # VGR: Beschäftigungsverhältnisse nach ÖNACE A*10, Quartale
+# Branchen (ÖNACE 2008, A*10 ohne die Teilsumme C) -> Kurzcode
+BRANCHEN = {'WISEK-1': 'A', 'WISEK-2': 'B-E', 'WISEK-4': 'F', 'WISEK-5': 'G-I', 'WISEK-6': 'J', 'WISEK-7': 'K', 'WISEK-8': 'L',
+            'WISEK-9': 'M-N', 'WISEK-10': 'O-Q', 'WISEK-11': 'R-U'}
 GWZ_GEB = 'OGD_rzgwz_gwz_zr_geb_GWZ_GEB_1'
 
 
@@ -119,7 +130,53 @@ def wohnungen(roh):
                                           'url': OGD + GWZ_GEB + '.csv', 'typ': '1 eine Wohnung, 2 zwei Wohnungen, 3 drei und mehr, 4 Gemeinschaften, 5 Nicht-Wohngebäude'})
 
 
+def _csv(roh, name):
+    with open(holen(roh, OGD + name + '.csv'), encoding='utf8') as f:
+        return list(csv.DictReader(f, delimiter=';'))
+
+
+def erwerb(roh):
+    import datetime
+    jahr = f'A10-{datetime.date.today().year}'
+    bl, at = {}, {}
+    for z in _csv(roh, ERW_BL):
+        if z['C-PW84-0'] != 'PW84-1' or z['C-A10-0'] != jahr: continue
+        k = (int(z['C-B00-0'].split('-')[1]), int(z['C-B35N-0'].split('-')[1]))
+        bl.setdefault(k, [0, 0])[0 if z['C-A46-0'] == 'A46-1' else 1] += int(z['F-ISIS-1'])
+    for z in _csv(roh, ERW_AT):
+        if z['C-PW84-0'] != 'PW84-1' or z['C-A10-0'] != jahr: continue
+        k = (int(z['C-B35N-0'].split('-')[1]), int(z['C-C11-0'].split('-')[1]))
+        at.setdefault(k, [0, 0])[0 if z['C-A46-0'] == 'A46-1' else 1] += int(z['F-ISIS-1'])
+    q = lambda v: v[0] / max(v[0] + v[1], 1)
+    zeilen = []
+    for (b, a), v in sorted(bl.items()):
+        if b == 0: continue
+        gesamt = q([at.get((a, 1), [0, 0])[0] + at.get((a, 2), [0, 0])[0], at.get((a, 1), [0, 0])[1] + at.get((a, 2), [0, 0])[1]])
+        for sx in (1, 2):
+            zeilen.append((b, 10 + 5 * a, sx, min(1.0, q(v) * q(at.get((a, sx), [0, 0])) / max(gesamt, 1e-9))))
+    schreiben({'bundesland': pa.array([z[0] for z in zeilen], pa.int8()), 'alter_von': pa.array([z[1] for z in zeilen], pa.int8()),
+               'geschlecht': pa.array([z[2] for z in zeilen], pa.int8()), 'quote': pa.array([round(z[3], 4) for z in zeilen], pa.float32())},
+              'erwerbsquoten.parquet', {'quelle': 'Statistik Austria, Erwerbsprognose (Trendszenario), OGD, CC BY 4.0',
+                                        'url': OGD + ERW_BL + '.csv; ' + OGD + ERW_AT + '.csv', 'jahr': jahr[4:],
+                                        'alter_von': '15, 20, …, 75 (75 = 75 und älter)',
+                                        'hinweis': 'Erwerbspersonen ohne geringfügig Erwerbstätige; Geschlecht über die Quoten Österreichs'})
+
+
+def branchen(roh):
+    z = [r for r in _csv(roh, VGR_ERW) if r['C-BEREIN-0'] == 'BEREIN-1' and len(r['C-A10-0']) == 9]   # Quartale, unbereinigt
+    quartale = sorted({r['C-A10-0'] for r in z})[-4:]
+    jobs = {}
+    for r in z:
+        if r['C-A10-0'] in quartale and r['C-WISEK12-0'] in BRANCHEN:
+            jobs[BRANCHEN[r['C-WISEK12-0']]] = jobs.get(BRANCHEN[r['C-WISEK12-0']], 0) + float(r['F-JOBSI'].replace(',', '.')) * 1000 / 4
+    summe = sum(jobs.values())
+    k = list(BRANCHEN.values())
+    schreiben({'branche': k, 'jobs': pa.array([round(jobs[x]) for x in k], pa.int32()), 'anteil': pa.array([jobs[x] / summe for x in k], pa.float32())},
+              'branchen.parquet', {'quelle': 'Statistik Austria, VGR Erwerbstätigkeit nach ÖNACE A*10 (OGD), CC BY 4.0', 'url': OGD + VGR_ERW + '.csv',
+                                   'quartale': ','.join(q[4:] for q in quartale), 'einheit': 'Beschäftigungsverhältnisse (Arbeitsplätze)'})
+
+
 if __name__ == '__main__':
     roh = Path(sys.argv[1]); roh.mkdir(parents=True, exist_ok=True)
-    was = sys.argv[2:] or ['raster', 'alter', 'haushalte', 'wohnungen']
+    was = sys.argv[2:] or ['raster', 'alter', 'haushalte', 'wohnungen', 'erwerb', 'branchen']
     for w in was: globals()[w](roh)

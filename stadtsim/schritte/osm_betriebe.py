@@ -1,0 +1,65 @@
+"""Betriebe aus OSM: jeder Laden, jedes Lokal, Büro, jede Werkstatt, Praxis, Schule … als Punkt mit Art und Branche.
+
+Aufruf: python -m stadtsim.schritte.osm_betriebe <stadt>   ->  daten/osm_betriebe.json
+
+Die Zuordnung von Tags zu Branche und typischer Größe steht in stadtsim/vorgaben/betriebe.toml ([arten]).
+Flächen (Gebäude oder Grundstücke mit Betriebs-Tag) werden durch ihren Mittelpunkt vertreten.
+"""
+import json, tomllib
+import osmium
+from pathlib import Path
+from stadtsim.profil import aus_argv
+
+P = aus_argv()
+S, W, N, E = P.bbox
+ARTEN = tomllib.load(open(Path(__file__).resolve().parent.parent / 'vorgaben' / 'betriebe.toml', 'rb'))['arten']
+SCHLUESSEL = sorted({k.split('=')[0] for k in ARTEN})
+
+
+def art(t):
+    """Erster passender Eintrag (genauer Wert vor 'schlüssel=*'), in der Reihenfolge der Schlüssel in betriebe.toml."""
+    for k in SCHLUESSEL:
+        v = t.get(k)
+        if not v or v == 'no': continue
+        if f'{k}={v}' in ARTEN: return f'{k}={v}'
+        if f'{k}=*' in ARTEN and k not in ('amenity', 'tourism', 'leisure', 'landuse', 'man_made'): return f'{k}=*'
+    return None
+
+
+def eintrag(t, lat, lon, typ, osm_id):
+    a = art(t)
+    if not a or not (S <= lat <= N and W <= lon <= E): return None
+    br, name, groesse, je_m2 = ARTEN[a]
+    if groesse <= 0 and je_m2 <= 0: return None
+    return {'osm': f'{typ}/{osm_id}', 'lat': round(lat, 7), 'lon': round(lon, 7), 'art': a, 'branche': br, 'typ': name,
+            'groesse': groesse, 'je_m2': je_m2, 'name': t.get('name', ''), 'oeffnungszeiten': t.get('opening_hours', ''),
+            'beschaeftigte_osm': t.get('employees', '')}
+
+
+class H(osmium.SimpleHandler):
+    def __init__(s):
+        super().__init__(); s.out = []
+
+    def node(s, n):
+        if not n.tags or not n.location.valid(): return
+        e = eintrag({k.k: k.v for k in n.tags}, n.location.lat, n.location.lon, 'node', n.id)
+        if e: s.out.append(e)
+
+    def area(s, a):
+        t = {k.k: k.v for k in a.tags}
+        if not art(t): return
+        try:
+            r = next(iter(a.outer_rings()))
+            pts = [(nd.lat, nd.lon) for nd in r]
+        except Exception:
+            return
+        if len(pts) < 3: return
+        e = eintrag(t, sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts), 'way' if a.from_way() else 'relation', a.orig_id())
+        if e: s.out.append(e)
+
+
+h = H(); h.apply_file(str(P.osm_pbf), locations=True)
+json.dump(h.out, open(P.daten('osm_betriebe.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+from collections import Counter
+c = Counter(e['branche'] for e in h.out)
+print(len(h.out), 'Betriebe aus OSM |', ', '.join(f'{k} {v}' for k, v in sorted(c.items())))

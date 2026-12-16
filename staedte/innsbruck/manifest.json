@@ -461,6 +461,40 @@
    "commit": "85d70a2+lokal",
    "sekunden": 3.9,
    "zeit": "2026-12-15T21:22:21+00:00"
+  },
+  "arbeitsmarkt": {
+   "eingaben": {
+    "daten/bevoelkerung_gemeinden.json": "15bdb2cc53e0bf0ec150f3452c3e5ca046be8cbd550170d879f620be6ce0add8",
+    "/staedte/_national/AT/statistik_austria_gemtab.csv": "3b90ef01aa8a4c11f360a9237d9d7f6c9182d457db68dc926fc1627ca13da191",
+    "/staedte/_national/AT/erwerbsquoten.parquet": "6b30935db5f1ea3ae2707b186b4d9ebc0d55d1f8ae708223d7ad1aa471ea765e",
+    "/staedte/_national/AT/branchen.parquet": "da42b47123d6e5e89010ab2b55f084dae8bd9f9414d61bf35b6e0ce75855d245",
+    "stadt.toml": "95bd5c4bb024b732d80e7a921d50e4c18bdf40e395810d49007cb05c948102bd",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/arbeitsmarkt.py": "aaaca7ac5ffb51ea8aa2ad2623791a77d4b3e11ae90d5afbcd27107dd5990447"
+   },
+   "ausgaben": {
+    "daten/arbeitsmarkt.json": "765aa9e100981abf6c33001b9bd14e4a1852a748cbb8b4b717d94ac0e59c9638"
+   },
+   "commit": "5194834+lokal",
+   "sekunden": 0.5,
+   "zeit": "2026-12-16T06:02:37+00:00"
+  },
+  "osm_betriebe": {
+   "eingaben": {
+    "roh/Innsbruck.osm.pbf": "9f434f62b2d96d26739eba17486c86048725608490dc94ac8613f1634c2da969",
+    "/stadtsim/vorgaben/betriebe.toml": "d1f1f67cf3a877b7c2f2335db1ce8b7427cd5db22c0c99148452ceb612b4879d",
+    "stadt.toml": "95bd5c4bb024b732d80e7a921d50e4c18bdf40e395810d49007cb05c948102bd",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/osm_betriebe.py": "5277998df516b62a9e59e5299985c1aaa8c9579dd1d5e2f26599c4df3da3f1ba"
+   },
+   "ausgaben": {
+    "daten/osm_betriebe.json": "0bea905133619579e1077b3e1ab62f64df14ffe4aae5495fbda2ac49b43b19b1"
+   },
+   "commit": "5194834+lokal",
+   "sekunden": 5.5,
+   "zeit": "2026-12-16T06:02:43+00:00"
   }
  }
 }
