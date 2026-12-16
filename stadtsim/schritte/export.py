@@ -17,6 +17,8 @@ Aufruf: python -m stadtsim.schritte.export <stadt>   ->  staedte/<stadt>/modell/
   widmung.pmtiles       Flächenwidmung als Vektorkacheln (falls vorhanden)
   inseln.geojson, wohnen.geojson, grenzen.geojson, barrieren.geojson
   heat.json, netz.json, zaehlstellen.json, erreichbarkeit.json   (wie bisher, für die Ansichten)
+  verkehr.bin.gz        Verkehrssimulation: Netz mit Belastung und Fahrzeit je Stunde, Stichprobe echter Fahrten mit Route
+                        (Partikel), Zählstellen gezählt gegen simuliert (Format: stadtsim/verkehrsfluss.py)
 
 Die Nutzung je Gebäude ist die der Insel, in der es liegt (Kategorie und Bauform); dazu OSM-Typ, Adressen,
 Wohnanteil, Wohnungen und Einwohner (Schritte gebaeude und wohnungen, Phase B). Ab Phase C kommen die Betriebe dazu.
@@ -201,6 +203,12 @@ for quelle, ziel in (('lines.geojson', 'barrieren.geojson'), ('heat.json', 'heat
                      ('netz.json', 'netz.json'), ('traffic.json', 'zaehlstellen.json'), ('erreichbarkeit.json', 'erreichbarkeit.json')):
     if D(quelle).exists(): shutil.copyfile(D(quelle), Z / ziel)
 
+# --- Verkehrssimulation (Phase D3/D4): Netz mit Belastung je Stunde, Stichprobe der Fahrten, Zählstellenvergleich ---
+vf = None
+if D('verkehr_pruefung.json').exists() and D('verkehr_sim.parquet').exists():
+    from stadtsim import verkehrsfluss
+    vf = verkehrsfluss.export(P, Z / 'verkehr.bin.gz')
+
 # --- modell.json ---
 hk = P.json('daten', 'herkunft.json') if D('herkunft.json').exists() else {}
 guete = P.json('daten', 'guete.json') if D('guete.json').exists() else []
@@ -232,6 +240,9 @@ if bev:
                    'anzahl': bev['gesamt']['personen'], 'quelle': quelle('Synthetische Bevölkerung'), 'stufe': stufe('Synthetische Bevölkerung')})
     ebenen.append({'id': 'personen', 'datei': 'personen.parquet', 'art': 'parquet', 'titel': 'Personen (Startzustand)', 'anzahl': bev['gesamt']['personen']})
     ebenen.append({'id': 'haushalte', 'datei': 'haushalte.parquet', 'art': 'parquet', 'titel': 'Haushalte (Startzustand)', 'anzahl': bev['gesamt']['haushalte']})
+if vf:
+    ebenen.append({'id': 'verkehrsfluss', 'datei': 'verkehr.bin.gz', 'art': 'verkehr-bin', 'titel': 'Verkehrssimulation (Kfz-Fahrten, Belastung je Stunde)',
+                   'anzahl': vf['fahrten'], 'quelle': quelle('Verkehrssimulation'), 'stufe': stufe('Verkehrssimulation')})
 if (Z / 'erreichbarkeit.json').exists():
     ebenen.append({'id': 'erreichbarkeit', 'datei': 'erreichbarkeit.json', 'art': 'erreichbarkeit-json', 'titel': 'Erreichbarkeit der Inseln',
                    'quelle': quelle('Erreichbarkeit'), 'stufe': stufe('Erreichbarkeit')})

@@ -44,3 +44,10 @@ input[type=range] { width: 100%; }
 .feld select { min-width: 0; }
 .balken div { grid-template-columns: 120px 1fr 48px; }
 .balken em { white-space: nowrap; }
+
+/* Tagesablauf: Personen im Gebäude-Inspektor als Chips, Verkehrsmittel als Punkt vor dem Text */
+#inspektor button.person { font: inherit; font-size: 12px; border: 1px solid #d6d6d6; background: #fff; border-radius: 10px;
+  padding: 1px 7px; margin: 2px 1px; cursor: pointer; color: inherit; }
+#inspektor button.person:hover, #inspektor button.person:focus-visible { border-color: #257de0; outline: none; }
+#inspektor button.zurueck { font: inherit; font-size: 12px; border: none; background: none; color: #1b64be; cursor: pointer; padding: 0; }
+#inspektor i.punkt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }

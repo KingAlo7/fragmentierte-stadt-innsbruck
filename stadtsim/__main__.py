@@ -121,7 +121,9 @@ def schritte(P):
         ('export', ['export'], [d('gebaeude.parquet'), '?' + d('gebaeude_wohnen.parquet'), '?' + d('haushalte.parquet'), '?' + d('personen.parquet'),
          '?' + d('betriebe.parquet'), '?' + d('betriebe_besetzung.parquet'), '?' + d('personen_arbeit.parquet'), '?' + d('arbeit_pruefung.json'),
          '?' + d('synthese_pruefung.json'), d('flaechen.json'), d('flaechen_wohnen.json'), d('guete.json'), d('boundaries.geojson'),
-         d('lines.geojson'), d('heat.json'), d('netz.json'), '?' + d('widmung.geojson'), '?' + d('traffic.json'), '?' + d('erreichbarkeit.json')],
+         d('lines.geojson'), d('heat.json'), d('netz.json'), '?' + d('widmung.geojson'), '?' + d('traffic.json'), '?' + d('erreichbarkeit.json'),
+         '?' + d('strassen_links.parquet'), '?' + d('verkehr_sim.parquet'), '?' + d('verkehr_pruefung.json'), '?' + d('kfz_routen.parquet'),
+         str(CODE / 'verkehrsfluss.py')],
          ['modell/modell.json', 'modell/gebaeude.parquet', 'modell/gebaeude.pmtiles'], 'rechnen'),
         ('seite', ['seite'], [d(n) for n in ('boundaries.geojson', 'lines.geojson', 'heat.json', 'netz.json', 'flaechen.json', 'flaechen_wohnen.json')]
          + ['?' + d(n) for n in ('traffic.json', 'doerfer.json', 'widmung.geojson', 'erreichbarkeit.json')]

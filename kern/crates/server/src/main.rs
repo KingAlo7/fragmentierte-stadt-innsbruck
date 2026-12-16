@@ -8,6 +8,7 @@
 //! GET  /api/status                Version und Schema
 //! GET  /api/gebaeude/<id>/<nr>     ein Gebäude mit Haushalten und Personen (Inspektor)
 //! GET  /api/betrieb/<id>/<nr>      ein Betrieb mit seinen Beschäftigten aus dem Gebiet (Inspektor)
+//! GET  /api/person/<id>/<nr>       Tagesablauf einer Person: Aktivitäten, Wege, Routen der Autofahrten (Inspektor)
 //! WS   /api/sim/<id>?seed=1&dt=15  Simulationslauf: sendet nach jedem Schritt die Kennzahlen als JSON;
 //!                                 Nachrichten vom Client: "start", "pause", "schritt", "stopp"
 
@@ -18,6 +19,7 @@ use axum::response::{IntoResponse, Json};
 use axum::routing::get;
 use axum::Router;
 use serde::Deserialize;
+use stadtsim_kern::tagesablauf::Tagesablaeufe;
 use stadtsim_kern::{Haushalt, Modell, Person, Welt, SCHEMA};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -31,6 +33,8 @@ struct App {
     wurzel: Arc<PathBuf>,
     /// geladene Stadtmodelle mit Index Gebäude -> Haushalte -> Personen (für den Inspektor)
     modelle: Arc<Mutex<HashMap<String, Arc<Bestand>>>>,
+    /// Tagesabläufe je Stadt (aus daten/, erst bei Bedarf geladen)
+    ablaeufe: Arc<Mutex<HashMap<String, Arc<Tagesablaeufe>>>>,
 }
 
 /// Startbestand einer Stadt, nach Gebäude erschlossen.
@@ -87,10 +91,11 @@ fn router(wurzel: PathBuf) -> Router {
         .route("/api/sim/{id}", get(sim))
         .route("/api/gebaeude/{id}/{nr}", get(gebaeude))
         .route("/api/betrieb/{id}/{nr}", get(betrieb))
+        .route("/api/person/{id}/{nr}", get(person))
         .nest_service("/staedte", ServeDir::new(wurzel.join("staedte")))
         .fallback_service(ServeDir::new(&dist).fallback(ServeFile::new(dist.join("index.html"))))
         .layer(CorsLayer::permissive())
-        .with_state(App { wurzel: Arc::new(wurzel), modelle: Arc::new(Mutex::new(HashMap::new())) })
+        .with_state(App { wurzel: Arc::new(wurzel), modelle: Arc::new(Mutex::new(HashMap::new())), ablaeufe: Arc::new(Mutex::new(HashMap::new())) })
 }
 
 /// Alle Städte mit Stadtmodell; dieselbe Liste schreibt die Pipeline für die statische Veröffentlichung (staedte.json).
@@ -229,5 +234,32 @@ async fn lauf(mut socket: WebSocket, ordner: PathBuf, seed: u64, dt: u64) {
                 if socket.send(senden(&welt)).await.is_err() { return; }
             }
         }
+    }
+}
+
+async fn ablaeufe(app: &App, id: &str) -> Result<Arc<Tagesablaeufe>, String> {
+    if let Some(t) = app.ablaeufe.lock().unwrap().get(id) {
+        return Ok(t.clone());
+    }
+    if id.contains(['/', '\\', '.']) {
+        return Err("ungültige Stadt".into());
+    }
+    let daten = app.wurzel.join("staedte").join(id).join("daten");
+    let t = tokio::task::spawn_blocking(move || Tagesablaeufe::laden(daten)).await.map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
+    let t = Arc::new(t);
+    app.ablaeufe.lock().unwrap().insert(id.to_string(), t.clone());
+    Ok(t)
+}
+
+/// Tagesablauf einer Person mit ihren Merkmalen.
+async fn person(Path((id, nr)): Path<(String, i64)>, State(app): State<App>) -> impl IntoResponse {
+    let t = match ablaeufe(&app, &id).await {
+        Ok(t) => t,
+        Err(e) => return (axum::http::StatusCode::NOT_FOUND, Json(serde_json::json!({"fehler": e}))).into_response(),
+    };
+    let merkmale = bestand(&app, &id).await.ok().and_then(|b| b.modell.personen.iter().find(|p| p.id == nr).cloned());
+    match t.person(nr) {
+        Some((plan, wege)) => Json(serde_json::json!({"person": merkmale, "plan": plan, "wege": wege})).into_response(),
+        None => (axum::http::StatusCode::NOT_FOUND, Json(serde_json::json!({"fehler": "Person ohne Tagesablauf"}))).into_response(),
     }
 }

@@ -27,7 +27,7 @@ const gueteText = (m: Netz['meta']) => m.r2 != null
   : 'nicht kalibriert (keine Zählstellen); Faktoren aus der Referenzstadt übertragen, nur Größenordnung';
 
 export const verkehr: Ansicht = {
-  id: 'verkehr', titel: 'Verkehr', ebenen: ['verkehr'],
+  id: 'verkehr', titel: 'Verkehr (Phase 2)', ebenen: ['verkehr'],
   verfuegbar: (m: ModellMeta) => m.ebenen.some((e) => e.id === 'verkehr'),
   async an(k) {
     const netz = await laden<Netz>(k.m, 'netz.json');

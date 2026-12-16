@@ -18,7 +18,7 @@
   "fahrzeug_km": 3601912.0,
   "fahrzeug_h": 120577.0,
   "v_mittel_kmh": 29.9,
-  "sekunden": 78.0,
+  "sekunden": 77.0,
   "durchlaeufe": [
    {
     "angekommen": 342793,
@@ -114,6 +114,10 @@
     9939,
     9938
    ],
+   "median_strecken": [
+    8456,
+    8457
+   ],
    "querschnitte": 27
   },
   {
@@ -126,6 +130,10 @@
    "strecken": [
     9933,
     9932
+   ],
+   "median_strecken": [
+    9934,
+    9935
    ],
    "querschnitte": 6
   },
@@ -140,6 +148,10 @@
     10459,
     10460
    ],
+   "median_strecken": [
+    10464,
+    10465
+   ],
    "querschnitte": 32
   },
   {
@@ -152,6 +164,10 @@
    "strecken": [
     4019,
     4020
+   ],
+   "median_strecken": [
+    159,
+    9021
    ],
    "querschnitte": 4
   },
@@ -166,6 +182,10 @@
     9941,
     9940
    ],
+   "median_strecken": [
+    4889,
+    4890
+   ],
    "querschnitte": 20
   },
   {
@@ -178,6 +198,10 @@
    "strecken": [
     7052,
     9744
+   ],
+   "median_strecken": [
+    9742,
+    10311
    ],
    "querschnitte": 33
   },
@@ -192,6 +216,10 @@
     10186,
     10248
    ],
+   "median_strecken": [
+    10188,
+    10247
+   ],
    "querschnitte": 27
   },
   {
@@ -204,6 +232,10 @@
    "strecken": [
     10430,
     9658
+   ],
+   "median_strecken": [
+    9658,
+    10430
    ],
    "querschnitte": 45
   },
@@ -218,6 +250,10 @@
     5241,
     5242
    ],
+   "median_strecken": [
+    7366,
+    7371
+   ],
    "querschnitte": 37
   },
   {
@@ -230,6 +266,10 @@
    "strecken": [
     10742,
     9131
+   ],
+   "median_strecken": [
+    12028,
+    13251
    ],
    "querschnitte": 31
   },
@@ -244,6 +284,10 @@
     7656,
     7657
    ],
+   "median_strecken": [
+    13028,
+    13029
+   ],
    "querschnitte": 23
   },
   {
@@ -256,6 +300,10 @@
    "strecken": [
     10840,
     10839
+   ],
+   "median_strecken": [
+    12987,
+    12988
    ],
    "querschnitte": 14
   },
@@ -270,6 +318,10 @@
     9034,
     9033
    ],
+   "median_strecken": [
+    5859,
+    5860
+   ],
    "querschnitte": 47
   },
   {
@@ -282,6 +334,10 @@
    "strecken": [
     10655,
     10654
+   ],
+   "median_strecken": [
+    12995,
+    12996
    ],
    "querschnitte": 11
   },
@@ -296,6 +352,10 @@
     9568,
     9567
    ],
+   "median_strecken": [
+    10921,
+    10922
+   ],
    "querschnitte": 20
   },
   {
@@ -309,6 +369,10 @@
     9036,
     9035
    ],
+   "median_strecken": [
+    7284,
+    7285
+   ],
    "querschnitte": 14
   },
   {
@@ -319,6 +383,10 @@
    "simuliert": 60394,
    "kordon": true,
    "strecken": [
+    8747,
+    8776
+   ],
+   "median_strecken": [
     8747,
     8776
    ],
@@ -335,6 +403,10 @@
     8574,
     8573
    ],
+   "median_strecken": [
+    8574,
+    8573
+   ],
    "querschnitte": 17
   },
   {
@@ -345,6 +417,10 @@
    "simuliert": 44148,
    "kordon": true,
    "strecken": [
+    9428,
+    13322
+   ],
+   "median_strecken": [
     9428,
     13322
    ],
@@ -360,6 +436,10 @@
    "strecken": [
     4097,
     8191
+   ],
+   "median_strecken": [
+    8185,
+    8192
    ],
    "querschnitte": 5
   }

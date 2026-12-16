@@ -166,9 +166,20 @@ ro = pd.read_parquet(ROUTEN)
 F2[['id', 'person', 'art', 'abfahrt_s']].merge(ro, on='id').to_parquet(ROUTEN, index=False)
 dtv = s2[[f'b{h}' for h in range(24)]].to_numpy().sum(1).astype(np.int64)
 kordon_ids = {s['id'] for s in kordon.values()}
-vergleich = [{'id': s['id'], 'name': s['name'], 'road': s['road'], 'gezaehlt_pkw': s['pkw'],
-              'simuliert': int(dtv[s['strecken']].sum()) if s['id'] in kordon_ids else int(np.median([dtv[p].sum() for p in s['abschnitt']])),
-              'kordon': s['id'] in kordon_ids, 'strecken': [int(i) for i in s['strecken']], 'querschnitte': len(s['abschnitt'])} for s in stellen]
+def median_paar(s):
+    """Querschnitt des Zählabschnitts mit dem Median der Tageswerte (bei Kordonstellen der am Standort)."""
+    if s['id'] in kordon_ids: return s['strecken']
+    werte = np.array([dtv[p].sum() for p in s['abschnitt']])
+    return s['abschnitt'][int(np.argsort(werte)[(len(werte) - 1) // 2])]
+
+
+vergleich = []
+for s in stellen:
+    mp = median_paar(s)
+    vergleich.append({'id': s['id'], 'name': s['name'], 'road': s['road'], 'gezaehlt_pkw': s['pkw'],
+                      'simuliert': int(dtv[s['strecken']].sum()) if s['id'] in kordon_ids else int(np.median([dtv[p].sum() for p in s['abschnitt']])),
+                      'kordon': s['id'] in kordon_ids, 'strecken': [int(i) for i in s['strecken']], 'median_strecken': [int(i) for i in mp],
+                      'querschnitte': len(s['abschnitt'])})
 pr = [v for v in vergleich if not v['kordon']]
 g = np.array([v['gezaehlt_pkw'] for v in pr], float); m = np.array([v['simuliert'] for v in pr], float)
 r2 = float(1 - ((g - m) ** 2).sum() / ((g - g.mean()) ** 2).sum()) if len(g) > 2 else None

@@ -4,17 +4,18 @@ import { Protocol } from 'pmtiles';
 import './stil.css';
 import { staedte, modell, serverDa, type ModellMeta } from './daten';
 import { STUFE } from './farben';
-import { type Ansicht, type Kontext, esc } from './ansichten/basis';
+import { type Ansicht, type Kontext, esc, entfernen } from './ansichten/basis';
 import { inseln, wohnen } from './ansichten/inseln';
 import { heatmap } from './ansichten/heatmap';
 import { verkehr } from './ansichten/verkehr';
+import { verkehrsfluss } from './ansichten/verkehrsfluss';
 import { erreichbarkeit } from './ansichten/erreichbarkeit';
 import { bevoelkerung } from './ansichten/bevoelkerung';
 import { arbeit } from './ansichten/arbeit';
 import { OVERLAYS } from './ansichten/ebenen';
 import { simPanel } from './sim';
 
-const ANSICHTEN: Ansicht[] = [bevoelkerung, arbeit, inseln, wohnen, heatmap, verkehr, erreichbarkeit];
+const ANSICHTEN: Ansicht[] = [bevoelkerung, arbeit, verkehrsfluss, inseln, wohnen, heatmap, verkehr, erreichbarkeit];
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 
 maplibregl.addProtocol('pmtiles', new Protocol().tile);
@@ -26,7 +27,7 @@ karte.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right'
 const inspektor = (titel: string, html: string) => {
   const el = $('#inspektor'); el.hidden = false; el.querySelector('div')!.innerHTML = `<h3>${esc(titel)}</h3>${html}`;
 };
-$('#inspektor-zu').onclick = () => ($('#inspektor').hidden = true);
+$('#inspektor-zu').onclick = () => { $('#inspektor').hidden = true; entfernen(karte, 'pers'); };
 
 let m: ModellMeta; let aktiv: Ansicht | null = null; const ovAn = new Set<string>(['grenzen', 'barrieren']);
 const ktx = (): Kontext => ({ karte, m, steuerung: $('#steuerung'), legende: $('#legende'), inspektor });

@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-16",
- "commit": "51e7701",
+ "commit": "f78899b",
  "ebenen": [
   {
    "id": "inseln",
@@ -119,6 +119,15 @@
    "art": "parquet",
    "titel": "Haushalte (Startzustand)",
    "anzahl": 167905
+  },
+  {
+   "id": "verkehrsfluss",
+   "datei": "verkehr.bin.gz",
+   "art": "verkehr-bin",
+   "titel": "Verkehrssimulation (Kfz-Fahrten, Belastung je Stunde)",
+   "anzahl": 34380,
+   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
+   "stufe": "L"
   },
   {
    "id": "erreichbarkeit",
