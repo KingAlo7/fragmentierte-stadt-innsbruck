@@ -18,6 +18,13 @@ branchen   Beschäftigungsverhältnisse nach ÖNACE A*10, Mittel der letzten vie
            (branche, jobs, anteil)
 haushalte  Privathaushalte nach Größe je Bundesland, Haushaltsprognose (OGD HH_Proj) -> haushalte_bundesland.parquet
            (bundesland, jahr, groesse 1..6 [6 = 6+], n)
+Wirtschaft (Phase E):
+io         Input-Output-Tabelle 2021 (Güter × Güter, Mio. EUR, aus der PDF-Publikation) -> io_tabelle.parquet (zeile, Güter-
+           und Endnachfragespalten); Zeilen: Gütercodes und Wertschöpfungskomponenten, Beschäftigungsverhältnisse
+vgr        Produktion und Bruttowertschöpfung nach ÖNACE-Abteilungen, jüngstes Jahr und 2021 -> vgr_branchen.parquet
+konsum     Konsumausgaben der privaten Haushalte nach 48 Verwendungszwecken, jüngstes Jahr -> konsum_coicop.parquet
+loehne     Bruttobezüge ganzjährig Beschäftigter je ÖNACE-Abschnitt (Lohnsteuerstatistik) -> loehne.parquet
+gemeinden  Gemeindefinanzen je Gemeinde (Einnahmen, Ausgaben, Abgaben, Ertragsanteile, Schulden) -> gemeinden_finanzen.parquet
 """
 import csv, re, sys, urllib.request, zipfile
 from pathlib import Path
@@ -33,6 +40,12 @@ GWZ_WHG = 'OGD_rzgwz_gwz_zr_whg_GWZ_WHG_1'
 ERW_BL = 'OGD_f1333_PR_ERW_3'     # Erwerbsprognose: Bundesland × Alter (5 J.) × Erwerbsperson
 ERW_AT = 'OGD_f1333_PR_ERW_2'     # Erwerbsprognose: Österreich × Alter (5 J.) × Geschlecht × Erwerbsperson
 VGR_ERW = 'OGD_vgr109_VGR_Erwerb_1'   # VGR: Beschäftigungsverhältnisse nach ÖNACE A*10, Quartale
+VGR_PROD = 'OGD_vgr106_VGR_HA_Prod_2'  # VGR: Produktion nach ÖNACE-Abteilungen, jährlich (Mio. EUR)
+VGR_BWS = 'OGD_vgr105_VGR_HA_Bws_2'    # VGR: Bruttowertschöpfung nach ÖNACE-Abteilungen, jährlich
+VGR_KONSUM = 'OGD_vgr104_VGR_Konsum_2' # VGR: Konsumausgaben der privaten Haushalte nach Verwendungszweck (48 Gruppen)
+LST = 'OGD__steuer_lst_ab_2021_2_LST_2_2'   # Lohnsteuerstatistik nach ÖNACE-Abschnitten
+GEM_HH = 'OGD_gem_basis_quer1_GemHH_BQ_1'   # Gemeindefinanzen: ausgewählte Haushaltsdaten je Gemeinde
+IO_PDF = 'https://www.statistik.at/fileadmin/publications/Input_Output_Tabellen_2021_Web.pdf'
 # Branchen (ÖNACE 2008, A*10 ohne die Teilsumme C) -> Kurzcode
 BRANCHEN = {'WISEK-1': 'A', 'WISEK-2': 'B-E', 'WISEK-4': 'F', 'WISEK-5': 'G-I', 'WISEK-6': 'J', 'WISEK-7': 'K', 'WISEK-8': 'L',
             'WISEK-9': 'M-N', 'WISEK-10': 'O-Q', 'WISEK-11': 'R-U'}
@@ -176,7 +189,112 @@ def branchen(roh):
                                    'quartale': ','.join(q[4:] for q in quartale), 'einheit': 'Beschäftigungsverhältnisse (Arbeitsplätze)'})
 
 
+def a10(abteilung):
+    """ÖNACE-Abteilung (zwei Ziffern, auch Bereiche wie 05-07) -> Branche A*10."""
+    a = int(str(abteilung)[:2])
+    for grenze, b in ((3, 'A'), (39, 'B-E'), (43, 'F'), (56, 'G-I'), (63, 'J'), (66, 'K'), (68, 'L'), (82, 'M-N'), (88, 'O-Q')):
+        if a <= grenze: return b
+    return 'R-U'
+
+
+def _codes(roh, name, spalte):
+    with open(holen(roh, OGD + name + '_' + spalte + '.csv'), encoding='utf8') as f:
+        return {r['code']: r['name'] for r in csv.DictReader(f, delimiter=';')}
+
+
+def io(roh):
+    """Input-Output-Tabelle 2021 (Güter × Güter, Herstellungspreise, inländische Produktion und Importe, Mio. EUR) aus der
+    PDF-Publikation (die Excel-Fassung ist kostenpflichtig). Spalten werden gegen die Zeile Summe geprüft."""
+    from stadtsim import io_pdf
+    p = holen(roh, IO_PDF)
+    df, gueter, abw = io_pdf.lesen(p)
+    pruef = {k: float(v) for k, v in abw.items() if k != 'Lagerveränderungen'}   # Lagerveränderungen: negative Werte, nicht gebraucht
+    if max(pruef.values()) > 10: raise SystemExit(f'Input-Output-Tabelle: Spaltensummen weichen ab {sorted(pruef.items(), key=lambda x: -x[1])[:5]}')
+    df = df.reset_index().rename(columns={'index': 'zeile'})
+    schreiben({c: (pa.array(df[c].tolist()) if c == 'zeile' else pa.array(df[c].astype(float).tolist(), pa.float64())) for c in df.columns},
+              'io_tabelle.parquet', {'quelle': 'Statistik Austria, Input-Output-Tabelle 2021, Tabelle 4 (Herstellungspreise, inländische Produktion '
+                                     'und Importe, Güter × Güter, Mio. EUR), aus der PDF-Publikation gelesen', 'url': IO_PDF, 'jahr': '2021',
+                                     'gueter': ','.join(gueter), 'pruefung': f'größte Abweichung der Spaltensummen {max(pruef.values()):.0f} Mio. EUR (Rundung)'})
+
+
+def vgr(roh):
+    """Produktion und Bruttowertschöpfung nach ÖNACE-Abteilungen, jüngstes Jahr und 2021 (Jahr der Input-Output-Tabelle)."""
+    namen = _codes(roh, VGR_PROD, 'C-OENACE_ABT-0')
+    werte = {}
+    for name, feld in ((VGR_PROD, 'produktion'), (VGR_BWS, 'bws')):
+        for r in _csv(roh, name):
+            werte.setdefault((r['C-A10-0'][4:], r['C-OENACE_ABT-0']), {})[feld] = float(r['F-ISIS-4575'].replace(',', '.'))
+    jahre = sorted({j for j, _ in werte})
+    jahr = max(j for j in jahre if all('produktion' in v and 'bws' in v for (jj, _), v in werte.items() if jj == j))
+    zeilen = []
+    for j in sorted({jahr, '2021'}):
+        for (jj, abt), v in werte.items():
+            if jj != j or abt not in namen: continue
+            code = namen[abt].strip().split(' ')[0]
+            if not code[:2].isdigit(): continue   # Summen und Abschnitte
+            zeilen.append((int(j), code, namen[abt].strip(), a10(code), v.get('produktion', float('nan')), v.get('bws', float('nan'))))
+    zeilen.sort()
+    schreiben({'jahr': pa.array([z[0] for z in zeilen], pa.int16()), 'abteilung': [z[1] for z in zeilen], 'name': [z[2] for z in zeilen],
+               'branche': [z[3] for z in zeilen], 'produktion_mio': [z[4] for z in zeilen], 'bws_mio': [z[5] for z in zeilen]},
+              'vgr_branchen.parquet', {'quelle': 'Statistik Austria, VGR Hauptaggregate: Produktion und Bruttowertschöpfung nach ÖNACE-Abteilungen, '
+                                       'nominell (OGD), CC BY 4.0', 'url': OGD + VGR_PROD + '.csv; ' + OGD + VGR_BWS + '.csv', 'jahr': jahr})
+
+
+def konsum(roh):
+    """Konsumausgaben der privaten Haushalte nach 48 Verwendungszwecken (COICOP), jüngstes Jahr, Mio. EUR."""
+    namen = _codes(roh, VGR_KONSUM, 'C-VGRHAG3_10-0')
+    rs = _csv(roh, VGR_KONSUM)
+    jahr = max(r['C-A10-0'] for r in rs)
+    z = [(int(r['C-VGRHAG3_10-0']), namen[r['C-VGRHAG3_10-0']].strip(), float(r['F-NOMI'].replace(',', '.'))) for r in rs if r['C-A10-0'] == jahr]
+    z.sort()
+    schreiben({'gruppe': pa.array([x[0] for x in z], pa.int16()), 'name': [x[1] for x in z], 'mio': [x[2] for x in z]},
+              'konsum_coicop.parquet', {'quelle': 'Statistik Austria, VGR: Konsumausgaben der privaten Haushalte nach Verwendungszwecken, nominell (OGD), '
+                                        'CC BY 4.0', 'url': OGD + VGR_KONSUM + '.csv', 'jahr': jahr[4:],
+                                        'hinweis': 'Gruppe 47 = Ausgaben Gebietsfremder im Inland, 48 = Ausgaben Inländer im Ausland'})
+
+
+def loehne(roh):
+    """Bruttobezüge ganzjährig unselbständig Beschäftigter je ÖNACE-Abschnitt (Lohnsteuerstatistik), jüngstes Jahr."""
+    namen = _codes(roh, LST, 'C-LOENACE_08_1-0')
+    rs = _csv(roh, LST)
+    jahr = max(r['C-A10-0'] for r in rs)
+    summe = {}
+    for r in rs:
+        if r['C-A10-0'] != jahr or r['C-BEZD_2-0'] != '1': continue
+        m = re.search(r'<([A-U])>', namen.get(r['C-LOENACE_08_1-0'], ''))
+        if not m: continue
+        s_ = summe.setdefault(m.group(1), [0.0, 0])
+        s_[0] += float(r['F-KZ210']); s_[1] += int(r['F-Z_INSGES'])
+    abschnitt = {'A': 'A', 'U': 'R-U', 'L': 'L', 'F': 'F', 'J': 'J', 'K': 'K'}
+    for b in 'BCDE': abschnitt[b] = 'B-E'
+    for b in 'GHI': abschnitt[b] = 'G-I'
+    for b in 'MN': abschnitt[b] = 'M-N'
+    for b in 'OPQ': abschnitt[b] = 'O-Q'
+    for b in 'RST': abschnitt[b] = 'R-U'
+    k = sorted(summe)
+    schreiben({'abschnitt': k, 'branche': [abschnitt[x] for x in k], 'bruttobezuege_eur': [summe[x][0] for x in k],
+               'faelle': pa.array([summe[x][1] for x in k], pa.int32()), 'je_fall_eur': [summe[x][0] / max(summe[x][1], 1) for x in k]},
+              'loehne.parquet', {'quelle': 'Statistik Austria, Lohnsteuerstatistik nach ÖNACE-Abschnitten, ganzjährig Beschäftigte (OGD), CC BY 4.0',
+                                 'url': OGD + LST + '.csv', 'jahr': jahr[4:], 'einheit': 'Bruttobezüge in EUR je Jahr (inkl. 13./14. Gehalt)'})
+
+
+def gemeinden(roh):
+    """Gemeindefinanzen je Gemeinde (ausgewählte Haushaltsdaten), jüngstes verfügbares Jahr (Rechnungsabschluss, VRV 1997)."""
+    rs = _csv(roh, GEM_HH)
+    jahr = max(r['C-A10-0'] for r in rs)
+    f = lambda r, k: float(r[k].replace(',', '.') or 0)
+    z = [r for r in rs if r['C-A10-0'] == jahr]
+    schreiben({'gkz': [r['C-C41-2'] for r in z], 'einwohner': pa.array([int(f(r, 'F-EINWOHNER')) for r in z], pa.int32()),
+               'ausgaben_ordentlich': [f(r, 'F-SUMME_1') for r in z], 'einnahmen_ordentlich': [f(r, 'F-SUMME_2') for r in z],
+               'ausgaben_ausserordentlich': [f(r, 'F-SUMME_5') for r in z], 'einnahmen_ausserordentlich': [f(r, 'F-SUMME_6') for r in z],
+               'gemeindeabgaben': [f(r, 'F-SEIN_SUMME') for r in z], 'gebuehren': [f(r, 'F-SEIN_GEBUEHREN') for r in z],
+               'ertragsanteile': [f(r, 'F-SEIN_ERTRAG') for r in z], 'schulden': [f(r, 'F-SCHU_SUMME') for r in z]},
+              'gemeinden_finanzen.parquet', {'quelle': 'Statistik Austria, Gemeindefinanzen: ausgewählte Haushaltsdaten (OGD), CC BY 4.0',
+                                             'url': OGD + GEM_HH + '.csv', 'jahr': jahr[4:], 'einheit': 'EUR',
+                                             'hinweis': 'jüngstes Jahr im Datensatz; ab 2020 Rechnungsabschlüsse nach VRV 2015, hier nicht enthalten'})
+
+
 if __name__ == '__main__':
     roh = Path(sys.argv[1]); roh.mkdir(parents=True, exist_ok=True)
-    was = sys.argv[2:] or ['raster', 'alter', 'haushalte', 'wohnungen', 'erwerb', 'branchen']
+    was = sys.argv[2:] or ['raster', 'alter', 'haushalte', 'wohnungen', 'erwerb', 'branchen', 'io', 'vgr', 'konsum', 'loehne', 'gemeinden']
     for w in was: globals()[w](roh)

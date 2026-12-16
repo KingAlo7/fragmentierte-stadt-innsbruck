@@ -128,6 +128,24 @@ def zeilen(P):
         z.append(('Wirtschaftsverkehr (Pkw, Lieferwagen)', 'Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)', 'S/L',
                   f"{wv['touren']} Touren, {wv['fahrten']} Fahrten ({wv['fahrten_je_arbeitsplatz']} je Arbeitsplatz); Raten je Branche angenommen, "
                   'nicht an einer Erhebung der Stadt geprüft'))
+    wi = D('wirtschaft.json')
+    if wi:
+        pr = wi['pruefung']; ab = pr.get('abteilungen', {})
+        teil = ', '.join(f"{c} {v['verhaeltnis']:.2f}" for c, v in ab.items() if c in ('47', '56', '55', '45'))
+        z.append(('Wirtschaft: Umsätze und Bilanzen', 'Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), '
+                  'Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR ' + str(wi['jahr']) + ', Lieferketten nach FLQ',
+                  'C' if pr.get('uebertragen') else 'B/L',
+                  ('Kennzahlen aus Österreich übertragen; ' if pr.get('uebertragen') else '')
+                  + f"Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die "
+                  f"vom Konsum bestimmten Abteilungen: {teil}; übrige Branchen per Konstruktion 1. {pr['betriebe_mit_verlust']} von {pr['betriebe']} "
+                  'Betrieben mit Verlust'))
+        if not pr.get('uebertragen'):
+            ks = sum(g['kommunalsteuer_simuliert'] for g in wi['gemeinden'].values() if 'amtlich' in g)
+            ab_ = sum(g['amtlich']['gemeindeabgaben'] for g in wi['gemeinden'].values() if 'amtlich' in g)
+            if ab_:
+                z.append(('Gemeindefinanzen', 'Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert', 'A/L',
+                          f"simulierte Kommunalsteuer {ks / 1e6:.0f} Mio. € gegen amtliche Gemeindeabgaben insgesamt {ab_ / 1e6:.0f} Mio. € (2019, "
+                          'einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)'))
     tp = D('touristen_pruefung.json')
     if tp and 'fahrten' in tp:
         z.append(('Touristenverkehr (Pkw)', f"Gäste und Ankünfte: {tp['quelle']}; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen", 'A/S',

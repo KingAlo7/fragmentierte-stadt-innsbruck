@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-16",
- "commit": "f78899b",
+ "commit": "0b20a6f",
  "ebenen": [
   {
    "id": "inseln",
@@ -119,6 +119,14 @@
    "art": "parquet",
    "titel": "Haushalte (Startzustand)",
    "anzahl": 167905
+  },
+  {
+   "id": "wirtschaft",
+   "datei": "wirtschaft.json",
+   "art": "wirtschaft-json",
+   "titel": "Wirtschaftskreislauf (Umsätze, Bilanzen, Lieferungen, Gemeinden)",
+   "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
+   "stufe": "C"
   },
   {
    "id": "verkehrsfluss",
@@ -240,6 +248,12 @@
    "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
    "stufe": "S/L",
    "guete": "23330 Touren, 83062 Fahrten (0.516 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+  },
+  {
+   "ebene": "Wirtschaft: Umsätze und Bilanzen",
+   "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
+   "stufe": "C",
+   "guete": "Kennzahlen aus Österreich übertragen; Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.37, 47 0.88, 55 0.21, 56 1.48; übrige Branchen per Konstruktion 1. 1001 von 14642 Betrieben mit Verlust"
   },
   {
    "ebene": "Touristenverkehr (Pkw)",

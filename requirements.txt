@@ -13,3 +13,4 @@ r5py        # braucht Java 21
 pyogrio
 pandas
 pyarrow     # Parquet (Stadtmodell, nationale Grunddaten)
+pdfplumber  # Input-Output-Tabelle aus der PDF-Publikation lesen (nur national_at io)

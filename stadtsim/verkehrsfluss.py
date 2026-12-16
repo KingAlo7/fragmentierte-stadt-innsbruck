@@ -73,5 +73,5 @@ def export(P, ziel, max_fahrten=35000, anteil=0.1):
         roh = np.ascontiguousarray(a).astype(a.dtype.newbyteorder('<')).tobytes()
         teile += [roh, b'\0' * ((-len(roh)) % 4)]
     with open(ziel, 'wb') as f:
-        f.write(gzip.compress(b''.join(teile), 6))
+        f.write(gzip.compress(b''.join(teile), 6, mtime=0))   # ohne Zeitstempel: gleicher Inhalt, gleiche Datei
     return {'strecken': n, 'fahrten': m, 'anteil': anteil}

@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-16",
- "commit": "f78899b",
+ "commit": "0b20a6f",
  "ebenen": [
   {
    "id": "inseln",
@@ -138,6 +138,14 @@
    "anzahl": 86041
   },
   {
+   "id": "wirtschaft",
+   "datei": "wirtschaft.json",
+   "art": "wirtschaft-json",
+   "titel": "Wirtschaftskreislauf (Umsätze, Bilanzen, Lieferungen, Gemeinden)",
+   "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
+   "stufe": "B/L"
+  },
+  {
    "id": "verkehrsfluss",
    "datei": "verkehr.bin.gz",
    "art": "verkehr-bin",
@@ -257,6 +265,18 @@
    "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
    "stufe": "S/L",
    "guete": "19382 Touren, 69157 Fahrten (0.535 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+  },
+  {
+   "ebene": "Wirtschaft: Umsätze und Bilanzen",
+   "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
+   "stufe": "B/L",
+   "guete": "Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.31, 47 0.64, 55 0.27, 56 1.07; übrige Branchen per Konstruktion 1. 1216 von 15862 Betrieben mit Verlust"
+  },
+  {
+   "ebene": "Gemeindefinanzen",
+   "quelle": "Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert",
+   "stufe": "A/L",
+   "guete": "simulierte Kommunalsteuer 126 Mio. € gegen amtliche Gemeindeabgaben insgesamt 119 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
   },
   {
    "ebene": "Touristenverkehr (Pkw)",

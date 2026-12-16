@@ -114,6 +114,18 @@
   "guete": "25686 Touren, 92457 Fahrten (0.561 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
  },
  {
+  "ebene": "Wirtschaft: Umsätze und Bilanzen",
+  "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
+  "stufe": "B/L",
+  "guete": "Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.25, 47 0.70, 55 0.21, 56 1.22; übrige Branchen per Konstruktion 1. 1164 von 21684 Betrieben mit Verlust"
+ },
+ {
+  "ebene": "Gemeindefinanzen",
+  "quelle": "Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert",
+  "stufe": "A/L",
+  "guete": "simulierte Kommunalsteuer 172 Mio. € gegen amtliche Gemeindeabgaben insgesamt 169 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
+ },
+ {
   "ebene": "Touristenverkehr (Pkw)",
   "quelle": "Gäste und Ankünfte: Stadt Salzburg, Tourismusstatistik 2025; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen",
   "stufe": "A/S",

@@ -3,6 +3,7 @@
 import type { MapLayerMouseEvent } from 'maplibre-gl';
 import { laden, modellPfad, absolut, serverDa } from '../daten';
 import { type Ansicht, entfernen, quelle, auswahl, esc } from './basis';
+import { bilanzHtml } from '../bilanz';
 
 interface GemArbeit {
   arbeitsplaetze: number; betriebe: number; betriebe_osm: number; branchen: Record<string, number>;
@@ -99,7 +100,8 @@ export const arbeit: Ansicht = {
         <tr><td>Branche</td><td><span style="color:${gruppeVon(p.branche).farbe}">●</span> ${esc(BRANCHE[p.branche] ?? p.branche)} (${esc(p.branche)})</td></tr>
         <tr><td>Arbeitsplätze</td><td>${p.arbeitsplaetze}: ${p.besetzt} aus dem Gebiet, ${p.einpendler} Einpendler von außen</td></tr>
         ${p.oeffnungszeiten ? `<tr><td>Öffnungszeiten</td><td>${esc(p.oeffnungszeiten)}</td></tr>` : ''}
-        <tr><td>Gemeinde</td><td>${esc(p.gemeinde)}</td></tr><tr><td>Herkunft</td><td>${p.quelle === 'osm' ? 'OpenStreetMap' : 'synthetisch (Nichtwohnfläche)'}</td></tr></table>`;
+        <tr><td>Gemeinde</td><td>${esc(p.gemeinde)}</td></tr><tr><td>Herkunft</td><td>${p.quelle === 'osm' ? 'OpenStreetMap' : 'synthetisch (Nichtwohnfläche)'}</td></tr></table>`
+        + bilanzHtml(p);
       k.inspektor(p.name || p.typ, kopf);
       if (!(await serverDa())) { k.inspektor(p.name || p.typ, kopf + '<p class="klein">Die Beschäftigten zeigt die App mit dem lokalen Server (stadtsim-server).</p>'); return; }
       const r = await fetch(`api/betrieb/${encodeURIComponent(k.m.id)}/${p.id}`);
