@@ -16,7 +16,7 @@
  ],
  "epsg": 32633,
  "erstellt": "2026-12-16",
- "commit": "63aead3",
+ "commit": "7cd84b7",
  "ebenen": [
   {
    "id": "inseln",
@@ -225,6 +225,18 @@
    "quelle": "verschachteltes Logit (Fahrzeug je Tour, Gehen/Öffis/Mitfahren je Weg) auf R5-Reisezeiten",
    "stufe": "S/L",
    "guete": "Modal Split (Wege der Einwohner) auto 27 %, rad 25 %, oev 24 %, fuss 15 %, mitfahrer 9 %; Pkw je 1 000 Einwohner 370 (Annahme); Konstanten geschätzt, noch nicht an einem amtlichen Modal Split der Stadt geprüft"
+  },
+  {
+   "ebene": "Verkehrssimulation (Kfz)",
+   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Durchgangsverkehr aus Kordonzählstellen",
+   "stufe": "L",
+   "guete": "keine Zählstellen zur Prüfung; 335053 Fahrten, 4375879 Fz-km, mittlere Geschwindigkeit 22.6 km/h"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Staatsgrenze im Gebiet",
+   "stufe": "–",
+   "guete": "Freilassing liegt jenseits der Staatsgrenze im Gebiet; die Zielwahl der Bewohner kennt die Grenze nicht, der Verkehr über die Grenzbrücken ist deshalb eher zu hoch (für Pendler und Umland ist der Grenzeffekt berücksichtigt)"
   },
   {
    "ebene": "Verkehrsmodell (Kfz)",

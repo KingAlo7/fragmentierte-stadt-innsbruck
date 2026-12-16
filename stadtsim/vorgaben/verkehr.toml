@@ -1,0 +1,40 @@
+# Verkehrssimulation (Phase D3): Netz, Kfz-Nachfrage, Regionalverkehr, Simulation. Getrennt von mobilitaet.toml, damit
+# Änderungen hier nicht die Tagespläne und die Verkehrsmittelwahl neu rechnen lassen.
+
+[verkehr_sim]   # Verkehrssimulation (Phase D3)
+rand_beta_km = 0.05        # Wahl der Ein-/Ausfahrt am Netzrand: Kapazität · exp(-beta · Entfernung zum Ort im Gebiet)
+durchlaeufe = 10           # Durchläufe bis zum (annähernden) Gleichgewicht der Routenwahl
+rand_klassen = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'motorway_link', 'trunk_link', 'primary_link',
+                'secondary_link', 'tertiary_link']   # Straßen, über die Außenverkehr ins Gebiet kommt (nicht Wohnstraßen)
+kordon_max_km = 12         # Autobahn-Zählstelle gilt als Kordonquerschnitt eines Autobahnendes, wenn so nah am Netzrand
+
+[umland]   # Regionalverkehr der Umlandbewohner ins Gebiet (Schritt umland_nachfrage), Stufe L
+radius_km = 35
+zone_km = 2
+pkw_anteil = 0.65          # Anteil dieser Wege als Pkw-Lenker (Umland: deutlich autoorientierter als die Kernstadt)
+rand_beta_km = 0.15        # Wahl der Einfahrt nach Nähe zur Umlandzone
+# Entfernungsabfall für Autofahrten im Regionalverkehr (je km); deutlich flacher als für Wege im Gebiet
+beta_km = { E = 0.12, R = 0.10, F = 0.08, V = 0.08 }
+# Herkunft bzw. Ziel der Wege über die Gebietsgrenze (Ein- und Auspendler, sonstige Wege nach außen): Umlandzone
+# ∝ Einwohner · exp(-beta · km bis zum Ort im Gebiet); danach Ein-/Ausfahrt nahe der Zone (rand_beta_km)
+pendel_beta_km = 0.08
+# Grenzeffekt (Stufe S): Gewicht von Zonen jenseits der Staatsgrenze. Die Pendlerstatistik zählt nur Personen mit
+# Wohnsitz im Inland; Einkaufs- und Freizeitverkehr über die Grenze gibt es, aber weit weniger als im Inland.
+grenze_faktor = 0.2
+[verkehr_sim.kapazitaet_je_streifen]
+# Abflusskapazität im Warteschlangenmodell, Kfz/h je Fahrstreifen (Stufe L): Sättigungsverkehrsstärke abzüglich
+# Knotenverluste, in der Größenordnung üblicher mesoskopischer Modelle (MATSim-Netze, HBS). Die Werte in
+# [verkehr.klassen] von _vorgaben.toml gelten weiter für das alte Tagesmodell (Schritt verkehr).
+motorway = 2000
+trunk = 1800
+primary = 1500
+secondary = 1200
+tertiary = 1000
+unclassified = 800
+residential = 800
+living_street = 400
+motorway_link = 1500
+trunk_link = 1400
+primary_link = 1200
+secondary_link = 1100
+tertiary_link = 1000

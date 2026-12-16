@@ -103,6 +103,24 @@ def zeilen(P):
         z.append(('Verkehrsmittelwahl', 'verschachteltes Logit (Fahrzeug je Tour, Gehen/Öffis/Mitfahren je Weg) auf R5-Reisezeiten', 'S/L',
                   f"Modal Split (Wege der Einwohner) {sp}; Pkw je 1 000 Einwohner {vm['pkw_je_1000']} (Annahme); "
                   'Konstanten geschätzt, noch nicht an einem amtlichen Modal Split der Stadt geprüft'))
+    vs = D('verkehr_pruefung.json')
+    if vs:
+        sim = vs['simulation']
+        z.append(('Verkehrssimulation (Kfz)', 'Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); '
+                  'Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Durchgangsverkehr aus Kordonzählstellen', 'L',
+                  (f"Prüfung ohne Anpassung an {vs['pruefstellen']} Zählstellen: R² {vs['r2']}, Korrelation {vs['korrelation']}, mittlere Abweichung "
+                   f"{100 * vs['mittlere_abweichung']:.0f} %, Summe simuliert/gezählt {vs['summe_simuliert_zu_gezaehlt']}" if vs['pruefstellen'] else 'keine Zählstellen zur Prüfung')
+                  + f"; {sim['angekommen']} Fahrten, {sim['fahrzeug_km']:.0f} Fz-km, mittlere Geschwindigkeit {sim['v_mittel_kmh']} km/h"))
+        if vs['pruefstellen'] and (vs['summe_simuliert_zu_gezaehlt'] or 1) < 0.9:
+            z.append(('Bekannte Schwäche', 'Verkehrsmenge', '–', 'Wirtschafts- und Lieferverkehr (Phase E), Touristen und Ausbildungsverkehr aus '
+                      'dem Umland fehlen noch; die simulierte Menge liegt deshalb unter den Zählungen, am stärksten auf den Hauptachsen'))
+        grenz = D('boundaries.geojson')
+        fremd = [f['properties'].get('name') for f in (grenz or {}).get('features', []) if f['properties'].get('kind') == 'gemeinde'
+                 and {5: 'AT', 8: 'DE'}.get(len(f['properties'].get('gkz') or '')) not in (None, P.cfg.get('land'))]
+        if fremd:
+            z.append(('Bekannte Schwäche', 'Staatsgrenze im Gebiet', '–', f"{', '.join(fremd)} liegt jenseits der Staatsgrenze im Gebiet; "
+                      'die Zielwahl der Bewohner kennt die Grenze nicht, der Verkehr über die Grenzbrücken ist deshalb eher zu hoch '
+                      '(für Pendler und Umland ist der Grenzeffekt berücksichtigt)'))
     n = D('netz.json')
     if n:
         m = n['meta']

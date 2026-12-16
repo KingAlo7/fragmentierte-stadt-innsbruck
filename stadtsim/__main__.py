@@ -45,6 +45,8 @@ def schritte(P):
     nat = {'AT': ['bevoelkerung_100m.parquet', 'alter_geschlecht.parquet', 'haushalte_bundesland.parquet', 'statistik_austria_gemtab.csv'],
            'DE': ['gitter_' + m + '.parquet' for m in ('einwohner', 'alter', 'haushalte', 'gebaeude_wohnungen', 'wohnungen_typ', 'miete', 'wohnflaeche')]
                  + ['gemeinden.parquet']}
+    # Umlandzonen (stadtsim.umland) lesen die Bevölkerungsraster beider Länder, soweit vorhanden
+    umland_raster = ['?' + str(STAEDTE / '_national' / l / n) for l, n in (('AT', 'bevoelkerung_100m.parquet'), ('DE', 'gitter_einwohner.parquet'))]
     nat_ein = [str(STAEDTE / '_national' / l / n) for l in sorted(x for x in laender if x in nat) for n in nat[l]]
     out += [('bevoelkerung', ['bevoelkerung'], [d('boundaries.geojson'), '?' + q['gemeinden_statistik']] + nat_ein,
              [d('bevoelkerung_raster.parquet'), d('bevoelkerung_gemeinden.json')], 'rechnen'),
@@ -94,10 +96,20 @@ def schritte(P):
          [d('reisezeiten.npz')], 'rechnen'),
         ('verkehrsmittel', ['verkehrsmittel'], [d('plaene.parquet'), d('personen.parquet'), d('haushalte.parquet'), d('reisezeiten.npz'),
          str(CODE / 'vorgaben' / 'mobilitaet.toml')], [d('wege.parquet'), d('haushalte_pkw.parquet'), d('verkehrsmittel_pruefung.json')], 'rechnen'),
+        ('strassennetz', ['strassennetz'], [pbf, str(CODE / 'vorgaben' / 'verkehr.toml')], [d('strassen_knoten.parquet'), d('strassen_links.parquet')], 'rechnen'),
+        ('kfz_nachfrage', ['kfz_nachfrage'], [d('wege.parquet'), d('strassen_knoten.parquet'), d('strassen_links.parquet'),
+         str(CODE / 'vorgaben' / 'verkehr.toml'), str(CODE / 'umland.py')] + umland_raster, [d('kfz_fahrten.parquet')], 'rechnen'),
+        ('umland_nachfrage', ['umland_nachfrage'], [str(CODE / 'vorgaben' / 'mobilitaet.toml'), d('plaene.parquet'), d('personen.parquet'), d('betriebe.parquet'), d('gebaeude.parquet'),
+         d('gebaeude_wohnen.parquet'), d('strassen_knoten.parquet'), d('strassen_links.parquet'), str(CODE / 'vorgaben' / 'verkehr.toml'),
+         str(CODE / 'umland.py')] + umland_raster,
+         [d('kfz_umland.parquet'), d('umland_pruefung.json')], 'rechnen'),
+        ('verkehr_sim', ['verkehr_sim'], [d('strassen_knoten.parquet'), d('strassen_links.parquet'), d('kfz_fahrten.parquet'), '?' + d('kfz_umland.parquet'),
+         '?' + d('traffic.json'), str(CODE / 'vorgaben' / 'verkehr.toml'), str(WURZEL / 'kern' / 'crates' / 'kern' / 'src' / 'verkehr.rs')],
+         [d('verkehr_sim.parquet'), d('verkehr_pruefung.json')], 'rechnen'),
         ('guete', ['guete_schritt'], [d('boundaries.geojson'), d('netz.json'), d('flaechen.json'), '?' + d('erreichbarkeit.json'),
          '?' + d('oev_stichprobe.json'), '?' + d('herkunft.json'), '?' + q['gemeinden_statistik'],
          '?' + d('bevoelkerung_gemeinden.json'), '?' + d('wohnungen_pruefung.json'), '?' + d('synthese_pruefung.json'),
-         '?' + d('betriebe_pruefung.json'), '?' + d('arbeit_pruefung.json'), '?' + d('verkehrsmittel_pruefung.json')], [d('guete.json'), 'GUETE.md'], 'rechnen'),
+         '?' + d('betriebe_pruefung.json'), '?' + d('arbeit_pruefung.json'), '?' + d('verkehrsmittel_pruefung.json'), '?' + d('verkehr_pruefung.json')], [d('guete.json'), 'GUETE.md'], 'rechnen'),
         ('export', ['export'], [d('gebaeude.parquet'), '?' + d('gebaeude_wohnen.parquet'), '?' + d('haushalte.parquet'), '?' + d('personen.parquet'),
          '?' + d('betriebe.parquet'), '?' + d('betriebe_besetzung.parquet'), '?' + d('personen_arbeit.parquet'), '?' + d('arbeit_pruefung.json'),
          '?' + d('synthese_pruefung.json'), d('flaechen.json'), d('flaechen_wohnen.json'), d('guete.json'), d('boundaries.geojson'),

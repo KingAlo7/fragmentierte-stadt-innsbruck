@@ -84,6 +84,18 @@
   "guete": "Modal Split (Wege der Einwohner) oev 26 %, auto 26 %, rad 23 %, fuss 18 %, mitfahrer 8 %; Pkw je 1 000 Einwohner 366 (Annahme); Konstanten geschätzt, noch nicht an einem amtlichen Modal Split der Stadt geprüft"
  },
  {
+  "ebene": "Verkehrssimulation (Kfz)",
+  "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Durchgangsverkehr aus Kordonzählstellen",
+  "stufe": "L",
+  "guete": "Prüfung ohne Anpassung an 17 Zählstellen: R² 0.203, Korrelation 0.626, mittlere Abweichung 32 %, Summe simuliert/gezählt 0.709; 273323 Fahrten, 3238942 Fz-km, mittlere Geschwindigkeit 33.7 km/h"
+ },
+ {
+  "ebene": "Bekannte Schwäche",
+  "quelle": "Verkehrsmenge",
+  "stufe": "–",
+  "guete": "Wirtschafts- und Lieferverkehr (Phase E), Touristen und Ausbildungsverkehr aus dem Umland fehlen noch; die simulierte Menge liegt deshalb unter den Zählungen, am stärksten auf den Hauptachsen"
+ },
+ {
   "ebene": "Verkehrsmodell (Kfz)",
   "quelle": "Gravitationsmodell auf dem OSM-Netz",
   "stufe": "A",
