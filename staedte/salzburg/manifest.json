@@ -280,6 +280,7 @@
     "daten/synthese_pruefung.json": "6dc6f585b31d48c2d269893d79fae785ee7575839b45a47c0b30e1781721e17e",
     "daten/betriebe_pruefung.json": "87d48a0635f0966030c3a331c7be810020db0d116f0d5e49e17b663f89d53f31",
     "daten/arbeit_pruefung.json": "85ea308a80ae861b37929aa12c67e0c49ca708891d94e0c0c93887c6b4f01928",
+    "daten/verkehrsmittel_pruefung.json": "f96f897af8f6b200fe6d1422c85d3ec226166446c5834ca45978138ed37f073a",
     "daten/boundaries.geojson": "57240aad7a86a7d5979b0ca721b5b20361ad68aa7a4d234ad6c78713e9adda22",
     "daten/netz.json": "2cc21b035206edeb1d1ef0863d0445cab61aa3c99fd58e6a3a61b1ce1581581a",
     "daten/flaechen.json": "e33adea132e43a130bb95cc06bbb79e38cc653013ce1afa655c30372ee0ade24",
@@ -287,15 +288,15 @@
     "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
     "/stadtsim/schritte/guete_schritt.py": "3cc78cc094a9abe6ec27616f89db57af4cd4e1bc05083ad0bc84bff75435608a",
-    "/stadtsim/guete.py": "ee43d721eda04cb5efc04cbedc61950b4e658c638bf99f18b0105e271a2cee65"
+    "/stadtsim/guete.py": "8f1360b14c61eb28c170611a963501ab22c55743b31e09cd94f195439fb7caa3"
    },
    "ausgaben": {
-    "daten/guete.json": "980e6c921e436d457b7c11cea57b4862d5088d9f5831edde375bccda69a89592",
-    "GUETE.md": "a4e5fe2c530b4f4605f71f7c3e4f140c4316c9acc5ec069010a702604f24886f"
+    "daten/guete.json": "b6445d8e9391e2c5ae88123e7dc45a9c69da917e9b67ea21652fa4eabf2f9eb6",
+    "GUETE.md": "23abc4a0bb3e0040cd4f1f93c9fc58da147a9035a5d740e76949afbab885d5ec"
    },
-   "commit": "9536125",
+   "commit": "63aead3+lokal",
    "sekunden": 0.1,
-   "zeit": "2026-12-16T09:41:08+00:00"
+   "zeit": "2026-12-16T09:42:36+00:00"
   },
   "export": {
    "eingaben": {
@@ -311,7 +312,7 @@
     "daten/gebaeude.parquet": "36ef100ee28dcefd8f9d1b27c5fde8161064222bce7fb5d81a0df7abfbc90bc2",
     "daten/flaechen.json": "e33adea132e43a130bb95cc06bbb79e38cc653013ce1afa655c30372ee0ade24",
     "daten/flaechen_wohnen.json": "ae142f6f7477f1f8060e369f06a83a8c30d912df2604b6ecc8882ce22088ab85",
-    "daten/guete.json": "980e6c921e436d457b7c11cea57b4862d5088d9f5831edde375bccda69a89592",
+    "daten/guete.json": "b6445d8e9391e2c5ae88123e7dc45a9c69da917e9b67ea21652fa4eabf2f9eb6",
     "daten/boundaries.geojson": "57240aad7a86a7d5979b0ca721b5b20361ad68aa7a4d234ad6c78713e9adda22",
     "daten/lines.geojson": "ab6ca8e46b968dfb164e2a521bc0b8c1a5c99baeb93c75eed4111d4de6e1e909",
     "daten/heat.json": "e10eb8c7c56bb8b3d4d2b44c0f5a8c460714901e53e3ba4aa07c3e0da721fbce",
@@ -322,13 +323,13 @@
     "/stadtsim/schritte/export.py": "320aefc355f7f304a6abe7d12bdedfa35348dfdd48477f8e48ef084230a9f34a"
    },
    "ausgaben": {
-    "modell/modell.json": "084bf86e83c501bc781f865e1a862b1be0dc0fc97b2e0dc67d909bfa3d028974",
+    "modell/modell.json": "cd560e29cd4ae7f4ac24a78b71f21a9209e927fe00dc1af1d2a5e8290e4db163",
     "modell/gebaeude.parquet": "20466a626d78586bfc4130f0c6bbd5b580f6a278ca475b2569a6d072394b8949",
     "modell/gebaeude.pmtiles": "6a138bdbc1f6fe888ac0dfb6b1932fa8b7d3361548a135d35573905cf9629d83"
    },
-   "commit": "9536125",
-   "sekunden": 26.3,
-   "zeit": "2026-12-16T09:41:35+00:00"
+   "commit": "63aead3+lokal",
+   "sekunden": 26.2,
+   "zeit": "2026-12-16T09:43:02+00:00"
   },
   "bevoelkerung": {
    "eingaben": {
