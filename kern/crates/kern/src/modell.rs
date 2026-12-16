@@ -1,7 +1,8 @@
-//! Stadtmodell laden: `modell.json` und `gebaeude.parquet` aus `staedte/<stadt>/modell/`.
+//! Stadtmodell laden: `modell.json`, `gebaeude.parquet`, `haushalte.parquet` und `personen.parquet`
+//! aus `staedte/<stadt>/modell/`.
 
 use anyhow::{bail, Context, Result};
-use arrow::array::{Array, Float64Array, Int16Array, Int64Array, LargeStringArray, StringArray};
+use arrow::array::{Array, Float64Array, Int16Array, Int32Array, Int64Array, Int8Array, LargeStringArray, StringArray};
 use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
 use parquet::arrow::ProjectionMask;
 use serde::{Deserialize, Serialize};
@@ -9,7 +10,7 @@ use std::fs::File;
 use std::path::{Path, PathBuf};
 
 /// Version des Stadtmodells, die dieser Kern versteht.
-pub const SCHEMA: u32 = 1;
+pub const SCHEMA: u32 = 2;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Ebene {
@@ -54,12 +55,94 @@ pub struct Gebaeude {
     pub nutzung: String,
     /// Bauform des Wohnens (gehoben, gemischt, gross), sonst leer
     pub bauform: String,
+    /// Wohnungen im Gebäude (Schritt wohnungen)
+    pub wohnungen: i32,
+    /// Einwohner laut dasymetrischer Verteilung des Rasters (Soll für die Synthese)
+    pub einwohner: i32,
+}
+
+/// Haushaltstyp (Zensus-Einteilung nach Kernfamilie).
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[serde(rename_all = "snake_case")]
+pub enum HaushaltsTyp {
+    Allein,
+    Paar,
+    PaarKinder,
+    Alleinerziehend,
+    Mehrpersonen,
+    /// Bewohner von Heimen und Studentenheimen (je Person ein Eintrag)
+    Anstalt,
+}
+
+impl HaushaltsTyp {
+    fn aus(s: &str) -> Result<Self> {
+        Ok(match s {
+            "allein" => Self::Allein,
+            "paar" => Self::Paar,
+            "paar_kinder" => Self::PaarKinder,
+            "alleinerziehend" => Self::Alleinerziehend,
+            "mehrpersonen" => Self::Mehrpersonen,
+            "anstalt" => Self::Anstalt,
+            x => bail!("unbekannter Haushaltstyp {x}"),
+        })
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Haushalt {
+    pub id: i64,
+    /// Gebäude-ID oder -1 (ohne Wohnung im Gebiet)
+    pub gebaeude: i64,
+    pub typ: HaushaltsTyp,
+    pub groesse: i16,
+}
+
+/// Rolle einer Person im Haushalt.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[serde(rename_all = "snake_case")]
+pub enum Rolle {
+    Elternteil,
+    Kind,
+    Partner,
+    Angehoerig,
+    Mitglied,
+    Allein,
+    Anstalt,
+}
+
+impl Rolle {
+    fn aus(s: &str) -> Result<Self> {
+        Ok(match s {
+            "elternteil" => Self::Elternteil,
+            "kind" => Self::Kind,
+            "partner" => Self::Partner,
+            "angehoerig" => Self::Angehoerig,
+            "mitglied" => Self::Mitglied,
+            "allein" => Self::Allein,
+            "anstalt" => Self::Anstalt,
+            x => bail!("unbekannte Rolle {x}"),
+        })
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Person {
+    pub id: i64,
+    pub haushalt: i64,
+    pub gebaeude: i64,
+    /// Alter in Jahren (100 = 100 und älter)
+    pub alter: u8,
+    /// 1 = männlich, 2 = weiblich
+    pub geschlecht: u8,
+    pub rolle: Rolle,
 }
 
 pub struct Modell {
     pub ordner: PathBuf,
     pub meta: ModellMeta,
     pub gebaeude: Vec<Gebaeude>,
+    pub haushalte: Vec<Haushalt>,
+    pub personen: Vec<Person>,
 }
 
 impl Modell {
@@ -73,7 +156,9 @@ impl Modell {
             bail!("Stadtmodell hat Schema {}, der Kern versteht {}", meta.schema, SCHEMA);
         }
         let gebaeude = gebaeude_laden(&ordner.join("gebaeude.parquet"))?;
-        Ok(Modell { ordner, meta, gebaeude })
+        let haushalte = haushalte_laden(&ordner.join("haushalte.parquet"))?;
+        let personen = personen_laden(&ordner.join("personen.parquet"))?;
+        Ok(Modell { ordner, meta, gebaeude, haushalte, personen })
     }
 }
 
@@ -97,15 +182,60 @@ fn text(batch: &arrow::record_batch::RecordBatch, name: &str, i: usize) -> Resul
     bail!("Spalte {name} ist kein Text")
 }
 
-fn gebaeude_laden(pfad: &Path) -> Result<Vec<Gebaeude>> {
+/// Parquet-Datei mit den genannten Spalten lesen (andere Spalten, etwa die Geometrie, werden übersprungen).
+fn lesen(pfad: &Path, felder: &[&str]) -> Result<parquet::arrow::arrow_reader::ParquetRecordBatchReader> {
     let builder = ParquetRecordBatchReaderBuilder::try_new(File::open(pfad).with_context(|| format!("{} fehlt", pfad.display()))?)?;
     let schema = builder.metadata().file_metadata().schema_descr_ptr();
-    let felder = ["id", "lon", "lat", "flaeche_m2", "geschosse", "bgf_m2", "nutzung", "bauform"];
     let idx: Vec<usize> = felder
         .iter()
-        .map(|f| (0..schema.num_columns()).find(|&i| schema.column(i).name() == *f).with_context(|| format!("Spalte {f} fehlt")))
+        .map(|f| {
+            (0..schema.num_columns())
+                .find(|&i| schema.column(i).name() == *f)
+                .with_context(|| format!("{}: Spalte {f} fehlt", pfad.display()))
+        })
         .collect::<Result<_>>()?;
-    let reader = builder.with_projection(ProjectionMask::leaves(&schema, idx)).build()?;
+    Ok(builder.with_projection(ProjectionMask::leaves(&schema, idx)).build()?)
+}
+
+fn haushalte_laden(pfad: &Path) -> Result<Vec<Haushalt>> {
+    let mut out = Vec::new();
+    for batch in lesen(pfad, &["id", "gebaeude", "typ", "groesse"])? {
+        let b = batch?;
+        let id = spalte::<Int64Array>(&b, "id")?;
+        let geb = spalte::<Int64Array>(&b, "gebaeude")?;
+        let gr = spalte::<Int16Array>(&b, "groesse")?;
+        for i in 0..b.num_rows() {
+            out.push(Haushalt { id: id.value(i), gebaeude: geb.value(i), typ: HaushaltsTyp::aus(&text(&b, "typ", i)?)?, groesse: gr.value(i) });
+        }
+    }
+    Ok(out)
+}
+
+fn personen_laden(pfad: &Path) -> Result<Vec<Person>> {
+    let mut out = Vec::new();
+    for batch in lesen(pfad, &["id", "haushalt", "gebaeude", "alter", "geschlecht", "rolle"])? {
+        let b = batch?;
+        let id = spalte::<Int64Array>(&b, "id")?;
+        let hh = spalte::<Int64Array>(&b, "haushalt")?;
+        let geb = spalte::<Int64Array>(&b, "gebaeude")?;
+        let alter = spalte::<Int8Array>(&b, "alter")?;
+        let gs = spalte::<Int8Array>(&b, "geschlecht")?;
+        for i in 0..b.num_rows() {
+            out.push(Person {
+                id: id.value(i),
+                haushalt: hh.value(i),
+                gebaeude: geb.value(i),
+                alter: alter.value(i) as u8,
+                geschlecht: gs.value(i) as u8,
+                rolle: Rolle::aus(&text(&b, "rolle", i)?)?,
+            });
+        }
+    }
+    Ok(out)
+}
+
+fn gebaeude_laden(pfad: &Path) -> Result<Vec<Gebaeude>> {
+    let reader = lesen(pfad, &["id", "lon", "lat", "flaeche_m2", "geschosse", "bgf_m2", "nutzung", "bauform", "wohnungen", "einwohner"])?;
     let mut out = Vec::new();
     for batch in reader {
         let b = batch?;
@@ -115,6 +245,8 @@ fn gebaeude_laden(pfad: &Path) -> Result<Vec<Gebaeude>> {
         let fl = spalte::<Float64Array>(&b, "flaeche_m2")?;
         let gs = spalte::<Int16Array>(&b, "geschosse")?;
         let bgf = spalte::<Float64Array>(&b, "bgf_m2")?;
+        let whg = spalte::<Int32Array>(&b, "wohnungen")?;
+        let ew = spalte::<Int32Array>(&b, "einwohner")?;
         for i in 0..b.num_rows() {
             out.push(Gebaeude {
                 id: id.value(i),
@@ -125,6 +257,8 @@ fn gebaeude_laden(pfad: &Path) -> Result<Vec<Gebaeude>> {
                 bgf_m2: bgf.value(i),
                 nutzung: text(&b, "nutzung", i)?,
                 bauform: text(&b, "bauform", i)?,
+                wohnungen: whg.value(i),
+                einwohner: ew.value(i),
             });
         }
     }

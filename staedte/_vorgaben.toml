@@ -103,3 +103,47 @@ sonntag = ["10:00", "21:00"]
 "OSM landuse=recreation_ground" = "Freizeitanlage"
 "OSM tourism=camp_site" = "Campingplatz"
 "OSM tourism=zoo" = "Zoo"
+
+[wohnen]   # Schritt wohnungen: Wohnungen und Einwohner je Gebäude
+min_grundriss_m2 = 35                 # kleinere Grundrisse ohne Wohnungen (Garagen, Schuppen), außer OSM sagt Wohnhaus
+haushaltsgroesse_ersatz = 2.1         # nur ohne amtliche Haushaltszahl
+wohnungen_je_hauptwohnsitz_ersatz = 1.1   # nur ohne amtliche Zahl (Leerstand, Nebenwohnsitze)
+erdgeschoss_gewerbe_in = ["konsum", "gewerbe"]   # dort tragen Wohngebäude im Erdgeschoß keine Wohnungen
+typen_wohnen = ["apartments", "house", "detached", "residential", "semidetached_house", "terrace", "farm", "dormitory",
+                "bungalow", "villa", "terraced_house", "semi", "static_caravan", "houseboat"]
+typen_einfamilienhaus = ["house", "detached", "semidetached_house", "terrace", "bungalow", "villa", "terraced_house", "semi", "farm"]
+efh_max_wohn_bgf_m2 = 250
+nachbar_max_m = 300                  # Rasterzellen ohne Gebäude: Einwohner an das nächste Wohngebäude, höchstens so weit
+min_wohn_bgf_je_wohnung_m2 = 40     # reicht die Fläche der Gebäude mit Adresse/Wohn-Tag dafür nicht, zählen alle mit            # kleinere, höchstens zweigeschoßige Wohngebäude gelten als Einfamilienhaus
+typen_neben = ["garage", "garages", "carport", "shed", "roof", "hut", "greenhouse", "service", "transformer_tower", "allotment_house",
+               "farm_auxiliary", "barn", "stable", "cowshed", "kiosk", "toilets", "bunker", "ruins", "container", "boathouse", "tank",
+               "silo", "bridge", "parking", "storage_tank", "sty", "shelter", "gatehouse", "pavilion", "cabin", "construction", "tent"]
+typen_nicht_wohnen = ["retail", "office", "industrial", "commercial", "warehouse", "school", "church", "chapel", "university", "hospital",
+                      "public", "civic", "government", "train_station", "sports_hall", "hotel", "kindergarten", "college", "supermarket",
+                      "fire_station", "transportation", "manufacture", "religious", "mosque", "temple", "cathedral", "monastery",
+                      "museum", "sports_centre", "stadium", "factory", "hangar", "data_center", "power", "grandstand", "riding_hall"]
+[wohnen.wohnanteil_nach_nutzung]   # Anteil der BGF zum Wohnen bei Gebäuden ohne OSM-Typ bzw. building=yes
+wohnen = 1.0
+"" = 0.8          # außerhalb der Inseln (Streusiedlung, Weiler)
+konsum = 0.6
+gewerbe = 0.15
+erholung = 0.2
+bildung = 0.05
+barriere = 0.0
+
+[synthese]   # Schritt synthese: Haushalte und Personen (Gargiulo et al. 2010, iterativ)
+seed = 1
+# P(Haushaltstyp | Größe), Zeilen Größe 1..6+, Spalten allein, paar, paar_kinder, alleinerziehend, mehrpersonen.
+# Geschätzt aus Zensus 2022 (6 612 deutsche Gemeinden ab 500 Haushalten, Größe und Typ je Gemeinde, gewichtete
+# kleinste Quadrate); mittlere Abweichung der Typanteile 0,9 Prozentpunkte. Für AT übernommen (Stufe L).
+typ_nach_groesse = [[1, 0, 0, 0, 0], [0, 0.851, 0, 0.126, 0.023], [0, 0, 0.714, 0.239, 0.047], [0, 0, 1, 0, 0], [0, 0, 1, 0, 0],
+                    [0, 0, 0.548, 0.001, 0.451]]
+groessen_6plus = [0.75, 0.17, 0.08]   # Anteile 6, 7, 8 Personen in der Klasse "6 und mehr" (Annahme)
+mutter_min_alter_geburt = 16
+mutter_max_alter_geburt = 46
+mutter_alter_geburt_mittel = 31       # mittleres Alter der Mutter bei Geburt (AT, DE um 2023: 31–32 Jahre)
+mutter_alter_geburt_sd = 5
+geschwister_abstand_sd = 4
+alleinerziehend_anteil_muetter = 0.85 # Anteil der Mütter unter den Alleinerziehenden (AT/DE: 80–90 %)
+# Altersprofil der Anstaltsbevölkerung (Heime, Studentenheime): Stützstellen [Alter, Gewicht], linear interpoliert
+anstalt_alter_gewichte = [[0, 0.05], [17, 0.05], [19, 1.0], [27, 1.0], [32, 0.15], [64, 0.15], [70, 0.4], [80, 2.0], [90, 5.0], [100, 6.0]]

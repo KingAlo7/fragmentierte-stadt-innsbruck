@@ -2,7 +2,7 @@
 
 use rand::Rng;
 use rand_chacha::ChaCha8Rng;
-use stadtsim_kern::{Modell, System, Welt, WeltZustand};
+use stadtsim_kern::{HaushaltsTyp, Modell, System, Welt, WeltZustand};
 use std::path::PathBuf;
 
 fn ordner() -> PathBuf {
@@ -12,7 +12,7 @@ fn ordner() -> PathBuf {
 #[test]
 fn modell_laden() {
     let m = Modell::laden(ordner()).expect("Modell laden");
-    assert_eq!(m.meta.schema, 1);
+    assert_eq!(m.meta.schema, 2);
     assert_eq!(m.meta.name, "Innsbruck");
     let soll = m.meta.kennzahlen["gebaeude"].as_u64().unwrap() as usize;
     assert_eq!(m.gebaeude.len(), soll);
@@ -21,6 +21,16 @@ fn modell_laden() {
     let (w, s, o, n) = (m.meta.bbox[0] - t, m.meta.bbox[1] - t, m.meta.bbox[2] + t, m.meta.bbox[3] + t);
     assert!(m.gebaeude.iter().all(|g| g.lon >= w && g.lon <= o && g.lat >= s && g.lat <= n), "alle Gebäude im Gebiet");
     assert!(m.gebaeude.iter().any(|g| g.nutzung == "wohnen"));
+    // Phase B: synthetische Bevölkerung, jede Person gehört zu einem Haushalt, Größen stimmen
+    assert_eq!(m.personen.len() as u64, m.meta.kennzahlen["personen"].as_u64().unwrap());
+    let mut je_hh = std::collections::HashMap::new();
+    for p in &m.personen {
+        *je_hh.entry(p.haushalt).or_insert(0i16) += 1;
+    }
+    assert!(m.haushalte.iter().all(|h| je_hh.get(&h.id) == Some(&h.groesse)), "Haushaltsgröße = Personen im Haushalt");
+    let wohnungen: i64 = m.gebaeude.iter().map(|g| g.wohnungen as i64).sum();
+    let privat = m.haushalte.iter().filter(|h| h.typ != HaushaltsTyp::Anstalt).count() as i64;
+    assert!(privat <= wohnungen, "nicht mehr Haushalte als Wohnungen");
 }
 
 /// Ein Testsystem, das Zufall verbraucht: gleicher Seed muss gleiche Ergebnisse geben.

@@ -42,6 +42,39 @@ def zeilen(P):
         qs = sorted({v.get('quelle', 'Statistik Austria').split(' (')[0] for v in s.values()})
         z.append(('Einwohner, Beschäftigte', ', '.join(qs) or '–', 'B' if 'Statistik Austria' in qs else 'C',
                   f"{len(gem) - len(fehlt)} von {len(gem)} Gemeinden" + (f" (ohne {', '.join(fehlt)})" if fehlt else '')))
+    bg = D('bevoelkerung_gemeinden.json')
+    if bg:
+        g = bg['gemeinden']; qr = bg['quellen']
+        ew = sum(x['einwohner'] for x in g.values()); er = sum(x['einwohner_raster'] for x in g.values())
+        z.append(('Bevölkerung 100-m-Raster', '; '.join(f"{v['quelle'].split(',')[0]} ({v['stand']})" for v in qr.values()) or '–',
+                  'A' if qr else '–', f"{er} Einwohner im Raster, {100 * (er - ew) / max(ew, 1):+.2f} % gegen die Gemeindezahlen"
+                  + (f"; ohne Angaben: {', '.join(bg['ohne_angaben'])}" if bg['ohne_angaben'] else '')))
+        at = [x for x in g.values() if x['land'] == 'AT']; de = [x for x in g.values() if x['land'] == 'DE']
+        if at: z.append(('Alter × Geschlecht', 'Statistik Austria, Einzelaltersjahre je Gemeinde', 'A', f'{len(at)} Gemeinden'))
+        if de: z.append(('Alter, Geschlecht', 'Zensus 2022, Gemeinde (getrennt) und 100-m-Gitter (5er-Gruppen)', 'A', f'{len(de)} Gemeinden'))
+        if any('haushalte' in x for x in at):
+            z.append(('Haushalte (AT)', 'Statistik Austria: Zahl je Gemeinde, Größen aus der Bundesland-Prognose auf die Gemeinde geneigt', 'B',
+                      'Methode am Zensus 2022 (3 198 Gemeinden) geprüft: im Median 3,6 % der Haushalte in falscher Größenklasse, Großstädte 5–7 %'))
+        if any('haushalte' in x for x in de):
+            z.append(('Haushalte (DE)', 'Zensus 2022, Größe und Typ je Gemeinde, Größe je 100-m-Zelle', 'A', f"{sum(1 for x in de if 'haushalte' in x)} Gemeinden"))
+    wp = D('wohnungen_pruefung.json')
+    if wp:
+        k = wp.get('kernstadt'); zg = wp.get('zensus_gebaeude_1_2_3plus')
+        vgl = (f"; Kernstadt Gebäude mit 1/2/3+ Wohnungen {'/'.join(map(str, k['gebaeude_1_2_3plus']))}, Register {'/'.join(map(str, k['register_1_2_3plus']))}" if k else '') \
+            + (f"; Gebäude 1/2/3+ {'/'.join(map(str, wp['gebaeude_1_2_3plus']))}, Zensus {'/'.join(map(str, zg))}" if zg else '')
+        stufe = 'A' if any(h.startswith('zensus') for h in wp['herkunft_zellen']) else 'B'
+        z.append(('Wohnungen und Einwohner je Gebäude', 'Raster dasymetrisch nach Wohn-BGF verteilt (OSM-Typ, Adressen, Inselnutzung)'
+                  + (', Zensus-Gebäudeklassen je Zelle' if stufe == 'A' else ', Wohnungen aus Haushalten und Gebäude- und Wohnungszählung (Bezirk)'),
+                  stufe + '/L', f"{wp['wohnungen']} Wohnungen (Soll {wp['wohnungen_soll']}) in {wp['gebaeude_mit_wohnungen']} Gebäuden" + vgl))
+    sy = D('synthese_pruefung.json')
+    if sy:
+        z.append(('Synthetische Bevölkerung', 'iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, '
+                  f"Seed {sy['seed']}", 'L', f"{sy['personen']} Personen, {sy['haushalte']} Haushalte, {sy['anstalt']} in Anstalten; Abweichung "
+                  f"Alter×Geschlecht {100 * sy['alter_geschlecht_abweichung']:.2f} %, Haushaltsgrößen {100 * sy['groessen_abweichung']:.2f} %, "
+                  f"Personen je Gebäude {100 * sy['personen_je_gebaeude_abweichung']:.1f} %, je 100-m-Zelle {100 * sy.get('zellen_abweichung', 0):.1f} %"))
+        z.append(('Bekannte Schwäche', 'Haushaltstypen', '–', 'Wohngemeinschaften sind in Universitätsstädten unterschätzt '
+                  '(P(Typ | Größe) bundesweit geschätzt; Berlin: 1,7 % statt 4,3 % der Haushalte); Anstaltsbewohner sind bis Phase G '
+                  'nach dem Restbedarf des Rasters auf Wohngebäude verteilt, nicht auf Heime'))
     n = D('netz.json')
     if n:
         m = n['meta']

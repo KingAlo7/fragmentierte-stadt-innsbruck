@@ -6,6 +6,7 @@
 //! GET  /staedte/<id>/modell/...   Stadtmodell (statische Dateien, wie auf GitHub Pages)
 //! GET  /api/staedte               Liste der Städte mit Modell (aus modell.json)
 //! GET  /api/status                Version und Schema
+//! GET  /api/gebaeude/<id>/<nr>     ein Gebäude mit Haushalten und Personen (Inspektor)
 //! WS   /api/sim/<id>?seed=1&dt=15  Simulationslauf: sendet nach jedem Schritt die Kennzahlen als JSON;
 //!                                 Nachrichten vom Client: "start", "pause", "schritt", "stopp"
 
@@ -16,9 +17,10 @@ use axum::response::{IntoResponse, Json};
 use axum::routing::get;
 use axum::Router;
 use serde::Deserialize;
-use stadtsim_kern::{Modell, Welt, SCHEMA};
+use stadtsim_kern::{Haushalt, Modell, Person, Welt, SCHEMA};
+use std::collections::HashMap;
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tower_http::cors::CorsLayer;
 use tower_http::services::{ServeDir, ServeFile};
@@ -26,6 +28,29 @@ use tower_http::services::{ServeDir, ServeFile};
 #[derive(Clone)]
 struct App {
     wurzel: Arc<PathBuf>,
+    /// geladene Stadtmodelle mit Index Gebäude -> Haushalte -> Personen (für den Inspektor)
+    modelle: Arc<Mutex<HashMap<String, Arc<Bestand>>>>,
+}
+
+/// Startbestand einer Stadt, nach Gebäude erschlossen.
+struct Bestand {
+    modell: Modell,
+    hh_je_gebaeude: HashMap<i64, Vec<usize>>,
+    pers_je_haushalt: HashMap<i64, Vec<usize>>,
+}
+
+impl Bestand {
+    fn neu(modell: Modell) -> Bestand {
+        let mut hh_je_gebaeude: HashMap<i64, Vec<usize>> = HashMap::new();
+        for (i, h) in modell.haushalte.iter().enumerate() {
+            hh_je_gebaeude.entry(h.gebaeude).or_default().push(i);
+        }
+        let mut pers_je_haushalt: HashMap<i64, Vec<usize>> = HashMap::new();
+        for (i, p) in modell.personen.iter().enumerate() {
+            pers_je_haushalt.entry(p.haushalt).or_default().push(i);
+        }
+        Bestand { modell, hh_je_gebaeude, pers_je_haushalt }
+    }
 }
 
 fn arg(name: &str) -> Option<String> {
@@ -50,10 +75,11 @@ fn router(wurzel: PathBuf) -> Router {
         .route("/api/status", get(|| async { Json(serde_json::json!({"version": env!("CARGO_PKG_VERSION"), "schema": SCHEMA})) }))
         .route("/api/staedte", get(staedte))
         .route("/api/sim/{id}", get(sim))
+        .route("/api/gebaeude/{id}/{nr}", get(gebaeude))
         .nest_service("/staedte", ServeDir::new(wurzel.join("staedte")))
         .fallback_service(ServeDir::new(&dist).fallback(ServeFile::new(dist.join("index.html"))))
         .layer(CorsLayer::permissive())
-        .with_state(App { wurzel: Arc::new(wurzel) })
+        .with_state(App { wurzel: Arc::new(wurzel), modelle: Arc::new(Mutex::new(HashMap::new())) })
 }
 
 /// Alle Städte mit Stadtmodell; dieselbe Liste schreibt die Pipeline für die statische Veröffentlichung (staedte.json).
@@ -71,6 +97,56 @@ async fn staedte(State(app): State<App>) -> impl IntoResponse {
         }
     }
     Json(liste)
+}
+
+async fn bestand(app: &App, id: &str) -> Result<Arc<Bestand>, String> {
+    if let Some(b) = app.modelle.lock().unwrap().get(id) {
+        return Ok(b.clone());
+    }
+    if id.contains(['/', '\\', '.']) {
+        return Err("ungültige Stadt".into());
+    }
+    let ordner = app.wurzel.join("staedte").join(id).join("modell");
+    let b = tokio::task::spawn_blocking(move || Modell::laden(ordner).map(Bestand::neu))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(|e| e.to_string())?;
+    let b = Arc::new(b);
+    app.modelle.lock().unwrap().insert(id.to_string(), b.clone());
+    Ok(b)
+}
+
+#[derive(serde::Serialize)]
+struct HaushaltAntwort<'a> {
+    #[serde(flatten)]
+    haushalt: &'a Haushalt,
+    personen: Vec<&'a Person>,
+}
+
+/// Ein Gebäude mit seinen Haushalten und deren Personen.
+async fn gebaeude(Path((id, nr)): Path<(String, i64)>, State(app): State<App>) -> impl IntoResponse {
+    let b = match bestand(&app, &id).await {
+        Ok(b) => b,
+        Err(e) => return (axum::http::StatusCode::NOT_FOUND, Json(serde_json::json!({"fehler": e}))).into_response(),
+    };
+    let m = &b.modell;
+    let Some(g) = m.gebaeude.iter().find(|g| g.id == nr) else {
+        return (axum::http::StatusCode::NOT_FOUND, Json(serde_json::json!({"fehler": "kein solches Gebäude"}))).into_response();
+    };
+    let hh: Vec<HaushaltAntwort> = b
+        .hh_je_gebaeude
+        .get(&nr)
+        .map(|v| {
+            v.iter()
+                .map(|&i| {
+                    let h = &m.haushalte[i];
+                    let personen = b.pers_je_haushalt.get(&h.id).map(|p| p.iter().map(|&j| &m.personen[j]).collect()).unwrap_or_default();
+                    HaushaltAntwort { haushalt: h, personen }
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    Json(serde_json::json!({"gebaeude": g, "haushalte": hh})).into_response()
 }
 
 #[derive(Deserialize)]

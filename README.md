@@ -120,6 +120,8 @@ Zusätzliche Ebenen:
 | Realnutzung (Landnutzung), Gebäude mit Höhen, Flächenwidmung, Einkaufszentren | Land Tirol – tiris | CC BY 4.0 |
 | Verkehrszählung | Land Tirol, ASFINAG | öffentliche Zähldaten |
 | Einwohner, Beschäftigte je Gemeinde | Statistik Austria, Abgestimmte Erwerbsstatistik 2024 | CC BY 4.0 |
+| Bevölkerung im 100-m-Raster, Alter × Geschlecht je Gemeinde (1.1.2026), Haushaltsprognose, Gebäude- und Wohnungszählung (Bezirke) | Statistik Austria (INSPIRE, OGD) | CC BY 4.0 |
+| Zensus 2022: 100-m-Gitter (Einwohner, Alter, Haushalte, Gebäude, Wohnungen, Wohnfläche, Miete) und Regionaltabellen | Statistisches Bundesamt (Destatis) | dl-de/by-2-0 |
 | Fahrpläne (GTFS): VVT (Datensatz 57) und Eisenbahn (Datensatz 66), Stand 12./15.12.2026 | Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at | Datenlizenz Mobilitätsverbünde Österreich (Konto nötig); die Zip-Dateien liegen nicht im Repo, ihre Prüfsummen im Manifest |
 | Grundkarten | Esri, OpenStreetMap | Nutzungsbedingungen der Anbieter |
 
@@ -131,7 +133,7 @@ Das Projekt wird zu einem agentenbasierten Stadtsimulator ausgebaut (siehe [`PLA
 
 | Teil | Ordner | Aufgabe |
 |---|---|---|
-| Datenpipeline (Python) | `stadtsim/` | Rohdaten → Stadtmodell `staedte/<stadt>/modell/` (Schema 1: `modell.json`, `gebaeude.parquet`, PMTiles, GeoJSON) |
+| Datenpipeline (Python) | `stadtsim/` | Rohdaten → Stadtmodell `staedte/<stadt>/modell/` (Schema 2: `modell.json`, `gebaeude.parquet` mit Wohnungen und Einwohnern, `haushalte.parquet`, `personen.parquet`, PMTiles, GeoJSON) |
 | Simulationskern und Server (Rust) | `kern/` | lädt das Stadtmodell, rechnet in Zeitschritten mit festem Seed; der Server liefert App und Modelle und rechnet Läufe live (WebSocket) |
 | App (TypeScript, MapLibre) | `app/` | Stadtwahl, Ansichten, Ebenen, Inspektor, Herkunft jeder Ebene, Live-Simulation |
 
@@ -142,9 +144,19 @@ cd kern && cargo run --release -p stadtsim-server -- --wurzel .. --port 8080
 cd kern && cargo test --release                     # Tests des Kerns
 ```
 
-Ohne Server läuft die App auch statisch (GitHub Pages), dann ohne Live-Simulation. Jede Ebene trägt ihre Herkunftsstufe: A amtlich, B national, C global, L Literaturmodell, S Spielmechanik.
+Ohne Server läuft die App auch statisch (GitHub Pages), dann ohne Live-Simulation und ohne Haushaltsliste im Gebäude-Inspektor. Jede Ebene trägt ihre Herkunftsstufe: A amtlich, B national, C global, L Literaturmodell, S Spielmechanik.
 
 Die Stadtmodelle sind eingecheckt, damit die App ohne Rohdaten läuft (zusammen etwa 85 MB). Neu erzeugt werden sie nur bei Bedarf: `python -m stadtsim bauen <stadt> --nur export`.
+
+### Synthetische Bevölkerung (Phase B)
+
+Jede Person im Gebiet ist ein Datensatz mit Alter, Geschlecht, Haushalt und Wohngebäude. Die Schritte:
+
+1. `bevoelkerung`: amtliches 100-m-Raster (AT: Statistik Austria, DE: Zensus 2022) und Randverteilungen je Gemeinde (Alter × Geschlecht, Haushalte nach Größe und Typ). Österreich hat keine Haushaltsgrößen je Gemeinde; die Verteilung des Bundeslands wird auf die mittlere Haushaltsgröße der Gemeinde geneigt. Am Zensus geprüft liegt die Fehlzuordnung im Median bei 3,6 %.
+2. `gebaeude` und `wohnungen`: Die Einwohner und Wohnungen jeder Rasterzelle werden auf die Gebäude verteilt, nach Wohnfläche. Grundlage sind der OSM-Gebäudetyp, Hausnummern und die Nutzung der Insel. In Deutschland werden zusätzlich die Zensus-Gebäudeklassen (1, 2, 3–6, 7–12, 13+ Wohnungen) je Zelle nachgebildet. Geprüft gegen das österreichische Register: Innsbruck hat 80 192 Wohnungen (Register 79 616).
+3. `synthese`: iterative Haushaltsbildung nach Gargiulo et al. (2010). Familien entstehen über den Altersabstand Mutter–Kind, Paare über den Altersabstand der Partner, dann folgen Wohngemeinschaften und Alleinlebende. Anstaltsbewohner (Heime, Studentenheime) werden mit eigenem Altersprofil gezogen. Danach werden die Haushalte auf die Wohnungen gesetzt.
+
+Ergebnis (Abnahme Phase B): Alter × Geschlecht und Haushaltsgrößen treffen die Gemeindezahlen, Abweichung unter 0,2 %. Gegen das amtliche Raster sitzen 1–2 % der Personen in einer anderen 100-m-Zelle. Die nationalen Grunddaten bereiten `python -m stadtsim.national_at <rohordner>` und `python -m stadtsim.national_de <rohordner>` auf: AT liegt im Repo, DE (rund 75 MB) wird bei Bedarf neu erzeugt.
 
 ## Neu bauen
 

@@ -1,0 +1,1792 @@
+{
+"quellen": {
+"raster_DE": {
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0",
+"stand": "2022-05-15",
+"stufe": "A"
+}
+},
+"gemeinden": {
+"Freiburg im Breisgau": {
+"land": "DE",
+"gkz": "08311000",
+"stand": "2022-05-15",
+"einwohner": 233040,
+"einwohner_raster": 232930,
+"einwohner_im_gebiet": 232930,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+6953,
+6759,
+8205,
+11924,
+6312,
+24789,
+58625,
+55821,
+18171,
+15372,
+20112
+],
+"maennlich": 111141,
+"weiblich": 121899,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+11315,
+10186,
+9880,
+11125,
+21742,
+22123,
+19888,
+16065,
+13720,
+12252,
+14192,
+14850,
+13078,
+10910,
+8921,
+6789,
+6990,
+3835,
+2121
+]
+},
+"haushalte": {
+"anzahl": 113884,
+"groessen": [
+55183,
+30463,
+12335,
+9779,
+3586,
+2536
+],
+"typen": [
+55183,
+24431,
+20353,
+7511,
+6403
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Breisach am Rhein": {
+"land": "DE",
+"gkz": "08315015",
+"stand": "2022-05-15",
+"einwohner": 15886,
+"einwohner_raster": 15857,
+"einwohner_im_gebiet": 15857,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+497,
+502,
+608,
+1004,
+529,
+1010,
+2674,
+4356,
+1618,
+1487,
+1597
+],
+"maennlich": 7831,
+"weiblich": 8055,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+808,
+744,
+799,
+820,
+832,
+751,
+841,
+886,
+904,
+908,
+1146,
+1188,
+1122,
+955,
+814,
+468,
+574,
+297,
+145
+]
+},
+"haushalte": {
+"anzahl": 6811,
+"groessen": [
+2327,
+2256,
+963,
+781,
+301,
+182
+],
+"typen": [
+2327,
+1950,
+1832,
+530,
+175
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Merdingen": {
+"land": "DE",
+"gkz": "08315072",
+"stand": "2022-05-15",
+"einwohner": 2584,
+"einwohner_raster": 2569,
+"einwohner_im_gebiet": 2569,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+63,
+66,
+90,
+142,
+74,
+177,
+439,
+780,
+262,
+238,
+249
+],
+"maennlich": 1241,
+"weiblich": 1343,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+104,
+103,
+112,
+135,
+150,
+148,
+136,
+151,
+155,
+138,
+168,
+254,
+174,
+138,
+154,
+66,
+81,
+51,
+26
+]
+},
+"haushalte": {
+"anzahl": 1136,
+"groessen": [
+373,
+387,
+161,
+145,
+43,
+27
+],
+"typen": [
+373,
+345,
+315,
+75,
+27
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Glottertal": {
+"land": "DE",
+"gkz": "08315041",
+"stand": "2022-05-15",
+"einwohner": 3253,
+"einwohner_raster": 3273,
+"einwohner_im_gebiet": 3273,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+100,
+100,
+128,
+182,
+120,
+198,
+585,
+970,
+320,
+255,
+294
+],
+"maennlich": 1637,
+"weiblich": 1616,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+121,
+140,
+111,
+133,
+118,
+133,
+152,
+172,
+164,
+137,
+204,
+211,
+193,
+124,
+126,
+92,
+85,
+27,
+21
+]
+},
+"haushalte": {
+"anzahl": 1474,
+"groessen": [
+560,
+435,
+190,
+197,
+67,
+22
+],
+"typen": [
+560,
+393,
+410,
+82,
+33
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Münstertal/Schwarzwald": {
+"land": "DE",
+"gkz": "08315130",
+"stand": "2022-05-15",
+"einwohner": 5098,
+"einwohner_raster": 5076,
+"einwohner_im_gebiet": 5076,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+152,
+138,
+170,
+278,
+153,
+324,
+887,
+1401,
+546,
+447,
+594
+],
+"maennlich": 2539,
+"weiblich": 2555,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+171,
+147,
+156,
+200,
+211,
+222,
+211,
+214,
+209,
+199,
+248,
+342,
+272,
+225,
+199,
+97,
+182,
+89,
+33
+]
+},
+"haushalte": {
+"anzahl": 2217,
+"groessen": [
+794,
+735,
+305,
+230,
+93,
+58
+],
+"typen": [
+794,
+665,
+567,
+127,
+65
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Oberried": {
+"land": "DE",
+"gkz": "08315084",
+"stand": "2022-05-15",
+"einwohner": 2849,
+"einwohner_raster": 2829,
+"einwohner_im_gebiet": 2829,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+68,
+80,
+99,
+174,
+95,
+194,
+453,
+862,
+286,
+230,
+304
+],
+"maennlich": 1418,
+"weiblich": 1432,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+76,
+87,
+100,
+105,
+133,
+139,
+105,
+83,
+122,
+126,
+158,
+223,
+164,
+131,
+98,
+91,
+86,
+19,
+18
+]
+},
+"haushalte": {
+"anzahl": 1325,
+"groessen": [
+498,
+419,
+172,
+141,
+65,
+28
+],
+"typen": [
+498,
+357,
+351,
+83,
+35
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Stegen": {
+"land": "DE",
+"gkz": "08315109",
+"stand": "2022-05-15",
+"einwohner": 4332,
+"einwohner_raster": 4323,
+"einwohner_im_gebiet": 4323,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+119,
+130,
+181,
+269,
+135,
+249,
+730,
+1163,
+447,
+373,
+535
+],
+"maennlich": 2082,
+"weiblich": 2250,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+178,
+172,
+183,
+189,
+156,
+182,
+192,
+218,
+192,
+240,
+227,
+305,
+264,
+232,
+173,
+165,
+197,
+80,
+37
+]
+},
+"haushalte": {
+"anzahl": 1964,
+"groessen": [
+706,
+638,
+264,
+237,
+92,
+29
+],
+"typen": [
+706,
+543,
+526,
+159,
+30
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Kirchzarten": {
+"land": "DE",
+"gkz": "08315064",
+"stand": "2022-05-15",
+"einwohner": 9978,
+"einwohner_raster": 10071,
+"einwohner_im_gebiet": 10071,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+270,
+298,
+401,
+576,
+312,
+569,
+1543,
+2705,
+973,
+886,
+1455
+],
+"maennlich": 4725,
+"weiblich": 5254,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+417,
+455,
+436,
+452,
+438,
+462,
+521,
+498,
+521,
+541,
+657,
+804,
+700,
+563,
+500,
+486,
+549,
+217,
+178
+]
+},
+"haushalte": {
+"anzahl": 4680,
+"groessen": [
+1854,
+1505,
+566,
+500,
+177,
+75
+],
+"typen": [
+1854,
+1308,
+1103,
+315,
+105
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Schallstadt": {
+"land": "DE",
+"gkz": "08315098",
+"stand": "2022-05-15",
+"einwohner": 6396,
+"einwohner_raster": 6423,
+"einwohner_im_gebiet": 6423,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+228,
+215,
+268,
+396,
+174,
+347,
+1167,
+1797,
+588,
+553,
+668
+],
+"maennlich": 3098,
+"weiblich": 3297,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+340,
+330,
+312,
+294,
+268,
+311,
+381,
+421,
+402,
+326,
+438,
+564,
+434,
+347,
+303,
+247,
+213,
+100,
+51
+]
+},
+"haushalte": {
+"anzahl": 2838,
+"groessen": [
+972,
+954,
+397,
+336,
+134,
+52
+],
+"typen": [
+972,
+817,
+778,
+199,
+73
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Bollschweil": {
+"land": "DE",
+"gkz": "08315014",
+"stand": "2022-05-15",
+"einwohner": 2285,
+"einwohner_raster": 2300,
+"einwohner_im_gebiet": 2300,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+68,
+77,
+84,
+129,
+61,
+134,
+335,
+653,
+243,
+225,
+270
+],
+"maennlich": 1161,
+"weiblich": 1126,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+84,
+100,
+89,
+94,
+92,
+74,
+108,
+102,
+99,
+101,
+127,
+199,
+158,
+136,
+123,
+72,
+82,
+34,
+6
+]
+},
+"haushalte": {
+"anzahl": 1065,
+"groessen": [
+394,
+337,
+135,
+139,
+45,
+18
+],
+"typen": [
+394,
+296,
+289,
+73,
+15
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Ebringen": {
+"land": "DE",
+"gkz": "08315028",
+"stand": "2022-05-15",
+"einwohner": 2812,
+"einwohner_raster": 2800,
+"einwohner_im_gebiet": 2800,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+87,
+83,
+128,
+153,
+82,
+149,
+521,
+803,
+300,
+236,
+273
+],
+"maennlich": 1391,
+"weiblich": 1421,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+126,
+135,
+119,
+135,
+109,
+150,
+178,
+174,
+155,
+177,
+190,
+231,
+184,
+166,
+135,
+98,
+81,
+45,
+9
+]
+},
+"haushalte": {
+"anzahl": 1273,
+"groessen": [
+436,
+455,
+167,
+149,
+44,
+25
+],
+"typen": [
+436,
+402,
+316,
+89,
+31
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Au": {
+"land": "DE",
+"gkz": "08315003",
+"stand": "2022-05-15",
+"einwohner": 1496,
+"einwohner_raster": 1478,
+"einwohner_im_gebiet": 1478,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+43,
+47,
+69,
+119,
+61,
+88,
+198,
+460,
+138,
+128,
+146
+],
+"maennlich": 738,
+"weiblich": 756,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+53,
+81,
+100,
+99,
+39,
+33,
+62,
+69,
+77,
+80,
+115,
+94,
+93,
+71,
+58,
+60,
+48,
+18,
+6
+]
+},
+"haushalte": {
+"anzahl": 668,
+"groessen": [
+233,
+222,
+84,
+87,
+32,
+8
+],
+"typen": [
+233,
+188,
+189,
+45,
+20
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Merzhausen": {
+"land": "DE",
+"gkz": "08315073",
+"stand": "2022-05-15",
+"einwohner": 5215,
+"einwohner_raster": 5201,
+"einwohner_im_gebiet": 5201,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+145,
+145,
+197,
+295,
+127,
+267,
+900,
+1408,
+468,
+476,
+792
+],
+"maennlich": 2485,
+"weiblich": 2730,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+212,
+249,
+269,
+208,
+197,
+276,
+307,
+286,
+329,
+275,
+335,
+406,
+354,
+255,
+300,
+312,
+261,
+153,
+57
+]
+},
+"haushalte": {
+"anzahl": 2683,
+"groessen": [
+1238,
+792,
+299,
+245,
+74,
+34
+],
+"typen": [
+1238,
+675,
+516,
+169,
+83
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Horben": {
+"land": "DE",
+"gkz": "08315056",
+"stand": "2022-05-15",
+"einwohner": 1201,
+"einwohner_raster": 1207,
+"einwohner_im_gebiet": 1207,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+48,
+44,
+66,
+86,
+43,
+57,
+184,
+358,
+109,
+91,
+109
+],
+"maennlich": 572,
+"weiblich": 631,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+41,
+70,
+61,
+57,
+36,
+38,
+49,
+46,
+62,
+69,
+75,
+86,
+66,
+48,
+47,
+30,
+40,
+12,
+6
+]
+},
+"haushalte": {
+"anzahl": 520,
+"groessen": [
+188,
+146,
+71,
+67,
+37,
+10
+],
+"typen": [
+188,
+131,
+159,
+33,
+10
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Gottenheim": {
+"land": "DE",
+"gkz": "08315043",
+"stand": "2022-05-15",
+"einwohner": 2955,
+"einwohner_raster": 2980,
+"einwohner_im_gebiet": 2980,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+84,
+93,
+111,
+180,
+84,
+178,
+654,
+825,
+290,
+208,
+249
+],
+"maennlich": 1467,
+"weiblich": 1488,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+140,
+148,
+140,
+150,
+139,
+175,
+207,
+227,
+196,
+178,
+198,
+230,
+208,
+156,
+122,
+95,
+67,
+41,
+15
+]
+},
+"haushalte": {
+"anzahl": 1453,
+"groessen": [
+638,
+399,
+182,
+172,
+44,
+19
+],
+"typen": [
+638,
+351,
+352,
+86,
+21
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"March": {
+"land": "DE",
+"gkz": "08315132",
+"stand": "2022-05-15",
+"einwohner": 9223,
+"einwohner_raster": 9239,
+"einwohner_im_gebiet": 9239,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+288,
+329,
+364,
+534,
+219,
+437,
+1824,
+2438,
+976,
+819,
+997
+],
+"maennlich": 4556,
+"weiblich": 4667,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+479,
+486,
+453,
+379,
+356,
+483,
+615,
+635,
+568,
+476,
+623,
+648,
+690,
+604,
+425,
+385,
+356,
+168,
+79
+]
+},
+"haushalte": {
+"anzahl": 4207,
+"groessen": [
+1548,
+1381,
+607,
+470,
+138,
+67
+],
+"typen": [
+1548,
+1202,
+1068,
+286,
+103
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Umkirch": {
+"land": "DE",
+"gkz": "08315115",
+"stand": "2022-05-15",
+"einwohner": 5662,
+"einwohner_raster": 5661,
+"einwohner_im_gebiet": 5661,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+176,
+176,
+267,
+306,
+124,
+316,
+1060,
+1487,
+516,
+537,
+696
+],
+"maennlich": 2764,
+"weiblich": 2897,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+290,
+306,
+245,
+199,
+252,
+303,
+350,
+370,
+381,
+300,
+340,
+384,
+356,
+339,
+314,
+226,
+235,
+99,
+44
+]
+},
+"haushalte": {
+"anzahl": 2648,
+"groessen": [
+1054,
+807,
+339,
+276,
+121,
+49
+],
+"typen": [
+1054,
+717,
+646,
+176,
+55
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Bad Krozingen": {
+"land": "DE",
+"gkz": "08315006",
+"stand": "2022-05-15",
+"einwohner": 22044,
+"einwohner_raster": 22088,
+"einwohner_im_gebiet": 22088,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+716,
+652,
+833,
+1181,
+559,
+1238,
+4177,
+6102,
+2104,
+1845,
+2650
+],
+"maennlich": 10737,
+"weiblich": 11307,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+1085,
+988,
+957,
+926,
+1055,
+1189,
+1481,
+1467,
+1419,
+1404,
+1526,
+1551,
+1546,
+1270,
+1067,
+891,
+935,
+484,
+330
+]
+},
+"haushalte": {
+"anzahl": 10041,
+"groessen": [
+4140,
+3107,
+1186,
+1052,
+333,
+220
+],
+"typen": [
+4140,
+2743,
+2330,
+577,
+255
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Gundelfingen": {
+"land": "DE",
+"gkz": "08315047",
+"stand": "2022-05-15",
+"einwohner": 12030,
+"einwohner_raster": 11989,
+"einwohner_im_gebiet": 11989,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+370,
+354,
+440,
+635,
+318,
+652,
+2190,
+3299,
+1127,
+1103,
+1529
+],
+"maennlich": 5803,
+"weiblich": 6228,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+619,
+556,
+508,
+536,
+568,
+671,
+781,
+724,
+741,
+667,
+828,
+959,
+796,
+706,
+634,
+550,
+495,
+293,
+162
+]
+},
+"haushalte": {
+"anzahl": 5996,
+"groessen": [
+2754,
+1736,
+694,
+545,
+185,
+80
+],
+"typen": [
+2754,
+1477,
+1259,
+357,
+145
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+},
+"Vörstetten": {
+"land": "DE",
+"gkz": "08316045",
+"stand": "2022-05-15",
+"einwohner": 3153,
+"einwohner_raster": 3150,
+"einwohner_im_gebiet": 3150,
+"alter": {
+"gruppen": [
+0,
+3,
+6,
+10,
+16,
+19,
+25,
+40,
+60,
+67,
+75
+],
+"gesamt": [
+90,
+101,
+131,
+204,
+106,
+152,
+467,
+963,
+305,
+301,
+330
+],
+"maennlich": 1512,
+"weiblich": 1642,
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen",
+"hinweis": "Alter und Geschlecht nur getrennt; Cell-Key-Methode, gesperrte Werte = null; gitter_5j = Summe der 5-Jahres-Gruppen des 100-m-Gitters (Form innerhalb der Gruppen)",
+"gitter_5j": [
+155,
+166,
+130,
+174,
+133,
+118,
+139,
+184,
+199,
+186,
+249,
+295,
+206,
+189,
+165,
+103,
+118,
+57,
+39
+]
+},
+"haushalte": {
+"anzahl": 1446,
+"groessen": [
+509,
+475,
+211,
+178,
+51,
+18
+],
+"typen": [
+509,
+426,
+385,
+93,
+26
+],
+"typen_namen": [
+"Einpersonenhaushalt",
+"Paar ohne Kind",
+"Paar mit Kind(ern)",
+"Alleinerziehend",
+"Mehrpersonenhaushalt ohne Kernfamilie"
+],
+"stufe": "A",
+"quelle": "Statistisches Bundesamt (Destatis), Zensus 2022, dl-de/by-2-0, Regionaltabellen"
+}
+}
+},
+"ohne_angaben": []
+}

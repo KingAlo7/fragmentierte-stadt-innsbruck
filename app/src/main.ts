@@ -9,14 +9,16 @@ import { inseln, wohnen } from './ansichten/inseln';
 import { heatmap } from './ansichten/heatmap';
 import { verkehr } from './ansichten/verkehr';
 import { erreichbarkeit } from './ansichten/erreichbarkeit';
+import { bevoelkerung } from './ansichten/bevoelkerung';
 import { OVERLAYS } from './ansichten/ebenen';
 import { simPanel } from './sim';
 
-const ANSICHTEN: Ansicht[] = [inseln, wohnen, heatmap, verkehr, erreichbarkeit];
+const ANSICHTEN: Ansicht[] = [bevoelkerung, inseln, wohnen, heatmap, verkehr, erreichbarkeit];
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 
 maplibregl.addProtocol('pmtiles', new Protocol().tile);
 const karte = new maplibregl.Map({ container: 'karte', style: 'https://tiles.openfreemap.org/styles/positron', center: [11.39, 47.26], zoom: 11.5, maxPitch: 70, attributionControl: { compact: true } });
+(window as unknown as { __karte: typeof karte }).__karte = karte;   // für Browser-Tests
 karte.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 karte.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
 

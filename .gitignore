@@ -5,4 +5,5 @@ __pycache__/
 # Rohdaten (groß, aus den Quellen neu ladbar; Prüfsummen stehen in staedte/<stadt>/manifest.json)
 *.osm.pbf
 staedte/*/roh/
+staedte/_national/DE/
 werkzeuge/

@@ -1,0 +1,107 @@
+{
+ "wohnungen": 179338,
+ "wohnungen_soll": 177773,
+ "einwohner": 351444,
+ "einwohner_raster": 351444,
+ "einwohner_ohne_gebaeude": 0,
+ "gebaeude_mit_wohnungen": 54468,
+ "zellen_an_nachbarn": 68,
+ "herkunft_zellen": {
+  "zensus:whg_typ_insgesamt": 6376,
+  "ersatz:einwohner": 714,
+  "zensus:wohnungen": 11,
+  "zensus:geb_whg_insgesamt": 7
+ },
+ "gebaeude_1_2_3plus": [
+  27587,
+  9388,
+  17493
+ ],
+ "zensus_gebaeude_1_2_3plus": [
+  24848,
+  8000,
+  16991
+ ],
+ "gemeinden": {
+  "Au": {
+   "wohnungen_soll": 730,
+   "einwohner": 1478
+  },
+  "Bad Krozingen": {
+   "wohnungen_soll": 10767,
+   "einwohner": 22088
+  },
+  "Bollschweil": {
+   "wohnungen_soll": 1175,
+   "einwohner": 2300
+  },
+  "Breisach am Rhein": {
+   "wohnungen_soll": 7258,
+   "einwohner": 15857
+  },
+  "Ebringen": {
+   "wohnungen_soll": 1391,
+   "einwohner": 2800
+  },
+  "Freiburg im Breisgau": {
+   "wohnungen_soll": 119298,
+   "einwohner": 232930
+  },
+  "Glottertal": {
+   "wohnungen_soll": 1678,
+   "einwohner": 3273
+  },
+  "Gottenheim": {
+   "wohnungen_soll": 1564,
+   "einwohner": 2980
+  },
+  "Gundelfingen": {
+   "wohnungen_soll": 6249,
+   "einwohner": 11989
+  },
+  "Horben": {
+   "wohnungen_soll": 602,
+   "einwohner": 1207
+  },
+  "Kirchzarten": {
+   "wohnungen_soll": 5028,
+   "einwohner": 10071
+  },
+  "March": {
+   "wohnungen_soll": 4411,
+   "einwohner": 9239
+  },
+  "Merdingen": {
+   "wohnungen_soll": 1223,
+   "einwohner": 2569
+  },
+  "Merzhausen": {
+   "wohnungen_soll": 2807,
+   "einwohner": 5201
+  },
+  "Münstertal/Schwarzwald": {
+   "wohnungen_soll": 2525,
+   "einwohner": 5076
+  },
+  "Oberried": {
+   "wohnungen_soll": 1548,
+   "einwohner": 2829
+  },
+  "Schallstadt": {
+   "wohnungen_soll": 3027,
+   "einwohner": 6423
+  },
+  "Stegen": {
+   "wohnungen_soll": 2150,
+   "einwohner": 4323
+  },
+  "Umkirch": {
+   "wohnungen_soll": 2798,
+   "einwohner": 5661
+  },
+  "Vörstetten": {
+   "wohnungen_soll": 1542,
+   "einwohner": 3150
+  }
+ }
+}

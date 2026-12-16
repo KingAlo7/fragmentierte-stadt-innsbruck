@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "innsbruck",
  "name": "Innsbruck",
  "kernstadt": "Innsbruck",
@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-15",
- "commit": "fca61df",
+ "commit": "85d70a2",
  "ebenen": [
   {
    "id": "inseln",
@@ -96,6 +96,29 @@
    "stufe": "A"
   },
   {
+   "id": "bevoelkerung",
+   "datei": "bevoelkerung.json",
+   "art": "bevoelkerung-json",
+   "titel": "Synthetische Bevölkerung",
+   "anzahl": 178258,
+   "quelle": "iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, Seed 1",
+   "stufe": "L"
+  },
+  {
+   "id": "personen",
+   "datei": "personen.parquet",
+   "art": "parquet",
+   "titel": "Personen (Startzustand)",
+   "anzahl": 178258
+  },
+  {
+   "id": "haushalte",
+   "datei": "haushalte.parquet",
+   "art": "parquet",
+   "titel": "Haushalte (Startzustand)",
+   "anzahl": 86041
+  },
+  {
    "id": "erreichbarkeit",
    "datei": "erreichbarkeit.json",
    "art": "erreichbarkeit-json",
@@ -134,6 +157,42 @@
    "quelle": "Statistik Austria",
    "stufe": "B",
    "guete": "14 von 14 Gemeinden"
+  },
+  {
+   "ebene": "Bevölkerung 100-m-Raster",
+   "quelle": "Statistik Austria (2026-01-01)",
+   "stufe": "A",
+   "guete": "180613 Einwohner im Raster, -0.02 % gegen die Gemeindezahlen"
+  },
+  {
+   "ebene": "Alter × Geschlecht",
+   "quelle": "Statistik Austria, Einzelaltersjahre je Gemeinde",
+   "stufe": "A",
+   "guete": "14 Gemeinden"
+  },
+  {
+   "ebene": "Haushalte (AT)",
+   "quelle": "Statistik Austria: Zahl je Gemeinde, Größen aus der Bundesland-Prognose auf die Gemeinde geneigt",
+   "stufe": "B",
+   "guete": "Methode am Zensus 2022 (3 198 Gemeinden) geprüft: im Median 3,6 % der Haushalte in falscher Größenklasse, Großstädte 5–7 %"
+  },
+  {
+   "ebene": "Wohnungen und Einwohner je Gebäude",
+   "quelle": "Raster dasymetrisch nach Wohn-BGF verteilt (OSM-Typ, Adressen, Inselnutzung), Wohnungen aus Haushalten und Gebäude- und Wohnungszählung (Bezirk)",
+   "stufe": "B/L",
+   "guete": "104531 Wohnungen (Soll 104509) in 19441 Gebäuden; Kernstadt Gebäude mit 1/2/3+ Wohnungen 3230/1112/7205, Register 3053/1188/6456"
+  },
+  {
+   "ebene": "Synthetische Bevölkerung",
+   "quelle": "iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, Seed 1",
+   "stufe": "L",
+   "guete": "178258 Personen, 86041 Haushalte, 6199 in Anstalten; Abweichung Alter×Geschlecht 0.00 %, Haushaltsgrößen 0.02 %, Personen je Gebäude 3.9 %, je 100-m-Zelle 0.2 %"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Haushaltstypen",
+   "stufe": "–",
+   "guete": "Wohngemeinschaften sind in Universitätsstädten unterschätzt (P(Typ | Größe) bundesweit geschätzt; Berlin: 1,7 % statt 4,3 % der Haushalte); Anstaltsbewohner sind bis Phase G nach dem Restbedarf des Rasters auf Wohngebäude verteilt, nicht auf Heime"
   },
   {
    "ebene": "Verkehrsmodell (Kfz)",
@@ -177,6 +236,11 @@
   "inseln": 321,
   "wohn_teilflaechen": 425,
   "bgf_m2": 35038947,
-  "anteil_hoehe_gemessen": 0.993
+  "anteil_hoehe_gemessen": 0.993,
+  "wohnungen": 104531,
+  "einwohner": 178220,
+  "wohngebaeude": 19441,
+  "personen": 178258,
+  "haushalte": 86041
  }
 }

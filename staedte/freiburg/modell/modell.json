@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "freiburg",
  "name": "Freiburg",
  "kernstadt": "Freiburg im Breisgau",
@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-15",
- "commit": "fca61df",
+ "commit": "85d70a2",
  "ebenen": [
   {
    "id": "inseln",
@@ -79,6 +79,29 @@
    "stufe": "C"
   },
   {
+   "id": "bevoelkerung",
+   "datei": "bevoelkerung.json",
+   "art": "bevoelkerung-json",
+   "titel": "Synthetische Bevölkerung",
+   "anzahl": 351492,
+   "quelle": "iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, Seed 1",
+   "stufe": "L"
+  },
+  {
+   "id": "personen",
+   "datei": "personen.parquet",
+   "art": "parquet",
+   "titel": "Personen (Startzustand)",
+   "anzahl": 351492
+  },
+  {
+   "id": "haushalte",
+   "datei": "haushalte.parquet",
+   "art": "parquet",
+   "titel": "Haushalte (Startzustand)",
+   "anzahl": 167905
+  },
+  {
    "id": "erreichbarkeit",
    "datei": "erreichbarkeit.json",
    "art": "erreichbarkeit-json",
@@ -117,6 +140,42 @@
    "quelle": "OSM population=*",
    "stufe": "C",
    "guete": "5 von 20 Gemeinden (ohne Breisach am Rhein, Merdingen, Glottertal, Münstertal/Schwarzwald, Oberried, Schallstadt, Bollschweil, Ebringen, Au, Merzhausen, Horben, Gottenheim, Bad Krozingen, Gundelfingen, Vörstetten)"
+  },
+  {
+   "ebene": "Bevölkerung 100-m-Raster",
+   "quelle": "Statistisches Bundesamt (Destatis) (2022-05-15)",
+   "stufe": "A",
+   "guete": "351444 Einwohner im Raster, -0.01 % gegen die Gemeindezahlen"
+  },
+  {
+   "ebene": "Alter, Geschlecht",
+   "quelle": "Zensus 2022, Gemeinde (getrennt) und 100-m-Gitter (5er-Gruppen)",
+   "stufe": "A",
+   "guete": "20 Gemeinden"
+  },
+  {
+   "ebene": "Haushalte (DE)",
+   "quelle": "Zensus 2022, Größe und Typ je Gemeinde, Größe je 100-m-Zelle",
+   "stufe": "A",
+   "guete": "20 Gemeinden"
+  },
+  {
+   "ebene": "Wohnungen und Einwohner je Gebäude",
+   "quelle": "Raster dasymetrisch nach Wohn-BGF verteilt (OSM-Typ, Adressen, Inselnutzung), Zensus-Gebäudeklassen je Zelle",
+   "stufe": "A/L",
+   "guete": "179338 Wohnungen (Soll 177773) in 54468 Gebäuden; Gebäude 1/2/3+ 27587/9388/17493, Zensus 24848/8000/16991"
+  },
+  {
+   "ebene": "Synthetische Bevölkerung",
+   "quelle": "iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, Seed 1",
+   "stufe": "L",
+   "guete": "351492 Personen, 167905 Haushalte, 8498 in Anstalten; Abweichung Alter×Geschlecht 0.00 %, Haushaltsgrößen 0.14 %, Personen je Gebäude 7.5 %, je 100-m-Zelle 0.4 %"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Haushaltstypen",
+   "stufe": "–",
+   "guete": "Wohngemeinschaften sind in Universitätsstädten unterschätzt (P(Typ | Größe) bundesweit geschätzt; Berlin: 1,7 % statt 4,3 % der Haushalte); Anstaltsbewohner sind bis Phase G nach dem Restbedarf des Rasters auf Wohngebäude verteilt, nicht auf Heime"
   },
   {
    "ebene": "Verkehrsmodell (Kfz)",
@@ -170,6 +229,11 @@
   "inseln": 640,
   "wohn_teilflaechen": 585,
   "bgf_m2": 57681079,
-  "anteil_hoehe_gemessen": 0.144
+  "anteil_hoehe_gemessen": 0.144,
+  "wohnungen": 179338,
+  "einwohner": 351444,
+  "wohngebaeude": 54468,
+  "personen": 351492,
+  "haushalte": 167905
  }
 }

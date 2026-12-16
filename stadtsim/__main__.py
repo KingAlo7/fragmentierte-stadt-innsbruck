@@ -35,6 +35,19 @@ def schritte(P):
     if P['gebiet'].get('grenzen'):   # Grenzen aus OSM; sonst gilt die Datei im Repo
         out += [('grenzen', ['grenzen'], [pbf], [d('boundaries.geojson')], 'rechnen'),
                 ('statistik', ['statistik'], [d('boundaries.geojson')], [d('gemeinden_statistik.json')], 'rechnen')]
+    # Bevölkerung: nationale Grunddaten der Länder, die im Gebiet liegen (staedte/_national/<land>/, Aufbereitung mit
+    # python -m stadtsim.national_at bzw. national_de)
+    laender = {P.cfg.get('land')}
+    if P.daten('boundaries.geojson').exists():
+        for f in P.json('daten', 'boundaries.geojson')['features']:
+            k = f['properties'].get('gkz') or ''
+            laender.add({5: 'AT', 8: 'DE'}.get(len(k)))
+    nat = {'AT': ['bevoelkerung_100m.parquet', 'alter_geschlecht.parquet', 'haushalte_bundesland.parquet', 'statistik_austria_gemtab.csv'],
+           'DE': ['gitter_' + m + '.parquet' for m in ('einwohner', 'alter', 'haushalte', 'gebaeude_wohnungen', 'wohnungen_typ', 'miete', 'wohnflaeche')]
+                 + ['gemeinden.parquet']}
+    nat_ein = [str(STAEDTE / '_national' / l / n) for l in sorted(x for x in laender if x in nat) for n in nat[l]]
+    out += [('bevoelkerung', ['bevoelkerung'], [d('boundaries.geojson'), '?' + q['gemeinden_statistik']] + nat_ein,
+             [d('bevoelkerung_raster.parquet'), d('bevoelkerung_gemeinden.json')], 'rechnen')]
     nl, ng = 'roh/norm/landnutzung.geojson', 'roh/norm/gebaeude.geojson'
     tir = P.cfg.get('region') == 'AT-7'
     out += [
@@ -58,9 +71,17 @@ def schritte(P):
          [d('flaechen.json'), d('flaechen_wohnen.json')], 'rechnen'),
         ('erreichbarkeit', ['erreichbarkeit'], [pbf, d('flaechen.json')] + ['?' + g for g in q.get('gtfs', [])], [d('erreichbarkeit.json')], 'rechnen'),
         ('oev_stichprobe', ['oev_stichprobe'], [pbf] + (list(q.get('gtfs', [])) or ['roh/gtfs/*']), [d('oev_stichprobe.json')], 'wenn_vorhanden'),
+        ('gebaeude', ['gebaeude'], [ng, d('flaechen.json'), d('flaechen_wohnen.json'), bld, poi], [d('gebaeude.parquet')], 'rechnen'),
+        ('wohnungen', ['wohnungen'], [d('gebaeude.parquet'), d('bevoelkerung_raster.parquet'), d('bevoelkerung_gemeinden.json')]
+         + ([str(STAEDTE / '_national' / 'AT' / n) for n in ('wohnungen_bezirk.parquet', 'gebaeude_bezirk.parquet')] if 'AT' in laender else []),
+         [d('gebaeude_wohnen.parquet'), d('wohnungen_pruefung.json')], 'rechnen'),
+        ('synthese', ['synthese'], [d('bevoelkerung_gemeinden.json'), d('bevoelkerung_raster.parquet'), d('gebaeude_wohnen.parquet')],
+         [d('haushalte.parquet'), d('personen.parquet'), d('synthese_pruefung.json')], 'rechnen'),
         ('guete', ['guete_schritt'], [d('boundaries.geojson'), d('netz.json'), d('flaechen.json'), '?' + d('erreichbarkeit.json'),
-         '?' + d('oev_stichprobe.json'), '?' + d('herkunft.json'), '?' + q['gemeinden_statistik']], [d('guete.json'), 'GUETE.md'], 'rechnen'),
-        ('export', ['export'], ['roh/norm/gebaeude.geojson', d('flaechen.json'), d('flaechen_wohnen.json'), d('guete.json'), d('boundaries.geojson'),
+         '?' + d('oev_stichprobe.json'), '?' + d('herkunft.json'), '?' + q['gemeinden_statistik'],
+         '?' + d('bevoelkerung_gemeinden.json'), '?' + d('wohnungen_pruefung.json'), '?' + d('synthese_pruefung.json')], [d('guete.json'), 'GUETE.md'], 'rechnen'),
+        ('export', ['export'], [d('gebaeude.parquet'), '?' + d('gebaeude_wohnen.parquet'), '?' + d('haushalte.parquet'), '?' + d('personen.parquet'),
+         '?' + d('synthese_pruefung.json'), d('flaechen.json'), d('flaechen_wohnen.json'), d('guete.json'), d('boundaries.geojson'),
          d('lines.geojson'), d('heat.json'), d('netz.json'), '?' + d('widmung.geojson'), '?' + d('traffic.json'), '?' + d('erreichbarkeit.json')],
          ['modell/modell.json', 'modell/gebaeude.parquet', 'modell/gebaeude.pmtiles'], 'rechnen'),
         ('seite', ['seite'], [d(n) for n in ('boundaries.geojson', 'lines.geojson', 'heat.json', 'netz.json', 'flaechen.json', 'flaechen_wohnen.json')]

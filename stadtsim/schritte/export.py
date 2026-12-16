@@ -1,4 +1,4 @@
-"""Stadtmodell exportieren: der Vertrag zwischen Datenpipeline, Simulationskern und App (Schema-Version 1).
+"""Stadtmodell exportieren: der Vertrag zwischen Datenpipeline, Simulationskern und App (Schema-Version 2).
 
 Aufruf: python -m stadtsim.schritte.export <stadt>   ->  staedte/<stadt>/modell/
 
@@ -6,12 +6,16 @@ Aufruf: python -m stadtsim.schritte.export <stadt>   ->  staedte/<stadt>/modell/
   gebaeude.parquet      GeoParquet (WGS 84): je Gebäude Fläche, Höhe, Geschoße, Bruttogeschoßfläche, Nutzung, Herkunft
                         -> Startzustand für den Simulationskern
   gebaeude.pmtiles      Vektorkacheln der Gebäude für die App (Zoom 13–16)
+  haushalte.parquet     synthetische Haushalte (id, gemeinde, gebaeude, typ, groesse)          -> Startzustand
+  personen.parquet      synthetische Personen (id, haushalt, gebaeude, alter, geschlecht, rolle) -> Startzustand
+  bevoelkerung.json     Auswertung für die App: je Gebiet (gesamt, Gemeinden, Stadtteile) Alterspyramide, Haushalte
+                        nach Größe und Typ; 100-m-Raster mit Einwohnern, Anteil unter 18 / ab 65, Durchschnittsalter
   widmung.pmtiles       Flächenwidmung als Vektorkacheln (falls vorhanden)
   inseln.geojson, wohnen.geojson, grenzen.geojson, barrieren.geojson
   heat.json, netz.json, zaehlstellen.json, erreichbarkeit.json   (wie bisher, für die Ansichten)
 
-Die Nutzung je Gebäude ist vorerst die der Insel, in der es liegt (Kategorie und Bauform). Ab Phase B/C setzen
-Wohnungen, Haushalte und Betriebe die tatsächliche Nutzung.
+Die Nutzung je Gebäude ist die der Insel, in der es liegt (Kategorie und Bauform); dazu OSM-Typ, Adressen,
+Wohnanteil, Wohnungen und Einwohner (Schritte gebaeude und wohnungen, Phase B). Ab Phase C kommen die Betriebe dazu.
 """
 import datetime, json, shutil, subprocess
 import numpy as np
@@ -20,7 +24,7 @@ import shapely
 from shapely.geometry import shape
 from stadtsim.profil import aus_argv, WURZEL
 
-SCHEMA = 1
+SCHEMA = 2
 P = aus_argv()
 Z = P.pfad('modell'); Z.mkdir(exist_ok=True)
 D = lambda n: P.daten(n)
@@ -47,28 +51,71 @@ def inseln(name, quelle):
 n_inseln = inseln('inseln.geojson', 'flaechen.json')
 n_wohnen = inseln('wohnen.geojson', 'flaechen_wohnen.json')
 
-# --- Gebäude ---
-g = gpd.read_file(P.pfad('roh', 'norm', 'gebaeude.geojson'))
-g = g[g.geometry.notna()].copy()
-g['geometry'] = shapely.make_valid(g.geometry.values)
-g = g[g.geometry.geom_type.isin(['Polygon', 'MultiPolygon'])].copy()
-gm = g.to_crs(P.proj.epsg) if P.proj.epsg else None
-g['flaeche_m2'] = (gm.geometry.area if gm is not None else g.geometry.area).round(1).to_numpy()
-g = g[g['flaeche_m2'] >= 15].copy()
-g['geschosse'] = np.maximum(1, np.round(g['hoehe_m'].fillna(0) / GH)).astype('int16')
-g['bgf_m2'] = (g['flaeche_m2'] * g['geschosse']).round(0)
-# Nutzung aus den Inseln (Mittelpunkt in der Insel)
-pt = g.geometry.representative_point()
-for datei, spalte in (('inseln.geojson', 'nutzung'), ('wohnen.geojson', 'bauform')):
-    ins = gpd.read_file(Z / datei)[['cat', 'geometry']]
-    j = gpd.sjoin(gpd.GeoDataFrame(geometry=pt, crs=g.crs), ins, how='left', predicate='within')
-    g[spalte] = j[~j.index.duplicated()]['cat'].reindex(g.index).fillna('').to_numpy()
-g = g.reset_index(drop=True); g.insert(0, 'id', np.arange(len(g), dtype='int64'))
-g['geometry'] = shapely.set_precision(shapely.make_valid(g.geometry.values), 1e-6, mode='pointwise')   # Koordinaten auf ~10 cm
-rp = g.geometry.representative_point()   # Bezugspunkt im Gebäude, für den Kern ohne Geometrie-Bibliothek
-g['lon'], g['lat'] = rp.x.round(6), rp.y.round(6)
-spalten = ['id', 'lon', 'lat', 'flaeche_m2', 'hoehe_m', 'geschosse', 'bgf_m2', 'nutzung', 'bauform', 'hoehe_quelle', 'quelle', 'geometry']
+# --- Gebäude (Bestand aus Schritt gebaeude, Wohnungen und Einwohner aus Schritt wohnungen) ---
+g = gpd.read_parquet(D('gebaeude.parquet'))
+WOHN = ['wohnungen', 'einwohner', 'wohnanteil']
+if D('gebaeude_wohnen.parquet').exists():
+    import pandas as pd
+    w = pd.read_parquet(D('gebaeude_wohnen.parquet'), columns=['id'] + WOHN)
+    g = g.merge(w, on='id', how='left')
+for c in WOHN:
+    if c not in g: g[c] = 0
+g[['wohnungen', 'einwohner']] = g[['wohnungen', 'einwohner']].fillna(0).astype('int32')
+spalten = ['id', 'lon', 'lat', 'flaeche_m2', 'hoehe_m', 'geschosse', 'bgf_m2', 'nutzung', 'bauform', 'osm_typ', 'adressen',
+           'wohnanteil', 'wohnungen', 'einwohner', 'hoehe_quelle', 'quelle', 'geometry']
 g[spalten].to_parquet(Z / 'gebaeude.parquet', compression='zstd', index=False)
+
+
+# --- Synthetische Bevölkerung ---
+def bevoelkerung():
+    if not (D('personen.parquet').exists() and D('haushalte.parquet').exists()): return None
+    import pandas as pd
+    from pyproj import Transformer
+    for n in ('personen.parquet', 'haushalte.parquet'): shutil.copy(D(n), Z / n)
+    pe = pd.read_parquet(D('personen.parquet')); hh = pd.read_parquet(D('haushalte.parquet'))
+    # Gebiet je Gebäude: Gemeinde des Haushalts, Stadtteil aus den Grenzen (Bezugspunkt des Gebäudes)
+    pe = pe.merge(hh[['id', 'gemeinde']].rename(columns={'id': 'haushalt'}), on='haushalt', how='left')
+    pos = g.set_index('id')[['lon', 'lat']]
+    st = gpd.GeoDataFrame([{'name': f['properties']['name'], 'geometry': shape(f['geometry'])} for f in P.json('daten', 'boundaries.geojson')['features']
+                           if f['properties']['kind'] == 'stadtteil'], crs=4326) if D('boundaries.geojson').exists() else None
+    geb_st = pd.Series(dtype=object)
+    if st is not None and len(st):
+        pt = gpd.GeoDataFrame({'id': g['id']}, geometry=gpd.points_from_xy(g['lon'], g['lat']), crs=4326)
+        j = gpd.sjoin(pt, st, how='inner', predicate='within').drop_duplicates('id')
+        geb_st = j.set_index('id')['name']
+    pe['stadtteil'] = pe['gebaeude'].map(geb_st)
+    hh['stadtteil'] = hh['gebaeude'].map(geb_st)
+
+    def auswertung(p, h):
+        pyr = np.zeros((2, 21), int)
+        np.add.at(pyr, (p['geschlecht'].to_numpy() - 1, np.minimum(p['alter'].to_numpy() // 5, 20)), 1)
+        hp = h[h['typ'] != 'anstalt']
+        return {'personen': len(p), 'haushalte': len(hp), 'anstalt': int((h['typ'] == 'anstalt').sum()),
+                'alter_mittel': round(float(p['alter'].mean()), 1) if len(p) else None,
+                'pyramide': {'m': pyr[0].tolist(), 'w': pyr[1].tolist()},
+                'groessen': np.bincount(np.minimum(hp['groesse'].to_numpy(), 6), minlength=7)[1:].tolist(),
+                'typen': {k: int(v) for k, v in hp['typ'].value_counts().items()}}
+
+    gebiete = {'gesamt': auswertung(pe, hh)}
+    gebiete['gemeinden'] = {n: auswertung(pe[pe['gemeinde'] == n], hh[hh['gemeinde'] == n]) for n in sorted(hh['gemeinde'].dropna().unique())}
+    gebiete['stadtteile'] = {n: auswertung(pe[pe['stadtteil'] == n], hh[hh['stadtteil'] == n]) for n in sorted(pe['stadtteil'].dropna().unique())}
+    # 100-m-Raster aus den Personen (Lage des Gebäudes)
+    q = pe[pe['gebaeude'] >= 0].join(pos, on='gebaeude')
+    x, y = Transformer.from_crs(4326, 3035, always_xy=True).transform(q['lon'].to_numpy(), q['lat'].to_numpy())
+    q = q.assign(n=(np.floor(y / 100) * 100).astype(int), e=(np.floor(x / 100) * 100).astype(int))
+    z = q.groupby(['n', 'e']).agg(ew=('id', 'size'), u18=('alter', lambda a: (a < 18).sum()), ue65=('alter', lambda a: (a >= 65).sum()),
+                                  am=('alter', 'mean')).reset_index()
+    lo, la = Transformer.from_crs(3035, 4326, always_xy=True).transform(z['e'].to_numpy() + 50.0, z['n'].to_numpy() + 50.0)
+    gebiete['raster'] = {'spalten': ['lon', 'lat', 'einwohner', 'unter18', 'ab65', 'alter_mittel'],
+                         'zellen': [[round(a, 5), round(b, 5), int(c), int(d), int(e), round(float(f), 1)]
+                                    for a, b, c, d, e, f in zip(lo, la, z['ew'], z['u18'], z['ue65'], z['am'])]}
+    sp = D('synthese_pruefung.json')
+    if sp.exists(): gebiete['pruefung'] = {k: v for k, v in json.load(open(sp, encoding='utf8')).items() if k != 'gemeinden'}
+    json.dump(gebiete, open(Z / 'bevoelkerung.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    return gebiete
+
+
+bev = bevoelkerung()
 
 
 def pmtiles(gdf, name, layer, minz, maxz):
@@ -79,7 +126,7 @@ def pmtiles(gdf, name, layer, minz, maxz):
                             dataset_options={'NAME': layer, 'MINZOOM': minz, 'MAXZOOM': maxz})   # Zoombereich der Datei (GDAL-Vorgabe wäre 0–5)
 
 
-pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'hoehe_quelle', 'geometry']], 'gebaeude.pmtiles', 'gebaeude', 13, 16)
+pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'wohnungen', 'einwohner', 'hoehe_quelle', 'geometry']], 'gebaeude.pmtiles', 'gebaeude', 13, 16)
 w = gdf_aus(D('widmung.geojson'))
 if w is not None: pmtiles(w, 'widmung.pmtiles', 'widmung', 11, 15)
 
@@ -120,6 +167,11 @@ if (Z / 'widmung.pmtiles').exists():
     ebenen.append({'id': 'widmung', 'datei': 'widmung.pmtiles', 'art': 'pmtiles', 'layer': 'widmung', 'titel': 'Flächenwidmung', 'quelle': 'amtlich', 'stufe': 'A'})
 if (Z / 'zaehlstellen.json').exists():
     ebenen.append({'id': 'zaehlstellen', 'datei': 'zaehlstellen.json', 'art': 'json', 'titel': 'Verkehrszählstellen', 'quelle': 'Land Tirol, ASFINAG', 'stufe': 'A'})
+if bev:
+    ebenen.append({'id': 'bevoelkerung', 'datei': 'bevoelkerung.json', 'art': 'bevoelkerung-json', 'titel': 'Synthetische Bevölkerung',
+                   'anzahl': bev['gesamt']['personen'], 'quelle': quelle('Synthetische Bevölkerung'), 'stufe': stufe('Synthetische Bevölkerung')})
+    ebenen.append({'id': 'personen', 'datei': 'personen.parquet', 'art': 'parquet', 'titel': 'Personen (Startzustand)', 'anzahl': bev['gesamt']['personen']})
+    ebenen.append({'id': 'haushalte', 'datei': 'haushalte.parquet', 'art': 'parquet', 'titel': 'Haushalte (Startzustand)', 'anzahl': bev['gesamt']['haushalte']})
 if (Z / 'erreichbarkeit.json').exists():
     ebenen.append({'id': 'erreichbarkeit', 'datei': 'erreichbarkeit.json', 'art': 'erreichbarkeit-json', 'titel': 'Erreichbarkeit der Inseln',
                    'quelle': quelle('Erreichbarkeit'), 'stufe': stufe('Erreichbarkeit')})
@@ -131,7 +183,10 @@ meta = {'schema': SCHEMA, 'id': P.id, 'name': P['name'], 'kernstadt': P['kernsta
         'erstellt': datetime.date.today().isoformat(), 'commit': commit,
         'ebenen': ebenen, 'guete': guete, 'herkunft': hk,
         'kennzahlen': {'gebaeude': len(g), 'inseln': n_inseln, 'wohn_teilflaechen': n_wohnen,
-                       'bgf_m2': int(g['bgf_m2'].sum()), 'anteil_hoehe_gemessen': round(float((g['hoehe_quelle'] == 'gemessen').mean()), 3)}}
+                       'bgf_m2': int(g['bgf_m2'].sum()), 'anteil_hoehe_gemessen': round(float((g['hoehe_quelle'] == 'gemessen').mean()), 3),
+                       'wohnungen': int(g['wohnungen'].sum()), 'einwohner': int(g['einwohner'].sum()),
+                       'wohngebaeude': int((g['wohnungen'] > 0).sum()),
+                       'personen': bev['gesamt']['personen'] if bev else 0, 'haushalte': bev['gesamt']['haushalte'] if bev else 0}}
 json.dump(meta, open(Z / 'modell.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 # Liste aller Städte mit Modell (für die App, auch statisch auf GitHub Pages)
 liste = []
