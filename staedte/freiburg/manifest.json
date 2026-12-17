@@ -338,20 +338,22 @@
     "daten/netz.json": "6f2cdb12a80c50452bfbca05002628bf7c81266515763014138e0abf859f2ab0",
     "/stadtsim/vorgaben/gebaeude.toml": "8b62c9ca724819c814d05a1f655fa780ba1fb0fd15ba56537a492bbc5cb867ac",
     "/stadtsim/erreichbarkeit_export.py": "19aec008490533c092900e06ce8e3ee3ed35d5f9beadf1a472c4ad5ee53ae452",
+    "/home/user/roh_neu/Freiburg.osm.pbf": "5d9fc749dc207a387ed7a4dda20abde156ccc08d5144315c44daa7c10279c182",
+    "/stadtsim/wegenetz.py": "5e80f600634756f8947beb5a366fcb12ad1d289532b3b1233a61ba622cbe2f0b",
     "/stadtsim/verkehrsfluss.py": "7995ff479336b29db642129bbc7d910ff86e2d02ceaa8237494b6b8663dc4592",
     "stadt.toml": "f5e90d297889aa28c1bdf2719a4f40d85a90fe30a4d4567c03e8d74cc48217e3",
     "/staedte/_vorgaben.toml": "cbd1de5322ebb5bae5963fe76cac6815cc9489c5053f0ea70c6fa3c95d704764",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
-    "/stadtsim/schritte/export.py": "7ef33e67a48e27bf2029aaf85e328835b8358b2973a9f07a08e7f1491c400ff6"
+    "/stadtsim/schritte/export.py": "2c329a4c4b067dabd01048639d4a870c84cb97fd64324837ea471ad97509c8d1"
    },
    "ausgaben": {
-    "modell/modell.json": "c813b3297ab1c01caa7e284b0ad2c347c720e96c13e71d0aad40ae338779ca0e",
+    "modell/modell.json": "79d2dd30e388b9e257a1c075077fdb4c532ca4a3c1f1cbff9616bdca65376d15",
     "modell/gebaeude.parquet": "a7184e5eddb8e42b50f42776faee90afe0dd30fc848f4095d390d7e7061a946b",
-    "modell/gebaeude.pmtiles": "bd24be5129c5483df7cd67ce65616fb8456fe1932a4b5e0c9cf53d6f0c8c0dbf"
+    "modell/gebaeude.pmtiles": "034d6f72865c9e3aec0a52be023803add8281d65c1b0ce8327fba171a70c85fc"
    },
-   "commit": "747f4be+lokal",
-   "sekunden": 81.1,
-   "zeit": "2026-12-17T16:14:23+00:00"
+   "commit": "18f77bf+lokal",
+   "sekunden": 94.1,
+   "zeit": "2026-12-17T16:38:14+00:00"
   },
   "bevoelkerung": {
    "eingaben": {

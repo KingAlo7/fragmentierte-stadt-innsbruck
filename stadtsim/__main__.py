@@ -161,7 +161,7 @@ def schritte(P):
          d('lines.geojson'), d('heat.json'), d('netz.json'), '?' + d('widmung.geojson'), '?' + d('traffic.json'), '?' + d('erreichbarkeit.json'),
          '?' + d('strassen_links.parquet'), '?' + d('verkehr_sim.parquet'), '?' + d('verkehr_pruefung.json'), '?' + d('kfz_routen.parquet'),
          '?' + d('betriebe_bilanz.parquet'), '?' + d('wirtschaft.json'), '?' + d('gebaeude_info.parquet'), str(CODE / 'vorgaben' / 'gebaeude.toml'),
-         '?' + d('reisezeiten.npz'), str(CODE / 'erreichbarkeit_export.py'), '?' + d('gebaeude_markt.parquet'), '?' + d('wohnungen.parquet'),
+         '?' + d('reisezeiten.npz'), str(CODE / 'erreichbarkeit_export.py'), pbf, str(CODE / 'wegenetz.py'), '?' + d('gebaeude_markt.parquet'), '?' + d('wohnungen.parquet'),
          '?' + d('wohnungsmarkt.json'), '?' + d('umzuege.parquet'), '?' + d('umzuege_pruefung.json'),
          str(CODE / 'verkehrsfluss.py')],
          ['modell/modell.json', 'modell/gebaeude.parquet', 'modell/gebaeude.pmtiles'], 'rechnen'),
