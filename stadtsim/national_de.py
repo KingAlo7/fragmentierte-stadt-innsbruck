@@ -5,7 +5,9 @@
 Ergebnis unter staedte/_national/DE/ (nicht im Repo, zu groß; mit diesem Befehl neu erzeugbar):
 
 gitter     100-m-Gitter ETRS89-LAEA, je Merkmal eine Datei gitter_<merkmal>.parquet mit n, e (Ecke unten links, EPSG:3035)
-           und den Spalten des Zensus. Gesperrte Felder ("–") sind leer (null).
+           und den Spalten des Zensus. Gesperrte Felder ("–") sind leer (null). Nur einzelne Merkmale: gitter:baujahr,eigentum
+           Wohnungsmarkt: baujahr (Wohnungen nach Baujahresklassen), eigentum (Eigentümerquote in %), leerstand und
+           leerstand_markt (Leerstandsquote, marktaktive Leerstandsquote in %), miete (Nettokaltmiete je m²)
 erwerb     Erwerbsstatus, Erwerbstätige nach Alter und Wirtschaftszweig (Gemeinden ab 10 000 Einwohnern, Kreise) -> erwerb.parquet
 gemeinden  Regionaltabellen auf Gemeindeebene -> gemeinden.parquet (ags 8-stellig, name, einwohner, Geschlecht,
            Altersgruppen, Haushaltsgrößen, Haushaltstypen)
@@ -31,7 +33,13 @@ GITTER = {
     'wohnungen_typ': ('Wohnungen_nach_Gebaeudetyp_Groesse.zip', {'Insgesamt_Wohnungen': 'insgesamt'}),
     'miete': ('Durchschnittliche_Nettokaltmiete_und_Anzahl_der_Wohnungen.zip', {'durchschnMieteQM': 'miete_m2', 'AnzahlWohnungen': 'wohnungen'}),
     'wohnflaeche': ('Flaeche_der_Wohnung_10m2_Intervalle.zip', {'Insgesamt_Wohnungen': 'insgesamt'}),
+    # Wohnungsmarkt (Phase F)
+    'baujahr': ('Wohnungen_mod_MZ_Baujahresklassen_in_Gitterzellen.zip', {'Insgesamt_Wohnungen': 'insgesamt'}),
+    'eigentum': ('Eigentuemerquote_in_Gitterzellen.zip', {'Eigentuemerquote': 'quote'}),
+    'leerstand': ('Leerstandsquote_in_Gitterzellen.zip', {'Leerstandsquote': 'quote'}),
+    'leerstand_markt': ('Marktaktive_Leerstandsquote_in_Gitterzellen.zip', {'marktaktive_Leerstandsquote': 'quote'}),
 }
+KOMMA = {'durchschnMieteQM', 'Eigentuemerquote', 'Leerstandsquote', 'marktaktive_Leerstandsquote'}   # Dezimalwerte
 TABELLEN = {   # Datei, Blatt, Spalten-Umbenennung (Präfix-Ersetzung)
     'bevoelkerung': ('Regionaltabelle_Bevoelkerung.xlsx', 'CSV-Einwohnerzahl', {'EWZ': 'einwohner'}),
     'demografie': ('Regionaltabelle_Demografie.xlsx', 'CSV-Demografie',
@@ -62,22 +70,36 @@ def holen(roh, datei):
     return p
 
 
-def gitter(roh):
+def _csv_aus_archiv(pfad):
+    """Die 100-m-Datei aus dem Archiv; Destatis liefert manche .zip als 7-Zip-Archiv aus."""
+    ist100 = lambda n: n.endswith('.csv') and '100m-Gitter' in n
+    if zipfile.is_zipfile(pfad):
+        with zipfile.ZipFile(pfad) as zf: return zf.read(next(n for n in zf.namelist() if ist100(n)))
+    import py7zr, tempfile
+    with py7zr.SevenZipFile(pfad) as z, tempfile.TemporaryDirectory() as tmp:
+        name = next(n for n in z.getnames() if ist100(n))
+        z.extract(path=tmp, targets=[name])
+        return (Path(tmp) / name).read_bytes()
+
+
+def gitter(roh, nur=None):
     ZIEL.mkdir(parents=True, exist_ok=True)
     for merkmal, (datei, umben) in GITTER.items():
-        with zipfile.ZipFile(holen(roh, datei)) as zf:
-            name = next(n for n in zf.namelist() if n.endswith('100m-Gitter.csv'))
-            roh_csv = zf.read(name)
+        if nur and merkmal not in nur: continue
+        roh_csv = _csv_aus_archiv(holen(roh, datei))
+        kopf = roh_csv[:roh_csv.index(b'\n')].decode('utf-8-sig').strip().split(';')
+        # alles als Text lesen: Dezimalkomma in Quoten und Mieten, Tausenderpunkt in großen Zählwerten (1.487)
         t = pcsv.read_csv(io.BytesIO(roh_csv), parse_options=pcsv.ParseOptions(delimiter=';'),
                           convert_options=pcsv.ConvertOptions(null_values=['–', '-', '.', ''], strings_can_be_null=True,
-                                                              decimal_point=','))
+                                                              column_types={k: pa.string() for k in kopf}))
         ne = pc.extract_regex(t.column(0), r'N(?P<n>\d+)E(?P<e>\d+)')   # CRS3035RES100mN2689100E4337000
         spalten = {'n': pc.cast(pc.struct_field(ne, 'n'), pa.int32()), 'e': pc.cast(pc.struct_field(ne, 'e'), pa.int32())}
-        for k in t.column_names[3:]:
-            if k == 'werterlaeuternde_Zeichen': continue
+        for k in t.column_names[1:]:
+            if k == 'werterlaeuternde_Zeichen' or k.startswith(('x_mp', 'y_mp')): continue
             c = t.column(k)
-            if pa.types.is_string(c.type): c = pc.cast(c, pa.float32())
-            spalten[umben.get(k, k)] = pc.cast(c, pa.float32() if k == 'durchschnMieteQM' else pa.int32())
+            if k in KOMMA: spalten[umben.get(k, k)] = pc.cast(pc.replace_substring(c, ',', '.'), pa.float32())
+            else:   # Zählwerte: Tausendertrennung je nach Datei mit Punkt oder Komma (Baujahr: 1,487)
+                spalten[umben.get(k, k)] = pc.cast(pc.replace_substring_regex(c, r'[.,]', ''), pa.int32())
         out = pa.table(spalten).replace_schema_metadata({'quelle': QUELLE, 'url': BASIS + datei, 'stand': STAND, 'crs': 'EPSG:3035',
                                                           'zelle': 'Ecke unten links, 100 m', 'hinweis': 'Cell-Key-Methode; gesperrt = null'})
         pq.write_table(out, ZIEL / f'gitter_{merkmal}.parquet', compression='zstd')
@@ -149,4 +171,6 @@ def erwerb(roh):
 
 if __name__ == '__main__':
     roh = Path(sys.argv[1]); roh.mkdir(parents=True, exist_ok=True)
-    for w in sys.argv[2:] or ['gitter', 'gemeinden', 'erwerb']: globals()[w](roh)
+    for w in sys.argv[2:] or ['gitter', 'gemeinden', 'erwerb']:
+        name, _, arg = w.partition(':')
+        globals()[name](roh, *([arg.split(',')] if arg else []))

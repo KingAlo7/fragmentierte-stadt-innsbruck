@@ -13,4 +13,5 @@ r5py        # braucht Java 21
 pyogrio
 pandas
 pyarrow     # Parquet (Stadtmodell, nationale Grunddaten)
+py7zr       # einige Zensus-Gitter (DE) sind 7-Zip-Archive
 pdfplumber  # Input-Output-Tabelle aus der PDF-Publikation lesen (nur national_at io)

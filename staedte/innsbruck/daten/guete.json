@@ -126,6 +126,36 @@
   "guete": "simulierte Kommunalsteuer 126 Mio. € gegen amtliche Gemeindeabgaben insgesamt 119 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
  },
  {
+  "ebene": "Wohnungsmarkt: Wohnungen und Rechtsverhältnis",
+  "quelle": "Mikrozensus Wohnen 2025 (Rechtsverhältnis nach Gebäudegröße, Bundesland, Gemeindegröße und Haushaltsgröße; Gemeinde- und Genossenschaftshäuser nach Bauperiode)",
+  "stufe": "B/S",
+  "guete": "104531 Wohnungen, 17.7 % ohne Haushalt im Modell; Eigentum 39 %, private Miete 33 %, Gemeinde 6 %, Genossenschaft 12 %, sonstige 10 %; Bundesland laut Mikrozensus Eigentum 54 %, Miete 20 %, Gemeinde 4 %, Genossenschaft 9 % (das Gebiet ist städtischer)"
+ },
+ {
+  "ebene": "Wohnungsmarkt: Mieten und Kaufpreise",
+  "quelle": "Mieten: Mikrozensus 2025 je Bundesland nach Rechtsverhältnis, Bauperiode, Gemeindegröße und Mietvertragsdauer; Kaufpreise: Immobilien-Durchschnittspreise 2025 je Bezirk, Bauperiode und Wohnfläche (Statistik Austria); Lagefaktor hedonisch (Arbeitsplätze in 30 min, Versorgung, Freiraum, Straßenlärm)",
+  "stufe": "A/B/L",
+  "guete": "Nettomiete je m²: privat 12.55 €  Gemeinde 6.21 €  Genossenschaft 6.68 €; Neuvertrag (Median) 15.34 €; Kaufpreis (Median) 5 191 € je m²"
+ },
+ {
+  "ebene": "Wohnungsmarkt: Bodenwert",
+  "quelle": "Verkehrswert der Wohnungen minus Gebäudewert je m² Grund, über die Nachbarschaft ausgebreitet",
+  "stufe": "L/S",
+  "guete": "Prüfung ohne Anpassung gegen die Baugrundpreise je Gemeinde (Statistik Austria, 13 Gemeinden, Häuser mit 1–2 Wohnungen): Rangkorrelation 0.654, Median simuliert/amtlich 0.94, mittlere Abweichung 28.2 %"
+ },
+ {
+  "ebene": "Bekannte Schwäche",
+  "quelle": "Bauperiode",
+  "stufe": "–",
+  "guete": "kein offenes Baujahr je Gebäude in Österreich: Verteilung je Gemeinde aus dem Mikrozensus, welches Gebäude alt ist, nur geschätzt (Abstand zu alten Gebäuden laut OSM)"
+ },
+ {
+  "ebene": "Bekannte Schwäche",
+  "quelle": "Straßenlärm",
+  "stufe": "–",
+  "guete": "69.0 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
+ },
+ {
   "ebene": "Touristenverkehr (Pkw)",
   "quelle": "Gäste und Ankünfte: Stadt Innsbruck, Beherbergungsstatistik 2025; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen",
   "stufe": "A/S",

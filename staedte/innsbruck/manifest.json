@@ -345,6 +345,7 @@
     "daten/arbeit_pruefung.json": "65ab107d25a52c348dc2b2d4131d2d8ec27108c79aae2c76789923a668ed5595",
     "daten/verkehrsmittel_pruefung.json": "61c461ad09587efa0ca7befbafd2aa8651dbce66dfb23f838c7985f3879bfedb",
     "daten/verkehr_pruefung.json": "034e53cf88a9f86ec85731519e2e9ed0c723d67a50ec014b2d62d2da52de0df7",
+    "daten/wohnungsmarkt.json": "21167fb68ed6d278282499c94f29c94d01760db9685f787efedb04e9b4c8686a",
     "daten/boundaries.geojson": "f4515350ee151855a437ee66f0efdba637a4a4ccb73846e61efd6921b33b9cab",
     "daten/netz.json": "1a9397b9f8eeeb923645d78a60493729aecc21d47afb717f5caf3a2fa88f6773",
     "daten/flaechen.json": "a5341f5234a96271ec09b85ef2a897c9f5b543e6e6a9b85dcb14527b34c59ad5",
@@ -352,15 +353,15 @@
     "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
     "/stadtsim/schritte/guete_schritt.py": "3cc78cc094a9abe6ec27616f89db57af4cd4e1bc05083ad0bc84bff75435608a",
-    "/stadtsim/guete.py": "bda1861f08570997c4c66faea7e1d2ea697e4e4bec97cf436050ea8cf6ffa3e7"
+    "/stadtsim/guete.py": "eb3533c665445c21cccd5796c6b4ad1eaf87af23b855ac72cf397ac3842c295b"
    },
    "ausgaben": {
-    "daten/guete.json": "92c0f08bdbb8c7f05ac2a9a0c3c7e671f57b6d4518426807a08053e626ee767b",
-    "GUETE.md": "f4b68f6e79ea1884f0f722a6ed84b08ad25db65786285134abd99133f9d58565"
+    "daten/guete.json": "20af49da558e3f779fdc1407656f98feb9852eb0eef7c1209c09315e66f60ab4",
+    "GUETE.md": "73d8c435146cb438245a3317d5ca962f3db8bdcba6337c456d644c9dc88c5a0d"
    },
-   "commit": "fb547a9+lokal",
+   "commit": "c1c53f6+lokal",
    "sekunden": 0.2,
-   "zeit": "2026-12-17T08:41:12+00:00"
+   "zeit": "2026-12-17T13:06:30+00:00"
   },
   "export": {
    "eingaben": {
@@ -383,10 +384,13 @@
     "daten/wirtschaft.json": "ffe1c34b1f96a09ae4931c1f24788314c5c9aa3539f38321e0cde2a82c80419c",
     "daten/gebaeude_info.parquet": "f959691e58b16376a4debc544c5fd8e5e6c6334d1ff25cee3a454d26bc6e737f",
     "daten/reisezeiten.npz": "419c7ae09e094a4b71eca2458d5da6d87695b704c105e03f7bc9830968dd648f",
+    "daten/gebaeude_markt.parquet": "85cd327e6b6aeeb0e9de9a327e850adc95e22a0f3181d92b168d033b1bb41a54",
+    "daten/wohnungen.parquet": "d82ae54dafce6a2d2626eaac48f1144e64715db5ab041f52e3ca8442d1b658b2",
+    "daten/wohnungsmarkt.json": "21167fb68ed6d278282499c94f29c94d01760db9685f787efedb04e9b4c8686a",
     "daten/gebaeude.parquet": "a77c9ce357abdd7cb5ba90756b6ed5fde755fb4a01d67f21c2a34dfe3d70b99c",
     "daten/flaechen.json": "a5341f5234a96271ec09b85ef2a897c9f5b543e6e6a9b85dcb14527b34c59ad5",
     "daten/flaechen_wohnen.json": "66566be486c1a0e517c1e04aa66855d9c82a1f8099daeaf9c30c5df14005273f",
-    "daten/guete.json": "92c0f08bdbb8c7f05ac2a9a0c3c7e671f57b6d4518426807a08053e626ee767b",
+    "daten/guete.json": "20af49da558e3f779fdc1407656f98feb9852eb0eef7c1209c09315e66f60ab4",
     "daten/boundaries.geojson": "f4515350ee151855a437ee66f0efdba637a4a4ccb73846e61efd6921b33b9cab",
     "daten/lines.geojson": "55b88741a61e4de68483db7d380efd4eac768919422ba43bdb7f6dbbec4098ff",
     "daten/heat.json": "189ef83b81af7847e75c55f96e30cbc51b8912dcdaac53000b4e84658fb928c0",
@@ -397,16 +401,16 @@
     "stadt.toml": "95bd5c4bb024b732d80e7a921d50e4c18bdf40e395810d49007cb05c948102bd",
     "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
-    "/stadtsim/schritte/export.py": "d9f0ea9115a475bc7eabb61a984738e097b7d4784fea8f8ada95a013c991bed8"
+    "/stadtsim/schritte/export.py": "68faf731e69038a9dfee0d1769cfb648946a36e3fbdbc28caaa9b6d3b969cf33"
    },
    "ausgaben": {
-    "modell/modell.json": "2c9b5e49cb309ff4ad8baaea941bb6b6b6ca8672953e081dbe6fd03636f9dfbc",
-    "modell/gebaeude.parquet": "b2b3d0ef2a96c73f2fa19c33eb755129968483b6ec83531be0b6e0fbedb8886f",
-    "modell/gebaeude.pmtiles": "cb130568f39a9d1880b3390a3a13b3f6f0331c8a415faa2364368d5e5da27e6d"
+    "modell/modell.json": "490e8b91719f3a6b749c11fd45a10b98e1faf78054c4a8d6965f38f55f72222a",
+    "modell/gebaeude.parquet": "180eb0602b62296e1febbc3780230531f4880489fee1d46a6a81b6ec238ce122",
+    "modell/gebaeude.pmtiles": "3f553798427f84d1c3c605f2a5e0db1e7b907486ee19c0063879aa5ee0b278c3"
    },
-   "commit": "653a1a2+lokal",
-   "sekunden": 30.4,
-   "zeit": "2026-12-17T11:25:16+00:00"
+   "commit": "c1c53f6+lokal",
+   "sekunden": 31.2,
+   "zeit": "2026-12-17T13:07:01+00:00"
   },
   "bevoelkerung": {
    "eingaben": {
@@ -874,6 +878,44 @@
    "commit": "653a1a2+lokal",
    "sekunden": 24.6,
    "zeit": "2026-12-17T11:24:46+00:00"
+  },
+  "wohnungsmarkt": {
+   "eingaben": {
+    "daten/gemeinden_statistik.json": "f12633f6d6edf59c8528f4786f417f5e48719ad241b82ab81b3d3ff592dde3c7",
+    "daten/verkehr_sim.parquet": "966bd3f49589220e3bd58e80094ea190de76299817427b5c603972a7d39edd07",
+    "daten/gebaeude.parquet": "a77c9ce357abdd7cb5ba90756b6ed5fde755fb4a01d67f21c2a34dfe3d70b99c",
+    "daten/gebaeude_wohnen.parquet": "636d1e5e1bae300ad9134b5d1bbc5c0af28cd26b628bd46fcdaa7f724372895e",
+    "daten/haushalte.parquet": "71e538980f5253b2921d925a7c15638541bc965d3ed9264e53e2c8ee2a1f6417",
+    "daten/betriebe.parquet": "b057b5965eaaf82b49c4bd52af34d4c024429f3c1cbeda3878876c2d45d098c0",
+    "daten/boundaries.geojson": "f4515350ee151855a437ee66f0efdba637a4a4ccb73846e61efd6921b33b9cab",
+    "daten/reisezeiten.npz": "419c7ae09e094a4b71eca2458d5da6d87695b704c105e03f7bc9830968dd648f",
+    "daten/strassen_links.parquet": "f3158e8c8f64816120bd5e95b2e78e667812a41484a8b1dc076933c8047ac5b3",
+    "roh/osm/bld.json": "f56e06012de987aa54017d19a99831710623e46019d16e47ef1e0a914f66aba5",
+    "roh/norm/landnutzung.geojson": "67e82e38576b89d9b01a5389475de5a8203306de9818ccb2c23d2db8fd1c9053",
+    "/stadtsim/vorgaben/wohnungsmarkt.toml": "6ea428d29756cc478fdb12a25792b9d5036ad6c690bd7d73efb7389f0733fb2d",
+    "/stadtsim/vorgaben/gebaeude.toml": "8b62c9ca724819c814d05a1f655fa780ba1fb0fd15ba56537a492bbc5cb867ac",
+    "/stadtsim/vorgaben/mobilitaet.toml": "75be053ba0f4c719667fb0f8b9278e13c1c360e4cfc8a0cfc05abfeaba3355b2",
+    "/staedte/_national/AT/mieten.parquet": "4b5da201f485fcb75e36173378e9cf077e21a88a55f7485d2f7de40ca70a5939",
+    "/staedte/_national/AT/bauperiode.parquet": "456a3b21e82425d5648e41a829ef7ad6522018f0f4ca8009b303424de108b876",
+    "/staedte/_national/AT/rechtsverhaeltnis.parquet": "4fa14e6fd8f0f33f2ee8c8caf0edd56f64b54a9715242fb464f984c66fca1d0c",
+    "/staedte/_national/AT/rechtsverhaeltnis_1_2_whg.parquet": "a0ba48a93105fdf40b97a3f1fb155beb7a0c704184cdc6c9efaf3f7e1b26763f",
+    "/staedte/_national/AT/rechtsverhaeltnis_3_whg.parquet": "a09bb16767738c4ce01fd4e33a72266b782ad27213a860e7d59a2f014c6a49f7",
+    "/staedte/_national/AT/immo_wohnungen.parquet": "e1902c34aa5646903df13795c149eb7456ac90d71d056892fdfd2b4983031865",
+    "/staedte/_national/AT/immo_haeuser.parquet": "f95f240584817153b8810d3639d3b83a3d82c4fe6a78427e9fd5f0f336891c27",
+    "/staedte/_national/AT/immo_baugrund.parquet": "b7d10ff5d1da4df6b5e68235859e3a8ecfe2dcfa4f060ccff3cd6b12634f2ae4",
+    "stadt.toml": "95bd5c4bb024b732d80e7a921d50e4c18bdf40e395810d49007cb05c948102bd",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/wohnungsmarkt.py": "5b8ceced2acdd180188ec9e9c64e9eeafde0078ff7b7fe1e2e0e08b6669ed9f0"
+   },
+   "ausgaben": {
+    "daten/wohnungen.parquet": "d82ae54dafce6a2d2626eaac48f1144e64715db5ab041f52e3ca8442d1b658b2",
+    "daten/gebaeude_markt.parquet": "85cd327e6b6aeeb0e9de9a327e850adc95e22a0f3181d92b168d033b1bb41a54",
+    "daten/wohnungsmarkt.json": "21167fb68ed6d278282499c94f29c94d01760db9685f787efedb04e9b4c8686a"
+   },
+   "commit": "c1c53f6+lokal",
+   "sekunden": 4.9,
+   "zeit": "2026-12-17T13:06:30+00:00"
   }
  }
 }

@@ -1,0 +1,149 @@
+{
+ "wohnungen": 104531,
+ "bewohnt": 86041,
+ "leer": 18490,
+ "leerstand_prozent": 17.7,
+ "rechtsverhaeltnis_prozent": {
+  "miete": 32.9,
+  "wohnungseigentum": 28.9,
+  "genossenschaft": 12.5,
+  "hauseigentum": 10.4,
+  "sonstige": 9.7,
+  "gemeinde": 5.6
+ },
+ "baujahr_quelle": {
+  "mikrozensus": 19335,
+  "osm": 91
+ },
+ "miete_m2_mittel": {
+  "gemeinde": 6.21,
+  "genossenschaft": 6.68,
+  "miete": 12.55
+ },
+ "uebertragen_wohnungen": 0,
+ "marktmiete_m2_median": 15.34,
+ "preis_m2_median": 5191.0,
+ "lage": {
+  "laerm_ueber_55db_prozent": 69.0,
+  "gruen_mittel": 0.323
+ },
+ "mikrozensus_bundesland_prozent": {
+  "hauseigentum": 34.8,
+  "wohnungseigentum": 19.5,
+  "gemeinde": 4.0,
+  "genossenschaft": 9.1,
+  "andere_hauptmiete": 20.1,
+  "sonstige": 12.4
+ },
+ "bodenwert_gegen_baugrund": {
+  "gemeinden": [
+   {
+    "gemeinde": "Aldrans",
+    "gkz": "70302",
+    "haeuser": 428,
+    "bodenwert_sim": 652.0,
+    "baugrund_amtlich": 966.0,
+    "verhaeltnis": 0.68
+   },
+   {
+    "gemeinde": "Ampass",
+    "gkz": "70303",
+    "haeuser": 219,
+    "bodenwert_sim": 627.0,
+    "baugrund_amtlich": 617.2,
+    "verhaeltnis": 1.02
+   },
+   {
+    "gemeinde": "Götzens",
+    "gkz": "70312",
+    "haeuser": 641,
+    "bodenwert_sim": 1160.0,
+    "baugrund_amtlich": 989.5,
+    "verhaeltnis": 1.17
+   },
+   {
+    "gemeinde": "Innsbruck",
+    "gkz": "70101",
+    "haeuser": 4333,
+    "bodenwert_sim": 1459.0,
+    "baugrund_amtlich": 1050.5,
+    "verhaeltnis": 1.39
+   },
+   {
+    "gemeinde": "Lans",
+    "gkz": "70325",
+    "haeuser": 195,
+    "bodenwert_sim": 577.0,
+    "baugrund_amtlich": 966.0,
+    "verhaeltnis": 0.6
+   },
+   {
+    "gemeinde": "Mutters",
+    "gkz": "70331",
+    "haeuser": 421,
+    "bodenwert_sim": 385.0,
+    "baugrund_amtlich": 963.6,
+    "verhaeltnis": 0.4
+   },
+   {
+    "gemeinde": "Natters",
+    "gkz": "70332",
+    "haeuser": 392,
+    "bodenwert_sim": 589.0,
+    "baugrund_amtlich": 834.5,
+    "verhaeltnis": 0.71
+   },
+   {
+    "gemeinde": "Patsch",
+    "gkz": "70338",
+    "haeuser": 159,
+    "bodenwert_sim": 293.0,
+    "baugrund_amtlich": 966.0,
+    "verhaeltnis": 0.3
+   },
+   {
+    "gemeinde": "Rum",
+    "gkz": "70346",
+    "haeuser": 558,
+    "bodenwert_sim": 1153.0,
+    "baugrund_amtlich": 1108.1,
+    "verhaeltnis": 1.04
+   },
+   {
+    "gemeinde": "Schönberg im Stubaital",
+    "gkz": "70350",
+    "haeuser": 184,
+    "bodenwert_sim": 405.0,
+    "baugrund_amtlich": 370.0,
+    "verhaeltnis": 1.09
+   },
+   {
+    "gemeinde": "Thaur",
+    "gkz": "70358",
+    "haeuser": 615,
+    "bodenwert_sim": 841.0,
+    "baugrund_amtlich": 1108.1,
+    "verhaeltnis": 0.76
+   },
+   {
+    "gemeinde": "Völs",
+    "gkz": "70364",
+    "haeuser": 581,
+    "bodenwert_sim": 1340.0,
+    "baugrund_amtlich": 989.5,
+    "verhaeltnis": 1.35
+   },
+   {
+    "gemeinde": "Zirl",
+    "gkz": "70369",
+    "haeuser": 827,
+    "bodenwert_sim": 810.0,
+    "baugrund_amtlich": 863.4,
+    "verhaeltnis": 0.94
+   }
+  ],
+  "rangkorrelation": 0.654,
+  "median_verhaeltnis": 0.94,
+  "mittlere_abweichung_prozent": 28.2
+ }
+}

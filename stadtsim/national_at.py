@@ -26,6 +26,18 @@ konsum     Konsumausgaben der privaten Haushalte nach 48 Verwendungszwecken, jü
 loehne     Bruttobezüge ganzjährig Beschäftigter je ÖNACE-Abschnitt (Lohnsteuerstatistik) -> loehne.parquet
 gemeinden  Gemeindefinanzen je Gemeinde (Einnahmen, Ausgaben, Abgaben, Ertragsanteile, Schulden) -> gemeinden_finanzen.parquet
 gueterverkehr  Straßengüterverkehr österreichischer Lkw, Tonnen nach Verkehrsart, letzte vier Quartale -> gueterverkehr.parquet
+Wohnungsmarkt (Phase F):
+immopreise Immobilien-Durchschnittspreise (Transaktionen der letzten fünf Jahre, Preisniveau des jüngsten Jahres, geometrische
+           Mittel, EUR/m²): Eigentumswohnungen je Bezirk × Bauperiode × Wohnfläche, ohne und mit Außenfläche ->
+           immo_wohnungen.parquet; Häuser je Bezirk × Grundstückskategorie × Bauperiode × Wohnfläche -> immo_haeuser.parquet;
+           Baugrundstücke je Gemeinde -> immo_baugrund.parquet (gkz, eur_m2; bezirk mit Bezirksdurchschnitt)
+wohnkosten Mikrozensus Wohnen (Tabellenband): Mieten der Hauptmietwohnungen je Bundesland nach Merkmalen (Rechtsverhältnis,
+           Bauperiode, Gemeindegröße, Haushalt, Mietvertragsdauer) -> mieten.parquet; Rechtsverhältnis und Bauperiode der
+           Hauptwohnsitzwohnungen nach Merkmalen (Österreich) -> rechtsverhaeltnis.parquet, bauperiode.parquet (Anteile in %);
+           Rechtsverhältnis getrennt nach Gebäuden mit 1–2 und 3+ Wohnungen -> rechtsverhaeltnis_1_2_whg.parquet, _3_whg.parquet
+binnenwanderung  Wanderungen innerhalb Österreichs je Gemeindepaar und Jahr (Summe über Staatsangehörigkeit und Geschlecht),
+           letzte fünf Jahre, nur Paare mit Gemeinden der Bundesländer in BINNEN_BL -> binnenwanderung.parquet
+           (jahr, von, nach, n); von = nach: Umzüge innerhalb der Gemeinde
 """
 import csv, re, sys, urllib.request, zipfile
 from pathlib import Path
@@ -52,6 +64,12 @@ IO_PDF = 'https://www.statistik.at/fileadmin/publications/Input_Output_Tabellen_
 BRANCHEN = {'WISEK-1': 'A', 'WISEK-2': 'B-E', 'WISEK-4': 'F', 'WISEK-5': 'G-I', 'WISEK-6': 'J', 'WISEK-7': 'K', 'WISEK-8': 'L',
             'WISEK-9': 'M-N', 'WISEK-10': 'O-Q', 'WISEK-11': 'R-U'}
 GWZ_GEB = 'OGD_rzgwz_gwz_zr_geb_GWZ_GEB_1'
+IMMO = 'https://www.statistik.at/fileadmin/pages/222/'
+IMMO_JAHR = 2025
+WOHNEN_MZ = 'https://www.statistik.at/fileadmin/pages/351/Tabellenband_2025.ods'
+BINNEN = 'OGDEXT_BINNENWAND_1'
+BINNEN_BL = ('5', '7')   # Salzburg, Tirol (Bundesland = erste Ziffer der Gemeindekennziffer)
+BUNDESLAENDER = ['Burgenland', 'Kärnten', 'Niederösterreich', 'Oberösterreich', 'Salzburg', 'Steiermark', 'Tirol', 'Vorarlberg', 'Wien']
 
 
 def holen(roh, url):
@@ -309,6 +327,143 @@ def gueterverkehr(roh):
     schreiben({'verkehrsart': k, 'tonnen': [t[x] for x in k]}, 'gueterverkehr.parquet',
               {'quelle': 'Statistik Austria, Straßengüterverkehr: Transportaufkommen nach Verkehrsart (österreichische Lkw), OGD, CC BY 4.0',
                'url': OGD + GVK + '.csv', 'quartale': ','.join(q), 'einheit': 'Tonnen je Jahr (Summe der vier Quartale)'})
+
+
+def _bezirksname(x):
+    """'Innsbruck-Stadt 2)' -> 'innsbruck-stadt'; 'Salzburg(Stadt)' -> 'salzburg(stadt)' (Fußnoten und Leerzeichen weg)."""
+    n = re.sub(r'\s+', ' ', re.sub(r'\s*\d+\)', '', str(x))).strip().lower()
+    n = re.sub(r'\s*\(stadt\)$', '-stadt', n); n = re.sub(r'^stadt (.+)$', r'\1-stadt', n); n = re.sub(r' stadt$', '-stadt', n)
+    return n
+
+
+def _bezirk_suchen(name, bezirke):
+    """Bezirkskennziffer zum Namen: genau, Wiener Gemeindebezirk (Wien 7.,Neubau -> 907) oder eindeutiges erstes Wort."""
+    n = _bezirksname(name)
+    if n in bezirke: return bezirke[n]
+    m = re.match(r'wien (\d+)\.', n)
+    if m: return f'9{int(m.group(1)):02d}'
+    kand = {v for k, v in bezirke.items() if k.split()[0] == n.split()[0]}
+    return kand.pop() if len(kand) == 1 else ''
+
+
+def _klasse(t):
+    """'Weniger als 60 m²' -> (0, 60); '60 - 84 m²' -> (60, 84); 'Mehr als 84 m²' -> (84, None)."""
+    z = [int(x) for x in re.findall(r'\d+', str(t).replace('m²', ''))]
+    if str(t).startswith('Weniger'): return 0, z[0]
+    if str(t).startswith('Mehr'): return z[0], None
+    return z[0], z[1]
+
+
+PERIODEN = [(None, 1960), (1961, 1990), (1991, None)]
+
+
+def _preisblaetter(pfad, bezirke, art):
+    """Preistabellen (Wohnungen oder Häuser): Blöcke mit Titelzeile, Kopf (Bauperiode, Wohnfläche) und Zeilen je Bezirk."""
+    from stadtsim import ods
+    aus = {k: [] for k in ('bundesland', 'bezirk', 'name', 'variante', 'baujahr_von', 'baujahr_bis', 'flaeche_von', 'flaeche_bis', 'eur_m2')}
+    for bl, zeilen in ods.lesen(pfad).items():
+        if bl not in BUNDESLAENDER: continue
+        variante, klassen = None, None
+        for z in zeilen:
+            erster = z[0] if z else None
+            if isinstance(erster, str) and erster.startswith('Durchschnittspreise'):
+                variante = ('mit_aussen' if 'mit Außen' in erster else 'ohne_aussen') if art == 'wohnungen' else \
+                    re.search(r'Kategorie (\w)', erster).group(1)
+            elif erster is None and len(z) >= 10 and isinstance(z[1], str) and 'm²' in z[1]:
+                klassen = [_klasse(x) for x in z[1:10]]
+            elif isinstance(erster, str) and klassen and len(z) >= 10 and all(isinstance(x, float) for x in z[1:10]):
+                bz = _bezirk_suchen(erster, bezirke)
+                for i, v in enumerate(z[1:10]):
+                    (pv, pb), (fv, fb) = PERIODEN[i // 3], klassen[i]
+                    for k, w in zip(aus, (bl, bz, erster, variante, pv, pb, fv, fb, v)): aus[k].append(w)
+    return aus
+
+
+def immopreise(roh):
+    from stadtsim import ods
+    q = lambda n: IMMO + f'{n}{IMMO_JAHR}.ods'
+    meta = {'quelle': f'Statistik Austria, Immobilien-Durchschnittspreise {IMMO_JAHR} (Kaufpreissammlung/Grundbuch), CC BY 4.0',
+            'hinweis': 'geometrische Mittel der Transaktionen der letzten fünf Jahre, auf das Preisniveau des Jahres angepasst'}
+    # Baugrund je Gemeinde; liefert zugleich Bezirksnamen -> Bezirkskennziffer
+    gkz, gem, bez, eur, bezirke = [], [], [], [], {}
+    for bl, zeilen in ods.lesen(holen(roh, q('Baugrundstueckspreise'))).items():
+        if bl not in BUNDESLAENDER: continue
+        b = None
+        for z in zeilen:
+            if len(z) < 5 or not isinstance(z[4], float): continue
+            if z[0] and z[1]: b = str(z[0]).strip(); bezirke[_bezirksname(z[1])] = b
+            gkz.append(str(z[2]).strip() if z[2] else ''); gem.append(str(z[3])); bez.append(b); eur.append(z[4])
+    schreiben({'gkz': gkz, 'gemeinde': gem, 'bezirk': bez, 'eur_m2': eur}, 'immo_baugrund.parquet',
+              {**meta, 'url': q('Baugrundstueckspreise'), 'einheit': 'EUR je m² Baugrundstück', 'gkz': "leer = Bezirksdurchschnitt"})
+    for art, datei, name in (('wohnungen', 'Wohnungspreise', 'immo_wohnungen.parquet'), ('haeuser', 'Haeuserpreise', 'immo_haeuser.parquet')):
+        aus = _preisblaetter(holen(roh, q(datei)), bezirke, art)
+        fehlt = sorted({n for n, b in zip(aus['name'], aus['bezirk']) if not b})
+        if fehlt: print('  ohne Bezirkskennziffer:', fehlt)
+        schreiben(aus, name, {**meta, 'url': q(datei), 'einheit': 'EUR je m² Wohnfläche',
+                              'variante': 'Wohnungen: ohne_aussen / mit_aussen (Balkon, Terrasse, Garten); Häuser: Grundstückskategorie A/B/C',
+                              'klassen': 'baujahr_von/bis und flaeche_von/bis: leer = offen'})
+
+
+def _merkmalsblatt(zeilen, spalten):
+    """Tabellen des Tabellenbands: Gruppenzeilen (nur Text) und Wertzeilen (Merkmal, Zahlen) -> Liste (Gruppe, Merkmal, Werte)."""
+    from stadtsim import ods
+    gruppe, aus = '', []
+    for z in zeilen:
+        if not z or not isinstance(z[0], str) or z[0].startswith(('Q:', 'Tabelle', 'Merkmal')): continue
+        if len(z) == 1: gruppe = re.sub(r'(?<=[a-zäöüß])\d+$', '', z[0].strip()); continue
+        werte = [ods.zahl(x) for x in z[1:1 + spalten]]
+        if sum(w is not None for w in werte) == 0 and all(x in (None, '-', '–') for x in z[1:]): continue
+        # Fußnotenziffern hängen am Wort (Mietvertragsdauer1); Jahreszahlen (vor 1919) bleiben
+        aus.append((gruppe or 'Insgesamt', re.sub(r'(?<=[a-zäöüß])\d+$', '', z[0].strip()).strip(), werte + [None] * (spalten - len(werte))))
+    return aus
+
+
+def wohnkosten(roh):
+    from stadtsim import ods
+    b = ods.lesen(holen(roh, WOHNEN_MZ))
+    meta = {'quelle': 'Statistik Austria, Mikrozensus Wohnen 2025, Tabellenband, CC BY 4.0', 'url': WOHNEN_MZ}
+    # Mieten je Bundesland: Tab1_14 (Burgenland) .. Tab1_22 (Wien); Spalten wie im Kopf der Tabelle
+    namen = ['wohnungen_1000', 'miete_bk', 'miete_bk_m2', 'miete', 'miete_m2', 'bk', 'bk_m2', 'bk_anteil', 'garage']
+    aus = {k: [] for k in ['bundesland', 'gruppe', 'merkmal'] + namen}
+    for i, bl in enumerate(BUNDESLAENDER):
+        for g, m, w in _merkmalsblatt(b[f'Tab1_{14 + i}'], len(namen)):
+            aus['bundesland'].append(bl); aus['gruppe'].append(g); aus['merkmal'].append(m)
+            for k, v in zip(namen, w): aus[k].append(v)
+    schreiben(aus, 'mieten.parquet', {**meta, 'tabellen': 'Tab1_14 bis Tab1_22', 'einheit': 'EUR je Monat (pro Wohnung bzw. pro m²)',
+                                      'hinweis': 'Hauptmietwohnungen mit Nettomiete > 0; miete = ohne Betriebskosten, bk = Betriebskosten'})
+    rv = ['insgesamt_1000', 'hauseigentum', 'wohnungseigentum', 'gemeinde', 'genossenschaft', 'andere_hauptmiete', 'sonstige']
+    for tab, name, sp in (('Tab1_3', 'rechtsverhaeltnis.parquet', rv),
+                          ('Tab1_3a', 'rechtsverhaeltnis_1_2_whg.parquet', ['insgesamt_1000', 'eigentum', 'hauptmiete', 'sonstige']),
+                          ('Tab1_3b', 'rechtsverhaeltnis_3_whg.parquet', ['insgesamt_1000', 'eigentum', 'gemeinde', 'genossenschaft',
+                                                                          'andere_hauptmiete', 'sonstige']),
+                          ('Tab1_1', 'bauperiode.parquet', ['insgesamt_1000', 'vor_1919', 'a1919_1944', 'a1945_1960', 'a1961_1970', 'a1971_1980',
+                                                            'a1981_1990', 'a1991_2000', 'a2001_2010', 'a2011_spaeter'])):
+        aus = {k: [] for k in ['gruppe', 'merkmal'] + sp}
+        for g, m, w in _merkmalsblatt(b[tab], len(sp)):
+            aus['gruppe'].append(g); aus['merkmal'].append(m)
+            for k, v in zip(sp, w): aus[k].append(v)
+        schreiben(aus, name, {**meta, 'tabelle': tab, 'einheit': 'Anteile in % der Hauptwohnsitzunterkünfte, insgesamt in 1 000'})
+
+
+def binnenwanderung(roh):
+    """Streamt die große CSV-Datei (alle Gemeindepaare seit 2002) und behält die letzten fünf Jahre für BINNEN_BL."""
+    pfad = holen(roh, f'https://data.statistik.gv.at/data/{BINNEN}.csv')
+    summe = {}
+    # ohne Kopfzeile; Spalten laut _HEADER.csv: Jahr, Herkunftsgemeinde, Zielgemeinde, Staatsangehörigkeit, Geschlecht, Anzahl
+    ij, iv, iz, ia = 0, 1, 2, 5
+    with open(pfad, encoding='utf-8-sig') as f:
+        for zeile in f:
+            t = zeile.rstrip('\n').split(';')
+            v, z = t[iv].split('-', 1)[1], t[iz].split('-', 1)[1]   # GRGEMAKT-70101
+            if v[:1] not in BINNEN_BL and z[:1] not in BINNEN_BL: continue
+            k = (int(t[ij][4:]), v, z); summe[k] = summe.get(k, 0) + int(t[ia])
+    jahre = sorted({k[0] for k in summe})[-5:]
+    k = sorted(x for x in summe if x[0] in jahre)
+    schreiben({'jahr': pa.array([x[0] for x in k], pa.int16()), 'von': [x[1] for x in k], 'nach': [x[2] for x in k],
+               'n': pa.array([summe[x] for x in k], pa.int32())}, 'binnenwanderung.parquet',
+              {'quelle': 'Statistik Austria, Wanderungen innerhalb Österreichs (OGD, einheitlicher Gebietsstand), CC BY 4.0',
+               'url': f'https://data.statistik.gv.at/data/{BINNEN}.csv', 'bundeslaender': ','.join(BINNEN_BL),
+               'hinweis': 'Personen (Hauptwohnsitzwechsel); von = nach: Umzug innerhalb der Gemeinde'})
 
 
 if __name__ == '__main__':

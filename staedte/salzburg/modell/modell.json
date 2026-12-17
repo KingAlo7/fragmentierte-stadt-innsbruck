@@ -16,7 +16,7 @@
  ],
  "epsg": 32633,
  "erstellt": "2026-12-17",
- "commit": "653a1a2",
+ "commit": "c1c53f6",
  "ebenen": [
   {
    "id": "inseln",
@@ -77,6 +77,15 @@
    "titel": "Kfz-Verkehr (Gravitationsmodell)",
    "quelle": "verschachteltes Logit (Fahrzeug je Tour, Gehen/Öffis/Mitfahren je Weg) auf R5-Reisezeiten",
    "stufe": "S/L"
+  },
+  {
+   "id": "wohnungsmarkt",
+   "datei": "wohnungsmarkt.json",
+   "art": "json",
+   "titel": "Wohnungsmarkt: Mieten, Preise, Bodenwert",
+   "layer": "gebaeude",
+   "quelle": "Mieten: Mikrozensus 2025 je Bundesland nach Rechtsverhältnis, Bauperiode, Gemeindegröße und Mietvertragsdauer; Kaufpreise: Immobilien-Durchschnittspreise 2025 je Bezirk, Bauperiode und Wohnfläche (Statistik Austria); Lagefaktor hedonisch (Arbeitsplätze in 30 min, Versorgung, Freiraum, Straßenlärm)",
+   "stufe": "A/B/L"
   },
   {
    "id": "arbeit",
@@ -293,6 +302,42 @@
    "quelle": "Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert",
    "stufe": "A/L",
    "guete": "simulierte Kommunalsteuer 172 Mio. € gegen amtliche Gemeindeabgaben insgesamt 169 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Wohnungen und Rechtsverhältnis",
+   "quelle": "Mikrozensus Wohnen 2025 (Rechtsverhältnis nach Gebäudegröße, Bundesland, Gemeindegröße und Haushaltsgröße; Gemeinde- und Genossenschaftshäuser nach Bauperiode)",
+   "stufe": "B/S",
+   "guete": "124459 Wohnungen, 15.1 % ohne Haushalt im Modell; Eigentum 37 %, private Miete 32 %, Gemeinde 2 %, Genossenschaft 20 %, sonstige 8 %; Bundesland laut Mikrozensus Eigentum 49 %, Miete 22 %, Gemeinde 1 %, Genossenschaft 15 % (das Gebiet ist städtischer)"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Mieten und Kaufpreise",
+   "quelle": "Mieten: Mikrozensus 2025 je Bundesland nach Rechtsverhältnis, Bauperiode, Gemeindegröße und Mietvertragsdauer; Kaufpreise: Immobilien-Durchschnittspreise 2025 je Bezirk, Bauperiode und Wohnfläche (Statistik Austria); Lagefaktor hedonisch (Arbeitsplätze in 30 min, Versorgung, Freiraum, Straßenlärm)",
+   "stufe": "A/B/L",
+   "guete": "Nettomiete je m²: privat 11.71 €  Gemeinde 6.88 €  Genossenschaft 7.37 €; Neuvertrag (Median) 13.85 €; Kaufpreis (Median) 5 034 € je m²"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Bodenwert",
+   "quelle": "Verkehrswert der Wohnungen minus Gebäudewert je m² Grund, über die Nachbarschaft ausgebreitet",
+   "stufe": "L/S",
+   "guete": "Prüfung ohne Anpassung gegen die Baugrundpreise je Gemeinde (Statistik Austria, 8 Gemeinden, Häuser mit 1–2 Wohnungen): Rangkorrelation 0.929, Median simuliert/amtlich 0.72, mittlere Abweichung 33.2 %"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Wohnungsmarkt jenseits der Grenze",
+   "stufe": "–",
+   "guete": "9200 Wohnungen in Gemeinden jenseits der Staatsgrenze: österreichische Mieten und Preise des Nachbarbezirks übertragen"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Bauperiode",
+   "stufe": "–",
+   "guete": "kein offenes Baujahr je Gebäude in Österreich: Verteilung je Gemeinde aus dem Mikrozensus, welches Gebäude alt ist, nur geschätzt (Abstand zu alten Gebäuden laut OSM)"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Straßenlärm",
+   "stufe": "–",
+   "guete": "69.6 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
   },
   {
    "ebene": "Touristenverkehr (Pkw)",
