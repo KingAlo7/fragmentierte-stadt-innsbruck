@@ -23,7 +23,7 @@
   "fahrzeug_km": 7604576.0,
   "fahrzeug_h": 390333.0,
   "v_mittel_kmh": 19.5,
-  "sekunden": 586.0,
+  "sekunden": 557.0,
   "durchlaeufe": [
    {
     "angekommen": 555152,
@@ -109,5 +109,5 @@
  },
  "vergleich": [],
  "stufe": "L",
- "hinweis": "Pkw je Werktag (Kfz ohne Lkw; Lieferwagen bis 3,5 t im Wirtschaftsverkehr), Lkw über 3,5 t getrennt; simuliert = Median der Querschnitte entlang des Zählabschnitts; Kordonstellen sind Randbedingung, nicht Prüfung"
+ "hinweis": "Pkw je Werktag (Kfz ohne Lkw; Lieferwagen bis 3,5 t im Wirtschaftsverkehr), Lkw über 3,5 t (mit Linienbussen) getrennt; simuliert = Median der Querschnitte entlang des Zählabschnitts; Kordonstellen sind Randbedingung, nicht Prüfung"
 }

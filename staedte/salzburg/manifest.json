@@ -282,10 +282,11 @@
     "daten/touristen_pruefung.json": "9b4cf3f833717069599085538e9ac147bd180b3e5781306dd41fb4ed4002c5fd",
     "daten/wirtschaft.json": "029a9c855f723696a59178164d01ccc3d339ca429cd0ad7721ef35850c668cb8",
     "daten/lieferverkehr_pruefung.json": "57b9e8ef118a79394192a67dc8fdbc0be9c391902eec12bd74d4d9638e4e7cf5",
+    "daten/busse_pruefung.json": "f8cad26120d413eb21ddbeb68517ee2c1388bc9579124eeb88a38b29a9272dd8",
     "daten/betriebe_pruefung.json": "87d48a0635f0966030c3a331c7be810020db0d116f0d5e49e17b663f89d53f31",
     "daten/arbeit_pruefung.json": "85ea308a80ae861b37929aa12c67e0c49ca708891d94e0c0c93887c6b4f01928",
     "daten/verkehrsmittel_pruefung.json": "f96f897af8f6b200fe6d1422c85d3ec226166446c5834ca45978138ed37f073a",
-    "daten/verkehr_pruefung.json": "99e19605bd958c0bb39a37d3f8ed896ff9330093532cc749dd2fec7be2b05870",
+    "daten/verkehr_pruefung.json": "0e4a04abbc01110f382f676e11ab958d106882e17b48007ef4f87f38f1994910",
     "daten/boundaries.geojson": "57240aad7a86a7d5979b0ca721b5b20361ad68aa7a4d234ad6c78713e9adda22",
     "daten/netz.json": "2cc21b035206edeb1d1ef0863d0445cab61aa3c99fd58e6a3a61b1ce1581581a",
     "daten/flaechen.json": "e33adea132e43a130bb95cc06bbb79e38cc653013ce1afa655c30372ee0ade24",
@@ -293,15 +294,15 @@
     "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
     "/stadtsim/schritte/guete_schritt.py": "3cc78cc094a9abe6ec27616f89db57af4cd4e1bc05083ad0bc84bff75435608a",
-    "/stadtsim/guete.py": "2c3b8ad3a1f43595a0997ccf3110e14e6b3dfd7ae790a344e6e56ced4dbcf473"
+    "/stadtsim/guete.py": "bda1861f08570997c4c66faea7e1d2ea697e4e4bec97cf436050ea8cf6ffa3e7"
    },
    "ausgaben": {
-    "daten/guete.json": "c283a975e1b2b4af3d54eb3ee2f0d7e3835adabd5b9bdf96ad9ffce1a6209b06",
-    "GUETE.md": "fc8ad45158d6aade32f4727ac6f4afda128b88427cd05d074bde3390001717cd"
+    "daten/guete.json": "5c8b955c36528cdc56937547c5438c358412934c167e79742f5d5c59b98cfa26",
+    "GUETE.md": "17599e23c3d8e1e5ee74048b725030e1f31dbe1680fd103d16458ea9bb46b19b"
    },
-   "commit": "c8bab0d+lokal",
+   "commit": "fb547a9+lokal",
    "sekunden": 0.1,
-   "zeit": "2026-12-17T08:13:31+00:00"
+   "zeit": "2026-12-17T08:46:13+00:00"
   },
   "export": {
    "eingaben": {
@@ -315,33 +316,33 @@
     "daten/synthese_pruefung.json": "6dc6f585b31d48c2d269893d79fae785ee7575839b45a47c0b30e1781721e17e",
     "daten/erreichbarkeit.json": "ae3044acb9ac5b58da34ac13078de45a8e678bcd8e0ebb19fe403c3a58a303f8",
     "daten/strassen_links.parquet": "631f1ab668bf99f31efdb16d30bebf2169ff9fcc7d6be428f32c3f02bef5657f",
-    "daten/verkehr_sim.parquet": "b5c954cbeb18322daf57f0019b0c15c6ba0fd3fd70d15c3341570e53d19a3e64",
-    "daten/verkehr_pruefung.json": "99e19605bd958c0bb39a37d3f8ed896ff9330093532cc749dd2fec7be2b05870",
-    "daten/kfz_routen.parquet": "f11b25123b3b7b520e95884384a94d6835fb20cad9f0ee845290ed914e6e26e7",
+    "daten/verkehr_sim.parquet": "811ef1c6a7b9fdbe694438af61478d762aefc8c5efa1ba3e7468fdacc4cdf33f",
+    "daten/verkehr_pruefung.json": "0e4a04abbc01110f382f676e11ab958d106882e17b48007ef4f87f38f1994910",
+    "daten/kfz_routen.parquet": "26c6874e7bfa62af36295743faf22988897badf19c0b63793e4517bf26e2879e",
     "daten/betriebe_bilanz.parquet": "e1de41f1454f85373b0af141646b463dac73c3e9e4e1bdc6ac13df60303783c5",
     "daten/wirtschaft.json": "029a9c855f723696a59178164d01ccc3d339ca429cd0ad7721ef35850c668cb8",
     "daten/gebaeude.parquet": "36ef100ee28dcefd8f9d1b27c5fde8161064222bce7fb5d81a0df7abfbc90bc2",
     "daten/flaechen.json": "e33adea132e43a130bb95cc06bbb79e38cc653013ce1afa655c30372ee0ade24",
     "daten/flaechen_wohnen.json": "ae142f6f7477f1f8060e369f06a83a8c30d912df2604b6ecc8882ce22088ab85",
-    "daten/guete.json": "c283a975e1b2b4af3d54eb3ee2f0d7e3835adabd5b9bdf96ad9ffce1a6209b06",
+    "daten/guete.json": "5c8b955c36528cdc56937547c5438c358412934c167e79742f5d5c59b98cfa26",
     "daten/boundaries.geojson": "57240aad7a86a7d5979b0ca721b5b20361ad68aa7a4d234ad6c78713e9adda22",
     "daten/lines.geojson": "ab6ca8e46b968dfb164e2a521bc0b8c1a5c99baeb93c75eed4111d4de6e1e909",
     "daten/heat.json": "e10eb8c7c56bb8b3d4d2b44c0f5a8c460714901e53e3ba4aa07c3e0da721fbce",
     "daten/netz.json": "2cc21b035206edeb1d1ef0863d0445cab61aa3c99fd58e6a3a61b1ce1581581a",
-    "/stadtsim/verkehrsfluss.py": "2f3834c4cebf77ee4ab2a5fb38b20cfda77380196db8769b497c9111acf079b7",
+    "/stadtsim/verkehrsfluss.py": "7995ff479336b29db642129bbc7d910ff86e2d02ceaa8237494b6b8663dc4592",
     "stadt.toml": "6f65c6bd6ea3683f3d9b122540cdb1bd443a447f9cf188d2bdbf2a96b170ac03",
     "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
     "/stadtsim/schritte/export.py": "1bd7171c7928e86c9bd955043e9de1574010578a0ab98bc714b3e68d2cd95d00"
    },
    "ausgaben": {
-    "modell/modell.json": "e090cecca6488d267af0595363cbd5c31ec93962c2007989394780432ffaa12f",
+    "modell/modell.json": "4b64101998e5b5eed16fb04b4133b2cbc3498bbd3544bb52489d9daedd9351fc",
     "modell/gebaeude.parquet": "20466a626d78586bfc4130f0c6bbd5b580f6a278ca475b2569a6d072394b8949",
     "modell/gebaeude.pmtiles": "6a138bdbc1f6fe888ac0dfb6b1932fa8b7d3361548a135d35573905cf9629d83"
    },
-   "commit": "c8bab0d+lokal",
-   "sekunden": 31.4,
-   "zeit": "2026-12-17T08:14:03+00:00"
+   "commit": "fb547a9+lokal",
+   "sekunden": 29.6,
+   "zeit": "2026-12-17T08:46:43+00:00"
   },
   "bevoelkerung": {
    "eingaben": {
@@ -607,7 +608,7 @@
   "strassennetz": {
    "eingaben": {
     "/home/user/roh_neu/Salzburg.osm.pbf": "16549bd9a5660d4b5dbdbbdb153cbc2aaff70e76460980c3fcac64508d184223",
-    "/stadtsim/vorgaben/verkehr.toml": "8b380e721bde9f83dac0fe4fd576aa6f07f912f89b13e1c5dbeb811ed8a498cc",
+    "/stadtsim/vorgaben/verkehr.toml": "dee2875b4c7c3273f3528ee21ed5c1973640b0f0a88e9a12c4ce6afec20966fb",
     "stadt.toml": "6f65c6bd6ea3683f3d9b122540cdb1bd443a447f9cf188d2bdbf2a96b170ac03",
     "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
@@ -617,9 +618,9 @@
     "daten/strassen_knoten.parquet": "b3ea51d77787eeaeb8c7ed466d76e36c3d2b02d0a468b259d617cd65ef28369b",
     "daten/strassen_links.parquet": "631f1ab668bf99f31efdb16d30bebf2169ff9fcc7d6be428f32c3f02bef5657f"
    },
-   "commit": "51e7701+lokal",
-   "sekunden": 10.8,
-   "zeit": "2026-12-16T18:50:08+00:00"
+   "commit": "fb547a9+lokal",
+   "sekunden": 10.2,
+   "zeit": "2026-12-17T08:41:48+00:00"
   },
   "kfz_nachfrage": {
    "eingaben": {
@@ -628,7 +629,7 @@
     "daten/wege.parquet": "1cb9d3ba2f24d13ba8310620628f4a54c04574a75263cfb1baa560a931ab607c",
     "daten/strassen_knoten.parquet": "b3ea51d77787eeaeb8c7ed466d76e36c3d2b02d0a468b259d617cd65ef28369b",
     "daten/strassen_links.parquet": "631f1ab668bf99f31efdb16d30bebf2169ff9fcc7d6be428f32c3f02bef5657f",
-    "/stadtsim/vorgaben/verkehr.toml": "8b380e721bde9f83dac0fe4fd576aa6f07f912f89b13e1c5dbeb811ed8a498cc",
+    "/stadtsim/vorgaben/verkehr.toml": "dee2875b4c7c3273f3528ee21ed5c1973640b0f0a88e9a12c4ce6afec20966fb",
     "/stadtsim/umland.py": "42e6a03cd54ddb041bf78571a4bc54d56001b77f88e58319164b481cb7ef553f",
     "/stadtsim/anbindung.py": "ff40a27ecfff1f09e62f5717fe7a5559717c66100babcbc589ec6113a1ce155a",
     "stadt.toml": "6f65c6bd6ea3683f3d9b122540cdb1bd443a447f9cf188d2bdbf2a96b170ac03",
@@ -639,9 +640,9 @@
    "ausgaben": {
     "daten/kfz_fahrten.parquet": "9a0bd44484e84a056f5c466add475e37402d282978f84b947f2e6b2695c87ec9"
    },
-   "commit": "51e7701+lokal",
-   "sekunden": 3.8,
-   "zeit": "2026-12-16T18:50:12+00:00"
+   "commit": "fb547a9+lokal",
+   "sekunden": 3.4,
+   "zeit": "2026-12-17T08:41:51+00:00"
   },
   "umland_nachfrage": {
    "eingaben": {
@@ -655,7 +656,7 @@
     "daten/gebaeude_wohnen.parquet": "cb073bb3fe559947eca55c6f3d405f8abb8151c5439da8ded8f56231fcb54b82",
     "daten/strassen_knoten.parquet": "b3ea51d77787eeaeb8c7ed466d76e36c3d2b02d0a468b259d617cd65ef28369b",
     "daten/strassen_links.parquet": "631f1ab668bf99f31efdb16d30bebf2169ff9fcc7d6be428f32c3f02bef5657f",
-    "/stadtsim/vorgaben/verkehr.toml": "8b380e721bde9f83dac0fe4fd576aa6f07f912f89b13e1c5dbeb811ed8a498cc",
+    "/stadtsim/vorgaben/verkehr.toml": "dee2875b4c7c3273f3528ee21ed5c1973640b0f0a88e9a12c4ce6afec20966fb",
     "/stadtsim/umland.py": "42e6a03cd54ddb041bf78571a4bc54d56001b77f88e58319164b481cb7ef553f",
     "/stadtsim/anbindung.py": "ff40a27ecfff1f09e62f5717fe7a5559717c66100babcbc589ec6113a1ce155a",
     "stadt.toml": "6f65c6bd6ea3683f3d9b122540cdb1bd443a447f9cf188d2bdbf2a96b170ac03",
@@ -667,9 +668,9 @@
     "daten/kfz_umland.parquet": "176e1f44d441b82bab70e8da52d1bb5dcb869ea6e262bd0c7753935830f17736",
     "daten/umland_pruefung.json": "270aeae7bab6397c1ba53fa0654550b62044b1a8fe76cbb663dd023e13c48089"
    },
-   "commit": "51e7701+lokal",
-   "sekunden": 5.5,
-   "zeit": "2026-12-16T18:50:17+00:00"
+   "commit": "fb547a9+lokal",
+   "sekunden": 5.1,
+   "zeit": "2026-12-17T08:41:57+00:00"
   },
   "verkehr_sim": {
    "eingaben": {
@@ -677,25 +678,26 @@
     "daten/kfz_wirtschaft.parquet": "c372cad11ed78f5cdf5cf136ed8c2a4df74eb596df353025f4fe684ecc26cb61",
     "daten/kfz_touristen.parquet": "a7f767d665644fff2fac2e2777a9185be16fbe25c061dc5a5f7a911643ca7723",
     "daten/kfz_lkw.parquet": "029edd7f3d64c4ac00d1d2cec5d9b4271b5a5fb26e96a1c5f5d0b40a8aefd102",
+    "daten/kfz_bus.parquet": "1f566a84670a6db9d9df58753db2d352441a71e3d345b6314448233a419196ba",
     "daten/strassen_knoten.parquet": "b3ea51d77787eeaeb8c7ed466d76e36c3d2b02d0a468b259d617cd65ef28369b",
     "daten/strassen_links.parquet": "631f1ab668bf99f31efdb16d30bebf2169ff9fcc7d6be428f32c3f02bef5657f",
     "daten/kfz_fahrten.parquet": "9a0bd44484e84a056f5c466add475e37402d282978f84b947f2e6b2695c87ec9",
-    "/stadtsim/vorgaben/verkehr.toml": "8b380e721bde9f83dac0fe4fd576aa6f07f912f89b13e1c5dbeb811ed8a498cc",
+    "/stadtsim/vorgaben/verkehr.toml": "dee2875b4c7c3273f3528ee21ed5c1973640b0f0a88e9a12c4ce6afec20966fb",
     "/kern/crates/kern/src/verkehr.rs": "3729743d541bd23375deac65158b342633aebccd429b7c60b50d7cca1a8410ba",
     "/kern/crates/kern/src/bin/verkehr.rs": "f795b27a528483d8d5f8f6781da9a873232d702464dafb12e61de0952c70cd6d",
     "stadt.toml": "6f65c6bd6ea3683f3d9b122540cdb1bd443a447f9cf188d2bdbf2a96b170ac03",
     "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
-    "/stadtsim/schritte/verkehr_sim.py": "b4e7733cacac94f5e1210f82be9377b097a05d687ef4b18ee0e08ac22f3a8779"
+    "/stadtsim/schritte/verkehr_sim.py": "2afe32f8d6075435131fb55d5980c91d221039c1e11d0a9ee5320f23db93926f"
    },
    "ausgaben": {
-    "daten/verkehr_sim.parquet": "b5c954cbeb18322daf57f0019b0c15c6ba0fd3fd70d15c3341570e53d19a3e64",
-    "daten/verkehr_pruefung.json": "99e19605bd958c0bb39a37d3f8ed896ff9330093532cc749dd2fec7be2b05870",
-    "daten/kfz_routen.parquet": "f11b25123b3b7b520e95884384a94d6835fb20cad9f0ee845290ed914e6e26e7"
+    "daten/verkehr_sim.parquet": "811ef1c6a7b9fdbe694438af61478d762aefc8c5efa1ba3e7468fdacc4cdf33f",
+    "daten/verkehr_pruefung.json": "0e4a04abbc01110f382f676e11ab958d106882e17b48007ef4f87f38f1994910",
+    "daten/kfz_routen.parquet": "26c6874e7bfa62af36295743faf22988897badf19c0b63793e4517bf26e2879e"
    },
-   "commit": "c8bab0d+lokal",
-   "sekunden": 229.9,
-   "zeit": "2026-12-17T08:13:31+00:00"
+   "commit": "fb547a9+lokal",
+   "sekunden": 246.0,
+   "zeit": "2026-12-17T08:46:13+00:00"
   },
   "wirtschaftsverkehr": {
    "eingaben": {
@@ -706,7 +708,7 @@
     "daten/gebaeude_wohnen.parquet": "cb073bb3fe559947eca55c6f3d405f8abb8151c5439da8ded8f56231fcb54b82",
     "daten/strassen_knoten.parquet": "b3ea51d77787eeaeb8c7ed466d76e36c3d2b02d0a468b259d617cd65ef28369b",
     "daten/strassen_links.parquet": "631f1ab668bf99f31efdb16d30bebf2169ff9fcc7d6be428f32c3f02bef5657f",
-    "/stadtsim/vorgaben/verkehr.toml": "8b380e721bde9f83dac0fe4fd576aa6f07f912f89b13e1c5dbeb811ed8a498cc",
+    "/stadtsim/vorgaben/verkehr.toml": "dee2875b4c7c3273f3528ee21ed5c1973640b0f0a88e9a12c4ce6afec20966fb",
     "/stadtsim/umland.py": "42e6a03cd54ddb041bf78571a4bc54d56001b77f88e58319164b481cb7ef553f",
     "/stadtsim/anbindung.py": "ff40a27ecfff1f09e62f5717fe7a5559717c66100babcbc589ec6113a1ce155a",
     "stadt.toml": "6f65c6bd6ea3683f3d9b122540cdb1bd443a447f9cf188d2bdbf2a96b170ac03",
@@ -718,9 +720,9 @@
     "daten/kfz_wirtschaft.parquet": "c372cad11ed78f5cdf5cf136ed8c2a4df74eb596df353025f4fe684ecc26cb61",
     "daten/wirtschaftsverkehr_pruefung.json": "095a7afce7e50fb7b4c9f31d54fec25d265168b88ba3403ea264f8480ecfeb40"
    },
-   "commit": "51e7701+lokal",
-   "sekunden": 6.1,
-   "zeit": "2026-12-16T18:50:23+00:00"
+   "commit": "fb547a9+lokal",
+   "sekunden": 5.7,
+   "zeit": "2026-12-17T08:42:02+00:00"
   },
   "touristen": {
    "eingaben": {
@@ -730,7 +732,7 @@
     "daten/betriebe.parquet": "eb0f7e862018cb0aadda212c9fb5fd1df57e53dcbe285b36ef70af21ec5dc8c0",
     "daten/strassen_knoten.parquet": "b3ea51d77787eeaeb8c7ed466d76e36c3d2b02d0a468b259d617cd65ef28369b",
     "daten/strassen_links.parquet": "631f1ab668bf99f31efdb16d30bebf2169ff9fcc7d6be428f32c3f02bef5657f",
-    "/stadtsim/vorgaben/verkehr.toml": "8b380e721bde9f83dac0fe4fd576aa6f07f912f89b13e1c5dbeb811ed8a498cc",
+    "/stadtsim/vorgaben/verkehr.toml": "dee2875b4c7c3273f3528ee21ed5c1973640b0f0a88e9a12c4ce6afec20966fb",
     "/stadtsim/vorgaben/mobilitaet.toml": "75be053ba0f4c719667fb0f8b9278e13c1c360e4cfc8a0cfc05abfeaba3355b2",
     "/stadtsim/umland.py": "42e6a03cd54ddb041bf78571a4bc54d56001b77f88e58319164b481cb7ef553f",
     "/stadtsim/anbindung.py": "ff40a27ecfff1f09e62f5717fe7a5559717c66100babcbc589ec6113a1ce155a",
@@ -743,9 +745,9 @@
     "daten/kfz_touristen.parquet": "a7f767d665644fff2fac2e2777a9185be16fbe25c061dc5a5f7a911643ca7723",
     "daten/touristen_pruefung.json": "9b4cf3f833717069599085538e9ac147bd180b3e5781306dd41fb4ed4002c5fd"
    },
-   "commit": "51e7701+lokal",
-   "sekunden": 1.2,
-   "zeit": "2026-12-16T18:50:24+00:00"
+   "commit": "fb547a9+lokal",
+   "sekunden": 1.1,
+   "zeit": "2026-12-17T08:42:03+00:00"
   },
   "wirtschaft": {
    "eingaben": {
@@ -758,7 +760,7 @@
     "daten/plaene.parquet": "8ba0248a8ef82dfb3e2ff277ab13dc3bca93e8ddea4ffe719c384e3b612f2e7d",
     "daten/personen.parquet": "948e4364a2b63d7e874b92095a4631ef5cf754d8f58ed0707a3711a4d7d0cc41",
     "/stadtsim/vorgaben/wirtschaft.toml": "0dba5568ee5eb99264ace756a52ea6bfe0933a8d7802837823142d37fc1f37cd",
-    "/stadtsim/vorgaben/verkehr.toml": "8b380e721bde9f83dac0fe4fd576aa6f07f912f89b13e1c5dbeb811ed8a498cc",
+    "/stadtsim/vorgaben/verkehr.toml": "dee2875b4c7c3273f3528ee21ed5c1973640b0f0a88e9a12c4ce6afec20966fb",
     "/staedte/_national/AT/io_tabelle.parquet": "0ad4af194fe05d4f13b6c6884558c42e88087e94bdefb3ad633711a9e43766e1",
     "/staedte/_national/AT/vgr_branchen.parquet": "c6788407584a69bff6adfc8614bec9fd0af0410bed2b508b35a2ab42cf5ffc41",
     "/staedte/_national/AT/konsum_coicop.parquet": "fa0b9b67f9dae2c43dc6437faeb234afa5dd1566f2cb68abdcbbb82b2da85bb1",
@@ -773,9 +775,9 @@
     "daten/betriebe_bilanz.parquet": "e1de41f1454f85373b0af141646b463dac73c3e9e4e1bdc6ac13df60303783c5",
     "daten/wirtschaft.json": "029a9c855f723696a59178164d01ccc3d339ca429cd0ad7721ef35850c668cb8"
    },
-   "commit": "c8bab0d+lokal",
+   "commit": "fb547a9+lokal",
    "sekunden": 1.0,
-   "zeit": "2026-12-17T08:09:40+00:00"
+   "zeit": "2026-12-17T08:42:04+00:00"
   },
   "lieferverkehr": {
    "eingaben": {
@@ -786,7 +788,7 @@
     "daten/strassen_knoten.parquet": "b3ea51d77787eeaeb8c7ed466d76e36c3d2b02d0a468b259d617cd65ef28369b",
     "daten/strassen_links.parquet": "631f1ab668bf99f31efdb16d30bebf2169ff9fcc7d6be428f32c3f02bef5657f",
     "/stadtsim/vorgaben/wirtschaft.toml": "0dba5568ee5eb99264ace756a52ea6bfe0933a8d7802837823142d37fc1f37cd",
-    "/stadtsim/vorgaben/verkehr.toml": "8b380e721bde9f83dac0fe4fd576aa6f07f912f89b13e1c5dbeb811ed8a498cc",
+    "/stadtsim/vorgaben/verkehr.toml": "dee2875b4c7c3273f3528ee21ed5c1973640b0f0a88e9a12c4ce6afec20966fb",
     "/stadtsim/umland.py": "42e6a03cd54ddb041bf78571a4bc54d56001b77f88e58319164b481cb7ef553f",
     "/stadtsim/anbindung.py": "ff40a27ecfff1f09e62f5717fe7a5559717c66100babcbc589ec6113a1ce155a",
     "/staedte/_national/AT/gueterverkehr.parquet": "dbfec18c94e9c7043073fdbdc9c421548627d92743210f219a63e53961618352",
@@ -801,9 +803,30 @@
     "daten/kfz_lkw.parquet": "029edd7f3d64c4ac00d1d2cec5d9b4271b5a5fb26e96a1c5f5d0b40a8aefd102",
     "daten/lieferverkehr_pruefung.json": "57b9e8ef118a79394192a67dc8fdbc0be9c391902eec12bd74d4d9638e4e7cf5"
    },
-   "commit": "c8bab0d+lokal",
-   "sekunden": 1.2,
-   "zeit": "2026-12-17T08:09:41+00:00"
+   "commit": "fb547a9+lokal",
+   "sekunden": 1.3,
+   "zeit": "2026-12-17T08:42:06+00:00"
+  },
+  "busse": {
+   "eingaben": {
+    "roh/gtfs/salzburgverkehr.zip": "4515cafe95e43838a58860721b3a38483dc6827f81bb6a42de6687088b517d84",
+    "roh/gtfs/bahn.zip": "693c05d175887232efc6cadfd82c45e52e953662edee31b4580d81e7527f164a",
+    "daten/strassen_knoten.parquet": "b3ea51d77787eeaeb8c7ed466d76e36c3d2b02d0a468b259d617cd65ef28369b",
+    "daten/strassen_links.parquet": "631f1ab668bf99f31efdb16d30bebf2169ff9fcc7d6be428f32c3f02bef5657f",
+    "/stadtsim/vorgaben/verkehr.toml": "dee2875b4c7c3273f3528ee21ed5c1973640b0f0a88e9a12c4ce6afec20966fb",
+    "/stadtsim/r5.py": "34cb4a44f19608b625c346c9136f229a60ee4a63d7ddd3558bcbd75b73e89b94",
+    "stadt.toml": "6f65c6bd6ea3683f3d9b122540cdb1bd443a447f9cf188d2bdbf2a96b170ac03",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/busse.py": "8a22400d112b9a039199e09efc99b16f88f463db484b19da7346c7ae26d252a7"
+   },
+   "ausgaben": {
+    "daten/kfz_bus.parquet": "1f566a84670a6db9d9df58753db2d352441a71e3d345b6314448233a419196ba",
+    "daten/busse_pruefung.json": "f8cad26120d413eb21ddbeb68517ee2c1388bc9579124eeb88a38b29a9272dd8"
+   },
+   "commit": "fb547a9+lokal",
+   "sekunden": 1.4,
+   "zeit": "2026-12-17T08:42:07+00:00"
   }
  }
 }

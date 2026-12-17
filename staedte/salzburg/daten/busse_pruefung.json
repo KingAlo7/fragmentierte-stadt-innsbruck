@@ -1,0 +1,9 @@
+{
+ "feeds": [
+  "salzburgverkehr.zip"
+ ],
+ "stichtag": "2027-01-19",
+ "fahrten_bus": 4811,
+ "abschnitte": 111601,
+ "stufe": "A (Fahrplan)"
+}

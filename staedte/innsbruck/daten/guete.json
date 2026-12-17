@@ -87,13 +87,7 @@
   "ebene": "Verkehrssimulation (Kfz)",
   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
   "stufe": "L",
-  "guete": "Prüfung ohne Anpassung an 17 Zählstellen (Pkw, Median der Querschnitte entlang des Zählabschnitts): R² 0.749, Korrelation 0.887, mittlere Abweichung 20 %, Summe simuliert/gezählt 0.893; 354553 Fahrten, 3801012 Fz-km, mittlere Geschwindigkeit 35.7 km/h"
- },
- {
-  "ebene": "Bekannte Schwäche",
-  "quelle": "Verkehrsmenge",
-  "stufe": "–",
-  "guete": "die simulierte Menge liegt unter den Zählungen, am stärksten auf den Hauptachsen; Raten des Wirtschafts- und Touristenverkehrs sind angenommen"
+  "guete": "Prüfung ohne Anpassung an 17 Zählstellen (Pkw, Median der Querschnitte entlang des Zählabschnitts): R² 0.764, Korrelation 0.885, mittlere Abweichung 20 %, Summe simuliert/gezählt 0.913; 417344 Fahrten, 3818418 Fz-km, mittlere Geschwindigkeit 36.8 km/h"
  },
  {
   "ebene": "Wirtschaftsverkehr (Pkw, Lieferwagen)",
@@ -105,13 +99,19 @@
   "ebene": "Lkw-Lieferverkehr",
   "quelle": "Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, Input-Output-Tabelle); Zuladung und Leerfahrten angenommen",
   "stufe": "B/L",
-  "guete": "8.7 Mio. t im Jahr, 5289 Lkw-Fahrten je Werktag; Prüfung ohne Anpassung an 17 Zählstellen (Lkw): Korrelation 0.836, Summe simuliert/gezählt 0.292"
+  "guete": "8.7 Mio. t im Jahr, 5289 Lkw-Fahrten je Werktag; Prüfung ohne Anpassung an 17 Zählstellen (Lkw): Korrelation 0.718, Summe simuliert/gezählt 0.612"
  },
  {
   "ebene": "Bekannte Schwäche",
   "quelle": "Lkw-Menge",
   "stufe": "–",
-  "guete": "die Zählungen über 3,5 t enthalten auch Linien- und Reisebusse; ausländische Lkw fehlen in der Tonnenstatistik, Baustellen- und Entsorgungsverkehr sind über den Güterwert schlecht abgebildet"
+  "guete": "Reisebusse fehlen; ausländische Lkw fehlen in der Tonnenstatistik, Baustellen- und Entsorgungsverkehr sind über den Güterwert schlecht abgebildet"
+ },
+ {
+  "ebene": "Linienbusse",
+  "quelle": "Fahrplan (GTFS) vvt.zip, Stichtag 2027-01-19; Abschnitte zwischen Haltestellen im Netz",
+  "stufe": "A",
+  "guete": "3223 Busfahrten im Gebiet, 64247 Abschnitte; zählen wie die Zählstellen zu den Fahrzeugen über 3,5 t"
  },
  {
   "ebene": "Wirtschaft: Umsätze und Bilanzen",

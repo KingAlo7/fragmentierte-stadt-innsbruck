@@ -128,7 +128,7 @@ def zeilen(P):
         z.append(('Wirtschaftsverkehr (Pkw, Lieferwagen)', 'Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)', 'S/L',
                   f"{wv['touren']} Touren, {wv['fahrten']} Fahrten ({wv['fahrten_je_arbeitsplatz']} je Arbeitsplatz); Raten je Branche angenommen, "
                   'nicht an einer Erhebung der Stadt geprüft'))
-    lv = D('lieferverkehr_pruefung.json'); vsl = (D('verkehr_pruefung.json') or {}).get('lkw')
+    lv = D('lieferverkehr_pruefung.json'); vsl = (D('verkehr_pruefung.json') or {}).get('lkw'); bu = D('busse_pruefung.json')
     if lv:
         z.append(('Lkw-Lieferverkehr', 'Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, '
                   'Input-Output-Tabelle); Zuladung und Leerfahrten angenommen', 'B/L',
@@ -136,8 +136,12 @@ def zeilen(P):
                   + (f"; Prüfung ohne Anpassung an {vsl['pruefstellen']} Zählstellen (Lkw): Korrelation {vsl['korrelation']}, "
                      f"Summe simuliert/gezählt {vsl['summe_simuliert_zu_gezaehlt']}" if vsl and vsl.get('pruefstellen') else '')))
         if vsl and vsl.get('summe_simuliert_zu_gezaehlt') and vsl['summe_simuliert_zu_gezaehlt'] < 0.7:
-            z.append(('Bekannte Schwäche', 'Lkw-Menge', '–', 'die Zählungen über 3,5 t enthalten auch Linien- und Reisebusse; ausländische Lkw '
-                      'fehlen in der Tonnenstatistik, Baustellen- und Entsorgungsverkehr sind über den Güterwert schlecht abgebildet'))
+            z.append(('Bekannte Schwäche', 'Lkw-Menge', '–', ('Reisebusse fehlen; ' if bu and bu.get('feeds') else 'Busse fehlen (kein Fahrplan); ')
+                      + 'ausländische Lkw fehlen in der Tonnenstatistik, Baustellen- und Entsorgungsverkehr sind über den Güterwert schlecht abgebildet'))
+    bu = D('busse_pruefung.json')
+    if bu and bu.get('feeds'):
+        z.append(('Linienbusse', 'Fahrplan (GTFS) ' + ', '.join(bu['feeds']) + f", Stichtag {bu['stichtag']}; Abschnitte zwischen Haltestellen im Netz", 'A',
+                  f"{bu['fahrten_bus']} Busfahrten im Gebiet, {bu['abschnitte']} Abschnitte; zählen wie die Zählstellen zu den Fahrzeugen über 3,5 t"))
     wi = D('wirtschaft.json')
     if wi:
         pr = wi['pruefung']; ab = pr.get('abteilungen', {})

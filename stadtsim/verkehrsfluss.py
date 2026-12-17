@@ -15,7 +15,7 @@ import numpy as np, pandas as pd, pyarrow.parquet as pq
 
 pq_spalten = lambda p: pq.read_schema(p).names
 
-ARTEN = ['binnen', 'ein', 'aus', 'umland', 'wirtschaft', 'tourist', 'durch', 'lkw']
+ARTEN = ['binnen', 'ein', 'aus', 'umland', 'wirtschaft', 'tourist', 'durch', 'lkw', 'bus']
 
 
 def export(P, ziel, max_fahrten=35000, anteil=0.1):
@@ -39,7 +39,7 @@ def export(P, ziel, max_fahrten=35000, anteil=0.1):
     m = 0
     if P.daten('kfz_routen.parquet').exists():
         R = pd.read_parquet(P.daten('kfz_routen.parquet'))
-        if 'lkw' in R: R.loc[R['lkw'] == 1, 'art'] = 'lkw'   # Lkw (auch Durchgang) als eigene Art
+        if 'lkw' in R: R.loc[(R['lkw'] == 1) & (R['art'] != 'bus'), 'art'] = 'lkw'   # Lkw (auch Durchgang) als eigene Art, Busse bleiben Busse
         R = R[['art', 'abfahrt_s', 'strecken']]
         R = R[R['strecken'].str.len() > 0].assign(abfahrt_s=lambda r: r['abfahrt_s'].clip(lower=0))   # wie im Kern: frühestens 0 Uhr
         k = max(1, int(np.ceil(1 / anteil)), int(np.ceil(len(R) / max_fahrten)))
@@ -52,7 +52,7 @@ def export(P, ziel, max_fahrten=35000, anteil=0.1):
     fahrten_je_art = {}
     if P.daten('kfz_routen.parquet').exists():
         ra = pd.read_parquet(P.daten('kfz_routen.parquet'), columns=[c for c in ('art', 'lkw') if c in pq_spalten(P.daten('kfz_routen.parquet'))])
-        if 'lkw' in ra: ra.loc[ra['lkw'] == 1, 'art'] = 'lkw'
+        if 'lkw' in ra: ra.loc[(ra['lkw'] == 1) & (ra['art'] != 'bus'), 'art'] = 'lkw'
         fahrten_je_art = {a: int(c) for a, c in ra['art'].value_counts().items()}
     # Zählstellen: gezählt (Pkw, Werktag, je Stunde aus dem Tagesgang) gegen simuliert (Querschnitt mit dem Median des Abschnitts)
     zs = {str(z['id']): z for z in (P.json('daten', 'traffic.json') if P.daten('traffic.json').exists() else [])}
