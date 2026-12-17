@@ -19,6 +19,7 @@ Aufruf: python -m stadtsim.schritte.export <stadt>   ->  staedte/<stadt>/modell/
   heat.json, netz.json, zaehlstellen.json, erreichbarkeit.json   (wie bisher, für die Ansichten)
   wirtschaft.json       Wirtschaftskreislauf (Phase E): Summen, Konsum je Zweck, Lieferungen zwischen Branchen, Gemeinden, Prüfung;
                         die Bilanz je Betrieb steht in betriebe.parquet/.pmtiles (umsatz, produktionswert, vorleistungen, personal …)
+  wegenetz.bin.gz       Wege für Isochronen: zu Fuß und Rad (OSM), Auto (gerichtetes Straßennetz); Format: stadtsim/wegenetz.py
   wohnungen.parquet     Wohnungen (id, gebaeude, flaeche_m2, haushalt, rechtsverhaeltnis, mietdauer, miete_m2, marktmiete_m2, preis_m2)
   wohnungsmarkt.json    Wohnungsmarkt (Phase F): Kennzahlen, Prüfung, Klassengrenzen, Umzüge (Prüfung, Linien einer Stichprobe); je Gebäude in gebaeude.parquet/.pmtiles: baujahr,
                         eigentuemer, marktmiete_m2, preis_m2 (Mittel der Wohnungen), bodenwert_m2, laerm_db, leer (Wohnungen ohne Haushalt)
@@ -245,16 +246,17 @@ def arbeit():
     return out
 
 
-def pmtiles(gdf, name, layer, minz, maxz):
+def pmtiles(gdf, name, layer, minz, maxz, max_kb=500):
+    """max_kb: Obergrenze je Kachel; darüber vereinfacht GDAL die Kachel (Gebäude mit vielen Spalten brauchen mehr)."""
     ziel = Z / name
     if ziel.exists(): ziel.unlink()
     gdf.to_crs(4326).to_file(ziel, driver='PMTiles', layer=layer, engine='pyogrio',
                             layer_options={'MINZOOM': minz, 'MAXZOOM': maxz},
-                            dataset_options={'NAME': layer, 'MINZOOM': minz, 'MAXZOOM': maxz})   # Zoombereich der Datei (GDAL-Vorgabe wäre 0–5)
+                            dataset_options={'NAME': layer, 'MINZOOM': minz, 'MAXZOOM': maxz, 'MAX_SIZE': max_kb * 1000})   # Zoombereich der Datei (GDAL-Vorgabe wäre 0–5)
 
 
 pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'wohnungen', 'einwohner', 'hoehe_quelle'] + [c for c in INFO + MARKT + BEV if c in g] + ['geometry']],
-        'gebaeude.pmtiles', 'gebaeude', 13, 16)
+        'gebaeude.pmtiles', 'gebaeude', 13, 16, max_kb=3000)
 arb = arbeit()
 w = gdf_aus(D('widmung.geojson'))
 if w is not None: pmtiles(w, 'widmung.pmtiles', 'widmung', 11, 15)
@@ -291,6 +293,12 @@ if 'nutzungen' in g:
         if k: kat_zaehlung.setdefault(k, [_gruppe.get(k, 'dienst'), 0])[1] += 1
 
 # --- Erreichbarkeit: Reisezeiten zwischen Verkehrszellen und Einrichtungen (Ansicht Erreichbarkeit vom Gebäude aus) ---
+# Wegenetz für Isochronen (zu Fuß, Rad aus OSM; Auto aus dem Straßennetz der Simulation)
+wn = None
+pbf_ = P.pfad(P['quellen']['osm_pbf'])
+if pbf_.exists() and D('strassen_links.parquet').exists():
+    from stadtsim import wegenetz
+    wn = wegenetz.export(P, pbf_, Z / 'wegenetz.bin.gz')
 ez = None
 if D('reisezeiten.npz').exists() and D('betriebe.parquet').exists():
     from stadtsim import erreichbarkeit_export
@@ -341,6 +349,9 @@ if vf:
 if ez:
     ebenen.append({'id': 'reisezeiten', 'datei': 'reisezeiten.bin.gz', 'art': 'reisezeiten-bin', 'titel': 'Reisezeiten zwischen Verkehrszellen (R5)',
                    'anzahl': ez['zellen'], 'quelle': quelle('Erreichbarkeit'), 'stufe': stufe('Erreichbarkeit')})
+if wn:
+    ebenen.append({'id': 'wegenetz', 'datei': 'wegenetz.bin.gz', 'art': 'wegenetz-bin', 'titel': 'Wegenetz (zu Fuß, Rad, Auto) für Isochronen',
+                   'anzahl': wn['fuss_kanten'], 'quelle': 'OpenStreetMap (Fuß- und Radwege), Straßennetz der Verkehrssimulation (Auto)', 'stufe': 'C'})
 if (Z / 'erreichbarkeit.json').exists():
     ebenen.append({'id': 'erreichbarkeit', 'datei': 'erreichbarkeit.json', 'art': 'erreichbarkeit-json', 'titel': 'Erreichbarkeit der Inseln',
                    'quelle': quelle('Erreichbarkeit'), 'stufe': stufe('Erreichbarkeit')})

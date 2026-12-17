@@ -6,7 +6,7 @@ import { modellPfad, absolut, type ModellMeta } from '../daten';
 import { BLAU5 } from '../farben';
 import { titel as gebaeudeTitel } from '../gebaeude';
 import { type Ansicht, quelle, entfernen, unterBeschriftung, legendeKategorien, knoepfe, esc } from './basis';
-import { isochronen } from '../isochronen';
+import { isochronen, wegenetzLaden, type Wegenetz } from '../isochronen';
 
 interface Reisezeiten {
   zellen: [number, number][]; quadrate?: [number, number][][]; raster_m: number; stichtag: string; modi: [string, string][];
@@ -79,13 +79,17 @@ export const erreichbarkeit: Ansicht = {
     };
 
     // Luftlinien-Geschwindigkeiten (m/min) auf dem letzten Stück und direkt vom Start: Netzgeschwindigkeit / Umwegfaktor 1,3
-    const ZUGANG: Record<string, number> = { fuss: 60, oev: 60, rad: 190, auto: 300 };
+    // Wegenetz (zu Fuß, Rad, Auto) für die Isochronen; Öffis: Zeiten zwischen den Zonen (R5), dann zu Fuß weiter
+    let netz: Wegenetz | null = null;
+    wegenetzLaden(k.m).then((n) => { netz = n; setzen(); }).catch(() => { netz = null; });
     const setzen = () => {
       if (!start) return;
       const s0 = start;
-      const iso = isochronen({ zellen: d.zellen, start: [s0.lon, s0.lat], stufen: STUFEN, zugang_m_je_min: ZUGANG[modus] ?? 60, direkt_m_je_min: ZUGANG[modus] ?? 60,
-        zeit: (c) => (c === s0.zelle ? 0 : d.matrix[modus][s0.zelle * d.zellen.length + c]) });
-      (k.karte.getSource('ans-er') as GeoJSONSource).setData(iso);
+      if (netz) {
+        const iso = isochronen(netz, { modus: modus as 'fuss' | 'rad' | 'auto' | 'oev', start: [s0.lon, s0.lat], stufen: STUFEN,
+          zonen: { zellen: d.zellen, zeit: (c) => (c === s0.zelle ? 255 : d.matrix[modus][s0.zelle * d.zellen.length + c]) } });
+        (k.karte.getSource('ans-er') as GeoJSONSource).setData(iso);
+      }
       const je = Object.fromEntries(modi.map((md) => [md, naechste(start!.zelle, md)]));
       const pkt = [{ type: 'Feature' as const, properties: { art: 'start' }, geometry: { type: 'Point' as const, coordinates: [start.lon, start.lat] } },
         ...[...je[modus].values()].filter(([v]) => v < NIE).map(([, j]) => ({ type: 'Feature' as const, properties: { art: 'ziel', name: d.einrichtungen[j][1] || d.einrichtungen[j][0] },
@@ -121,7 +125,7 @@ export const erreichbarkeit: Ansicht = {
     hinweis.textContent = 'Gebäude oder Punkt auf der Karte anklicken: Reisezeiten von dort und die nächsten Einrichtungen.';
     k.steuerung.append(knoepfe(d.modi.map(([m, t]) => [m, t]), modus, (v) => { modus = v; setzen(); }), hinweis);
     legendeKategorien(k.legende, STUFEN.map((s, i) => [BLAU6[5 - i], `bis ${s} min`] as [string, string]),
-      `Isochronen: erreichbar in höchstens so vielen Minuten vom gewählten Ausgangspunkt. Zwischen den Haltestellen und Zellmitten (500 m) zu Fuß bzw. mit dem Verkehrsmittel ergänzt. R5 auf dem OSM-Netz${d.stichtag ? ', Öffis nach Fahrplan (' + esc(d.stichtag) + ')' : ''}; Auto ohne Stau.`);
+      `Isochronen entlang der Wege (OSM): erreichbar in höchstens so vielen Minuten vom gewählten Ausgangspunkt, zu Fuß 4,8 km/h, Rad 15 km/h (ohne Steigungen), Auto bei freier Fahrt; Öffis: Reisezeiten zwischen den Zonen (R5${d.stichtag ? ', Fahrplan ' + esc(d.stichtag) : ''}), dann zu Fuß weiter. Flächen nur bis 70 m neben einem erreichten Weg.`);
     erKlick = klick;
     // Startpunkt: Stadtmitte
     const [lo, la] = k.m.mitte; const z0 = zelleBei(lo, la);

@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-17",
- "commit": "747f4be",
+ "commit": "18f77bf",
  "ebenen": [
   {
    "id": "inseln",
@@ -171,6 +171,15 @@
    "anzahl": 463,
    "quelle": "R5 auf OSM-Netz + Fahrplan vvt.zip, bahn.zip",
    "stufe": "A"
+  },
+  {
+   "id": "wegenetz",
+   "datei": "wegenetz.bin.gz",
+   "art": "wegenetz-bin",
+   "titel": "Wegenetz (zu Fuß, Rad, Auto) für Isochronen",
+   "anzahl": 287721,
+   "quelle": "OpenStreetMap (Fuß- und Radwege), Straßennetz der Verkehrssimulation (Auto)",
+   "stufe": "C"
   },
   {
    "id": "erreichbarkeit",
