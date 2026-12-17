@@ -124,3 +124,12 @@ befreit = ["Amt", "Gemeindeamt", "Gericht", "Polizei", "Feuerwehr", "Schule", "S
            "Schule: Gymnasium (AHS)", "Schule: Berufsbildende höhere Schule", "Schule: Berufsschule", "Schule: Sonderschule",
            "Schule: Polytechnische Schule", "Universität/Hochschule", "Fachhochschule/Kolleg", "Kirche/Glaubensstätte",
            "Religionsgemeinschaft", "Partei", "Verein/Verband", "Organisation", "Krankenhaus"]
+
+[lieferverkehr]   # Lkw über 3,5 t aus den Güterströmen (Schritt lieferverkehr), Stufe L/S
+zuladung_t = 9.0           # mittlere Zuladung je beladener Fahrt (Mischung aus Verteiler- und Fernverkehrs-Lkw)
+leerfahrten = 0.35         # Leerfahrten je beladene Fahrt
+werktage = 250
+beta_lokal_km = 0.10       # Lieferungen im Gebiet: Entfernungsabfall zwischen Produzent und Empfänger
+beta_herkunft_km = 0.01    # Herkunft/Ziel außen: fast nur nach Einwohnern (Richtung), Fernverkehr nimmt die Autobahn
+# Abfahrten je Stunde 0–23 (Lkw: früher Beginn, Schwerpunkt am Vormittag)
+tagesgang = [1, 1, 1, 2, 4, 7, 10, 11, 11, 10, 9, 8, 7, 7, 6, 5, 4, 3, 2, 2, 1, 1, 1, 1]

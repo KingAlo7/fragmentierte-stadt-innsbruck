@@ -8,12 +8,13 @@ import { type Ansicht, quelle, entfernen, unterBeschriftung, knoepfe, esc } from
 // Datei verkehr.bin.gz lesen (Format: stadtsim/verkehrsfluss.py)
 interface Zaehlstelle {
   id: string; name: string; road: string; pos: [number, number] | null; kordon: boolean; gezaehlt: number; simuliert: number;
-  strecken: number[]; gezaehlt_h: number[] | null; simuliert_h: number[]; simuliert_quer: number;
+  strecken: number[]; gezaehlt_h: number[] | null; simuliert_h: number[]; simuliert_quer: number; gezaehlt_lkw?: number; simuliert_lkw?: number;
 }
 interface Kopf {
   n: number; m: number; anteil: number; klassen: string[]; namen: string[]; arten: string[]; abschnitte: [string, string, number][];
   zaehlstellen: Zaehlstelle[]; pruefung: { pruefstellen: number; r2: number | null; korrelation: number | null; mittlere_abweichung: number | null;
-    summe_simuliert_zu_gezaehlt: number | null; hinweis?: string };
+    summe_simuliert_zu_gezaehlt: number | null; hinweis?: string;
+    lkw?: { pruefstellen: number; korrelation: number | null; summe_simuliert_zu_gezaehlt: number | null } };
   simulation: { angekommen: number; fahrzeug_km: number; fahrzeug_h: number; v_mittel_kmh: number }; fahrten_je_art: Record<string, number>;
 }
 type Feld = Float32Array | Uint32Array | Int32Array | Uint16Array | Uint8Array;
@@ -50,7 +51,7 @@ export function verkehrLaden(m: ModellMeta): Promise<Daten> {
 const GRUPPEN: { titel: string; farbe: [number, number, number]; arten: string[] }[] = [
   { titel: 'Bewohner und Pendler', farbe: [0x25, 0x7d, 0xe0], arten: ['binnen', 'ein', 'aus'] },
   { titel: 'Umland, Gäste, Durchgang', farbe: [0xf4, 0x72, 0x30], arten: ['umland', 'tourist', 'durch'] },
-  { titel: 'Wirtschaftsverkehr', farbe: [0x00, 0xb8, 0x94], arten: ['wirtschaft'] },
+  { titel: 'Wirtschaft und Lkw', farbe: [0x00, 0xb8, 0x94], arten: ['wirtschaft', 'lkw'] },
 ];
 const hex = (c: [number, number, number]) => '#' + c.map((x) => x.toString(16).padStart(2, '0')).join('');
 // Belastung und Stau: ein warmer Farbton, hell = wenig (wie die bisherige Verkehrsansicht)
@@ -248,7 +249,8 @@ export const verkehrsfluss: Ansicht = {
     // Prüfung an Zählstellen
     const pr = kopf.pruefung; const info = document.createElement('div'); info.className = 'klein';
     info.innerHTML = `${zahl(kopf.simulation.angekommen)} Kfz-Fahrten, ${zahl(kopf.simulation.fahrzeug_km)} Fz-km, Ø ${String(kopf.simulation.v_mittel_kmh).replace('.', ',')} km/h.`
-      + (pr.pruefstellen ? ` Prüfung ohne Anpassung an ${pr.pruefstellen} Zählstellen: R² ${String(pr.r2).replace('.', ',')}, mittlere Abweichung ${Math.round(100 * (pr.mittlere_abweichung ?? 0))} %, Summe simuliert/gezählt ${String(pr.summe_simuliert_zu_gezaehlt).replace('.', ',')}.` : ' Keine Zählstellen zur Prüfung.');
+      + (pr.pruefstellen ? ` Prüfung ohne Anpassung an ${pr.pruefstellen} Zählstellen (Pkw): R² ${String(pr.r2).replace('.', ',')}, mittlere Abweichung ${Math.round(100 * (pr.mittlere_abweichung ?? 0))} %, Summe simuliert/gezählt ${String(pr.summe_simuliert_zu_gezaehlt).replace('.', ',')}.` : ' Keine Zählstellen zur Prüfung.')
+      + (pr.lkw?.pruefstellen ? ` Lkw: Korrelation ${String(pr.lkw.korrelation).replace('.', ',')}, Summe simuliert/gezählt ${String(pr.lkw.summe_simuliert_zu_gezaehlt).replace('.', ',')}.` : '');
     k.steuerung.appendChild(info);
 
     // Klick auf eine Strecke
@@ -274,7 +276,8 @@ export const verkehrsfluss: Ansicht = {
       const abw = z.simuliert / z.gezaehlt - 1;
       k.inspektor(z.name, `<p class="lage">${esc(z.road)}</p>
         <table class="tab"><tr><td>gezählt (Pkw, Werktag)</td><td><b>${zahl(z.gezaehlt)}</b></td></tr>
-        <tr><td>simuliert</td><td><b>${zahl(z.simuliert)}</b> (${abw >= 0 ? '+' : ''}${Math.round(100 * abw)} %)</td></tr></table>
+        <tr><td>simuliert</td><td><b>${zahl(z.simuliert)}</b> (${abw >= 0 ? '+' : ''}${Math.round(100 * abw)} %)</td></tr>
+        ${z.gezaehlt_lkw ? `<tr><td>Lkw gezählt / simuliert</td><td>${zahl(z.gezaehlt_lkw)} / ${zahl(z.simuliert_lkw ?? 0)}</td></tr>` : ''}</table>
         ${z.kordon ? '<p class="klein">Kordonstelle: Hier wird der Durchgangsverkehr auf die Zählung ergänzt. Sie ist Randbedingung, keine Prüfung.</p>' : ''}
         <h4>Tagesgang</h4><div class="leg-reihe"><span><i style="background:#257de0"></i>gezählt</span><span><i style="background:#f47230"></i>simuliert</span></div>
         ${tagesgang(z.gezaehlt_h, z.simuliert_h)}
@@ -285,7 +288,7 @@ export const verkehrsfluss: Ansicht = {
         <div class="rampe" style="background:linear-gradient(90deg,${WARM.join(',')})"></div>
         <div class="rampe-text">${modus === 'belastung' ? '<span>0</span><span>600</span><span>1500</span><span>3000+</span>' : '<span>×1</span><span>×2</span><span>×3</span><span>×5</span>'}</div>
         ${pt ? `<div class="leg-reihe">${GRUPPEN.map((g) => `<span><i style="background:${hex(g.farbe)}"></i>${esc(g.titel)}</span>`).join('')}</div>` : ''}
-        <div class="leg-notiz">Punkte: jede ${Math.round(1 / kopf.anteil)}. simulierte Kfz-Fahrt auf ihrer Route. Weiße Kreise: Zählstellen (dünn = Kordon).</div>`;
+        <div class="leg-notiz">Punkte: jede ${Math.round(1 / kopf.anteil)}. simulierte Kfz-Fahrt auf ihrer Route (Lkw in der Gruppe Wirtschaft). Weiße Kreise: Zählstellen (dünn = Kordon).</div>`;
     };
     legende(); zeichnen();
   },

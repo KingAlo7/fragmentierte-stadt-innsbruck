@@ -41,3 +41,20 @@ def test_bilanzen(stadt):
     assert pr['betriebe_mit_verlust'] < 0.2 * pr['betriebe']
     # Wertschöpfung je Einwohner in der Größenordnung Österreichs (rund 50 000 EUR), Städte als Zentren darüber
     assert 30_000 < w['summe']['wertschoepfung'] / w['einwohner'] < 120_000
+
+
+@pytest.mark.parametrize('stadt', ['innsbruck', 'salzburg', 'freiburg'])
+def test_lieferverkehr(stadt):
+    """Lkw-Fahrten aus den Güterströmen: Kennzeichen, Größenordnung, Prüfung an den Lkw-Zählungen getrennt von Pkw."""
+    d = STAEDTE / stadt / 'daten'
+    if not (d / 'kfz_lkw.parquet').exists(): pytest.skip('Lieferverkehr nicht gebaut')
+    f = pd.read_parquet(d / 'kfz_lkw.parquet')
+    assert (f['lkw'] == 1).all() and (f['art'] == 'lkw').all() and (f['von'] != f['nach']).all()
+    lv = json.load(open(d / 'lieferverkehr_pruefung.json', encoding='utf8'))
+    assert 300 < lv['tonnen_je_mio_eur'] < 2000
+    ew = json.load(open(d / 'wirtschaft.json', encoding='utf8'))['einwohner']
+    assert 0.005 < lv['fahrten'] / ew < 0.2                    # Lkw-Fahrten je Einwohner und Werktag
+    vp = json.load(open(d / 'verkehr_pruefung.json', encoding='utf8'))
+    if vp.get('lkw', {}).get('pruefstellen'):
+        assert vp['lkw']['korrelation'] > 0.5
+        assert all('simuliert_lkw' in v for v in vp['vergleich'])

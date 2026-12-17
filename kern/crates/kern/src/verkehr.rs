@@ -41,6 +41,16 @@ pub struct Fahrt {
     pub von: u32,
     pub nach: u32,
     pub abfahrt_s: u32,
+    /// Pkw-Einheiten: Platz im Stauraum und Anteil an der Abflusskapazität (Pkw 1, Lkw 2)
+    pub pe: f32,
+    /// Lkw (eigene Zählung der Belastung, für den Vergleich mit den Lkw-Zählungen)
+    pub lkw: bool,
+}
+
+impl Fahrt {
+    pub fn pkw(id: i64, von: u32, nach: u32, abfahrt_s: u32) -> Fahrt {
+        Fahrt { id, von, nach, abfahrt_s, pe: 1.0, lkw: false }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -62,6 +72,8 @@ impl Default for Einstellungen {
 #[derive(Clone, Debug)]
 pub struct Ergebnis {
     pub belastung: Vec<[u32; STUNDEN]>,
+    /// davon Lkw
+    pub belastung_lkw: Vec<[u32; STUNDEN]>,
     pub fahrzeit_s: Vec<[f32; STUNDEN]>,
     pub angekommen: usize,
     pub nicht_angekommen: usize,
@@ -167,6 +179,7 @@ impl Netz {
         let frei: Vec<u32> = self.strecken.iter().map(|s| s.frei_s().round() as u32).collect();
         let abfluss: Vec<f32> = self.strecken.iter().map(|s| (s.kap_h / 3600.0).max(0.05)).collect();
         let mut belastung = vec![[0u32; STUNDEN]; n];
+        let mut belastung_lkw = vec![[0u32; STUNDEN]; n];
         let mut zeit_summe = vec![[0f64; STUNDEN]; n];
         let mut zeit_n = vec![[0u32; STUNDEN]; n];
         let mut pos = vec![0usize; fahrten.len()];
@@ -181,10 +194,15 @@ impl Netz {
         let mut verlauf = Vec::new();
         let mut unterwegs = 0usize;
         let einfahren = |f: u32, l: usize, t: u32, ws: &mut Vec<VecDeque<(u32, u32, u32)>>, besetzt: &mut Vec<f32>, belastung: &mut Vec<[u32; STUNDEN]>,
-                         aktiv: &mut Vec<bool>, aktive: &mut Vec<u32>| {
+                         belastung_lkw: &mut Vec<[u32; STUNDEN]>, aktiv: &mut Vec<bool>, aktive: &mut Vec<u32>| {
             ws[l].push_back((f, t + frei[l], t));
-            besetzt[l] += 1.0;
-            belastung[l][((t / 3600) as usize).min(STUNDEN - 1)] += 1;
+            let fz = &fahrten[f as usize];
+            besetzt[l] += fz.pe;
+            let h = ((t / 3600) as usize).min(STUNDEN - 1);
+            belastung[l][h] += 1;
+            if fz.lkw {
+                belastung_lkw[l][h] += 1;
+            }
             if !aktiv[l] {
                 aktiv[l] = true;
                 aktive.push(l as u32);
@@ -201,7 +219,7 @@ impl Netz {
             while let Some(f) = warten_start.pop_front() {
                 let l = routen[f as usize][0] as usize;
                 if besetzt[l] < raum[l] || t.saturating_sub(fahrten[f as usize].abfahrt_s) > e.stau_max_s {
-                    einfahren(f, l, t, &mut warteschlange, &mut besetzt, &mut belastung, &mut aktiv, &mut aktive);
+                    einfahren(f, l, t, &mut warteschlange, &mut besetzt, &mut belastung, &mut belastung_lkw, &mut aktiv, &mut aktive);
                     unterwegs += 1;
                 } else {
                     noch.push_back(f);
@@ -212,12 +230,13 @@ impl Netz {
             let mut i = 0;
             while i < aktive.len() {
                 let l = aktive[i] as usize;
-                fluss[l] = (fluss[l] + abfluss[l]).min(abfluss[l].max(1.0));
+                fluss[l] = (fluss[l] + abfluss[l]).min(abfluss[l].max(2.0));
                 while let Some(&(f, bereit, rein)) = warteschlange[l].front() {
-                    if bereit > t || fluss[l] < 1.0 {
+                    let fi = f as usize;
+                    let pe = fahrten[fi].pe;
+                    if bereit > t || fluss[l] < pe {
                         break;
                     }
-                    let fi = f as usize;
                     let r = &routen[fi];
                     let weiter = if pos[fi] + 1 < r.len() { Some(r[pos[fi] + 1] as usize) } else { None };
                     let durchlassen = t.saturating_sub(bereit) > e.stau_max_s;
@@ -230,8 +249,8 @@ impl Netz {
                         }
                     }
                     warteschlange[l].pop_front();
-                    besetzt[l] -= 1.0;
-                    fluss[l] -= 1.0;
+                    besetzt[l] -= pe;
+                    fluss[l] -= pe;
                     let h = ((rein / 3600) as usize).min(STUNDEN - 1);
                     zeit_summe[l][h] += (t - rein) as f64;
                     zeit_n[l][h] += 1;
@@ -240,7 +259,7 @@ impl Netz {
                     match weiter {
                         Some(nx) => {
                             pos[fi] += 1;
-                            einfahren(f, nx, t, &mut warteschlange, &mut besetzt, &mut belastung, &mut aktiv, &mut aktive);
+                            einfahren(f, nx, t, &mut warteschlange, &mut besetzt, &mut belastung, &mut belastung_lkw, &mut aktiv, &mut aktive);
                         }
                         None => {
                             angekommen += 1;
@@ -275,6 +294,7 @@ impl Netz {
             .collect();
         Ergebnis {
             belastung,
+            belastung_lkw,
             fahrzeit_s,
             angekommen,
             nicht_angekommen: reihenfolge.len() - angekommen,
@@ -332,7 +352,7 @@ mod tests {
     #[test]
     fn freie_fahrt_nimmt_den_kurzen_weg() {
         let n = netz();
-        let f = vec![Fahrt { id: 0, von: 0, nach: 3, abfahrt_s: 8 * 3600 }];
+        let f = vec![Fahrt::pkw(0, 0, 3, 8 * 3600)];
         let (e, r) = n.gleichgewicht(&f, &Einstellungen::default(), |_, _| {});
         assert_eq!(e.angekommen, 1);
         assert_eq!(r[0], vec![0, 1]);
@@ -343,7 +363,7 @@ mod tests {
     fn stau_verlagert_auf_die_umfahrung() {
         let n = netz();
         // 1 500 Fahrzeuge in einer Stunde: mehr als die kurze Strecke abführen kann
-        let f: Vec<Fahrt> = (0..1500).map(|i| Fahrt { id: i, von: 0, nach: 3, abfahrt_s: 8 * 3600 + (i as u32 * 12) / 5 }).collect();
+        let f: Vec<Fahrt> = (0..1500).map(|i| Fahrt::pkw(i, 0, 3, 8 * 3600 + (i as u32 * 12) / 5)).collect();
         let e = Einstellungen { durchlaeufe: 8, ..Default::default() };
         let (erg, routen) = n.gleichgewicht(&f, &e, |_, _| {});
         assert_eq!(erg.angekommen + erg.nicht_angekommen, 1500);
@@ -352,5 +372,21 @@ mod tests {
         assert!(lang > 300, "nur {lang} Fahrten auf der Umfahrung");
         let kurz: u32 = erg.belastung[0].iter().sum();
         assert!(kurz as usize + lang == 1500);
+    }
+
+    #[test]
+    fn lkw_brauchen_mehr_platz_und_werden_getrennt_gezaehlt() {
+        let n = Netz::neu(vec![Strecke { von: 0, nach: 1, laenge_m: 1000.0, v_kmh: 50.0, kap_h: 600.0, streifen: 1 }]);
+        let dauer = |lkw: bool| {
+            let f: Vec<Fahrt> = (0..300).map(|i| Fahrt { id: i, von: 0, nach: 1, abfahrt_s: 8 * 3600, pe: if lkw { 2.0 } else { 1.0 }, lkw }).collect();
+            let e = Einstellungen { durchlaeufe: 1, ..Default::default() };
+            let (erg, _) = n.gleichgewicht(&f, &e, |_, _| {});
+            assert_eq!(erg.angekommen, 300);
+            let lkw_n: u32 = erg.belastung_lkw[0].iter().sum();
+            assert_eq!(lkw_n, if lkw { 300 } else { 0 });
+            erg.fahrzeug_h
+        };
+        // 300 Fahrzeuge an einer Strecke mit 600/h: als Lkw (2 Pkw-Einheiten) dauert der Abfluss etwa doppelt so lange
+        assert!(dauer(true) > 1.6 * dauer(false));
     }
 }

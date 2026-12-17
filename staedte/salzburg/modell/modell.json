@@ -15,8 +15,8 @@
   47.8031
  ],
  "epsg": 32633,
- "erstellt": "2026-12-16",
- "commit": "0b20a6f",
+ "erstellt": "2026-12-17",
+ "commit": "c8bab0d",
  "ebenen": [
   {
    "id": "inseln",
@@ -133,7 +133,7 @@
    "datei": "verkehr.bin.gz",
    "art": "verkehr-bin",
    "titel": "Verkehrssimulation (Kfz-Fahrten, Belastung je Stunde)",
-   "anzahl": 32569,
+   "anzahl": 33094,
    "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
    "stufe": "L"
   },
@@ -247,7 +247,7 @@
    "ebene": "Verkehrssimulation (Kfz)",
    "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
    "stufe": "L",
-   "guete": "keine Zählstellen zur Prüfung; 455953 Fahrten, 5665142 Fz-km, mittlere Geschwindigkeit 22.5 km/h"
+   "guete": "keine Zählstellen zur Prüfung; 463315 Fahrten, 5729673 Fz-km, mittlere Geschwindigkeit 30.8 km/h"
   },
   {
    "ebene": "Bekannte Schwäche",
@@ -260,6 +260,12 @@
    "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
    "stufe": "S/L",
    "guete": "25686 Touren, 92457 Fahrten (0.561 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+  },
+  {
+   "ebene": "Lkw-Lieferverkehr",
+   "quelle": "Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, Input-Output-Tabelle); Zuladung und Leerfahrten angenommen",
+   "stufe": "B/L",
+   "guete": "12.5 Mio. t im Jahr, 7362 Lkw-Fahrten je Werktag"
   },
   {
    "ebene": "Wirtschaft: Umsätze und Bilanzen",

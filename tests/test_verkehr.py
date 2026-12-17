@@ -63,6 +63,7 @@ def test_export_verkehr_bin(stadt):
     n = kopf['n']
     assert len(f['geo_off']) == n + 1 and f['geo_off'][-1] * 2 == len(f['geo'])
     assert len(f['b']) == n * 24 and len(f['t']) == n * 24
+    if 'l' in f: assert (f['l'] <= f['b']).all()   # Lkw sind Teil aller Einfahrten
     if kopf['m']:
         assert len(f['f_off']) == kopf['m'] + 1 and f['f_off'][-1] == len(f['f_str'])
         assert f['f_str'].max() < n and (np.diff(f['f_ab'].astype(np.int64)) >= 0).all()

@@ -128,6 +128,16 @@ def zeilen(P):
         z.append(('Wirtschaftsverkehr (Pkw, Lieferwagen)', 'Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)', 'S/L',
                   f"{wv['touren']} Touren, {wv['fahrten']} Fahrten ({wv['fahrten_je_arbeitsplatz']} je Arbeitsplatz); Raten je Branche angenommen, "
                   'nicht an einer Erhebung der Stadt geprüft'))
+    lv = D('lieferverkehr_pruefung.json'); vsl = (D('verkehr_pruefung.json') or {}).get('lkw')
+    if lv:
+        z.append(('Lkw-Lieferverkehr', 'Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, '
+                  'Input-Output-Tabelle); Zuladung und Leerfahrten angenommen', 'B/L',
+                  f"{lv['tonnen_gebiet_jahr'] / 1e6:.1f} Mio. t im Jahr, {lv['fahrten']} Lkw-Fahrten je Werktag"
+                  + (f"; Prüfung ohne Anpassung an {vsl['pruefstellen']} Zählstellen (Lkw): Korrelation {vsl['korrelation']}, "
+                     f"Summe simuliert/gezählt {vsl['summe_simuliert_zu_gezaehlt']}" if vsl and vsl.get('pruefstellen') else '')))
+        if vsl and vsl.get('summe_simuliert_zu_gezaehlt') and vsl['summe_simuliert_zu_gezaehlt'] < 0.7:
+            z.append(('Bekannte Schwäche', 'Lkw-Menge', '–', 'die Zählungen über 3,5 t enthalten auch Linien- und Reisebusse; ausländische Lkw '
+                      'fehlen in der Tonnenstatistik, Baustellen- und Entsorgungsverkehr sind über den Güterwert schlecht abgebildet'))
     wi = D('wirtschaft.json')
     if wi:
         pr = wi['pruefung']; ab = pr.get('abteilungen', {})

@@ -1,6 +1,15 @@
 {
- "fahrten": 550151,
+ "fahrten": 557703,
  "durchgang": 0,
+ "lkw": {
+  "pruefstellen": 0,
+  "r2": null,
+  "korrelation": null,
+  "mittlere_abweichung": null,
+  "summe_simuliert_zu_gezaehlt": null,
+  "fahrten": 7552,
+  "durchgang": 0
+ },
  "kordon": [],
  "pruefstellen": 0,
  "r2": null,
@@ -8,97 +17,97 @@
  "mittlere_abweichung": null,
  "summe_simuliert_zu_gezaehlt": null,
  "simulation": {
-  "angekommen": 550073,
+  "angekommen": 557625,
   "nicht_angekommen": 0,
-  "durchgelassen": 2278479,
-  "fahrzeug_km": 7573433.0,
-  "fahrzeug_h": 415817.0,
-  "v_mittel_kmh": 18.2,
-  "sekunden": 521.0,
+  "durchgelassen": 2129430,
+  "fahrzeug_km": 7604576.0,
+  "fahrzeug_h": 390333.0,
+  "v_mittel_kmh": 19.5,
+  "sekunden": 586.0,
   "durchlaeufe": [
    {
-    "angekommen": 540303,
-    "durchgelassen": 9401131,
+    "angekommen": 555152,
+    "durchgelassen": 9711837,
     "durchlauf": 1,
-    "fahrzeug_h": 1265234.0,
-    "fahrzeug_km": 6867979.0,
-    "nicht_angekommen": 9770
+    "fahrzeug_h": 1111546.0,
+    "fahrzeug_km": 7030989.0,
+    "nicht_angekommen": 2473
    },
    {
-    "angekommen": 550073,
-    "durchgelassen": 6289953,
+    "angekommen": 557625,
+    "durchgelassen": 5373738,
     "durchlauf": 2,
-    "fahrzeug_h": 796553.0,
-    "fahrzeug_km": 7071231.0,
+    "fahrzeug_h": 601273.0,
+    "fahrzeug_km": 7200601.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 550073,
-    "durchgelassen": 4563247,
+    "angekommen": 557625,
+    "durchgelassen": 3957760,
     "durchlauf": 3,
-    "fahrzeug_h": 556856.0,
-    "fahrzeug_km": 7254853.0,
+    "fahrzeug_h": 483511.0,
+    "fahrzeug_km": 7350665.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 550073,
-    "durchgelassen": 3470284,
+    "angekommen": 557625,
+    "durchgelassen": 3386864,
     "durchlauf": 4,
-    "fahrzeug_h": 524484.0,
-    "fahrzeug_km": 7391107.0,
+    "fahrzeug_h": 498974.0,
+    "fahrzeug_km": 7462167.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 550073,
-    "durchgelassen": 3099058,
+    "angekommen": 557625,
+    "durchgelassen": 3188287,
     "durchlauf": 5,
-    "fahrzeug_h": 510814.0,
-    "fahrzeug_km": 7479930.0,
+    "fahrzeug_h": 496388.0,
+    "fahrzeug_km": 7547935.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 550073,
-    "durchgelassen": 2865067,
+    "angekommen": 557625,
+    "durchgelassen": 3011895,
     "durchlauf": 6,
-    "fahrzeug_h": 490485.0,
-    "fahrzeug_km": 7536441.0,
+    "fahrzeug_h": 475805.0,
+    "fahrzeug_km": 7600254.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 550073,
-    "durchgelassen": 2538611,
+    "angekommen": 557625,
+    "durchgelassen": 2551095,
     "durchlauf": 7,
-    "fahrzeug_h": 456684.0,
-    "fahrzeug_km": 7558881.0,
+    "fahrzeug_h": 435424.0,
+    "fahrzeug_km": 7614782.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 550073,
-    "durchgelassen": 2435720,
+    "angekommen": 557625,
+    "durchgelassen": 2340170,
     "durchlauf": 8,
-    "fahrzeug_h": 438153.0,
-    "fahrzeug_km": 7570135.0,
+    "fahrzeug_h": 407781.0,
+    "fahrzeug_km": 7617768.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 550073,
-    "durchgelassen": 2333127,
+    "angekommen": 557625,
+    "durchgelassen": 2118365,
     "durchlauf": 9,
-    "fahrzeug_h": 424145.0,
-    "fahrzeug_km": 7573781.0,
+    "fahrzeug_h": 394017.0,
+    "fahrzeug_km": 7612403.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 550073,
-    "durchgelassen": 2278479,
+    "angekommen": 557625,
+    "durchgelassen": 2129430,
     "durchlauf": 10,
-    "fahrzeug_h": 415817.0,
-    "fahrzeug_km": 7573433.0,
+    "fahrzeug_h": 390333.0,
+    "fahrzeug_km": 7604576.0,
     "nicht_angekommen": 0
    }
   ]
  },
  "vergleich": [],
  "stufe": "L",
- "hinweis": "Pkw je Werktag (Kfz ohne Lkw; Lieferwagen bis 3,5 t im Wirtschaftsverkehr); simuliert = Median der Querschnitte entlang des Zählabschnitts; Kordonstellen sind Randbedingung, nicht Prüfung"
+ "hinweis": "Pkw je Werktag (Kfz ohne Lkw; Lieferwagen bis 3,5 t im Wirtschaftsverkehr), Lkw über 3,5 t getrennt; simuliert = Median der Querschnitte entlang des Zählabschnitts; Kordonstellen sind Randbedingung, nicht Prüfung"
 }

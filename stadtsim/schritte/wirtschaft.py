@@ -223,11 +223,26 @@ for i in BRANCHEN:
     m = br == i
     if m.any() and pw[m].sum() > 0: absatz_reg[m] = nachfrage_reg.loc[i].sum() * pw[m] / pw[m].sum()
 vl_regional = pw * (vl_vektor * regional.loc[:, br].T.to_numpy()).sum(1)
+# Güterströme (für den Lkw-Lieferverkehr): Wareneingang = Vorleistungen aus Landwirtschaft und Industrie (A, B-E) und der
+# Wareneinsatz des Handels; davon aus dem Gebiet nach FLQ; Warenausgang = Produktion der Betriebe in A und B-E
+gi = [BRANCHEN.index('A'), BRANCHEN.index('B-E')]
+r_gueter = regional.loc[['A', 'B-E'], br].T.to_numpy()
+gueter_ein = pw * vl_vektor[:, gi].sum(1) + wareneinsatz
+gueter_ein_regional = pw * (vl_vektor[:, gi] * r_gueter).sum(1) + wareneinsatz * r_gueter[:, 1]
+produzent = np.isin(br, ['A', 'B-E'])
+gueter_aus = np.where(produzent, pw, 0.0)
+gueter_aus_regional = np.where(produzent, absatz_reg, 0.0)
+# Großhandel und Handel beziehen Waren für den Wareneinsatz auch von Produzenten im Gebiet: ihr Anteil an deren Absatz
+lokal_bedarf = gueter_ein_regional.sum(); lokal_angebot = gueter_aus_regional.sum()
+if lokal_angebot > 0: gueter_aus_regional = gueter_aus_regional * lokal_bedarf / lokal_angebot   # Angebot = Nachfrage im Gebiet
+gueter_aus_regional = np.minimum(gueter_aus_regional, gueter_aus)
 
 bil = pd.DataFrame({'id': b['id'], 'abteilung': abt.astype(str), 'umsatz': umsatz.round(), 'umsatz_konsum': umsatz_k.round(), 'wareneinsatz': wareneinsatz.round(),
                     'produktionswert': pw.round(), 'vorleistungen': vorleistungen.round(), 'davon_miete': miete.round(),
                     'vorleistungen_regional': vl_regional.round(), 'personal': personal.round(), 'abschreibungen': abschreibungen.round(),
                     'abgaben': abgaben.round(), 'ueberschuss': ueberschuss.round(), 'absatz_betriebe_gebiet': absatz_reg.round(),
+                    'gueter_ein': gueter_ein.round(), 'gueter_ein_regional': gueter_ein_regional.round(), 'gueter_aus': gueter_aus.round(),
+                    'gueter_aus_regional': gueter_aus_regional.round(),
                     'kunden_tag': b['besuche'].astype(np.int32), 'konsumanteil': konsumanteil.round(3), 'quelle_umsatz': np.where(konsumbetrieb, 'konsum', 'branche')})
 bil.to_parquet(P.daten('betriebe_bilanz.parquet'), index=False)
 

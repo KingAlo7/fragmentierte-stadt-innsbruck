@@ -25,6 +25,7 @@ vgr        Produktion und Bruttowertschöpfung nach ÖNACE-Abteilungen, jüngste
 konsum     Konsumausgaben der privaten Haushalte nach 48 Verwendungszwecken, jüngstes Jahr -> konsum_coicop.parquet
 loehne     Bruttobezüge ganzjährig Beschäftigter je ÖNACE-Abschnitt (Lohnsteuerstatistik) -> loehne.parquet
 gemeinden  Gemeindefinanzen je Gemeinde (Einnahmen, Ausgaben, Abgaben, Ertragsanteile, Schulden) -> gemeinden_finanzen.parquet
+gueterverkehr  Straßengüterverkehr österreichischer Lkw, Tonnen nach Verkehrsart, letzte vier Quartale -> gueterverkehr.parquet
 """
 import csv, re, sys, urllib.request, zipfile
 from pathlib import Path
@@ -45,6 +46,7 @@ VGR_BWS = 'OGD_vgr105_VGR_HA_Bws_2'    # VGR: Bruttowertschöpfung nach ÖNACE-A
 VGR_KONSUM = 'OGD_vgr104_VGR_Konsum_2' # VGR: Konsumausgaben der privaten Haushalte nach Verwendungszweck (48 Gruppen)
 LST = 'OGD__steuer_lst_ab_2021_2_LST_2_2'   # Lohnsteuerstatistik nach ÖNACE-Abschnitten
 GEM_HH = 'OGD_gem_basis_quer1_GemHH_BQ_1'   # Gemeindefinanzen: ausgewählte Haushaltsdaten je Gemeinde
+GVK = 'OGD_gvk_ware_2010_GVK_W10_1'      # Straßengüterverkehr österreichischer Lkw: Tonnen nach Verkehrsart, Quartale
 IO_PDF = 'https://www.statistik.at/fileadmin/publications/Input_Output_Tabellen_2021_Web.pdf'
 # Branchen (ÖNACE 2008, A*10 ohne die Teilsumme C) -> Kurzcode
 BRANCHEN = {'WISEK-1': 'A', 'WISEK-2': 'B-E', 'WISEK-4': 'F', 'WISEK-5': 'G-I', 'WISEK-6': 'J', 'WISEK-7': 'K', 'WISEK-8': 'L',
@@ -294,7 +296,22 @@ def gemeinden(roh):
                                              'hinweis': 'jüngstes Jahr im Datensatz; ab 2020 Rechnungsabschlüsse nach VRV 2015, hier nicht enthalten'})
 
 
+def gueterverkehr(roh):
+    """Transportaufkommen des Straßengüterverkehrs (Tonnen, österreichische Lkw) je Verkehrsart, Summe der letzten vier Quartale."""
+    namen = _codes(roh, GVK, 'C-GVK89-0')
+    rs = _csv(roh, GVK)
+    q = sorted({r['C-GVKQUARTAL-0'] for r in rs})[-4:]
+    t = {}
+    for r in rs:
+        if r['C-GVKQUARTAL-0'] in q:
+            k = namen[r['C-GVK89-0']].strip(); t[k] = t.get(k, 0) + float(r['F-GVKTONNEN'])
+    k = sorted(t)
+    schreiben({'verkehrsart': k, 'tonnen': [t[x] for x in k]}, 'gueterverkehr.parquet',
+              {'quelle': 'Statistik Austria, Straßengüterverkehr: Transportaufkommen nach Verkehrsart (österreichische Lkw), OGD, CC BY 4.0',
+               'url': OGD + GVK + '.csv', 'quartale': ','.join(q), 'einheit': 'Tonnen je Jahr (Summe der vier Quartale)'})
+
+
 if __name__ == '__main__':
     roh = Path(sys.argv[1]); roh.mkdir(parents=True, exist_ok=True)
-    was = sys.argv[2:] or ['raster', 'alter', 'haushalte', 'wohnungen', 'erwerb', 'branchen', 'io', 'vgr', 'konsum', 'loehne', 'gemeinden']
+    was = sys.argv[2:] or ['raster', 'alter', 'haushalte', 'wohnungen', 'erwerb', 'branchen', 'io', 'vgr', 'konsum', 'loehne', 'gemeinden', 'gueterverkehr']
     for w in was: globals()[w](roh)
