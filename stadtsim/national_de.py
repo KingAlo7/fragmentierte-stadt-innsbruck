@@ -38,8 +38,12 @@ GITTER = {
     'eigentum': ('Eigentuemerquote_in_Gitterzellen.zip', {'Eigentuemerquote': 'quote'}),
     'leerstand': ('Leerstandsquote_in_Gitterzellen.zip', {'Leerstandsquote': 'quote'}),
     'leerstand_markt': ('Marktaktive_Leerstandsquote_in_Gitterzellen.zip', {'marktaktive_Leerstandsquote': 'quote'}),
+    # Prüfung der synthetischen Bevölkerung (nicht im Modell verwendet)
+    'hh_typ': ('Typ_des_privaten_Haushalts_Familien.zip', {'Insgesamt_Haushalte': 'insgesamt'}),
+    'hh_groesse_mittel': ('Durchschnittliche_Haushaltsgroesse_in_Gitterzellen.zip', {'DurchschnHHGroesse': 'mittel'}),
+    'anteil_u18': ('Anteil_unter_18-jaehrige_in_Gitterzellen.zip', {'AnteilUnter18': 'anteil'}),
 }
-KOMMA = {'durchschnMieteQM', 'Eigentuemerquote', 'Leerstandsquote', 'marktaktive_Leerstandsquote'}   # Dezimalwerte
+KOMMA = {'durchschnMieteQM', 'Eigentuemerquote', 'Leerstandsquote', 'marktaktive_Leerstandsquote', 'DurchschnHHGroesse', 'AnteilUnter18'}   # Dezimalwerte
 TABELLEN = {   # Datei, Blatt, Spalten-Umbenennung (Präfix-Ersetzung)
     'bevoelkerung': ('Regionaltabelle_Bevoelkerung.xlsx', 'CSV-Einwohnerzahl', {'EWZ': 'einwohner'}),
     'demografie': ('Regionaltabelle_Demografie.xlsx', 'CSV-Demografie',

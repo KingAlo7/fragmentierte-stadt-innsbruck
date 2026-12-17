@@ -1,5 +1,5 @@
 {
- "fahrten": 557703,
+ "fahrten": 557818,
  "durchgang": 0,
  "lkw": {
   "pruefstellen": 0,
@@ -7,7 +7,7 @@
   "korrelation": null,
   "mittlere_abweichung": null,
   "summe_simuliert_zu_gezaehlt": null,
-  "fahrten": 7552,
+  "fahrten": 8520,
   "durchgang": 0
  },
  "kordon": [],
@@ -17,92 +17,92 @@
  "mittlere_abweichung": null,
  "summe_simuliert_zu_gezaehlt": null,
  "simulation": {
-  "angekommen": 557625,
+  "angekommen": 557749,
   "nicht_angekommen": 0,
-  "durchgelassen": 2129430,
-  "fahrzeug_km": 7604576.0,
-  "fahrzeug_h": 390333.0,
-  "v_mittel_kmh": 19.5,
-  "sekunden": 557.0,
+  "durchgelassen": 2039533,
+  "fahrzeug_km": 7645430.0,
+  "fahrzeug_h": 395580.0,
+  "v_mittel_kmh": 19.3,
+  "sekunden": 597.0,
   "durchlaeufe": [
    {
-    "angekommen": 555152,
-    "durchgelassen": 9711837,
+    "angekommen": 555009,
+    "durchgelassen": 9715630,
     "durchlauf": 1,
-    "fahrzeug_h": 1111546.0,
-    "fahrzeug_km": 7030989.0,
-    "nicht_angekommen": 2473
+    "fahrzeug_h": 1121089.0,
+    "fahrzeug_km": 7030220.0,
+    "nicht_angekommen": 2740
    },
    {
-    "angekommen": 557625,
-    "durchgelassen": 5373738,
+    "angekommen": 557749,
+    "durchgelassen": 5824285,
     "durchlauf": 2,
-    "fahrzeug_h": 601273.0,
-    "fahrzeug_km": 7200601.0,
+    "fahrzeug_h": 660434.0,
+    "fahrzeug_km": 7199126.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 557625,
-    "durchgelassen": 3957760,
+    "angekommen": 557749,
+    "durchgelassen": 4048570,
     "durchlauf": 3,
-    "fahrzeug_h": 483511.0,
-    "fahrzeug_km": 7350665.0,
+    "fahrzeug_h": 507276.0,
+    "fahrzeug_km": 7369003.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 557625,
-    "durchgelassen": 3386864,
+    "angekommen": 557749,
+    "durchgelassen": 3555901,
     "durchlauf": 4,
-    "fahrzeug_h": 498974.0,
-    "fahrzeug_km": 7462167.0,
+    "fahrzeug_h": 512099.0,
+    "fahrzeug_km": 7492052.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 557625,
-    "durchgelassen": 3188287,
+    "angekommen": 557749,
+    "durchgelassen": 3318965,
     "durchlauf": 5,
-    "fahrzeug_h": 496388.0,
-    "fahrzeug_km": 7547935.0,
+    "fahrzeug_h": 513577.0,
+    "fahrzeug_km": 7582581.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 557625,
-    "durchgelassen": 3011895,
+    "angekommen": 557749,
+    "durchgelassen": 3003740,
     "durchlauf": 6,
-    "fahrzeug_h": 475805.0,
-    "fahrzeug_km": 7600254.0,
+    "fahrzeug_h": 475252.0,
+    "fahrzeug_km": 7639368.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 557625,
-    "durchgelassen": 2551095,
+    "angekommen": 557749,
+    "durchgelassen": 2673823,
     "durchlauf": 7,
-    "fahrzeug_h": 435424.0,
-    "fahrzeug_km": 7614782.0,
+    "fahrzeug_h": 446639.0,
+    "fahrzeug_km": 7659684.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 557625,
-    "durchgelassen": 2340170,
+    "angekommen": 557749,
+    "durchgelassen": 2565105,
     "durchlauf": 8,
-    "fahrzeug_h": 407781.0,
-    "fahrzeug_km": 7617768.0,
+    "fahrzeug_h": 419517.0,
+    "fahrzeug_km": 7661769.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 557625,
-    "durchgelassen": 2118365,
+    "angekommen": 557749,
+    "durchgelassen": 2346310,
     "durchlauf": 9,
-    "fahrzeug_h": 394017.0,
-    "fahrzeug_km": 7612403.0,
+    "fahrzeug_h": 403968.0,
+    "fahrzeug_km": 7658309.0,
     "nicht_angekommen": 0
    },
    {
-    "angekommen": 557625,
-    "durchgelassen": 2129430,
+    "angekommen": 557749,
+    "durchgelassen": 2039533,
     "durchlauf": 10,
-    "fahrzeug_h": 390333.0,
-    "fahrzeug_km": 7604576.0,
+    "fahrzeug_h": 395580.0,
+    "fahrzeug_km": 7645430.0,
     "nicht_angekommen": 0
    }
   ]

@@ -47,7 +47,9 @@ zu = {g: a10(g) for g in gueter}
 Zg = io.loc[gueter, gueter].groupby(zu).sum().reindex(BRANCHEN)          # liefernde Branche × kaufendes Gut, Mio
 vgr = pd.read_parquet(NAT / 'vgr_branchen.parquet')
 jahr = int(vgr['jahr'].max())
-jobs_at = pd.read_parquet(NAT / 'branchen.parquet').set_index('branche')['jobs'].reindex(BRANCHEN)
+_br = pd.read_parquet(NAT / 'branchen.parquet').set_index('branche')
+jobs_at = _br['jobs'].reindex(BRANCHEN)
+jobs_wachstum = (_br['jobs'] / _br['jobs_2021']).to_dict() if 'jobs_2021' in _br else {}
 
 
 def spanne_von(code):
@@ -66,16 +68,63 @@ def vgr_wachstum(code):
     return 1.0
 
 
+# Kennzahlen je Beschäftigtem: Leistungs- und Strukturstatistik 2024 (LSE, Stufe B) für die Abteilungen der Marktwirtschaft
+# (05–82, 95); für die übrigen (Land- und Forstwirtschaft, Finanzwesen, öffentliche Verwaltung, Bildung, Gesundheit, Kultur)
+# die Input-Output-Tabelle 2021, je Beschäftigtem fortgeschrieben mit der VGR (Produktionswert der Abteilung und
+# Arbeitsplätze der Branche, beide 2021 -> jüngstes Jahr). Bis Dezember 2026 wurde das Wachstum des Produktionswerts durch
+# die IO-Beschäftigten geteilt (andere Abgrenzung als die VGR-Arbeitsplätze); das hat Löhne und Produktionswerte in Tourismus
+# und Bildung um 50–100 % überschätzt (Stichprobe Hotels, Universität).
+lse = pd.read_parquet(NAT / 'lse_abteilungen.parquet') if (NAT / 'lse_abteilungen.parquet').exists() else None
+lse2 = lse[lse['stufe'] == 2].set_index('code') if lse is not None else pd.DataFrame()
+
+
+def lse_zeilen(gut):
+    """LSE-Zeilen eines Guts, nur für die Marktwirtschaft (Abteilungen 05–82 und 95): in Bildung, Gesundheit und Sozialwesen
+    enthält die LSE nur private Anbieter."""
+    lo, hi = spanne_von(gut)
+    if not (5 <= lo and hi <= 82) and gut != '95': return None
+    codes = [f'{i:02d}' for i in range(lo, hi + 1)]
+    z = lse2.reindex([c for c in codes if c in lse2.index])
+    return z if len(z) and z['beschaeftigte'].sum() > 0 and len(z) == len(codes) else None
+
+
+
+
+def _kz_gut(g, branche):
+    """Kennzahlen eines Guts je Beschäftigtem: LSE 2024 (Marktwirtschaft) oder IO 2021 fortgeschrieben mit der VGR."""
+    z = lse_zeilen(g)
+    if z is not None:
+        b_ = z['beschaeftigte'].sum(); pw_ = z['produktionswert'].sum()
+        return {'pw': pw_ / b_, 'umsatz': z['umsatz'].sum() / b_, 'entgelt': z['personalaufwand'].sum() / b_,
+                'vq': max(0.0, (pw_ - z['bws'].sum()) / pw_), 'lse': True, 'name': '; '.join(z['name'].astype(str))}
+    pw21 = io.loc['Produktionswert zu Herstellungspreisen', g]; bv21 = io.loc['Beschäftigungsverhältnisse', g]
+    f = vgr_wachstum(g) / jobs_wachstum.get(branche, 1.0)
+    return {'pw': pw21 * 1e6 / bv21 * f, 'umsatz': pw21 * 1e6 / bv21 * f, 'entgelt': io.loc['Arbeitnehmerentgelt', g] * 1e6 / bv21 * f,
+            'vq': None, 'lse': False, 'f': f, 'name': ''}
+
+
 def kennzahlen(spalten, branche):
-    """Kennzahlen einer Gruppe von Gütern (Spalten der Input-Output-Tabelle)."""
+    """Kennzahlen einer Gruppe von Gütern (Spalten der IO-Tabelle) je Beschäftigtem, gemittelt nach den Beschäftigten der
+    Güter (IO 2021); Struktur der Vorleistungen aus der IO-Tabelle, ihr Niveau aus der LSE, wo vorhanden."""
+    spalten = [g for g in spalten if io.loc['Beschäftigungsverhältnisse', g] > 0]
     pw21 = io.loc['Produktionswert zu Herstellungspreisen', spalten].sum()
-    bv21 = io.loc['Beschäftigungsverhältnisse', spalten].sum()
-    w = sum(io.loc['Produktionswert zu Herstellungspreisen', c] * vgr_wachstum(c) for c in spalten) / pw21
-    jobs_w = jobs_at[branche] / io.loc['Beschäftigungsverhältnisse', [g for g in gueter if zu[g] == branche]].sum()
     z = lambda n: io.loc[n, spalten].sum() / pw21
-    return {'pw_je_job': pw21 * 1e6 / bv21 * w / jobs_w, 'koeff': Zg[spalten].sum(axis=1) / pw21,
-            'steuern': z('Gütersteuern minus Gütersubventionen'), 'abgaben': max(z('Sonstige Produktionsabgaben, netto'), W['bilanz']['abgaben_min']),
-            'abschreibungen': z('Abschreibungen'), 'entgelt_je_job': io.loc['Arbeitnehmerentgelt', spalten].sum() * 1e6 / bv21 * w / jobs_w}
+    koeff = Zg[spalten].sum(axis=1) / pw21
+    steuern = z('Gütersteuern minus Gütersubventionen')
+    teile = {g: _kz_gut(g, branche) for g in spalten}
+    gew = pd.Series({g: io.loc['Beschäftigungsverhältnisse', g] for g in spalten}); gew /= gew.sum()
+    mittel = lambda k: float(sum(gew[g] * teile[g][k] for g in spalten))
+    pw_job = mittel('pw')
+    io_vq = float(koeff.sum() + steuern)
+    vq = sum(gew[g] * teile[g]['pw'] * (teile[g]['vq'] if teile[g]['vq'] is not None else io_vq) for g in spalten) / pw_job
+    if koeff.sum() > 0: koeff = koeff * max(vq - steuern, 0.0) / koeff.sum()
+    n_lse = sum(teile[g]['lse'] for g in spalten)
+    quelle = ('LSE 2024' if n_lse == len(spalten) else
+              'IO 2021, fortgeschrieben mit VGR' + (f" (je Beschäftigtem × {teile[spalten[0]]['f']:.3f})" if len(spalten) == 1 else '') if n_lse == 0 else
+              f'LSE 2024 ({n_lse} von {len(spalten)} Abteilungen), sonst IO 2021 fortgeschrieben mit VGR')
+    return {'pw_je_job': pw_job, 'umsatz_je_job': mittel('umsatz'), 'entgelt_je_job': mittel('entgelt'), 'koeff': koeff, 'steuern': steuern,
+            'abgaben': max(z('Sonstige Produktionsabgaben, netto'), W['bilanz']['abgaben_min']), 'abschreibungen': z('Abschreibungen'),
+            'quelle': quelle, 'name': teile[spalten[0]]['name'][:80] if len(spalten) == 1 else ''}
 
 
 KZ = {x: kennzahlen([g for g in gueter if zu[g] == x], x) for x in BRANCHEN}
@@ -100,6 +149,10 @@ einwohner = len(pe)
 ew_at = pd.read_parquet(NAT / 'alter_geschlecht.parquet', columns=['n'])['n'].sum()
 ko = pd.read_parquet(NAT / 'konsum_coicop.parquet')
 je_kopf = dict(zip(ko['gruppe'], ko['mio'] * 1e6 / ew_at))
+# Inlandskonzept -> Bewohner: Ausgaben gebietsfremder Gäste (Gruppe 47) je Zweck abziehen (sie kommen über die Gäste dazu)
+ausland = float(ko.loc[ko['gruppe'] == 47, 'mio'].sum()) * 1e6
+for g_, anteil in W['konsum'].get('gebietsfremd', {}).items():
+    je_kopf[int(g_)] = max(0.0, je_kopf.get(int(g_), 0.0) - ausland * anteil / ew_at)
 K = W['konsum']
 gruppen_typ = {k: v for k, v in K.items() if isinstance(v, list) and k.isupper()}
 # Händler und Vermittler: Abteilungen 45, 47 und 79 (nur bei ihnen ist ein Teil des Umsatzes Wareneinsatz bzw. Reiseleistung)
@@ -139,7 +192,7 @@ for z in ('E', 'R', 'F'):   # Umlandbewohner (Regionalverkehr) und Einpendler (i
 zweck_gruppe = {1: 'E', 2: 'E', 3: 'E', 4: 'E', 6: 'E', 7: 'E', 11: 'E', 12: 'E', 13: 'E', 14: 'E', 15: 'E', 16: 'E', 17: 'E', 24: 'E', 27: 'E',
                 28: 'E', 29: 'E', 31: 'E', 33: 'E', 44: 'E', 18: 'R', 21: 'R', 42: 'R', 43: 'R', 46: 'R', 30: 'F', 32: 'F', 39: 'F'}
 
-umsatz_k = np.zeros(len(b)); spanne = np.zeros(len(b)); spanne_w = np.zeros(len(b))
+umsatz_k = np.zeros(len(b)); spanne = np.zeros(len(b)); spanne_w = np.zeros(len(b)); umsatz_gaeste = np.zeros(len(b))
 konsum_zeilen, abfluss = [], 0.0
 for g_str, (ziel, mwst, sp, lokal) in K['zuordnung'].items():
     g = int(g_str)
@@ -173,8 +226,19 @@ if P.pfad('tourismus.toml').exists():
             idx, nach_jobs = ziele(ziel)
             netto = menge * je * anteil / 1.12
             zu_b = verteilen(idx, netto, nach_jobs)
-            umsatz_k += zu_b; spanne_w += zu_b * 0.35 * b['typ'].isin(HAENDLER).to_numpy()
-    gaeste = {'naechtigungen': TZ['naechtigungen'], 'tagesgaeste': round(tag),
+            umsatz_k += zu_b; umsatz_gaeste += zu_b; spanne_w += zu_b * 0.35 * b['typ'].isin(HAENDLER).to_numpy()
+    # Beherbergung: Nächtigungen × Umsatz je gewerblicher Nächtigung (LSE 2024 / Tourismusstatistik), verteilt nach Zimmern
+    lse55 = lse2.loc['55'] if '55' in lse2.index else None
+    nae = pd.read_parquet(NAT / 'naechtigungen.parquet').set_index('art')['naechtigungen'] if (NAT / 'naechtigungen.parquet').exists() else None
+    je_nacht_beh = float(lse55['umsatz'] / nae['gewerblich']) if lse55 is not None and nae is not None else 100.0
+    idx, _ = ziele('BEHERBERGUNG')
+    if len(idx):
+        zi = b['zimmer'].to_numpy(float)[idx] if 'zimmer' in b else np.zeros(len(idx))
+        w = np.where(zi > 0, zi, b['arbeitsplaetze'].to_numpy(float)[idx] / 0.35)
+        zu_b = np.zeros(len(b)); zu_b[idx] = TZ['naechtigungen'] * je_nacht_beh * w / w.sum()
+        umsatz_k += zu_b; umsatz_gaeste += zu_b
+    gaeste = {'naechtigungen': TZ['naechtigungen'], 'tagesgaeste': round(tag), 'beherbergung_je_naechtigung_netto': round(je_nacht_beh, 1),
+              'beherbergung_umsatz': round(TZ['naechtigungen'] * je_nacht_beh),
               'ausgaben_brutto': round(TZ['naechtigungen'] * G['je_naechtigung_eur'] + tag * G['je_tagesgast_eur'])}
 spanne = np.where(umsatz_k > 0, spanne_w / np.maximum(umsatz_k, 1e-9), 0.0)
 
@@ -185,6 +249,10 @@ abt = np.full(len(b), '', dtype=object)
 for code, arten in K['abteilung'].items():
     if code in gueter:
         abt[b['typ'].isin(sum((gruppen_typ.get(x, [x]) for x in arten), [])).to_numpy()] = code
+for code, arten in W.get('abteilung_typ', {}).items():
+    if code in gueter:
+        frei = abt == ''
+        abt[frei & b['typ'].isin(sum((gruppen_typ.get(x, [x]) for x in arten), [])).to_numpy()] = code
 schluessel = np.where(abt != '', abt, br)
 for code in set(abt) - {''}: KZ[code] = kennzahlen([code], zu[code])
 kz = lambda k: np.array([KZ[s_][k] for s_ in schluessel])
@@ -192,10 +260,13 @@ vl_vektor = np.array([KZ[s_]['koeff'].to_numpy() for s_ in schluessel])   # Betr
 getrieben = set(sum((gruppen_typ.get(x, [x]) for x in K['konsumgetrieben']), []))
 konsumbetrieb = (umsatz_k > 0) & b['typ'].isin(getrieben).to_numpy()
 von_oben = kz('pw_je_job') * ap
-umsatz = np.where(konsumbetrieb, umsatz_k, von_oben)
+# Betriebe außerhalb des Konsums: Umsatz und Produktionswert je Beschäftigtem ihrer Abteilung bzw. Branche; der Unterschied
+# ist Wareneinsatz (Handel, Großhandel)
+umsatz_oben = np.maximum(kz('umsatz_je_job') * ap, von_oben)
+umsatz = np.where(konsumbetrieb, umsatz_k, umsatz_oben)
 handel = konsumbetrieb & (spanne > 0)
 konsumanteil = np.where(umsatz > 0, np.minimum(umsatz_k, umsatz) / np.maximum(umsatz, 1), 0)
-pw = np.where(handel, umsatz * spanne, umsatz)
+pw = np.where(konsumbetrieb, np.where(handel, umsatz * spanne, umsatz), von_oben)
 wareneinsatz = umsatz - pw
 vl_quote = vl_vektor.sum(1) + kz('steuern')
 vorleistungen = pw * vl_quote
@@ -243,7 +314,8 @@ bil = pd.DataFrame({'id': b['id'], 'abteilung': abt.astype(str), 'umsatz': umsat
                     'abgaben': abgaben.round(), 'ueberschuss': ueberschuss.round(), 'absatz_betriebe_gebiet': absatz_reg.round(),
                     'gueter_ein': gueter_ein.round(), 'gueter_ein_regional': gueter_ein_regional.round(), 'gueter_aus': gueter_aus.round(),
                     'gueter_aus_regional': gueter_aus_regional.round(),
-                    'kunden_tag': b['besuche'].astype(np.int32), 'konsumanteil': konsumanteil.round(3), 'quelle_umsatz': np.where(konsumbetrieb, 'konsum', 'branche')})
+                    'kunden_tag': b['besuche'].astype(np.int32), 'konsumanteil': konsumanteil.round(3), 'quelle_umsatz': np.where(konsumbetrieb, 'konsum', 'branche'),
+                    'kz': schluessel.astype(str), 'umsatz_gaeste': np.where(konsumbetrieb, umsatz_gaeste, 0).round()})
 bil.to_parquet(P.daten('betriebe_bilanz.parquet'), index=False)
 
 # --- 5. Gemeinden ----------------------------------------------------------------------------------------------------------
@@ -305,8 +377,45 @@ out = {'jahr': jahr, 'stufe': 'C (übertragen aus Österreich)' if uebertragen e
                        'regionalquote': {j: round(float((koeff[j] * regional[j]).sum() / koeff[j].sum()), 3) for j in BRANCHEN}},
        'kennzahlen_branche': {x: {'produktionswert_je_arbeitsplatz': round(pw_je_job[x]), 'entgelt_je_arbeitsplatz': round(entgelt_je_job[x]),
                                   'vorleistungsquote': round(float(koeff[x].sum() + quote['steuern'][x]), 3)} for x in BRANCHEN},
+       'kennzahlen': {k: {'name': KZ[k].get('name', ''), 'quelle': KZ[k]['quelle'], 'produktionswert_je_arbeitsplatz': round(KZ[k]['pw_je_job']),
+                          'umsatz_je_arbeitsplatz': round(KZ[k]['umsatz_je_job']), 'personal_je_arbeitsplatz': round(KZ[k]['entgelt_je_job']),
+                          'vorleistungsquote': round(float(KZ[k]['koeff'].sum() + KZ[k]['steuern']), 3),
+                          'abschreibungsquote': round(float(KZ[k]['abschreibungen']), 3), 'abgabenquote': round(float(KZ[k]['abgaben']), 3)}
+                      for k in sorted(set(schluessel))},
        'gemeinden': gemeinden, 'pruefung': pruefung}
+# --- 6. Stichproben: einzelne Einrichtungen mit öffentlichen Zahlen und die Region laut LSE (nur Vergleich) ---------------
+stich = []
+SP = tomllib.load(open(P.pfad('stichproben.toml'), 'rb')) if P.pfad('stichproben.toml').exists() else {}
+if SP:
+    for f in SP.get('wirtschaft', []):
+        m = b['name'].fillna('').str.contains(f['muster'], regex=True).to_numpy() & b['typ'].isin(f.get('typ', b['typ'].unique())).to_numpy()
+        modell = {'standorte': int(m.sum()), 'beschaeftigte': int(ap[m].sum()), 'umsatz': round(float(umsatz[m].sum())),
+                  'personal': round(float(personal[m].sum())), 'zimmer': int(b.loc[m, 'zimmer'].sum()) if 'zimmer' in b else 0}
+        real = {k: f[k] for k in ('beschaeftigte', 'umsatz', 'personal', 'zimmer', 'umsatz_mindestens', 'beschaeftigte_hoechstens', 'betten') if k in f}
+        verh = {k: round(modell[k] / real[k], 2) for k in ('beschaeftigte', 'umsatz', 'personal', 'zimmer') if k in real and real[k]}
+        stich.append({'name': f['name'], 'modell': modell, 'real': real, 'verhaeltnis': verh, 'hinweis': f.get('hinweis', ''),
+                      'quelle': f['quelle'], 'url': f.get('url', '')})
+regional = {}
+if not uebertragen and (NAT / 'lse_nuts3.parquet').exists() and SP.get('nuts3'):
+    ln3 = pd.read_parquet(NAT / 'lse_nuts3.parquet')
+    ln3 = ln3[ln3['nuts'] == SP['nuts3']].set_index('abschnitt')
+    abschnitt = b['branche'].map({'A': 'A', 'B-E': 'C', 'F': 'F', 'G-I': 'G', 'J': 'J', 'K': 'K', 'L': 'L', 'M-N': 'M'})
+    for x in ('C', 'F', 'G', 'I', 'J', 'M', 'N', 'Q'):
+        if x not in ln3.index or not ln3.loc[x, 'beschaeftigte']: continue
+        m = (abt == '55') | (abt == '56') if x == 'I' else (b['branche'].to_numpy() == {'C': 'B-E', 'F': 'F', 'G': 'G-I', 'J': 'J', 'M': 'M-N', 'N': 'M-N', 'Q': 'O-Q'}[x])
+        if x == 'G': m = m & ~np.isin(abt, ['55', '56'])
+        if x == 'Q': m = np.isin(abt, ['86', '87', '88'])
+        if x in ('M', 'N'): continue   # im Modell nur gemeinsam (M-N)
+        r = ln3.loc[x]
+        regional[x] = {'name': str(r.get('region', '')), 'lse_umsatz_je_beschaeftigtem': round(float(r['umsatz'] / r['beschaeftigte'])),
+                       'modell_umsatz_je_arbeitsplatz': round(float(umsatz[m].sum() / max(ap[m].sum(), 1))),
+                       'lse_bruttoloehne_je_unselbstaendigem': round(float(r['bruttoloehne'] / max(r['unselbstaendig'], 1))),
+                       'modell_bruttolohn_je_arbeitsplatz': round(float(personal[m].sum() / (1 + W['bilanz']['arbeitgeber_satz']) / max(ap[m].sum(), 1)))}
+out['stichproben'] = stich
+out['regional_lse'] = {'nuts3': SP.get('nuts3'), 'abschnitte': regional}
 json.dump(out, open(P.daten('wirtschaft.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+for x in stich: print('  Stichprobe', x['name'], x['modell'], x['real'], x['verhaeltnis'])
+for k, v in regional.items(): print('  LSE', k, v)
 s = out['summe']
 print(f"Wirtschaft {jahr}: Umsatz {s['umsatz'] / 1e9:.1f} Mrd., Produktionswert {s['produktionswert'] / 1e9:.1f} Mrd., Wertschöpfung "
       f"{s['wertschoepfung'] / 1e9:.1f} Mrd. | Konsumbetriebe Produktionswert/von oben {pruefung['konsumbetriebe_produktionswert_zu_von_oben']} | "

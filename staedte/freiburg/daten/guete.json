@@ -57,7 +57,7 @@
   "ebene": "Synthetische Bevölkerung",
   "quelle": "iterative Haushaltsbildung nach Gargiulo et al. 2010 aus den Randverteilungen, Seed 1",
   "stufe": "L",
-  "guete": "351492 Personen, 167905 Haushalte, 8498 in Anstalten; Abweichung Alter×Geschlecht 0.00 %, Haushaltsgrößen 0.14 %, Personen je Gebäude 7.5 %, je 100-m-Zelle 0.4 %"
+  "guete": "351492 Personen, 167905 Haushalte, 8498 in Anstalten; Abweichung Alter×Geschlecht 0.00 %, Haushaltsgrößen 0.14 %, Personen je Gebäude 11.7 %, je 100-m-Zelle 0.4 %"
  },
  {
   "ebene": "Bekannte Schwäche",
@@ -69,7 +69,7 @@
   "ebene": "Betriebe",
   "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
   "stufe": "L/S",
-  "guete": "14642 Betriebe (7862 aus OSM), 160850 Arbeitsplätze; Arbeitsplätze geschätzt (keine offenen Daten am Arbeitsort); Branchenmix weicht 9.9 % vom Landesmix ab"
+  "guete": "14707 Betriebe (7862 aus OSM), 160852 Arbeitsplätze; Arbeitsplätze geschätzt (keine offenen Daten am Arbeitsort); Branchenmix weicht 10.6 % vom Landesmix ab"
  },
  {
   "ebene": "Bekannte Schwäche",
@@ -81,7 +81,7 @@
   "ebene": "Erwerbsstatus und Jobvergabe",
   "quelle": "Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness)",
   "stufe": "B/L",
-  "guete": "161421 Erwerbstätige (Abweichung 0.5 %), Arbeitsweg Median 4.01 km, 23440 Arbeitsplätze durch Einpendler von außerhalb"
+  "guete": "161421 Erwerbstätige (Abweichung 0.5 %), Arbeitsweg Median 3.99 km, 23439 Arbeitsplätze durch Einpendler von außerhalb"
  },
  {
   "ebene": "Verkehrsmittelwahl",
@@ -93,25 +93,25 @@
   "ebene": "Verkehrssimulation (Kfz)",
   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
   "stufe": "L",
-  "guete": "keine Zählstellen zur Prüfung; 557625 Fahrten, 7604576 Fz-km, mittlere Geschwindigkeit 19.5 km/h"
+  "guete": "keine Zählstellen zur Prüfung; 557749 Fahrten, 7645430 Fz-km, mittlere Geschwindigkeit 19.3 km/h"
  },
  {
   "ebene": "Wirtschaftsverkehr (Pkw, Lieferwagen)",
   "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
   "stufe": "S/L",
-  "guete": "23330 Touren, 83062 Fahrten (0.516 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+  "guete": "23171 Touren, 82355 Fahrten (0.512 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
  },
  {
   "ebene": "Lkw-Lieferverkehr",
   "quelle": "Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, Input-Output-Tabelle); Zuladung und Leerfahrten angenommen",
   "stufe": "B/L",
-  "guete": "12.5 Mio. t im Jahr, 7552 Lkw-Fahrten je Werktag"
+  "guete": "14.1 Mio. t im Jahr, 8520 Lkw-Fahrten je Werktag"
  },
  {
   "ebene": "Wirtschaft: Umsätze und Bilanzen",
   "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
   "stufe": "C",
-  "guete": "Kennzahlen aus Österreich übertragen; Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.37, 47 0.88, 55 0.21, 56 1.48; übrige Branchen per Konstruktion 1. 1001 von 14642 Betrieben mit Verlust"
+  "guete": "Kennzahlen aus Österreich übertragen; Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.39, 47 0.82, 55 0.99, 56 1.81; übrige Branchen per Konstruktion 1. 2388 von 14707 Betrieben mit Verlust"
  },
  {
   "ebene": "Wohnungsmarkt: Wohnungen und Rechtsverhältnis",
@@ -123,25 +123,43 @@
   "ebene": "Wohnungsmarkt: Mieten und Kaufpreise",
   "quelle": "Mieten: Niveau je Gemeinde aus der Zensus-Nettokaltmiete (Gitter), Lagefaktor hedonisch; Kaufpreise: Jahresmiete × Vervielfältiger (Literatur, keine offenen Kaufpreise)",
   "stufe": "A/C",
-  "guete": "Nettokaltmiete privat 9.47 € je m²; Prüfung je 100-m-Zelle gegen den Zensus: Korrelation 0.428, mittlere Abweichung 14.6 % (3947 Zellen)"
+  "guete": "Nettokaltmiete privat 9.47 € je m²; Prüfung je 100-m-Zelle gegen den Zensus: Korrelation 0.429, mittlere Abweichung 14.5 % (3954 Zellen)"
  },
  {
   "ebene": "Bekannte Schwäche",
   "quelle": "Straßenlärm",
   "stufe": "–",
-  "guete": "62.1 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
+  "guete": "61.6 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
  },
  {
   "ebene": "Wohnungsmarkt: Umzüge",
   "quelle": "Rechenkern (stadtsim-wohnen): Umzugswunsch aus der Mietvertragsdauer (Mikrozensus 2025) bzw. Literatur (Eigentümer), Wohnungswahl per Logit (Fläche, Kosten zum Einkommen, Lage, Arbeitsweg), Marktmiete nach Leerstand",
   "stufe": "C/L/S",
-  "guete": "5 Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden 67.4, zwischen den Gemeinden des Gebiets 23.0, Wegzug 46.4 (angenommener Anteil); Umzugsweite Median 3.4 km"
+  "guete": "5 Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden 66.9, zwischen den Gemeinden des Gebiets 22.4, Wegzug 46.2 (angenommener Anteil); Umzugsweite Median 3.5 km"
+ },
+ {
+  "ebene": "Stichprobe: Wohnungen je Gebäude",
+  "quelle": "OpenStreetMap building:flats (nicht im Modell verwendet)",
+  "stufe": "–",
+  "guete": "54 Gebäude: Rangkorrelation 0.48, Median Modell/OSM 0.96, 41 % innerhalb ±30 %; 1–2 Wohnungen: Modell 0.0 gegen 2.0, 3–6 Wohnungen: Modell 4.8 gegen 4.6, 7–12 Wohnungen: Modell 7.7 gegen 8.5, 13 und mehr Wohnungen: Modell 18.1 gegen 26.0"
+ },
+ {
+  "ebene": "Bekannte Schwäche",
+  "quelle": "Wohnungen je Gebäude",
+  "stufe": "–",
+  "guete": "innerhalb einer Rasterzelle werden Wohnungen und Einwohner nach Fläche verteilt: mittlere Häuser bekommen zu viele, große Wohnanlagen zu wenige Wohnungen"
+ },
+ {
+  "ebene": "Stichprobe: Haushalte je 100-m-Zelle",
+  "quelle": "Zensus 2022, 100-m-Gitter (Haushaltstypen, Anteil unter 18 Jahren)",
+  "stufe": "–",
+  "guete": "Korrelation je Zelle (1758 Zellen): Paare mit Kindern 0.54, Alleinlebende 0.53, Alleinerziehende 0.49; Anteil unter 18 Jahren (unabhängig) 0.28. Haushaltstypen und -größen der Zelle steuern die Verteilung; der Anteil unter 18 Jahren ist unabhängig"
  },
  {
   "ebene": "Touristenverkehr (Pkw)",
   "quelle": "Gäste und Ankünfte: Stadt Freiburg, Gemeinderatsvorlage Tourismus 2025 (Abgrenzung unklar); Ankünfte geschätzt; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen",
   "stufe": "A/S",
-  "guete": "4137 Gäste je Nacht, 2301 Ankünfte je Tag, 3174 Pkw-Fahrten (Anreise 429, Ausflüge 517, Tagesgäste 642)"
+  "guete": "4137 Gäste je Nacht, 2301 Ankünfte je Tag, 3176 Pkw-Fahrten (Anreise 429, Ausflüge 517, Tagesgäste 642)"
  },
  {
   "ebene": "Verkehrsmodell (Kfz)",

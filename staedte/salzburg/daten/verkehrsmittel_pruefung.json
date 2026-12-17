@@ -1,17 +1,17 @@
 {
- "wege": 724033,
+ "wege": 724031,
  "wege_einwohner": 601067,
  "modal_split": {
-  "auto": 0.27,
-  "rad": 0.252,
-  "oev": 0.244,
+  "auto": 0.275,
+  "rad": 0.251,
+  "oev": 0.241,
   "fuss": 0.147,
   "mitfahrer": 0.086
  },
  "modal_split_kernstadt": {
-  "rad": 0.288,
-  "oev": 0.253,
-  "auto": 0.227,
+  "rad": 0.286,
+  "oev": 0.251,
+  "auto": 0.23,
   "fuss": 0.169,
   "mitfahrer": 0.064
  },

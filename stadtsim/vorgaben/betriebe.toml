@@ -144,6 +144,15 @@
 "Industriebetrieb" = 2000
 "Werk" = 3000
 
+
+[beherbergung]
+# Größe der Beherbergungsbetriebe nach Zimmern statt nach Fläche (Stufe L): Zimmer laut OSM (rooms, sonst beds / 2), sonst
+# Nutzfläche / m² BGF je Zimmer. Beschäftigte je Zimmer: Stadthotellerie 0,3–0,4 (3–4 Sterne), Pensionen und Hostels deutlich
+# weniger; Größenordnung Leistungs- und Strukturstatistik 2024 (131 600 Beschäftigte in der Beherbergung, rund 1 je
+# 1 000 gewerbliche Nächtigungen).
+m2_je_zimmer = 45
+je_zimmer = { "Hotel" = 0.35, "Motel" = 0.15, "Pension" = 0.15, "Hostel" = 0.10 }
+
 [schulen]
 # Schulart aus school:AT bzw. dem Namen (erster Treffer, Groß-/Kleinschreibung egal) -> [Bezeichnung, typische Beschäftigte]
 # Größenordnung (Lehrkräfte + Verwaltung/Betreuung) nach den Schulstatistiken Österreichs/Deutschlands: Volksschule rund

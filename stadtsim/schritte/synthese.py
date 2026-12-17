@@ -15,7 +15,9 @@ Verfahren je Gemeinde (reproduzierbar über [synthese].seed):
    ohne Kernfamilie, zuletzt Alleinlebende. Die Anstaltsbevölkerung (Einwohner minus Personen in Privathaushalten)
    wird vorab mit eigenem Altersprofil gezogen und dort verortet, wo das Raster noch Einwohner erwartet.
 3. Haushalte auf die Gebäude setzen: Einfamilienhäuser zuerst, je Gebäude Haushaltsgrößen so wählen, dass die Summe
-   der Personen den Einwohnern des Gebäudes (Schritt wohnungen) nahekommt; nicht mehr Haushalte als Wohnungen.
+   der Personen den Einwohnern des Gebäudes (Schritt wohnungen) nahekommt; nicht mehr Haushalte als Wohnungen. Bei gleicher
+   Größe entscheidet der Haushaltstyp mit: in Deutschland nach den Anteilen der Haushaltstypen der 100-m-Zelle (Zensus
+   2022), sonst nach Wohnungsgröße, Ein-/Zweifamilienhaus und Entfernung zur Stadtmitte ([synthese].typ_lage).
    Danach gleicht ein Tausch- und Verschiebeschritt die Summen je 100-m-Zelle an das Raster an.
 """
 import json, zlib
@@ -31,6 +33,55 @@ zelle_gem = dict(zip(zip(r['n'], r['e']), r['gemeinde']))
 gw['gemeinde'] = [zelle_gem.get(k) for k in zip(gw['zelle_n'], gw['zelle_e'])]
 gw = gw[gw['wohnungen'] > 0]
 TYP = ['allein', 'paar', 'paar_kinder', 'alleinerziehend', 'mehrpersonen']
+
+# --- Lagemerkmale je Gebäude für die Wahl des Haushaltstyps ---------------------------------------------------------------
+def _typ_gewichte():
+    """Gewicht je Gebäude und Haushaltstyp (relativ, Mittel um 1): Zensus-Zelle (DE) oder Lagemodell ([synthese].typ_lage)."""
+    import geopandas as gpd, shapely
+    from stadtsim.profil import STAEDTE
+    gb = pd.read_parquet(P.daten('gebaeude.parquet'), columns=['id', 'lon', 'lat'])
+    wb = pd.read_parquet(P.daten('gebaeude_wohnen.parquet'), columns=['id', 'wohnungen', 'wohn_bgf_m2'])
+    f = gw[['id']].merge(gb, on='id', how='left').merge(wb, on='id', how='left')
+    x, y = P.proj.xy(f['lon'].to_numpy(), f['lat'].to_numpy())
+    # Stadtmitte: Stadtteil mit dem Namen der Kernstadt (Innenstadt), sonst Schwerpunkt der Wohnungen
+    mitte = None
+    for ft in P.json('daten', 'boundaries.geojson')['features']:
+        if ft['properties'].get('kind') == 'stadtteil' and ft['properties'].get('name') == P.cfg.get('kernstadt_stadtteil'):
+            c = shapely.geometry.shape(ft['geometry']).representative_point(); mitte = P.proj.xy(c.x, c.y)
+    if mitte is None: mitte = (np.average(x, weights=f['wohnungen']), np.average(y, weights=f['wohnungen']))
+    dist = np.hypot(np.asarray(x) - mitte[0], np.asarray(y) - mitte[1]) / 1000
+    fl = (f['wohn_bgf_m2'] * 0.8 / f['wohnungen'].clip(lower=1)).clip(25, 400).to_numpy()
+    X = np.column_stack([np.ones(len(f)), np.log(fl), (f['wohnungen'] <= 2).to_numpy(float), np.log1p(dist)])
+    L = S['typ_lage']
+    anteil = np.column_stack([np.clip(X @ np.array(L[t]), 0.01, None) for t in TYP])
+    quelle = np.full(len(f), 'lage', dtype=object)
+    zz = NAT_DE / 'gitter_hh_typ.parquet'
+    if P.cfg.get('land') == 'DE' and zz.exists():
+        from pyproj import Transformer
+        lx, ly = Transformer.from_crs(4326, 3035, always_xy=True).transform(f['lon'].to_numpy(), f['lat'].to_numpy())
+        zelle = (np.floor(ly / 100).astype(np.int64) * 100) * 10_000_000 + np.floor(lx / 100).astype(np.int64) * 100
+        t = pd.read_parquet(zz); t['zelle'] = t['n'].astype(np.int64) * 10_000_000 + t['e'].astype(np.int64)
+        t = t.set_index('zelle').reindex(pd.Index(zelle))
+        sp = ['EinpersHH_SingleHH', 'Paare_ohneKind', 'Paare_mitKind', 'Alleinerziehende', 'MehrpersHHohneKernfam']
+        z = t[sp].fillna(0).to_numpy(float); n_ = t['insgesamt'].fillna(0).to_numpy(float)
+        ok = n_ >= 3
+        anteil[ok] = (z[ok] + 0.5) / (n_[ok, None] + 2.5)   # gesperrte Felder (–) zählen als 0, leicht geglättet
+        quelle[ok] = 'zensus'
+        gh = NAT_DE / 'gitter_haushalte.parquet'
+        if gh.exists():   # Haushaltsgrößen der Zelle (Zensus): Anteile 1..6+ je Gebäude
+            hz = pd.read_parquet(gh); hz['zelle'] = hz['n'].astype(np.int64) * 10_000_000 + hz['e'].astype(np.int64)
+            hz = hz.set_index('zelle').reindex(pd.Index(zelle))
+            gs = hz[['1_Person', '2_Personen', '3_Personen', '4_Personen', '5_Personen', '6_Personen_und_mehr']].fillna(0).to_numpy(float)
+            m_ = hz['insgesamt'].fillna(0).to_numpy(float) >= 3
+            for i_, gid_ in enumerate(f['id']):
+                if m_[i_]: GROESSE_ZELLE[int(gid_)] = (gs[i_] + 0.3) / (gs[i_].sum() + 1.8)
+    rel = anteil / anteil.mean(0)
+    return {int(i): dict(zip(TYP, r)) for i, r in zip(f['id'], rel)}, pd.Series(quelle).value_counts().to_dict()
+
+
+NAT_DE = __import__('stadtsim.profil', fromlist=['STAEDTE']).STAEDTE / '_national' / 'DE'
+GROESSE_ZELLE = {}   # Gebäude -> Anteile der Haushaltsgrößen 1..6+ seiner Zensus-Zelle (nur DE)
+TYP_GEWICHT, TYP_QUELLE = _typ_gewichte()
 A = 101   # Alter 0..100
 
 
@@ -213,15 +264,28 @@ def haushalte_bilden(d, rng):
 def setzen(hh, geb, rng):
     """Haushalte (Liste (typ, größe)) auf Gebäude (DataFrame id, wohnungen, einwohner) verteilen -> Gebäude-ID je Haushalt."""
     ziel = np.full(len(hh), -1, dtype=np.int64)
-    eimer = {}
-    for i in rng.permutation(len(hh)): eimer.setdefault(hh[i][1], []).append(i)
+    eimer = {}   # Größe -> Typ -> Haushalte
+    for i in rng.permutation(len(hh)): eimer.setdefault(hh[i][1], {}).setdefault(hh[i][0], []).append(i)
     groessen = sorted(eimer)
 
-    def nimm(s):
-        verf = [g for g in groessen if eimer.get(g)]
+    def nimm(s, gid=None):
+        verf = [g for g in groessen if any(eimer[g].values())]
         if not verf: return None
         g = min(verf, key=lambda x: (abs(x - s), x))
-        return eimer[g].pop()
+        zg = GROESSE_ZELLE.get(gid) if gid is not None else None
+        if zg is not None:   # DE: Nachbargröße nach der Größenverteilung der Zensus-Zelle (± 1 Person)
+            nah = [x for x in verf if abs(x - s) <= 1]
+            if len(nah) > 1:
+                p = np.array([zg[min(x, 6) - 1] * (0.6 if x != g else 1.0) for x in nah]); p /= p.sum()
+                g = nah[rng.choice(len(nah), p=p)]
+        typen = [t for t, l in eimer[g].items() if l]
+        if len(typen) > 1 and gid is not None:
+            w = TYP_GEWICHT.get(gid, {})
+            p = np.array([len(eimer[g][t]) * w.get(t, 1.0) for t in typen]); p /= p.sum()
+            t = typen[rng.choice(len(typen), p=p)]
+        else:
+            t = typen[0]
+        return eimer[g][t].pop()
 
     frei = {}
     # erst alle Einfamilienhäuser (brauchen passende Familiengrößen), dann die übrigen; Über- und Unterdeckung eines
@@ -238,7 +302,7 @@ def setzen(hh, geb, rng):
         n = 0
         for k in range(slots):
             if bedarf <= 0: break
-            i = nimm(max(1, round(bedarf / (slots - k))))
+            i = nimm(max(1, round(bedarf / (slots - k))), gid)
             if i is None: break
             ziel[i] = gid; bedarf -= hh[i][1]; n += 1
         uebertrag[zelle[j]] = bedarf
@@ -252,10 +316,10 @@ def setzen(hh, geb, rng):
     for z, fehlt in sorted(uebertrag.items(), key=lambda x: -x[1]):
         for gid in frei_je_zelle.get(z, []):
             while fehlt > 0 and frei[gid] > 0:
-                i = nimm(fehlt)
+                i = nimm(fehlt, gid)
                 if i is None: break
                 ziel[i] = gid; frei[gid] -= 1; fehlt -= hh[i][1]
-    rest = [i for g in groessen for i in eimer.get(g, [])]
+    rest = [i for g in groessen for l in eimer.get(g, {}).values() for i in l]
     if rest:
         f = sorted(((v, k) for k, v in frei.items() if v > 0), reverse=True)
         plaetze = [k for v, k in f for _ in range(v)]
@@ -380,6 +444,7 @@ pr.update({'personen': len(p), 'haushalte': int((h['typ'] != 'anstalt').sum()), 
            'alter_geschlecht_abweichung': gew('alter_geschlecht_abweichung'), 'alter_5j_abweichung': gew('alter_5j_abweichung'),
            'groessen_abweichung': gew('groessen_abweichung'), 'personen_je_gebaeude_abweichung': gew('personen_je_gebaeude_abweichung'),
            'typen': h['typ'].value_counts().to_dict(), 'seed': S['seed']})
+pr['typ_lage_quelle'] = {k: int(v) for k, v in TYP_QUELLE.items()}
 json.dump(pr, open(P.daten('synthese_pruefung.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print(f"{pr['personen']} Personen in {pr['haushalte']} Haushalten (+{pr['anstalt']} in Anstalten) | Abweichung Alter×Geschlecht "
       f"{100 * pr['alter_geschlecht_abweichung']:.2f} %, 5-Jahres-Gruppen {100 * pr['alter_5j_abweichung']:.2f} %, Haushaltsgrößen "

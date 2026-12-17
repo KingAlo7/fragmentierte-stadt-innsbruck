@@ -15,6 +15,34 @@ interface Wirtschaft {
     amtlich?: { einnahmen: number; ausgaben: number; gemeindeabgaben: number; ertragsanteile: number; schulden: number; einwohner: number } }>;
   pruefung: { uebertragen: boolean; jahr_vgr: number; abteilungen: Record<string, { betriebe: number; arbeitsplaetze: number; umsatz: number; produktionswert: number; von_oben: number; verhaeltnis: number }>;
     branchen: Record<string, { produktionswert: number; von_oben: number; verhaeltnis: number | null }>; betriebe_mit_verlust: number; betriebe: number };
+  stichproben?: { name: string; modell: Record<string, number>; real: Record<string, number>; verhaeltnis: Record<string, number>; hinweis: string; quelle: string; url: string }[];
+  regional_lse?: { nuts3: string; abschnitte: Record<string, { name: string; lse_umsatz_je_beschaeftigtem: number; modell_umsatz_je_arbeitsplatz: number;
+    lse_bruttoloehne_je_unselbstaendigem: number; modell_bruttolohn_je_arbeitsplatz: number }> };
+}
+
+const ABSCHNITT: Record<string, string> = { C: 'Herstellung von Waren', F: 'Bau', G: 'Handel', I: 'Beherbergung und Gastronomie', J: 'Information und Kommunikation', Q: 'Gesundheit und Soziales' };
+
+function stichprobenHtml(w: Wirtschaft): string {
+  let h = '';
+  if (w.stichproben?.length) {
+    const wert = (k: string, v: number) => k.includes('umsatz') || k.includes('personal') ? euro(v) : zahl(v);
+    const titel: Record<string, string> = { beschaeftigte: 'Beschäftigte', umsatz: 'Umsatz/Budget', personal: 'Personal', zimmer: 'Zimmer',
+      umsatz_mindestens: 'Umsatz mindestens', beschaeftigte_hoechstens: 'Beschäftigte höchstens', betten: 'Betten' };
+    h += `<h4>Stichproben: einzelne Einrichtungen</h4><p class="klein">Öffentliche Zahlen, die das Modell nicht verwendet; nur zum Vergleich.</p>`
+      + w.stichproben.map((x) => `<details class="hk"><summary><span class="hk-titel">${esc(x.name)}</span>${Object.values(x.verhaeltnis).some((v) => v > 1.3 || v < 0.75) ? '<span class="hk-punkt" title="Abweichung über 25 %">!</span>' : ''}</summary>
+        <div class="hk-inhalt"><table class="tab"><tr><th></th><th class="zahl">Modell</th><th class="zahl">real</th><th class="zahl">Verh.</th></tr>
+        ${Object.entries(x.real).map(([k, v]) => { const mk = k.replace('_mindestens', '').replace('_hoechstens', ''); const m = x.modell[mk];
+          return `<tr><td>${esc(titel[k] ?? k)}</td><td class="zahl">${m != null ? wert(mk, m) : '–'}</td><td class="zahl">${wert(k, v)}</td><td class="zahl">${x.verhaeltnis[k] != null ? dez(x.verhaeltnis[k]) : '–'}</td></tr>`; }).join('')}</table>
+        <p class="klein">${esc(x.hinweis)} Modell: ${x.modell.standorte} Standort(e) laut OSM. Quelle: ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.quelle)}</a>` : esc(x.quelle)}.</p></div></details>`).join('');
+  }
+  const r = w.regional_lse;
+  if (r && Object.keys(r.abschnitte).length) {
+    h += `<h4>Abgleich mit der Region (LSE 2024, ${esc(r.nuts3)})</h4><p class="klein">Umsatz je Beschäftigtem und Bruttolohn je Arbeitnehmer der Leistungs- und Strukturstatistik für die NUTS-3-Region gegen das Modell (größere Region, nur Verhältnisse vergleichbar).</p>
+      <table class="tab"><tr><th></th><th class="zahl">Umsatz Modell</th><th class="zahl">LSE</th><th class="zahl">Lohn Modell</th><th class="zahl">LSE</th></tr>`
+      + Object.entries(r.abschnitte).map(([c, v]) => `<tr><td>${esc(ABSCHNITT[c] ?? c)}</td><td class="zahl">${zahl(v.modell_umsatz_je_arbeitsplatz / 1e3)} T</td><td class="zahl">${zahl(v.lse_umsatz_je_beschaeftigtem / 1e3)} T</td>
+        <td class="zahl">${zahl(v.modell_bruttolohn_je_arbeitsplatz / 1e3)} T</td><td class="zahl">${zahl(v.lse_bruttoloehne_je_unselbstaendigem / 1e3)} T</td></tr>`).join('') + '</table>';
+  }
+  return h;
 }
 
 const ABTEILUNG: Record<string, string> = { '45': 'Kfz-Handel, Werkstätten', '47': 'Einzelhandel', '55': 'Beherbergung', '56': 'Gastronomie',
@@ -63,7 +91,8 @@ export const wirtschaft: Ansicht = {
       merkmal = v; k.karte.setPaintProperty('ans-wi', 'circle-color', farbe() as never); legende();
     }));
     const s = w.summe; const pr = w.pruefung;
-    const abt = Object.entries(pr.abteilungen).sort((a, b) => b[1].von_oben - a[1].von_oben);
+    // nur die vom Konsum bestimmten Abteilungen (die übrigen folgen der Gesamtrechnung per Konstruktion, Verhältnis 1)
+    const abt = Object.entries(pr.abteilungen).filter(([, v]) => Math.abs(v.verhaeltnis - 1) > 0.005).sort((a, b) => b[1].von_oben - a[1].von_oben);
     const konsum = [...w.konsum].sort((a, b) => b.umsatz_netto_gebiet - a.umsatz_netto_gebiet).slice(0, 10);
     const kmax = Math.max(...konsum.map((x) => x.umsatz_netto_gebiet), 1);
     const gem = Object.entries(w.gemeinden).sort((a, b) => b[1].arbeitsplaetze - a[1].arbeitsplaetze);
@@ -73,6 +102,7 @@ export const wirtschaft: Ansicht = {
       <tr><td>Wertschöpfung</td><td>${euro(s.wertschoepfung)} (${zahl(s.wertschoepfung / w.einwohner)} € je Einwohner)</td></tr>
       <tr><td>Personalaufwand</td><td>${euro(s.personal)}</td></tr><tr><td>Vorleistungen aus dem Gebiet</td><td>${Math.round(100 * s.vorleistungen_regional / Math.max(s.vorleistungen, 1))} %</td></tr>
       <tr><td>Betriebe mit Verlust</td><td>${zahl(pr.betriebe_mit_verlust)} von ${zahl(pr.betriebe)}</td></tr></table>
+      ${stichprobenHtml(w)}
       <h4>Prüfung gegen die Gesamtrechnung</h4>
       <p class="klein">Vom Konsum bestimmte Abteilungen: simulierter Produktionswert geteilt durch Arbeitsplätze × Produktionswert je Arbeitsplatz in Österreich (1 = wie im Landesmittel). Die übrigen Branchen folgen der Gesamtrechnung per Konstruktion.</p>
       <table class="tab">${abt.map(([c, v]) => `<tr><td>${esc(ABTEILUNG[c] ?? c)}</td><td>${zahl(v.arbeitsplaetze)} AP</td><td><b>${dez(v.verhaeltnis)}</b></td></tr>`).join('')}</table>
@@ -88,7 +118,7 @@ export const wirtschaft: Ansicht = {
     legende();
     k.karte.on('click', 'ans-wi', (e: MapLayerMouseEvent) => {
       const p = e.features?.[0]?.properties; if (!p) return;
-      k.inspektor(p.name || p.typ, `<p class="lage">${esc(p.typ)} · ${esc(p.branche)} · ${p.arbeitsplaetze} Arbeitsplätze · ${esc(p.gemeinde)}</p>${bilanzHtml(p)}`);
+      k.inspektor(p.name || p.typ, `<p class="lage">${esc(p.typ)} · ${esc(p.branche)} · ${p.arbeitsplaetze} Arbeitsplätze · ${esc(p.gemeinde)}</p>${bilanzHtml(p, w as never)}`);
     });
   },
   aus(k) { entfernen(k.karte, 'ans-wi'); },

@@ -1,0 +1,231 @@
+{
+ "wohnungen_je_gebaeude": {
+  "quelle": "OpenStreetMap building:flats",
+  "gebaeude": 14,
+  "summe_osm": 79,
+  "summe_modell": 116,
+  "rangkorrelation": 0.59,
+  "median_modell_zu_osm": 1.26,
+  "innerhalb_30_prozent": 0.36,
+  "klassen": [
+   {
+    "klasse": "1–2",
+    "gebaeude": 4,
+    "modell_mittel": 4.5,
+    "osm_mittel": 2.0
+   },
+   {
+    "klasse": "3–6",
+    "gebaeude": 5,
+    "modell_mittel": 6.2,
+    "osm_mittel": 4.0
+   },
+   {
+    "klasse": "7–12",
+    "gebaeude": 4,
+    "modell_mittel": 12.5,
+    "osm_mittel": 8.8
+   },
+   {
+    "klasse": "13 und mehr",
+    "gebaeude": 1,
+    "modell_mittel": 17.0,
+    "osm_mittel": 16.0
+   }
+  ]
+ },
+ "stadtteile": {
+  "zeilen": [
+   {
+    "stadtteil": "Altstadt",
+    "personen": 3657,
+    "unter_15_prozent": 0.8,
+    "einpersonen_prozent": 18.8,
+    "paare_mit_kindern_prozent": 0.0
+   },
+   {
+    "stadtteil": "Leopoldskroner Moos",
+    "personen": 3895,
+    "unter_15_prozent": 0.8,
+    "einpersonen_prozent": 18.1,
+    "paare_mit_kindern_prozent": 0.3
+   },
+   {
+    "stadtteil": "Gneis",
+    "personen": 4433,
+    "unter_15_prozent": 0.9,
+    "einpersonen_prozent": 16.3,
+    "paare_mit_kindern_prozent": 0.1
+   },
+   {
+    "stadtteil": "Riedenburg",
+    "personen": 7716,
+    "unter_15_prozent": 0.9,
+    "einpersonen_prozent": 8.6,
+    "paare_mit_kindern_prozent": 0.0
+   },
+   {
+    "stadtteil": "Maxglan West",
+    "personen": 1419,
+    "unter_15_prozent": 1.6,
+    "einpersonen_prozent": 17.6,
+    "paare_mit_kindern_prozent": 0.3
+   },
+   {
+    "stadtteil": "Mülln",
+    "personen": 1168,
+    "unter_15_prozent": 2.9,
+    "einpersonen_prozent": 20.1,
+    "paare_mit_kindern_prozent": 4.2
+   },
+   {
+    "stadtteil": "Maxglan",
+    "personen": 15565,
+    "unter_15_prozent": 3.4,
+    "einpersonen_prozent": 18.8,
+    "paare_mit_kindern_prozent": 7.0
+   },
+   {
+    "stadtteil": "Nonntal",
+    "personen": 4193,
+    "unter_15_prozent": 5.5,
+    "einpersonen_prozent": 27.8,
+    "paare_mit_kindern_prozent": 11.6
+   },
+   {
+    "stadtteil": "Langwied",
+    "personen": 3527,
+    "unter_15_prozent": 6.3,
+    "einpersonen_prozent": 41.4,
+    "paare_mit_kindern_prozent": 12.7
+   },
+   {
+    "stadtteil": "Gneis Süd",
+    "personen": 827,
+    "unter_15_prozent": 7.7,
+    "einpersonen_prozent": 42.5,
+    "paare_mit_kindern_prozent": 10.8
+   },
+   {
+    "stadtteil": "Kasern",
+    "personen": 159,
+    "unter_15_prozent": 10.1,
+    "einpersonen_prozent": 52.5,
+    "paare_mit_kindern_prozent": 17.5
+   },
+   {
+    "stadtteil": "Liefering",
+    "personen": 15848,
+    "unter_15_prozent": 10.8,
+    "einpersonen_prozent": 50.4,
+    "paare_mit_kindern_prozent": 26.6
+   },
+   {
+    "stadtteil": "Taxham",
+    "personen": 6083,
+    "unter_15_prozent": 10.8,
+    "einpersonen_prozent": 50.7,
+    "paare_mit_kindern_prozent": 26.1
+   },
+   {
+    "stadtteil": "Morzg",
+    "personen": 2583,
+    "unter_15_prozent": 11.5,
+    "einpersonen_prozent": 51.4,
+    "paare_mit_kindern_prozent": 22.1
+   },
+   {
+    "stadtteil": "Itzling Nord",
+    "personen": 240,
+    "unter_15_prozent": 11.7,
+    "einpersonen_prozent": 51.9,
+    "paare_mit_kindern_prozent": 21.4
+   },
+   {
+    "stadtteil": "Neustadt",
+    "personen": 4635,
+    "unter_15_prozent": 11.7,
+    "einpersonen_prozent": 43.7,
+    "paare_mit_kindern_prozent": 19.3
+   },
+   {
+    "stadtteil": "Lehen",
+    "personen": 17221,
+    "unter_15_prozent": 14.1,
+    "einpersonen_prozent": 55.0,
+    "paare_mit_kindern_prozent": 36.8
+   },
+   {
+    "stadtteil": "Gnigl",
+    "personen": 5908,
+    "unter_15_prozent": 16.7,
+    "einpersonen_prozent": 32.2,
+    "paare_mit_kindern_prozent": 29.6
+   },
+   {
+    "stadtteil": "Salzburg Süd",
+    "personen": 11063,
+    "unter_15_prozent": 17.3,
+    "einpersonen_prozent": 61.9,
+    "paare_mit_kindern_prozent": 25.2
+   },
+   {
+    "stadtteil": "Itzling",
+    "personen": 9829,
+    "unter_15_prozent": 18.1,
+    "einpersonen_prozent": 62.9,
+    "paare_mit_kindern_prozent": 30.9
+   },
+   {
+    "stadtteil": "Schallmoos",
+    "personen": 10125,
+    "unter_15_prozent": 18.5,
+    "einpersonen_prozent": 61.5,
+    "paare_mit_kindern_prozent": 29.3
+   },
+   {
+    "stadtteil": "Elisabeth-Vorstadt",
+    "personen": 7744,
+    "unter_15_prozent": 19.9,
+    "einpersonen_prozent": 66.2,
+    "paare_mit_kindern_prozent": 31.6
+   },
+   {
+    "stadtteil": "Gaisberg",
+    "personen": 345,
+    "unter_15_prozent": 20.0,
+    "einpersonen_prozent": 31.6,
+    "paare_mit_kindern_prozent": 23.9
+   },
+   {
+    "stadtteil": "Aigen",
+    "personen": 9386,
+    "unter_15_prozent": 20.6,
+    "einpersonen_prozent": 60.6,
+    "paare_mit_kindern_prozent": 22.0
+   },
+   {
+    "stadtteil": "Hellbrunn",
+    "personen": 17,
+    "unter_15_prozent": 23.5,
+    "einpersonen_prozent": 14.3,
+    "paare_mit_kindern_prozent": 28.6
+   },
+   {
+    "stadtteil": "Parsch",
+    "personen": 10197,
+    "unter_15_prozent": 24.3,
+    "einpersonen_prozent": 54.4,
+    "paare_mit_kindern_prozent": 29.9
+   },
+   {
+    "stadtteil": "Heuberg",
+    "personen": 106,
+    "unter_15_prozent": 27.4,
+    "einpersonen_prozent": 17.2,
+    "paare_mit_kindern_prozent": 41.4
+   }
+  ],
+  "vergleich": {}
+ }
+}

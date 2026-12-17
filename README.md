@@ -201,6 +201,31 @@ Prüfung ohne Anpassung:
 
 Die App zeigt das in der Ansicht **Wohnen**. Mit dem lokalen Server listet der Inspektor die einzelnen Wohnungen eines Gebäudes.
 
+### Stichproben (Reality Check, Dezember 2026)
+
+Einzelne Fälle, für die es mehr Daten gibt, als das Modell verwendet. Sie stehen in `staedte/<stadt>/stichproben.toml`, gehen nicht in das Modell ein und erscheinen in der Gütetabelle und in der Ansicht **Wirtschaft**.
+
+**Wirtschaft.** Die Prüfung hat drei Fehler gezeigt, die behoben sind:
+1. Kennzahlen je Beschäftigtem wurden mit dem Wachstum des Produktionswerts seit 2021 (Corona-Jahr) gegen anders abgegrenzte Beschäftigte hochgerechnet. Löhne in Hotels und Bildung waren dadurch um 50–100 % zu hoch, alle Hotels schrieben Verlust. Jetzt gilt:
+   - Marktwirtschaft: Leistungs- und Strukturstatistik 2024 je Abteilung.
+   - Öffentlicher Bereich: Input-Output-Tabelle 2021, je Beschäftigtem mit der VGR fortgeschrieben.
+2. Hotels bekamen Arbeitsplätze nach Gebäudefläche (Hilton Garden Inn: 200). Jetzt gilt Zimmer × Beschäftigte je Zimmer (56). Der Beherbergungsumsatz ist Nächtigungen × Umsatz je gewerblicher Nächtigung laut LSE, verteilt nach Zimmern.
+3. Die Konsumausgaben je Kopf der VGR enthalten die Ausgaben ausländischer Gäste (Inlandskonzept). Sie zählten doppelt und sind jetzt abgezogen.
+
+Ergebnis gegen öffentliche Zahlen, ohne Anpassung:
+- Universität Innsbruck: Personal je Kopf 55 300 € (real 51 600 €). Das Modell zählt aber 1,34-mal so viele Beschäftigte wie die Universität.
+- Region Innsbruck (LSE, NUTS 3), Umsatz je Arbeitsplatz Modell/LSE: Bau 0,88, Handel 0,78, Gastronomie und Beherbergung 1,22, Industrie 1,84 (österreichisches Mittel, in der Region kleinere Betriebe).
+- Im Inspektor eines Betriebs schlüsselt „Wie ist das geschätzt?“ jede Zahl auf.
+
+**Bevölkerung.**
+- Freiburg (Zensus-Gitter, je 100-m-Zelle): Die Haushalte wurden bisher nur nach Größe auf die Gebäude verteilt, Paare mit Kindern trafen den Zensus mit einer Korrelation von 0,36. Jetzt steuern Haushaltsgrößen und -typen der Zelle die Verteilung: Paare mit Kindern 0,54, Anteil unter 18 Jahren (unabhängig) 0,28 statt 0,16.
+- Österreich hat keine offenen kleinräumigen Alters- oder Haushaltsdaten. Die Lage der Haushaltstypen ist aus Freiburg übertragen und wirkt kaum: Der Anteil unter 15 Jahren liegt in allen Innsbrucker Stadtteilen bei 10–13 %. Laut Stadtstatistik ist er im Zentrum deutlich niedriger als zum Beispiel im Olympischen Dorf.
+- Wohnungen je Gebäude gegen OSM `building:flats` (87 Gebäude in Innsbruck): Rangkorrelation 0,39. Mittlere Häuser bekommen zu viele Wohnungen, große Wohnanlagen zu wenige.
+
+**Ansichten ohne Raster.**
+- Bevölkerung: je Gebäude (Einwohner, Haushalte mit Kindern, Alleinlebende, Altersanteile).
+- Erreichbarkeit: Isochronen vom gewählten Gebäude aus, mit d3-contour aus den Reisezeiten zwischen den Zellen und dem letzten Stück zu Fuß bzw. mit dem Verkehrsmittel.
+
 ## Neu bauen
 
 Die Werkzeuge sind das Python-Paket `stadtsim/`. Alles, was an einer Stadt besonders ist, steht im Stadtordner `staedte/<stadt>/`, nicht im Code:

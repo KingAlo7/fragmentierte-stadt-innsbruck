@@ -138,6 +138,11 @@ seed = 1
 # kleinste Quadrate); mittlere Abweichung der Typanteile 0,9 Prozentpunkte. Für AT übernommen (Stufe L).
 typ_nach_groesse = [[1, 0, 0, 0, 0], [0, 0.851, 0, 0.126, 0.023], [0, 0, 0.714, 0.239, 0.047], [0, 0, 1, 0, 0], [0, 0, 1, 0, 0],
                     [0, 0, 0.548, 0.001, 0.451]]
+# Lage der Haushaltstypen (bei gleicher Größe): Anteil je Typ als lineare Funktion von ln(Wohnfläche je Wohnung), Anteil der
+# Wohnungen in Häusern mit 1–2 Wohnungen und ln(1 + Entfernung zur Stadtmitte in km). Geschätzt am Zensus 2022, Freiburg
+# (100-m-Gitter, 1 744 Zellen ab 30 Haushalten; R² 0,22 Alleinlebende, 0,18 Paare mit Kindern, 0,14 Paare ohne Kinder,
+# 0,06 Wohngemeinschaften, 0,01 Alleinerziehende). In Deutschland gelten stattdessen die Zensus-Anteile der Zelle; in
+# Österreich übertragen (Stufe C).
 groessen_6plus = [0.75, 0.17, 0.08]   # Anteile 6, 7, 8 Personen in der Klasse "6 und mehr" (Annahme)
 mutter_min_alter_geburt = 16
 mutter_max_alter_geburt = 46
@@ -147,3 +152,10 @@ geschwister_abstand_sd = 4
 alleinerziehend_anteil_muetter = 0.85 # Anteil der Mütter unter den Alleinerziehenden (AT/DE: 80–90 %)
 # Altersprofil der Anstaltsbevölkerung (Heime, Studentenheime): Stützstellen [Alter, Gewicht], linear interpoliert
 anstalt_alter_gewichte = [[0, 0.05], [17, 0.05], [19, 1.0], [27, 1.0], [32, 0.15], [64, 0.15], [70, 0.4], [80, 2.0], [90, 5.0], [100, 6.0]]
+
+[synthese.typ_lage]   # Koeffizienten (Konstante, ln Wohnfläche je Wohnung, Anteil 1–2-Wohnungen-Häuser, ln(1 + km zur Mitte))
+allein = [1.009, -0.102, -0.213, -0.037]
+paar = [0.009, 0.037, 0.092, 0.026]
+paar_kinder = [-0.064, 0.044, 0.152, 0.021]
+alleinerziehend = [0.037, 0.005, 0.008, 0.005]
+mehrpersonen = [0.073, 0.002, -0.021, -0.021]

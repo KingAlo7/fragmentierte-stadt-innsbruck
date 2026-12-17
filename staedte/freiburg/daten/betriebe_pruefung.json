@@ -1,18 +1,18 @@
 {
- "betriebe": 14642,
- "arbeitsplaetze": 160850,
+ "betriebe": 14707,
+ "arbeitsplaetze": 160852,
  "aus_osm": 7862,
  "branchen": {
-  "A": 0.0098,
-  "B-E": 0.155,
-  "F": 0.0494,
-  "G-I": 0.1982,
-  "J": 0.0276,
-  "K": 0.0293,
-  "L": 0.005,
-  "M-N": 0.1552,
-  "O-Q": 0.327,
-  "R-U": 0.0435
+  "A": 0.0097,
+  "B-E": 0.1537,
+  "F": 0.0486,
+  "G-I": 0.1925,
+  "J": 0.0268,
+  "K": 0.0257,
+  "L": 0.0039,
+  "M-N": 0.1586,
+  "O-Q": 0.3349,
+  "R-U": 0.0456
  },
  "branchen_ziel": {
   "A": 0.0274,
@@ -26,187 +26,187 @@
   "O-Q": 0.3238,
   "R-U": 0.0562
  },
- "branchen_abweichung": 0.0987,
+ "branchen_abweichung": 0.1063,
  "gemeinden": {
   "Freiburg im Breisgau": {
-   "arbeitsplaetze_ziel": 115468,
+   "arbeitsplaetze_ziel": 115695,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 5287,
-   "anker_arbeitsplaetze": 87489,
+   "anker_arbeitsplaetze": 89768,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 115468,
-   "betriebe": 7652
+   "arbeitsplaetze": 115695,
+   "betriebe": 7631
   },
   "Breisach am Rhein": {
-   "arbeitsplaetze_ziel": 10568,
+   "arbeitsplaetze_ziel": 10619,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 272,
-   "anker_arbeitsplaetze": 4705,
+   "anker_arbeitsplaetze": 4551,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 10568,
-   "betriebe": 1861
+   "arbeitsplaetze": 10619,
+   "betriebe": 1896
   },
   "Merdingen": {
-   "arbeitsplaetze_ziel": 1306,
+   "arbeitsplaetze_ziel": 1326,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 36,
    "anker_arbeitsplaetze": 329,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 1306,
-   "betriebe": 180
+   "arbeitsplaetze": 1326,
+   "betriebe": 182
   },
   "Glottertal": {
-   "arbeitsplaetze_ziel": 1293,
+   "arbeitsplaetze_ziel": 1268,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 143,
-   "anker_arbeitsplaetze": 929,
+   "anker_arbeitsplaetze": 938,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 1293,
+   "arbeitsplaetze": 1268,
    "betriebe": 208
   },
   "Münstertal/Schwarzwald": {
-   "arbeitsplaetze_ziel": 1297,
+   "arbeitsplaetze_ziel": 1208,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 172,
-   "anker_arbeitsplaetze": 895,
+   "anker_arbeitsplaetze": 873,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 1297,
-   "betriebe": 235
+   "arbeitsplaetze": 1208,
+   "betriebe": 231
   },
   "Oberried": {
-   "arbeitsplaetze_ziel": 881,
+   "arbeitsplaetze_ziel": 885,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 135,
-   "anker_arbeitsplaetze": 702,
+   "anker_arbeitsplaetze": 720,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 881,
-   "betriebe": 176
+   "arbeitsplaetze": 885,
+   "betriebe": 175
   },
   "Stegen": {
-   "arbeitsplaetze_ziel": 1179,
+   "arbeitsplaetze_ziel": 1168,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 129,
-   "anker_arbeitsplaetze": 746,
+   "anker_arbeitsplaetze": 754,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 1179,
-   "betriebe": 161
+   "arbeitsplaetze": 1168,
+   "betriebe": 157
   },
   "Kirchzarten": {
-   "arbeitsplaetze_ziel": 3557,
+   "arbeitsplaetze_ziel": 3566,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 271,
-   "anker_arbeitsplaetze": 2747,
+   "anker_arbeitsplaetze": 2679,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 3557,
-   "betriebe": 453
+   "arbeitsplaetze": 3566,
+   "betriebe": 460
   },
   "Schallstadt": {
-   "arbeitsplaetze_ziel": 1764,
+   "arbeitsplaetze_ziel": 1791,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 128,
    "anker_arbeitsplaetze": 1304,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 1764,
-   "betriebe": 239
+   "arbeitsplaetze": 1791,
+   "betriebe": 242
   },
   "Bollschweil": {
-   "arbeitsplaetze_ziel": 713,
+   "arbeitsplaetze_ziel": 710,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 50,
-   "anker_arbeitsplaetze": 307,
+   "anker_arbeitsplaetze": 288,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 713,
-   "betriebe": 182
+   "arbeitsplaetze": 710,
+   "betriebe": 186
   },
   "Ebringen": {
-   "arbeitsplaetze_ziel": 463,
+   "arbeitsplaetze_ziel": 470,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 69,
    "anker_arbeitsplaetze": 309,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 463,
+   "arbeitsplaetze": 470,
    "betriebe": 109
   },
   "Au": {
-   "arbeitsplaetze_ziel": 202,
+   "arbeitsplaetze_ziel": 205,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 29,
    "anker_arbeitsplaetze": 159,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 202,
+   "arbeitsplaetze": 205,
    "betriebe": 42
   },
   "Merzhausen": {
-   "arbeitsplaetze_ziel": 1156,
+   "arbeitsplaetze_ziel": 1057,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 96,
-   "anker_arbeitsplaetze": 900,
+   "anker_arbeitsplaetze": 893,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 1156,
-   "betriebe": 148
+   "arbeitsplaetze": 1057,
+   "betriebe": 147
   },
   "Horben": {
-   "arbeitsplaetze_ziel": 363,
+   "arbeitsplaetze_ziel": 281,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 54,
-   "anker_arbeitsplaetze": 203,
+   "anker_arbeitsplaetze": 164,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 363,
-   "betriebe": 97
+   "arbeitsplaetze": 281,
+   "betriebe": 77
   },
   "Gottenheim": {
-   "arbeitsplaetze_ziel": 947,
+   "arbeitsplaetze_ziel": 949,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 48,
-   "anker_arbeitsplaetze": 333,
+   "anker_arbeitsplaetze": 316,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 947,
-   "betriebe": 132
+   "arbeitsplaetze": 949,
+   "betriebe": 135
   },
   "March": {
-   "arbeitsplaetze_ziel": 4312,
+   "arbeitsplaetze_ziel": 4367,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 212,
-   "anker_arbeitsplaetze": 3284,
+   "anker_arbeitsplaetze": 3269,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 4312,
-   "betriebe": 463
+   "arbeitsplaetze": 4367,
+   "betriebe": 469
   },
   "Umkirch": {
-   "arbeitsplaetze_ziel": 3899,
+   "arbeitsplaetze_ziel": 3927,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 87,
-   "anker_arbeitsplaetze": 1230,
+   "anker_arbeitsplaetze": 1186,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 3899,
-   "betriebe": 787
+   "arbeitsplaetze": 3927,
+   "betriebe": 790
   },
   "Bad Krozingen": {
-   "arbeitsplaetze_ziel": 7201,
+   "arbeitsplaetze_ziel": 7018,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 293,
-   "anker_arbeitsplaetze": 5007,
+   "anker_arbeitsplaetze": 4599,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 7201,
-   "betriebe": 990
+   "arbeitsplaetze": 7018,
+   "betriebe": 1040
   },
   "Gundelfingen": {
-   "arbeitsplaetze_ziel": 3382,
+   "arbeitsplaetze_ziel": 3429,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 283,
-   "anker_arbeitsplaetze": 2733,
+   "anker_arbeitsplaetze": 2815,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 3382,
-   "betriebe": 378
+   "arbeitsplaetze": 3429,
+   "betriebe": 377
   },
   "Vörstetten": {
-   "arbeitsplaetze_ziel": 899,
+   "arbeitsplaetze_ziel": 913,
    "herkunft": "geschätzt: Erwerbstätige am Wohnort im Gebiet, verteilt nach Betrieben und Nichtwohnfläche",
    "anker": 68,
    "anker_arbeitsplaetze": 579,
    "arbeitsstaetten_amtlich": null,
-   "arbeitsplaetze": 899,
-   "betriebe": 149
+   "arbeitsplaetze": 913,
+   "betriebe": 153
   }
  }
 }

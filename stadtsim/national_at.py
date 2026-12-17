@@ -36,6 +36,11 @@ wohnkosten Mikrozensus Wohnen (Tabellenband): Mieten der Hauptmietwohnungen je B
            Hauptwohnsitzwohnungen nach Merkmalen (Österreich) -> rechtsverhaeltnis.parquet, bauperiode.parquet (Anteile in %);
            Rechtsverhältnis getrennt nach Gebäuden mit 1–2 und 3+ Wohnungen -> rechtsverhaeltnis_1_2_whg.parquet, _3_whg.parquet;
            Mietvertragsdauer der Hauptmietwohnungen nach Merkmalen (Anteile in %, Mittel und Median in Jahren) -> mietdauer.parquet
+Prüfung Wirtschaft (Stichproben):
+lse        Leistungs- und Strukturstatistik 2024 (rechtliche Einheiten, ÖNACE B–N und S95): je Abschnitt und Abteilung
+           Unternehmen, Beschäftigte, Personalaufwand, Umsatz, Produktionswert, Käufe, Bruttowertschöpfung -> lse_abteilungen.parquet;
+           Arbeitsstätten je Abschnitt und NUTS-3-Region (Beschäftigte, Umsatz, Bruttolöhne, Bruttowertschöpfung) -> lse_nuts3.parquet;
+           Nächtigungen des letzten vollen Jahres nach gewerblichen und privaten Unterkünften (Tourismusstatistik) -> naechtigungen.parquet
 binnenwanderung  Wanderungen innerhalb Österreichs je Gemeindepaar und Jahr (Summe über Staatsangehörigkeit und Geschlecht),
            letzte fünf Jahre, nur Paare mit Gemeinden der Bundesländer in BINNEN_BL -> binnenwanderung.parquet
            (jahr, von, nach, n); von = nach: Umzüge innerhalb der Gemeinde
@@ -69,6 +74,10 @@ IMMO = 'https://www.statistik.at/fileadmin/pages/222/'
 IMMO_JAHR = 2025
 WOHNEN_MZ = 'https://www.statistik.at/fileadmin/pages/351/Tabellenband_2025.ods'
 BINNEN = 'OGDEXT_BINNENWAND_1'
+LSE = 'https://www.statistik.at/fileadmin/pages/172/'
+LSE_RE, LSE_ARB = 'G_RE1_Rechtliche_Einheiten_Hauptergebnisse_2024.ods', 'G_ARB_Arbeitsstaetten_Hauptergebnisse_nach_NUTS3_Regionen.ods'
+TOURISMUS = 'OGD_touextsai_Tour_UA_1'
+PRIVATQUARTIERE = {'BBTR-60', 'BBTR-61', 'BBTR-86', 'BBTR-87', 'BBTR-999'}
 BINNEN_BL = ('5', '7')   # Salzburg, Tirol (Bundesland = erste Ziffer der Gemeindekennziffer)
 BUNDESLAENDER = ['Burgenland', 'Kärnten', 'Niederösterreich', 'Oberösterreich', 'Salzburg', 'Steiermark', 'Tirol', 'Vorarlberg', 'Wien']
 
@@ -204,8 +213,14 @@ def branchen(roh):
         if r['C-A10-0'] in quartale and r['C-WISEK12-0'] in BRANCHEN:
             jobs[BRANCHEN[r['C-WISEK12-0']]] = jobs.get(BRANCHEN[r['C-WISEK12-0']], 0) + float(r['F-JOBSI'].replace(',', '.')) * 1000 / 4
     summe = sum(jobs.values())
+    q21 = [q for q in sorted({r['C-A10-0'] for r in z}) if q[4:8] == '2021']   # A10-2021Q1 …: Jahr der Input-Output-Tabelle
+    j21 = {}
+    for r in z:
+        if r['C-A10-0'] in q21 and r['C-WISEK12-0'] in BRANCHEN:
+            j21[BRANCHEN[r['C-WISEK12-0']]] = j21.get(BRANCHEN[r['C-WISEK12-0']], 0) + float(r['F-JOBSI'].replace(',', '.')) * 1000 / max(len(q21), 1)
     k = list(BRANCHEN.values())
-    schreiben({'branche': k, 'jobs': pa.array([round(jobs[x]) for x in k], pa.int32()), 'anteil': pa.array([jobs[x] / summe for x in k], pa.float32())},
+    schreiben({'branche': k, 'jobs': pa.array([round(jobs[x]) for x in k], pa.int32()), 'anteil': pa.array([jobs[x] / summe for x in k], pa.float32()),
+               'jobs_2021': pa.array([round(j21.get(x, 0)) for x in k], pa.int32())},
               'branchen.parquet', {'quelle': 'Statistik Austria, VGR Erwerbstätigkeit nach ÖNACE A*10 (OGD), CC BY 4.0', 'url': OGD + VGR_ERW + '.csv',
                                    'quartale': ','.join(q[4:] for q in quartale), 'einheit': 'Beschäftigungsverhältnisse (Arbeitsplätze)'})
 
@@ -467,6 +482,47 @@ def binnenwanderung(roh):
               {'quelle': 'Statistik Austria, Wanderungen innerhalb Österreichs (OGD, einheitlicher Gebietsstand), CC BY 4.0',
                'url': f'https://data.statistik.gv.at/data/{BINNEN}.csv', 'bundeslaender': ','.join(BINNEN_BL),
                'hinweis': 'Personen (Hauptwohnsitzwechsel); von = nach: Umzug innerhalb der Gemeinde'})
+
+
+def lse(roh):
+    from stadtsim import ods
+    z = next(iter(ods.lesen(holen(roh, LSE + LSE_RE)).values()))
+    k = ['code', 'name', 'stufe', 'unternehmen', 'beschaeftigte', 'unselbstaendig', 'personalaufwand', 'erloese', 'umsatz', 'produktionswert',
+         'kaeufe', 'wiederverkauf', 'bws', 'betriebsueberschuss']
+    aus = {x: [] for x in k}
+    for r in z:
+        if len(r) < 14 or not isinstance(r[2], float) or r[2] > 2: continue
+        code = str(r[0] or '').strip()
+        code = code[1:] if r[2] == 2 else code        # Abteilung I55 -> 55, Abschnitt bleibt Buchstabe
+        if not code: continue
+        aus['code'].append(code); aus['name'].append(str(r[1])); aus['stufe'].append(int(r[2]))
+        for i, x in enumerate(k[3:], 3):
+            v = ods.zahl(r[i]); aus[x].append(None if v is None else v * (1000 if i >= 6 else 1))
+    schreiben(aus, 'lse_abteilungen.parquet', {'quelle': 'Statistik Austria, Leistungs- und Strukturstatistik 2024, rechtliche Einheiten, CC BY 4.0',
+                                                'url': LSE + LSE_RE, 'einheit': 'EUR (Beträge), Personen im Jahresdurchschnitt',
+                                                'stufe': '1 = Abschnitt (Buchstabe), 2 = Abteilung (zweistellig)'})
+    z = next(iter(ods.lesen(holen(roh, LSE + LSE_ARB)).values()))
+    k = ['abschnitt', 'nuts', 'region', 'arbeitsstaetten', 'beschaeftigte', 'unselbstaendig', 'umsatz', 'bruttoloehne', 'investitionen', 'vorleistungen', 'bws']
+    aus = {x: [] for x in k}
+    for r in z:
+        if len(r) < 12 or not isinstance(r[2], str) or not r[2].startswith('AT') or not isinstance(r[4], float): continue
+        aus['abschnitt'].append(str(r[0] or 'INSGESAMT').strip()); aus['nuts'].append(r[2]); aus['region'].append(str(r[3]))
+        for i, x in enumerate(k[3:], 4):
+            v = ods.zahl(r[i]); aus[x].append(None if v is None else v * (1000 if i >= 7 else 1))
+    schreiben(aus, 'lse_nuts3.parquet', {'quelle': 'Statistik Austria, Leistungs- und Strukturstatistik 2024, Arbeitsstätten nach NUTS 3, CC BY 4.0',
+                                          'url': LSE + LSE_ARB, 'einheit': 'EUR (Beträge), Personen im Jahresdurchschnitt'})
+    summe = {}
+    with open(holen(roh, OGD + TOURISMUS + '.csv'), encoding='utf8') as f:
+        for r in csv.DictReader(f, delimiter=';'):
+            m = r['C-SDB_TIT-0']
+            if len(m) != 6: continue
+            art = 'privat' if r['C-BBTR-0'] in PRIVATQUARTIERE else 'gewerblich'
+            summe.setdefault(int(m[:4]), {}).setdefault(art, [0, set()])
+            summe[int(m[:4])][art][0] += int(r['F-UEB'] or 0); summe[int(m[:4])][art][1].add(m)
+    jahr = max(j for j, v in summe.items() if len(v['gewerblich'][1]) == 12)
+    schreiben({'jahr': [jahr, jahr], 'art': ['gewerblich', 'privat'], 'naechtigungen': [summe[jahr]['gewerblich'][0], summe[jahr]['privat'][0]]},
+              'naechtigungen.parquet', {'quelle': 'Statistik Austria, Tourismusstatistik: Nächtigungen nach Unterkunftsarten (OGD), CC BY 4.0',
+                                        'url': OGD + TOURISMUS + '.csv', 'hinweis': 'privat = Privatquartiere und private Ferienwohnungen'})
 
 
 if __name__ == '__main__':

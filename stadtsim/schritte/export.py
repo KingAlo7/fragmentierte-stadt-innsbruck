@@ -95,6 +95,24 @@ if D('gebaeude_markt.parquet').exists() and D('wohnungen.parquet').exists():
     g['baujahr'] = g['baujahr'].fillna(0).astype('int16'); g['eigentuemer'] = g['eigentuemer'].fillna('')
     g['leer'] = g['leer'].fillna(0).astype('int16')
     spalten = spalten[:-1] + MARKT + ['geometry']
+# Bevölkerung je Gebäude (Phase B, für die Ansicht Bevölkerung ohne Raster): Anteile unter 18 / ab 65, Durchschnittsalter,
+# Haushalte mit Kindern (Paare und Alleinerziehende) und Alleinlebende; nur Privathaushalte
+BEV = ['personen', 'u18', 'ab65', 'alter_mittel', 'hh', 'hh_kinder', 'hh_allein']
+if D('personen.parquet').exists() and D('haushalte.parquet').exists():
+    import pandas as pd
+    pe_ = pd.read_parquet(D('personen.parquet'), columns=['gebaeude', 'alter'])
+    pe_ = pe_[pe_['gebaeude'] >= 0]
+    hh_ = pd.read_parquet(D('haushalte.parquet'), columns=['gebaeude', 'typ'])
+    hh_ = hh_[(hh_['gebaeude'] >= 0) & (hh_['typ'] != 'anstalt')]
+    ag = pe_.groupby('gebaeude')['alter'].agg(personen='size', u18=lambda a: (a < 18).sum(), ab65=lambda a: (a >= 65).sum(), alter_mittel='mean')
+    hg = hh_.groupby('gebaeude')['typ'].agg(hh='size', hh_kinder=lambda t: t.isin(['paar_kinder', 'alleinerziehend']).sum(),
+                                            hh_allein=lambda t: (t == 'allein').sum())
+    bev_g = ag.join(hg, how='outer').fillna(0)
+    bev_g['alter_mittel'] = bev_g['alter_mittel'].round(1)
+    g = g.merge(bev_g[BEV].astype({'personen': 'int16', 'u18': 'int16', 'ab65': 'int16', 'hh': 'int16', 'hh_kinder': 'int16', 'hh_allein': 'int16'}),
+                left_on='id', right_index=True, how='left')
+    for c in BEV: g[c] = g[c].fillna(0)
+    spalten = spalten[:-1] + BEV + ['geometry']
 g[spalten].to_parquet(Z / 'gebaeude.parquet', compression='zstd', index=False)
 wm = None
 if D('wohnungsmarkt.json').exists() and 'marktmiete_m2' in g:
@@ -194,7 +212,8 @@ def arbeit():
         b = b.merge(bil, on='id', how='left')
         bil_spalten = [c for c in bil.columns if c != 'id']
     b.to_parquet(Z / 'betriebe.parquet', compression='zstd', index=False)
-    bg = gpd.GeoDataFrame(b[['id', 'branche', 'typ', 'name', 'arbeitsplaetze', 'besetzt', 'einpendler', 'quelle', 'oeffnungszeiten', 'gemeinde'] + bil_spalten],
+    extra = [c for c in ('zimmer', 'herleitung') if c in b]   # wie die Arbeitsplätze geschätzt sind (Aufschlüsselung in der App)
+    bg = gpd.GeoDataFrame(b[['id', 'branche', 'typ', 'name', 'arbeitsplaetze', 'besetzt', 'einpendler', 'quelle', 'oeffnungszeiten', 'gemeinde'] + extra + bil_spalten],
                           geometry=gpd.points_from_xy(b['lon'], b['lat']), crs=4326)
     pmtiles(bg, 'betriebe.pmtiles', 'betriebe', 11, 16)
     pa_ = pd.read_parquet(D('personen_arbeit.parquet'))
@@ -234,7 +253,7 @@ def pmtiles(gdf, name, layer, minz, maxz):
                             dataset_options={'NAME': layer, 'MINZOOM': minz, 'MAXZOOM': maxz})   # Zoombereich der Datei (GDAL-Vorgabe wäre 0–5)
 
 
-pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'wohnungen', 'einwohner', 'hoehe_quelle'] + [c for c in INFO + MARKT if c in g] + ['geometry']],
+pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'wohnungen', 'einwohner', 'hoehe_quelle'] + [c for c in INFO + MARKT + BEV if c in g] + ['geometry']],
         'gebaeude.pmtiles', 'gebaeude', 13, 16)
 arb = arbeit()
 w = gdf_aus(D('widmung.geojson'))

@@ -4,12 +4,12 @@
  "modal_split": {
   "oev": 0.255,
   "auto": 0.255,
-  "rad": 0.231,
+  "rad": 0.232,
   "fuss": 0.182,
-  "mitfahrer": 0.077
+  "mitfahrer": 0.076
  },
  "modal_split_kernstadt": {
-  "rad": 0.262,
+  "rad": 0.263,
   "oev": 0.252,
   "auto": 0.223,
   "fuss": 0.205,

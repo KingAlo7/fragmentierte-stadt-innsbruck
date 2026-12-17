@@ -85,7 +85,9 @@ def schritte(P):
         ('betriebe', ['betriebe'], [lu, d('osm_betriebe.json'), d('gebaeude.parquet'), d('gebaeude_wohnen.parquet'), d('arbeitsmarkt.json'),
          d('bevoelkerung_gemeinden.json'), d('boundaries.geojson'), str(CODE / 'vorgaben' / 'betriebe.toml')],
          [d('betriebe.parquet'), d('betriebe_pruefung.json')], 'rechnen'),
-        ('synthese', ['synthese'], [d('bevoelkerung_gemeinden.json'), d('bevoelkerung_raster.parquet'), d('gebaeude_wohnen.parquet')],
+        ('synthese', ['synthese'], [d('bevoelkerung_gemeinden.json'), d('bevoelkerung_raster.parquet'), d('gebaeude_wohnen.parquet'),
+         d('gebaeude.parquet'), d('boundaries.geojson')]
+         + (['?' + str(STAEDTE / '_national' / 'DE' / ('gitter_' + n + '.parquet')) for n in ('hh_typ', 'haushalte')] if P.cfg.get('land') == 'DE' else []),
          [d('haushalte.parquet'), d('personen.parquet'), d('synthese_pruefung.json')], 'rechnen'),
         ('arbeit', ['arbeit'], [d('personen.parquet'), d('haushalte.parquet'), d('gebaeude.parquet'), d('betriebe.parquet'), d('arbeitsmarkt.json'),
          str(CODE / 'vorgaben' / 'betriebe.toml')], [d('personen_arbeit.parquet'), d('betriebe_besetzung.parquet'), d('arbeit_pruefung.json')], 'rechnen'),
@@ -115,7 +117,8 @@ def schritte(P):
          '?' + str(P.pfad('tourismus.toml')), '?' + d('boundaries.geojson'), str(CODE / 'vorgaben' / 'wirtschaft.toml'), str(CODE / 'vorgaben' / 'verkehr.toml')]
          + [str(STAEDTE / '_national' / 'AT' / n) for n in ('io_tabelle.parquet', 'vgr_branchen.parquet', 'konsum_coicop.parquet', 'branchen.parquet',
                                                             'alter_geschlecht.parquet')]
-         + ['?' + str(STAEDTE / '_national' / 'AT' / n) for n in ('gemeinden_finanzen.parquet', 'statistik_austria_gemtab.csv')],
+         + ['?' + str(STAEDTE / '_national' / 'AT' / n) for n in ('gemeinden_finanzen.parquet', 'statistik_austria_gemtab.csv', 'lse_abteilungen.parquet',
+                                                                  'lse_nuts3.parquet', 'naechtigungen.parquet')] + ['?stichproben.toml'],
          [d('betriebe_bilanz.parquet'), d('wirtschaft.json')], 'rechnen'),
         ('lieferverkehr', ['lieferverkehr'], [d('betriebe.parquet'), d('betriebe_bilanz.parquet'), d('strassen_knoten.parquet'), d('strassen_links.parquet'),
          str(CODE / 'vorgaben' / 'wirtschaft.toml'), str(CODE / 'vorgaben' / 'verkehr.toml'), str(CODE / 'umland.py'), str(CODE / 'anbindung.py')]
@@ -144,10 +147,14 @@ def schritte(P):
          '?' + str(STAEDTE / '_national' / 'AT' / 'binnenwanderung.parquet'), str(WURZEL / 'kern' / 'crates' / 'kern' / 'src' / 'wohnen.rs'),
          str(WURZEL / 'kern' / 'crates' / 'kern' / 'src' / 'bin' / 'wohnen.rs')],
          [d('umzuege.parquet'), d('wohnungen_ende.parquet'), d('umzuege_pruefung.json')], 'wenn_vorhanden'),
+        ('stichproben', ['stichproben'], [d('gebaeude.parquet'), d('gebaeude_wohnen.parquet'), d('haushalte.parquet'), d('personen.parquet'),
+         d('boundaries.geojson'), bld, '?stichproben.toml']
+         + ([str(STAEDTE / '_national' / 'DE' / ('gitter_' + n + '.parquet')) for n in ('hh_typ', 'anteil_u18')] if P.cfg.get('land') == 'DE' else []),
+         [d('stichproben_bevoelkerung.json')], 'wenn_vorhanden'),
         ('guete', ['guete_schritt'], [d('boundaries.geojson'), d('netz.json'), d('flaechen.json'), '?' + d('erreichbarkeit.json'),
          '?' + d('oev_stichprobe.json'), '?' + d('herkunft.json'), '?' + q['gemeinden_statistik'],
          '?' + d('bevoelkerung_gemeinden.json'), '?' + d('wohnungen_pruefung.json'), '?' + d('synthese_pruefung.json'), '?' + d('wirtschaftsverkehr_pruefung.json'), '?' + d('touristen_pruefung.json'), '?' + d('wirtschaft.json'), '?' + d('lieferverkehr_pruefung.json'), '?' + d('busse_pruefung.json'),
-         '?' + d('betriebe_pruefung.json'), '?' + d('arbeit_pruefung.json'), '?' + d('verkehrsmittel_pruefung.json'), '?' + d('verkehr_pruefung.json'), '?' + d('wohnungsmarkt.json'), '?' + d('umzuege_pruefung.json')], [d('guete.json'), 'GUETE.md'], 'rechnen'),
+         '?' + d('betriebe_pruefung.json'), '?' + d('arbeit_pruefung.json'), '?' + d('verkehrsmittel_pruefung.json'), '?' + d('verkehr_pruefung.json'), '?' + d('wohnungsmarkt.json'), '?' + d('umzuege_pruefung.json'), '?' + d('stichproben_bevoelkerung.json')], [d('guete.json'), 'GUETE.md'], 'rechnen'),
         ('export', ['export'], [d('gebaeude.parquet'), '?' + d('gebaeude_wohnen.parquet'), '?' + d('haushalte.parquet'), '?' + d('personen.parquet'),
          '?' + d('betriebe.parquet'), '?' + d('betriebe_besetzung.parquet'), '?' + d('personen_arbeit.parquet'), '?' + d('arbeit_pruefung.json'),
          '?' + d('synthese_pruefung.json'), d('flaechen.json'), d('flaechen_wohnen.json'), d('guete.json'), d('boundaries.geojson'),

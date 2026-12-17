@@ -1,86 +1,86 @@
 {
  "jahre": [
   {
-   "geblieben": 2568,
-   "innerhalb_gemeinde": 14269,
+   "geblieben": 2702,
+   "innerhalb_gemeinde": 14198,
    "jahr": 1,
    "leer": 11428,
-   "marktmiete_mittel": 9.338433265686035,
-   "miete_mittel": 9.46849536895752,
-   "personen_umgezogen": 47742,
-   "umzuege": 28081,
-   "umzugswunsch": 30649,
-   "weg_und_zuzug": 9245,
-   "zwischen_gemeinden": 4567
+   "marktmiete_mittel": 9.333946228027344,
+   "miete_mittel": 9.468528747558594,
+   "personen_umgezogen": 47202,
+   "umzuege": 27684,
+   "umzugswunsch": 30386,
+   "weg_und_zuzug": 9096,
+   "zwischen_gemeinden": 4390
   },
   {
-   "geblieben": 3123,
-   "innerhalb_gemeinde": 13614,
+   "geblieben": 3255,
+   "innerhalb_gemeinde": 13623,
    "jahr": 2,
    "leer": 11428,
-   "marktmiete_mittel": 9.340411186218262,
-   "miete_mittel": 9.47168254852295,
-   "personen_umgezogen": 47257,
-   "umzuege": 27462,
-   "umzugswunsch": 30585,
-   "weg_und_zuzug": 9232,
-   "zwischen_gemeinden": 4616
+   "marktmiete_mittel": 9.328872680664062,
+   "miete_mittel": 9.469930648803711,
+   "personen_umgezogen": 46741,
+   "umzuege": 27193,
+   "umzugswunsch": 30448,
+   "weg_und_zuzug": 9133,
+   "zwischen_gemeinden": 4437
   },
   {
-   "geblieben": 3415,
-   "innerhalb_gemeinde": 13427,
+   "geblieben": 3427,
+   "innerhalb_gemeinde": 13295,
    "jahr": 3,
    "leer": 11428,
-   "marktmiete_mittel": 9.358173370361328,
-   "miete_mittel": 9.480496406555176,
-   "personen_umgezogen": 46835,
-   "umzuege": 27275,
-   "umzugswunsch": 30690,
-   "weg_und_zuzug": 9213,
-   "zwischen_gemeinden": 4635
+   "marktmiete_mittel": 9.341928482055664,
+   "miete_mittel": 9.475436210632324,
+   "personen_umgezogen": 46686,
+   "umzuege": 27125,
+   "umzugswunsch": 30552,
+   "weg_und_zuzug": 9169,
+   "zwischen_gemeinden": 4661
   },
   {
-   "geblieben": 3433,
-   "innerhalb_gemeinde": 13063,
+   "geblieben": 3413,
+   "innerhalb_gemeinde": 12919,
    "jahr": 4,
    "leer": 11428,
-   "marktmiete_mittel": 9.388875961303711,
-   "miete_mittel": 9.500457763671875,
-   "personen_umgezogen": 46630,
-   "umzuege": 26995,
-   "umzugswunsch": 30428,
-   "weg_und_zuzug": 9188,
-   "zwischen_gemeinden": 4744
+   "marktmiete_mittel": 9.367155075073242,
+   "miete_mittel": 9.487783432006836,
+   "personen_umgezogen": 46034,
+   "umzuege": 26794,
+   "umzugswunsch": 30207,
+   "weg_und_zuzug": 9151,
+   "zwischen_gemeinden": 4724
   },
   {
-   "geblieben": 3541,
-   "innerhalb_gemeinde": 12941,
+   "geblieben": 3520,
+   "innerhalb_gemeinde": 12800,
    "jahr": 5,
    "leer": 11428,
-   "marktmiete_mittel": 9.430990219116211,
-   "miete_mittel": 9.525660514831543,
-   "personen_umgezogen": 46068,
-   "umzuege": 26952,
-   "umzugswunsch": 30493,
-   "weg_und_zuzug": 9123,
-   "zwischen_gemeinden": 4888
+   "marktmiete_mittel": 9.402666091918945,
+   "miete_mittel": 9.506065368652344,
+   "personen_umgezogen": 45715,
+   "umzuege": 26495,
+   "umzugswunsch": 30015,
+   "weg_und_zuzug": 9040,
+   "zwischen_gemeinden": 4655
   }
  ],
  "personen_im_modell": 342994,
  "gemeinden": 20,
  "simuliert_personen_je_jahr": {
-  "innerhalb_gemeinde": 23122,
-  "zwischen_gemeinden_im_gebiet": 7885,
-  "weg_aus_dem_gebiet": 15900
+  "innerhalb_gemeinde": 22950,
+  "zwischen_gemeinden_im_gebiet": 7674,
+  "weg_aus_dem_gebiet": 15852
  },
  "simuliert_je_1000": {
-  "innerhalb_gemeinde": 67.4,
-  "zwischen_gemeinden_im_gebiet": 23.0,
-  "weg_aus_dem_gebiet": 46.4
+  "innerhalb_gemeinde": 66.9,
+  "zwischen_gemeinden_im_gebiet": 22.4,
+  "weg_aus_dem_gebiet": 46.2
  },
- "umzugswunsch_mittel": 0.182,
+ "umzugswunsch_mittel": 0.181,
  "umzugsweite_km": {
-  "median": 3.4,
-  "p90": 10.3
+  "median": 3.5,
+  "p90": 10.2
  }
 }

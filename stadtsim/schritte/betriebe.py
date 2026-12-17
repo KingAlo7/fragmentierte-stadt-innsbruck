@@ -2,7 +2,7 @@
 
 Aufruf: python -m stadtsim.schritte.betriebe <stadt>
     -> daten/betriebe.parquet          id, gebaeude, lon, lat, gemeinde, branche, typ, name, arbeitsplaetze, quelle,
-                                        osm, oeffnungszeiten
+                                        osm, oeffnungszeiten, zimmer (Beherbergung), herleitung (wie die Arbeitsplätze geschätzt sind)
     -> daten/betriebe_pruefung.json    Arbeitsplätze je Gemeinde und Branche gegen die Vorgaben
 
 Verfahren (nach der Betriebssynthese in SimMobility, Le et al. 2016, vereinfacht):
@@ -111,6 +111,20 @@ nutz = np.where(mit_gel, osm['gelaende'].map(gel_bgf).fillna(0) * gew_ / osm['ge
 osm['nutzflaeche_m2'] = np.round(nutz)
 obergrenze = osm['typ'].map(V.get('obergrenze', {})).fillna(np.inf).to_numpy()
 osm['soll'] = np.where(flaechig, np.maximum(osm['groesse'], np.minimum(nutz / osm['je_m2'].where(flaechig, 1), obergrenze)), osm['groesse']).astype(float)
+zahl = lambda x: f'{x:,.0f}'.replace(',', ' ')
+osm['herleitung'] = np.where(flaechig, [f"Nutzfläche {zahl(n)} m² / {j:g} m² je Arbeitsplatz (mindestens {g_:g}" + (f", höchstens {o:g})" if np.isfinite(o) else ')')
+                                        for n, j, g_, o in zip(nutz, osm['je_m2'], osm['groesse'], obergrenze)],
+                             [f'typische Größe der Art: {g_:g}' for g_ in osm['groesse']])
+# Beherbergung: nach Zimmern (OSM rooms/beds, sonst aus der Nutzfläche geschätzt) × Beschäftigte je Zimmer
+B_ = V['beherbergung']
+osm['zimmer'] = osm.get('zimmer', pd.Series(0, index=osm.index)).fillna(0).astype(int)
+bh = osm['typ'].isin(B_['je_zimmer']).to_numpy()
+geschaetzt = bh & (osm['zimmer'] <= 0)
+osm.loc[geschaetzt, 'zimmer'] = np.maximum(1, np.round(nutz[geschaetzt] / B_['m2_je_zimmer'])).astype(int)
+jz = osm['typ'].map(B_['je_zimmer']).fillna(0).to_numpy()
+osm.loc[bh, 'soll'] = np.maximum(1.0, osm.loc[bh, 'zimmer'] * jz[bh])
+osm.loc[bh, 'herleitung'] = [f"{z} Zimmer ({'aus der Nutzfläche, ' + str(B_['m2_je_zimmer']) + ' m² je Zimmer' if ge else 'OSM'}) × {j:g} Beschäftigte je Zimmer"
+                             for z, ge, j in zip(osm.loc[bh, 'zimmer'], geschaetzt[bh], jz[bh])]
 # Gebäude auf einem Gelände tragen keine weiteren Arbeitsplätze ohne OSM-Eintrag (sie sind durch den Anker abgedeckt)
 auf_gelaende = set(jg.loc[jg['gid'].isin(osm.loc[mit_gel, 'gelaende']), 'id'])
 
@@ -211,7 +225,8 @@ for nm, J_g in ziel.items():
         n[i] -= weg; ueber -= weg
     for (_, r), k in zip(a.iterrows(), n[:na]):
         zeilen.append((int(r['gebaeude']), r['lon'], r['lat'], nm, r['branche'], r['typ'], r['name'], int(k), 'osm',
-                       r['osm'], r['oeffnungszeiten']))
+                       r['osm'], r['oeffnungszeiten'], int(r['zimmer']),
+                       r['herleitung'] + (f'; × {s:.2f} (Anker der Gemeinde auf die amtliche Beschäftigtenzahl skaliert)' if abs(s - 1) > 0.005 else '')))
     if R > 0 and not gg.empty:
         w = np.array([[gewichte[x][k] * faktor[k] for k in BR] for x in nutz_g.loc[gg.index]])
         w /= np.maximum(w.sum(1, keepdims=True), 1e-12)
@@ -232,13 +247,15 @@ for nm, J_g in ziel.items():
             for kk in runden(anteile * kj, kj):
                 if kk <= 0: continue
                 br = BR[rng.choice(len(BR), p=p)]
-                zeilen.append((int(r['id']), r['lon'], r['lat'], nm, br, 'Betrieb ohne OSM-Eintrag', '', int(kk), 'synthetisch', '', ''))
+                zeilen.append((int(r['id']), r['lon'], r['lat'], nm, br, 'Betrieb ohne OSM-Eintrag', '', int(kk), 'synthetisch', '', '', 0,
+                               'Rest der amtlichen Beschäftigten der Gemeinde, nach Nichtwohnfläche auf die Gebäude verteilt; Branche nach der Nutzung der Fläche'))
     pruef[nm] = {'arbeitsplaetze_ziel': round(J_g), 'herkunft': herkunft[nm], 'anker': int(len(a)), 'anker_arbeitsplaetze': round(A_g * s),
                  'arbeitsstaetten_amtlich': am.get(nm, {}).get('arbeitsstaetten')}
 
-b = pd.DataFrame(zeilen, columns=['gebaeude', 'lon', 'lat', 'gemeinde', 'branche', 'typ', 'name', 'arbeitsplaetze', 'quelle', 'osm', 'oeffnungszeiten'])
+b = pd.DataFrame(zeilen, columns=['gebaeude', 'lon', 'lat', 'gemeinde', 'branche', 'typ', 'name', 'arbeitsplaetze', 'quelle', 'osm', 'oeffnungszeiten',
+                                  'zimmer', 'herleitung'])
 b.insert(0, 'id', np.arange(len(b), dtype=np.int64))
-b = b.astype({'gebaeude': 'int64', 'arbeitsplaetze': 'int32'})
+b = b.astype({'gebaeude': 'int64', 'arbeitsplaetze': 'int32', 'zimmer': 'int32'})
 b.to_parquet(P.daten('betriebe.parquet'), compression='zstd', index=False)
 je_g = b.groupby('gemeinde')['arbeitsplaetze'].sum(); n_g = b[b['arbeitsplaetze'] > 0].groupby('gemeinde').size()
 for nm in pruef: pruef[nm].update(arbeitsplaetze=int(je_g.get(nm, 0)), betriebe=int(n_g.get(nm, 0)))

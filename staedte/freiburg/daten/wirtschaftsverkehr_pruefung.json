@@ -1,8 +1,8 @@
 {
- "touren": 23330,
- "fahrten": 83062,
- "halte_umland": 7099,
- "besuche_aus_umland": 7099,
- "fahrten_je_arbeitsplatz": 0.516,
+ "touren": 23171,
+ "fahrten": 82355,
+ "halte_umland": 7025,
+ "besuche_aus_umland": 7025,
+ "fahrten_je_arbeitsplatz": 0.512,
  "stufe": "S/L"
 }
