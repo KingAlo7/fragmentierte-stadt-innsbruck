@@ -15,8 +15,8 @@
   47.8031
  ],
  "epsg": 32633,
- "erstellt": "2026-12-16",
- "commit": "52bcb94",
+ "erstellt": "2026-12-17",
+ "commit": "c8bab0d",
  "ebenen": [
   {
    "id": "inseln",
@@ -119,6 +119,23 @@
    "art": "parquet",
    "titel": "Haushalte (Startzustand)",
    "anzahl": 105640
+  },
+  {
+   "id": "wirtschaft",
+   "datei": "wirtschaft.json",
+   "art": "wirtschaft-json",
+   "titel": "Wirtschaftskreislauf (Umsätze, Bilanzen, Lieferungen, Gemeinden)",
+   "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
+   "stufe": "B/L"
+  },
+  {
+   "id": "verkehrsfluss",
+   "datei": "verkehr.bin.gz",
+   "art": "verkehr-bin",
+   "titel": "Verkehrssimulation (Kfz-Fahrten, Belastung je Stunde)",
+   "anzahl": 33094,
+   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
+   "stufe": "L"
   },
   {
    "id": "erreichbarkeit",
@@ -230,7 +247,7 @@
    "ebene": "Verkehrssimulation (Kfz)",
    "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
    "stufe": "L",
-   "guete": "keine Zählstellen zur Prüfung; 445015 Fahrten, 5430985 Fz-km, mittlere Geschwindigkeit 23.0 km/h"
+   "guete": "keine Zählstellen zur Prüfung; 463315 Fahrten, 5729673 Fz-km, mittlere Geschwindigkeit 30.8 km/h"
   },
   {
    "ebene": "Bekannte Schwäche",
@@ -243,6 +260,30 @@
    "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
    "stufe": "S/L",
    "guete": "25686 Touren, 92457 Fahrten (0.561 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+  },
+  {
+   "ebene": "Lkw-Lieferverkehr",
+   "quelle": "Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, Input-Output-Tabelle); Zuladung und Leerfahrten angenommen",
+   "stufe": "B/L",
+   "guete": "12.5 Mio. t im Jahr, 7362 Lkw-Fahrten je Werktag"
+  },
+  {
+   "ebene": "Wirtschaft: Umsätze und Bilanzen",
+   "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
+   "stufe": "B/L",
+   "guete": "Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.25, 47 0.70, 55 0.21, 56 1.22; übrige Branchen per Konstruktion 1. 1164 von 21684 Betrieben mit Verlust"
+  },
+  {
+   "ebene": "Gemeindefinanzen",
+   "quelle": "Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert",
+   "stufe": "A/L",
+   "guete": "simulierte Kommunalsteuer 172 Mio. € gegen amtliche Gemeindeabgaben insgesamt 169 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
+  },
+  {
+   "ebene": "Touristenverkehr (Pkw)",
+   "quelle": "Gäste und Ankünfte: Stadt Salzburg, Tourismusstatistik 2025; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen",
+   "stufe": "A/S",
+   "guete": "9010 Gäste je Nacht, 5032 Ankünfte je Tag, 6714 Pkw-Fahrten (Anreise 967, Ausflüge 995, Tagesgäste 1395)"
   },
   {
    "ebene": "Verkehrsmodell (Kfz)",

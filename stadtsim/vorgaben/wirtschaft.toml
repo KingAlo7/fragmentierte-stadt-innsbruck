@@ -1,0 +1,135 @@
+# Wirtschaftskreislauf (Phase E, Schritt wirtschaft). Eigene Datei, damit Änderungen hier nur die Wirtschaft neu rechnen.
+#
+# Konsum: Ausgaben der privaten Haushalte je Kopf und Verwendungszweck (VGR, Stufe B) fließen an die Betriebe, die sie
+# verkaufen. Je Zweck: Betriebsarten (typ aus betriebe.parquet) ODER eine Branche (A*10); Mehrwertsteuer (Umsatz netto);
+# Handelsspanne (nur Handel: Anteil des Umsatzes, der eigene Produktion ist, der Rest ist Wareneinsatz); lokal = Anteil der
+# Ausgaben der Bewohner, der im Gebiet bleibt ("plaene" = Anteil der Einkaufswege im Gebiet aus den Tagesplänen).
+# Werte für Mehrwertsteuer nach UStG (10 % Lebensmittel, Bücher, Beherbergung, Gastronomie überwiegend; 13 % Kultur, Sport;
+# 20 % sonst); Handelsspannen in der Größenordnung der Leistungs- und Strukturerhebung (Stufe L/S, nicht je Art nachgeprüft).
+
+[konsum]
+# Ausgaben Gebietsfremder (Gruppe 47) und Inländer im Ausland (48) nicht über die Kopfquote, sondern über Gäste (unten)
+ausgenommen = [5, 47, 48]
+LEBENSMITTEL = ["Supermarkt", "Lebensmittel klein", "Bäckerei", "Fleischerei", "Markt", "Kaufhaus"]
+EINZELHANDEL = ["Einzelhandel", "Kaufhaus"]
+GASTRO = ["Restaurant", "Café", "Imbiss", "Bar", "Lokal", "Nachtlokal", "Eissalon"]
+BEHERBERGUNG = ["Hotel", "Pension", "Hostel", "Ferienwohnung", "Motel", "Campingplatz"]
+KULTUR = ["Theater", "Museum", "Kino", "Kulturzentrum", "Bibliothek", "Zoo", "Sehenswürdigkeit"]
+BILDUNG = ["Kindergarten", "Kinderbetreuung", "Schule", "Schule: Volksschule", "Schule: Mittelschule", "Schule: Gymnasium (AHS)",
+           "Schule: Berufsbildende höhere Schule", "Schule: Berufsschule", "Schule: Sonderschule", "Schule: Musik-/Volkshochschule",
+           "Schule: Privatschule", "Schule: Polytechnische Schule", "Schule: Abendschule", "Universität/Hochschule",
+           "Fachhochschule/Kolleg", "Bildungseinrichtung", "Fahrschule"]
+
+# Gruppe = [Ziel, Mehrwertsteuer, Handelsspanne, lokal]; Ziel: Liste von Betriebsarten oder "branche:X"; Listen mit
+# Großbuchstaben verweisen auf die Gruppen oben; oder eine Tabelle {"Art, Art" = Anteil} für Zwecke mit mehreren Zielen.
+# Die Handelsspanne gilt nur für Händler (Abteilungen 45, 47) und Reisebüros (79, Provision) unter den Zielen.
+# Betriebsarten, deren Umsatz sich aus dem Konsum ergibt (Kundschaft überwiegend Haushalte und Gäste). Alle anderen
+# (Schulen, Spitäler, Banken, Versorger …) behalten den Produktionswert je Arbeitsplatz ihrer Branche; ihr Konsumanteil
+# wird nur ausgewiesen.
+konsumgetrieben = ["LEBENSMITTEL", "EINZELHANDEL", "GASTRO", "BEHERBERGUNG", "Möbelhandel", "Elektronikhandel", "Baumarkt",
+                   "Apotheke", "Autohandel", "Tankstelle", "Kfz-Werkstatt", "Waschanlage", "Friseur", "Kosmetik", "Fitnessstudio",
+                   "Sportzentrum", "Kino", "Theater", "Museum", "Zoo", "Sehenswürdigkeit", "Reisebüro"]
+
+# ÖNACE-Abteilung (Gut der Input-Output-Tabelle) der konsumgetriebenen Betriebsarten: Kennzahlen (Produktionswert je
+# Arbeitsplatz, Vorleistungen, Entgelt) und Prüfung auf dieser Ebene statt im Mittel der Branche
+
+[konsum.abteilung]
+"47" = ["LEBENSMITTEL", "EINZELHANDEL", "Möbelhandel", "Elektronikhandel", "Baumarkt", "Apotheke", "Tankstelle"]
+"45" = ["Autohandel", "Kfz-Werkstatt", "Waschanlage"]
+"56" = ["GASTRO"]
+"55" = ["BEHERBERGUNG"]
+"96" = ["Friseur", "Kosmetik"]
+"93" = ["Fitnessstudio", "Sportzentrum"]
+"90" = ["Theater"]
+"91" = ["Museum", "Zoo", "Sehenswürdigkeit"]
+"59" = ["Kino"]
+"79" = ["Reisebüro"]
+
+[konsum.zuordnung]
+1 = ["LEBENSMITTEL", 0.10, 0.25, "plaene"]
+2 = ["LEBENSMITTEL", 0.20, 0.25, "plaene"]
+3 = ["LEBENSMITTEL", 0.20, 0.25, "plaene"]
+4 = [["Supermarkt", "Lebensmittel klein", "Tankstelle"], 0.20, 0.12, "plaene"]
+6 = ["EINZELHANDEL", 0.20, 0.45, "plaene"]
+7 = ["EINZELHANDEL", 0.20, 0.45, "plaene"]
+8 = ["branche:L", 0.10, 0, 1.0]
+9 = ["branche:F", 0.20, 0, 0.9]
+10 = ["branche:B-E", 0.20, 0, 0.6]
+11 = [["Möbelhandel", "Einzelhandel"], 0.20, 0.40, "plaene"]
+12 = [["Möbelhandel", "Einzelhandel", "Kaufhaus"], 0.20, 0.40, "plaene"]
+13 = [["Elektronikhandel", "Möbelhandel", "Kaufhaus"], 0.20, 0.25, "plaene"]
+14 = [["Einzelhandel", "Kaufhaus", "Möbelhandel"], 0.20, 0.40, "plaene"]
+15 = [["Baumarkt"], 0.20, 0.35, "plaene"]
+16 = [["Supermarkt", "Einzelhandel"], 0.20, 0.30, "plaene"]
+17 = [["Apotheke"], 0.10, 0.30, "plaene"]
+18 = [["Arztpraxis", "Zahnarzt", "Gesundheitspraxis", "Klinik/Ambulatorium"], 0.0, 0, 0.95]
+19 = [["Krankenhaus", "Klinik/Ambulatorium"], 0.0, 0, 0.9]
+20 = [["Autohandel"], 0.20, 0.12, 0.7]
+21 = [["Tankstelle", "Kfz-Werkstatt", "Waschanlage"], 0.20, 0.15, 0.8]
+22 = ["branche:G-I", 0.10, 0, 0.5]
+23 = ["branche:G-I", 0.20, 0, 0.5]
+24 = [["Elektronikhandel"], 0.20, 0.20, "plaene"]
+25 = ["branche:J", 0.20, 0, 0.2]
+26 = [["Telekommunikation"], 0.20, 0, 0.3]
+27 = ["EINZELHANDEL", 0.20, 0.30, "plaene"]
+28 = [["Einzelhandel", "Kaufhaus", "Supermarkt"], 0.20, 0.35, "plaene"]
+29 = [["Baumarkt", "Einzelhandel", "Tierarzt"], 0.20, 0.35, "plaene"]
+30 = [["Sportzentrum", "Fitnessstudio", "Kino", "Stadion"], 0.13, 0, "plaene"]
+31 = [["Einzelhandel", "Elektronikhandel"], 0.20, 0.30, "plaene"]
+32 = ["KULTUR", 0.13, 0, "plaene"]
+33 = [["Einzelhandel", "Kaufhaus", "Supermarkt"], 0.10, 0.30, "plaene"]
+34 = [["Reisebüro"], 0.20, 0.10, 0.6]
+35 = ["BILDUNG", 0.0, 0, 1.0]
+36 = ["BILDUNG", 0.0, 0, 1.0]
+37 = ["BILDUNG", 0.0, 0, 1.0]
+38 = ["BILDUNG", 0.0, 0, 1.0]
+39 = ["GASTRO", 0.12, 0, "plaene"]
+40 = ["BEHERBERGUNG", 0.10, 0, 0.1]   # Übernachtungen der Bewohner sind fast immer auswärts
+41 = [["Versicherung"], 0.0, 0, 0.6]
+42 = [["Bank"], 0.0, 0, 0.6]
+43 = [{ "Friseur, Kosmetik" = 0.25, "Supermarkt, Einzelhandel, Apotheke" = 0.75 }, 0.20, 0.20, "plaene"]   # Dienstleistung und Waren
+44 = ["EINZELHANDEL", 0.20, 0.40, "plaene"]
+45 = [["Soziale Einrichtung", "Pflegeheim", "Kinderbetreuung"], 0.0, 0, 1.0]
+46 = [["Rechtsanwalt", "Notar", "Steuerberatung", "Verein/Verband", "Friseur"], 0.20, 0, 0.8]
+
+[konsum.verteilung]
+# Gewicht eines Betriebs innerhalb seiner Zuordnung: simulierte Besuche (Einkauf, Erledigung, Freizeit) + Grundgewicht je
+# Arbeitsplatz (Anteil der mittleren Besuche je Arbeitsplatz), damit Betriebe ohne Besuch am Stichtag nicht leer ausgehen
+grundgewicht = 0.25
+
+[gaeste]
+# Ausgaben der Übernachtungsgäste je Nacht und der Tagesgäste je Besuch (Stufe L/S: Größenordnung der Gästebefragung
+# T-MONA für Städte) und ihre Aufteilung
+je_naechtigung_eur = 180
+je_tagesgast_eur = 60
+aufteilung = { BEHERBERGUNG = 0.45, GASTRO = 0.25, EINZELHANDEL = 0.15, KULTUR = 0.10, "branche:G-I" = 0.05 }
+aufteilung_tagesgast = { GASTRO = 0.40, EINZELHANDEL = 0.35, KULTUR = 0.20, "branche:G-I" = 0.05 }
+
+[bilanz]
+# Sonstige Produktionsabgaben netto: 2021 (Jahr der Input-Output-Tabelle) enthält Corona-Hilfen (negativ in Gastronomie und
+# Beherbergung); für die Bilanz nicht unter 0
+abgaben_min = 0.0
+# Arbeitgeberbeiträge: Bruttolohn = Arbeitnehmerentgelt / (1 + Satz)
+arbeitgeber_satz = 0.21
+
+[lieferketten]
+# Regionale Einkaufsquote der Vorleistungen nach Flegg und Webber (1997), FLQ mit delta
+flq_delta = 0.3
+
+[gemeinden]
+# Kommunalsteuer (Österreich): 3 % der Bruttolohnsumme; befreit sind hoheitliche Tätigkeiten der Gebietskörperschaften und
+# gemeinnützige Einrichtungen (vereinfacht über die Betriebsarten)
+kommunalsteuer = 0.03
+befreit = ["Amt", "Gemeindeamt", "Gericht", "Polizei", "Feuerwehr", "Schule", "Schule: Volksschule", "Schule: Mittelschule",
+           "Schule: Gymnasium (AHS)", "Schule: Berufsbildende höhere Schule", "Schule: Berufsschule", "Schule: Sonderschule",
+           "Schule: Polytechnische Schule", "Universität/Hochschule", "Fachhochschule/Kolleg", "Kirche/Glaubensstätte",
+           "Religionsgemeinschaft", "Partei", "Verein/Verband", "Organisation", "Krankenhaus"]
+
+[lieferverkehr]   # Lkw über 3,5 t aus den Güterströmen (Schritt lieferverkehr), Stufe L/S
+zuladung_t = 9.0           # mittlere Zuladung je beladener Fahrt (Mischung aus Verteiler- und Fernverkehrs-Lkw)
+leerfahrten = 0.35         # Leerfahrten je beladene Fahrt
+werktage = 250
+beta_lokal_km = 0.10       # Lieferungen im Gebiet: Entfernungsabfall zwischen Produzent und Empfänger
+beta_herkunft_km = 0.01    # Herkunft/Ziel außen: fast nur nach Einwohnern (Richtung), Fernverkehr nimmt die Autobahn
+# Abfahrten je Stunde 0–23 (Lkw: früher Beginn, Schwerpunkt am Vormittag)
+tagesgang = [1, 1, 1, 2, 4, 7, 10, 11, 11, 10, 9, 8, 7, 7, 6, 5, 4, 3, 2, 2, 1, 1, 1, 1]

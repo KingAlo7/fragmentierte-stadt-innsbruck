@@ -3,11 +3,11 @@
 //!     stadtsim-verkehr <strassen_links.parquet> <kfz_fahrten.parquet> <ausgabe.parquet> [--durchlaeufe 5] [--neuwahl 0.3] [--seed 1]
 //!                      [--routen routen.parquet]
 //!
-//! Schreibt je Strecke die Einfahrten und die mittlere Fahrzeit je Stunde (Spalten id, b0..b23, t0..t23) und gibt eine
+//! Schreibt je Strecke die Einfahrten (b0..b23, davon Lkw l0..l23) und die mittlere Fahrzeit je Stunde (t0..t23) und gibt eine
 //! Zusammenfassung als JSON auf stdout aus. Mit --routen zusätzlich je Fahrt die Strecken der Route (Spalten id, strecken).
 
 use anyhow::{Context, Result};
-use arrow::array::{Array, ArrayRef, ListBuilder, UInt32Builder, Float32Array, Int16Array, Int32Array, Int64Array, UInt32Array};
+use arrow::array::{Array, ArrayRef, ListBuilder, UInt32Builder, UInt8Array, Float32Array, Int16Array, Int32Array, Int64Array, UInt32Array};
 use arrow::datatypes::{DataType, Field, Schema};
 use arrow::record_batch::RecordBatch;
 use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
@@ -45,8 +45,12 @@ fn main() -> Result<()> {
         let b = b?;
         let (id, von, nach) = (spalte::<Int64Array>(&b, "id")?, spalte::<Int64Array>(&b, "von")?, spalte::<Int64Array>(&b, "nach")?);
         let ab = spalte::<Int32Array>(&b, "abfahrt_s")?;
+        // optional: lkw (UInt8, 1 = Lkw mit 2 Pkw-Einheiten)
+        let lkw = b.column_by_name("lkw").and_then(|c| c.as_any().downcast_ref::<UInt8Array>().cloned());
         for i in 0..b.num_rows() {
-            fahrten.push(Fahrt { id: id.value(i), von: von.value(i) as u32, nach: nach.value(i) as u32, abfahrt_s: ab.value(i).max(0) as u32 });
+            let ist_lkw = lkw.as_ref().map(|a| !a.is_null(i) && a.value(i) > 0).unwrap_or(false);
+            fahrten.push(Fahrt { id: id.value(i), von: von.value(i) as u32, nach: nach.value(i) as u32, abfahrt_s: ab.value(i).max(0) as u32,
+                                 pe: if ist_lkw { 2.0 } else { 1.0 }, lkw: ist_lkw });
         }
     }
     let e = Einstellungen {
@@ -73,6 +77,10 @@ fn main() -> Result<()> {
     for h in 0..STUNDEN {
         felder.push(Field::new(format!("b{h}"), DataType::UInt32, false));
         spalten.push(Arc::new(UInt32Array::from_iter_values(erg.belastung.iter().map(|b| b[h]))));
+    }
+    for h in 0..STUNDEN {
+        felder.push(Field::new(format!("l{h}"), DataType::UInt32, false));
+        spalten.push(Arc::new(UInt32Array::from_iter_values(erg.belastung_lkw.iter().map(|b| b[h]))));
     }
     for h in 0..STUNDEN {
         felder.push(Field::new(format!("t{h}"), DataType::Float32, false));

@@ -106,19 +106,35 @@ def schritte(P):
         ('wirtschaftsverkehr', ['wirtschaftsverkehr'], [d('betriebe.parquet'), d('gebaeude.parquet'), d('gebaeude_wohnen.parquet'),
          d('strassen_knoten.parquet'), d('strassen_links.parquet'), str(CODE / 'vorgaben' / 'verkehr.toml'), str(CODE / 'umland.py'),
          str(CODE / 'anbindung.py')] + umland_raster, [d('kfz_wirtschaft.parquet'), d('wirtschaftsverkehr_pruefung.json')], 'rechnen'),
+        ('touristen', ['touristen'], [d('betriebe.parquet'), d('strassen_knoten.parquet'), d('strassen_links.parquet'), '?' + str(P.pfad('tourismus.toml')),
+         str(CODE / 'vorgaben' / 'verkehr.toml'), str(CODE / 'vorgaben' / 'mobilitaet.toml'), str(CODE / 'umland.py'), str(CODE / 'anbindung.py')]
+         + umland_raster, [d('kfz_touristen.parquet'), d('touristen_pruefung.json')], 'rechnen'),
+        ('wirtschaft', ['wirtschaft'], [d('betriebe.parquet'), d('plaene.parquet'), d('personen.parquet'), '?' + d('umland_pruefung.json'),
+         '?' + str(P.pfad('tourismus.toml')), '?' + d('boundaries.geojson'), str(CODE / 'vorgaben' / 'wirtschaft.toml'), str(CODE / 'vorgaben' / 'verkehr.toml')]
+         + [str(STAEDTE / '_national' / 'AT' / n) for n in ('io_tabelle.parquet', 'vgr_branchen.parquet', 'konsum_coicop.parquet', 'branchen.parquet',
+                                                            'alter_geschlecht.parquet')]
+         + ['?' + str(STAEDTE / '_national' / 'AT' / n) for n in ('gemeinden_finanzen.parquet', 'statistik_austria_gemtab.csv')],
+         [d('betriebe_bilanz.parquet'), d('wirtschaft.json')], 'rechnen'),
+        ('lieferverkehr', ['lieferverkehr'], [d('betriebe.parquet'), d('betriebe_bilanz.parquet'), d('strassen_knoten.parquet'), d('strassen_links.parquet'),
+         str(CODE / 'vorgaben' / 'wirtschaft.toml'), str(CODE / 'vorgaben' / 'verkehr.toml'), str(CODE / 'umland.py'), str(CODE / 'anbindung.py')]
+         + [str(STAEDTE / '_national' / 'AT' / n) for n in ('gueterverkehr.parquet', 'io_tabelle.parquet', 'vgr_branchen.parquet')] + umland_raster,
+         [d('kfz_lkw.parquet'), d('lieferverkehr_pruefung.json')], 'rechnen'),
         ('verkehr_sim', ['verkehr_sim'], [d('strassen_knoten.parquet'), d('strassen_links.parquet'), d('kfz_fahrten.parquet'), '?' + d('kfz_umland.parquet'),
-         '?' + d('kfz_wirtschaft.parquet'),
+         '?' + d('kfz_wirtschaft.parquet'), '?' + d('kfz_touristen.parquet'), '?' + d('kfz_lkw.parquet'),
          '?' + d('traffic.json'), str(CODE / 'vorgaben' / 'verkehr.toml'), str(WURZEL / 'kern' / 'crates' / 'kern' / 'src' / 'verkehr.rs'),
          str(WURZEL / 'kern' / 'crates' / 'kern' / 'src' / 'bin' / 'verkehr.rs')],
          [d('verkehr_sim.parquet'), d('verkehr_pruefung.json'), d('kfz_routen.parquet')], 'rechnen'),
         ('guete', ['guete_schritt'], [d('boundaries.geojson'), d('netz.json'), d('flaechen.json'), '?' + d('erreichbarkeit.json'),
          '?' + d('oev_stichprobe.json'), '?' + d('herkunft.json'), '?' + q['gemeinden_statistik'],
-         '?' + d('bevoelkerung_gemeinden.json'), '?' + d('wohnungen_pruefung.json'), '?' + d('synthese_pruefung.json'), '?' + d('wirtschaftsverkehr_pruefung.json'),
+         '?' + d('bevoelkerung_gemeinden.json'), '?' + d('wohnungen_pruefung.json'), '?' + d('synthese_pruefung.json'), '?' + d('wirtschaftsverkehr_pruefung.json'), '?' + d('touristen_pruefung.json'), '?' + d('wirtschaft.json'), '?' + d('lieferverkehr_pruefung.json'),
          '?' + d('betriebe_pruefung.json'), '?' + d('arbeit_pruefung.json'), '?' + d('verkehrsmittel_pruefung.json'), '?' + d('verkehr_pruefung.json')], [d('guete.json'), 'GUETE.md'], 'rechnen'),
         ('export', ['export'], [d('gebaeude.parquet'), '?' + d('gebaeude_wohnen.parquet'), '?' + d('haushalte.parquet'), '?' + d('personen.parquet'),
          '?' + d('betriebe.parquet'), '?' + d('betriebe_besetzung.parquet'), '?' + d('personen_arbeit.parquet'), '?' + d('arbeit_pruefung.json'),
          '?' + d('synthese_pruefung.json'), d('flaechen.json'), d('flaechen_wohnen.json'), d('guete.json'), d('boundaries.geojson'),
-         d('lines.geojson'), d('heat.json'), d('netz.json'), '?' + d('widmung.geojson'), '?' + d('traffic.json'), '?' + d('erreichbarkeit.json')],
+         d('lines.geojson'), d('heat.json'), d('netz.json'), '?' + d('widmung.geojson'), '?' + d('traffic.json'), '?' + d('erreichbarkeit.json'),
+         '?' + d('strassen_links.parquet'), '?' + d('verkehr_sim.parquet'), '?' + d('verkehr_pruefung.json'), '?' + d('kfz_routen.parquet'),
+         '?' + d('betriebe_bilanz.parquet'), '?' + d('wirtschaft.json'),
+         str(CODE / 'verkehrsfluss.py')],
          ['modell/modell.json', 'modell/gebaeude.parquet', 'modell/gebaeude.pmtiles'], 'rechnen'),
         ('seite', ['seite'], [d(n) for n in ('boundaries.geojson', 'lines.geojson', 'heat.json', 'netz.json', 'flaechen.json', 'flaechen_wohnen.json')]
          + ['?' + d(n) for n in ('traffic.json', 'doerfer.json', 'widmung.geojson', 'erreichbarkeit.json')]
@@ -228,7 +244,7 @@ def zeigen(P):
     for name, modul, eing, ausg, art in schritte(P):
         st = 'fehlt' if any(not P.pfad(a).exists() for a in ausg) else (man['schritte'].get(name, {}).get('zeit') or man['schritte'].get(name, {}).get('abgerufen') or 'ohne Manifest')
         print(f'{name:18} {art:8} {st}')
-        for e in eing: print(f'    ← {e}{"" if "*" not in e and P.pfad(e).exists() else "  (fehlt)"}')
+        for e in eing: print(f'    ← {e}{"" if "*" not in e and P.pfad(e.lstrip("?")).exists() else "  (fehlt)"}')
         for a in ausg: print(f'    → {a}')
 
 

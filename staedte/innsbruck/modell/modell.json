@@ -15,8 +15,8 @@
   47.2852
  ],
  "epsg": 32632,
- "erstellt": "2026-12-16",
- "commit": "52bcb94",
+ "erstellt": "2026-12-17",
+ "commit": "c8bab0d",
  "ebenen": [
   {
    "id": "inseln",
@@ -138,6 +138,23 @@
    "anzahl": 86041
   },
   {
+   "id": "wirtschaft",
+   "datei": "wirtschaft.json",
+   "art": "wirtschaft-json",
+   "titel": "Wirtschaftskreislauf (Umsätze, Bilanzen, Lieferungen, Gemeinden)",
+   "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
+   "stufe": "B/L"
+  },
+  {
+   "id": "verkehrsfluss",
+   "datei": "verkehr.bin.gz",
+   "art": "verkehr-bin",
+   "titel": "Verkehrssimulation (Kfz-Fahrten, Belastung je Stunde)",
+   "anzahl": 32233,
+   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
+   "stufe": "L"
+  },
+  {
    "id": "erreichbarkeit",
    "datei": "erreichbarkeit.json",
    "art": "erreichbarkeit-json",
@@ -235,19 +252,49 @@
    "ebene": "Verkehrssimulation (Kfz)",
    "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
    "stufe": "L",
-   "guete": "Prüfung ohne Anpassung an 17 Zählstellen (Pkw, Median der Querschnitte entlang des Zählabschnitts): R² 0.757, Korrelation 0.895, mittlere Abweichung 21 %, Summe simuliert/gezählt 0.891; 336700 Fahrten, 3517062 Fz-km, mittlere Geschwindigkeit 30.6 km/h"
+   "guete": "Prüfung ohne Anpassung an 17 Zählstellen (Pkw, Median der Querschnitte entlang des Zählabschnitts): R² 0.749, Korrelation 0.887, mittlere Abweichung 20 %, Summe simuliert/gezählt 0.893; 354553 Fahrten, 3801012 Fz-km, mittlere Geschwindigkeit 35.7 km/h"
   },
   {
    "ebene": "Bekannte Schwäche",
    "quelle": "Verkehrsmenge",
    "stufe": "–",
-   "guete": "Touristen und Ausbildungsverkehr aus dem Umland fehlen noch; die simulierte Menge liegt deshalb unter den Zählungen, am stärksten auf den Hauptachsen"
+   "guete": "die simulierte Menge liegt unter den Zählungen, am stärksten auf den Hauptachsen; Raten des Wirtschafts- und Touristenverkehrs sind angenommen"
   },
   {
    "ebene": "Wirtschaftsverkehr (Pkw, Lieferwagen)",
    "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
    "stufe": "S/L",
    "guete": "19382 Touren, 69157 Fahrten (0.535 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+  },
+  {
+   "ebene": "Lkw-Lieferverkehr",
+   "quelle": "Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, Input-Output-Tabelle); Zuladung und Leerfahrten angenommen",
+   "stufe": "B/L",
+   "guete": "8.7 Mio. t im Jahr, 5289 Lkw-Fahrten je Werktag; Prüfung ohne Anpassung an 17 Zählstellen (Lkw): Korrelation 0.836, Summe simuliert/gezählt 0.292"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Lkw-Menge",
+   "stufe": "–",
+   "guete": "die Zählungen über 3,5 t enthalten auch Linien- und Reisebusse; ausländische Lkw fehlen in der Tonnenstatistik, Baustellen- und Entsorgungsverkehr sind über den Güterwert schlecht abgebildet"
+  },
+  {
+   "ebene": "Wirtschaft: Umsätze und Bilanzen",
+   "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
+   "stufe": "B/L",
+   "guete": "Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.31, 47 0.64, 55 0.27, 56 1.07; übrige Branchen per Konstruktion 1. 1216 von 15862 Betrieben mit Verlust"
+  },
+  {
+   "ebene": "Gemeindefinanzen",
+   "quelle": "Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert",
+   "stufe": "A/L",
+   "guete": "simulierte Kommunalsteuer 126 Mio. € gegen amtliche Gemeindeabgaben insgesamt 119 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
+  },
+  {
+   "ebene": "Touristenverkehr (Pkw)",
+   "quelle": "Gäste und Ankünfte: Stadt Innsbruck, Beherbergungsstatistik 2025; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen",
+   "stufe": "A/S",
+   "guete": "5397 Gäste je Nacht, 2934 Ankünfte je Tag, 3978 Pkw-Fahrten (Anreise 553, Ausflüge 604, Tagesgäste 832)"
   },
   {
    "ebene": "Verkehrsmodell (Kfz)",

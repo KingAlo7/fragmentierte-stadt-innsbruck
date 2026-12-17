@@ -4,7 +4,7 @@ Aufruf: python -m stadtsim.schritte.umland_nachfrage <stadt>   ->  daten/kfz_uml
                                                                        daten/umland_pruefung.json
 
 Berufspendler kommen schon aus der Jobvergabe (Einpendler). Hier fehlt der übrige Verkehr der Umlandbewohner, für den die
-Kernstadt ein Zentrum ist. Verfahren (Gravitationsmodell, Stufe L):
+Kernstadt ein Zentrum ist, einschließlich Ausbildung (Schulen, Hochschulen; Pkw-Anteil eigens, Bringen und Selbstfahren). Verfahren (Gravitationsmodell, Stufe L):
 1. Umland: Bevölkerung im 100-m-Raster (AT: Statistik Austria; DE: Zensus 2022) im Umkreis [umland].radius_km um die
    Kernstadt, außerhalb des Untersuchungsgebiets, zusammengefasst zu Zonen von [umland].zone_km (Modul stadtsim.umland).
    Zonen jenseits der Staatsgrenze: Anziehung des Gebiets mal [umland].grenze_faktor (Grenzeffekt).
@@ -38,7 +38,9 @@ pl = pd.read_parquet(P.daten('plaene.parquet'), columns=['person', 'nr', 'aktivi
 pe = pd.read_parquet(P.daten('personen.parquet'), columns=['id'])
 pl = pl[pl['person'].isin(pe['id'])]
 raten = (pl[pl['nr'] > 0]['aktivitaet'].value_counts() / len(pe)).to_dict()
-ZWECKE = [z for z in ('E', 'R', 'F', 'V') if raten.get(z, 0) > 0]
+ZWECKE = [z for z in ('E', 'R', 'F', 'V', 'B') if raten.get(z, 0) > 0]
+# Ausbildung: Schulen und Hochschulen (ohne Kindergärten, die fast nur wohnortnah besucht werden)
+ZIELE = dict(ZIELE, B=ZIELE['B_schule'] + ZIELE['B_hochschule'])
 
 # --- 3. Zielwahl --------------------------------------------------------------------------------------------------
 b = pd.read_parquet(P.daten('betriebe.parquet'), columns=['id', 'lon', 'lat', 'typ', 'arbeitsplaetze'])
@@ -74,7 +76,7 @@ for zweck in ZWECKE:
     np.fill_diagonal(d_uml, U['zone_km'] / 2)
     a_uml = (zonen['ew'].to_numpy()[None, :] * je_ew * np.exp(-beta * d_uml)).sum(1)
     anteil = grenze * a_geb / (grenze * a_geb + a_uml)
-    wege = zonen['ew'].to_numpy() * raten[zweck] * anteil * U['pkw_anteil']
+    wege = zonen['ew'].to_numpy() * raten[zweck] * anteil * U['pkw_anteil_zweck'].get(zweck, U['pkw_anteil'])
     n_z = rng.poisson(wege)
     pruef[zweck] = {'wege_ins_gebiet_pkw': int(n_z.sum()), 'anteil_ins_gebiet_mittel': round(float(np.average(anteil, weights=zonen['ew'])), 3)}
     # Zeiten wie die Gebietsbewohner (Beginn und Dauer der Aktivität dieses Zwecks)

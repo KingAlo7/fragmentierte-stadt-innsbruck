@@ -17,6 +17,10 @@ Aufruf: python -m stadtsim.schritte.export <stadt>   ->  staedte/<stadt>/modell/
   widmung.pmtiles       Flächenwidmung als Vektorkacheln (falls vorhanden)
   inseln.geojson, wohnen.geojson, grenzen.geojson, barrieren.geojson
   heat.json, netz.json, zaehlstellen.json, erreichbarkeit.json   (wie bisher, für die Ansichten)
+  wirtschaft.json       Wirtschaftskreislauf (Phase E): Summen, Konsum je Zweck, Lieferungen zwischen Branchen, Gemeinden, Prüfung;
+                        die Bilanz je Betrieb steht in betriebe.parquet/.pmtiles (umsatz, produktionswert, vorleistungen, personal …)
+  verkehr.bin.gz        Verkehrssimulation: Netz mit Belastung und Fahrzeit je Stunde, Stichprobe echter Fahrten mit Route
+                        (Partikel), Zählstellen gezählt gegen simuliert (Format: stadtsim/verkehrsfluss.py)
 
 Die Nutzung je Gebäude ist die der Insel, in der es liegt (Kategorie und Bauform); dazu OSM-Typ, Adressen,
 Wohnanteil, Wohnungen und Einwohner (Schritte gebaeude und wohnungen, Phase B). Ab Phase C kommen die Betriebe dazu.
@@ -139,8 +143,13 @@ def arbeit():
     b = b.merge(bes, on='id', how='left').fillna({'besetzt': 0, 'einpendler': 0})
     b = b[b['arbeitsplaetze'] > 0]
     b = b.astype({'besetzt': 'int32', 'einpendler': 'int32'})
+    bil_spalten = []
+    if D('betriebe_bilanz.parquet').exists():   # Phase E: Jahresbilanz je Betrieb (Euro)
+        bil = pd.read_parquet(D('betriebe_bilanz.parquet'))
+        b = b.merge(bil, on='id', how='left')
+        bil_spalten = [c for c in bil.columns if c != 'id']
     b.to_parquet(Z / 'betriebe.parquet', compression='zstd', index=False)
-    bg = gpd.GeoDataFrame(b[['id', 'branche', 'typ', 'name', 'arbeitsplaetze', 'besetzt', 'einpendler', 'quelle', 'oeffnungszeiten', 'gemeinde']],
+    bg = gpd.GeoDataFrame(b[['id', 'branche', 'typ', 'name', 'arbeitsplaetze', 'besetzt', 'einpendler', 'quelle', 'oeffnungszeiten', 'gemeinde'] + bil_spalten],
                           geometry=gpd.points_from_xy(b['lon'], b['lat']), crs=4326)
     pmtiles(bg, 'betriebe.pmtiles', 'betriebe', 11, 16)
     pa_ = pd.read_parquet(D('personen_arbeit.parquet'))
@@ -197,9 +206,15 @@ for f in list(gr['features']):
                            'properties': {'name': f['properties']['name'], 'kind': 'beschriftung'}})
     if f['properties']['name'] == P['kernstadt']: kern_mitte = [round(pt.x, 5), round(pt.y, 5)]
 json.dump(gr, open(Z / 'grenzen.geojson', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-for quelle, ziel in (('lines.geojson', 'barrieren.geojson'), ('heat.json', 'heat.json'),
+for quelle, ziel in (('lines.geojson', 'barrieren.geojson'), ('heat.json', 'heat.json'), ('wirtschaft.json', 'wirtschaft.json'),
                      ('netz.json', 'netz.json'), ('traffic.json', 'zaehlstellen.json'), ('erreichbarkeit.json', 'erreichbarkeit.json')):
     if D(quelle).exists(): shutil.copyfile(D(quelle), Z / ziel)
+
+# --- Verkehrssimulation (Phase D3/D4): Netz mit Belastung je Stunde, Stichprobe der Fahrten, Zählstellenvergleich ---
+vf = None
+if D('verkehr_pruefung.json').exists() and D('verkehr_sim.parquet').exists():
+    from stadtsim import verkehrsfluss
+    vf = verkehrsfluss.export(P, Z / 'verkehr.bin.gz')
 
 # --- modell.json ---
 hk = P.json('daten', 'herkunft.json') if D('herkunft.json').exists() else {}
@@ -232,6 +247,12 @@ if bev:
                    'anzahl': bev['gesamt']['personen'], 'quelle': quelle('Synthetische Bevölkerung'), 'stufe': stufe('Synthetische Bevölkerung')})
     ebenen.append({'id': 'personen', 'datei': 'personen.parquet', 'art': 'parquet', 'titel': 'Personen (Startzustand)', 'anzahl': bev['gesamt']['personen']})
     ebenen.append({'id': 'haushalte', 'datei': 'haushalte.parquet', 'art': 'parquet', 'titel': 'Haushalte (Startzustand)', 'anzahl': bev['gesamt']['haushalte']})
+if (Z / 'wirtschaft.json').exists():
+    ebenen.append({'id': 'wirtschaft', 'datei': 'wirtschaft.json', 'art': 'wirtschaft-json', 'titel': 'Wirtschaftskreislauf (Umsätze, Bilanzen, Lieferungen, Gemeinden)',
+                   'quelle': quelle('Wirtschaft:'), 'stufe': stufe('Wirtschaft:')})
+if vf:
+    ebenen.append({'id': 'verkehrsfluss', 'datei': 'verkehr.bin.gz', 'art': 'verkehr-bin', 'titel': 'Verkehrssimulation (Kfz-Fahrten, Belastung je Stunde)',
+                   'anzahl': vf['fahrten'], 'quelle': quelle('Verkehrssimulation'), 'stufe': stufe('Verkehrssimulation')})
 if (Z / 'erreichbarkeit.json').exists():
     ebenen.append({'id': 'erreichbarkeit', 'datei': 'erreichbarkeit.json', 'art': 'erreichbarkeit-json', 'titel': 'Erreichbarkeit der Inseln',
                    'quelle': quelle('Erreichbarkeit'), 'stufe': stufe('Erreichbarkeit')})

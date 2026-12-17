@@ -114,8 +114,8 @@ def zeilen(P):
                    f"{100 * vs['mittlere_abweichung']:.0f} %, Summe simuliert/gezählt {vs['summe_simuliert_zu_gezaehlt']}" if vs['pruefstellen'] else 'keine Zählstellen zur Prüfung')
                   + f"; {sim['angekommen']} Fahrten, {sim['fahrzeug_km']:.0f} Fz-km, mittlere Geschwindigkeit {sim['v_mittel_kmh']} km/h"))
         if vs['pruefstellen'] and (vs['summe_simuliert_zu_gezaehlt'] or 1) < 0.9:
-            z.append(('Bekannte Schwäche', 'Verkehrsmenge', '–', 'Touristen und Ausbildungsverkehr aus dem Umland fehlen noch; die '
-                      'simulierte Menge liegt deshalb unter den Zählungen, am stärksten auf den Hauptachsen'))
+            z.append(('Bekannte Schwäche', 'Verkehrsmenge', '–', 'die simulierte Menge liegt unter den Zählungen, am stärksten auf den '
+                      'Hauptachsen; Raten des Wirtschafts- und Touristenverkehrs sind angenommen'))
         grenz = D('boundaries.geojson')
         fremd = [f['properties'].get('name') for f in (grenz or {}).get('features', []) if f['properties'].get('kind') == 'gemeinde'
                  and {5: 'AT', 8: 'DE'}.get(len(f['properties'].get('gkz') or '')) not in (None, P.cfg.get('land'))]
@@ -128,6 +128,39 @@ def zeilen(P):
         z.append(('Wirtschaftsverkehr (Pkw, Lieferwagen)', 'Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)', 'S/L',
                   f"{wv['touren']} Touren, {wv['fahrten']} Fahrten ({wv['fahrten_je_arbeitsplatz']} je Arbeitsplatz); Raten je Branche angenommen, "
                   'nicht an einer Erhebung der Stadt geprüft'))
+    lv = D('lieferverkehr_pruefung.json'); vsl = (D('verkehr_pruefung.json') or {}).get('lkw')
+    if lv:
+        z.append(('Lkw-Lieferverkehr', 'Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, '
+                  'Input-Output-Tabelle); Zuladung und Leerfahrten angenommen', 'B/L',
+                  f"{lv['tonnen_gebiet_jahr'] / 1e6:.1f} Mio. t im Jahr, {lv['fahrten']} Lkw-Fahrten je Werktag"
+                  + (f"; Prüfung ohne Anpassung an {vsl['pruefstellen']} Zählstellen (Lkw): Korrelation {vsl['korrelation']}, "
+                     f"Summe simuliert/gezählt {vsl['summe_simuliert_zu_gezaehlt']}" if vsl and vsl.get('pruefstellen') else '')))
+        if vsl and vsl.get('summe_simuliert_zu_gezaehlt') and vsl['summe_simuliert_zu_gezaehlt'] < 0.7:
+            z.append(('Bekannte Schwäche', 'Lkw-Menge', '–', 'die Zählungen über 3,5 t enthalten auch Linien- und Reisebusse; ausländische Lkw '
+                      'fehlen in der Tonnenstatistik, Baustellen- und Entsorgungsverkehr sind über den Güterwert schlecht abgebildet'))
+    wi = D('wirtschaft.json')
+    if wi:
+        pr = wi['pruefung']; ab = pr.get('abteilungen', {})
+        teil = ', '.join(f"{c} {v['verhaeltnis']:.2f}" for c, v in ab.items() if c in ('47', '56', '55', '45'))
+        z.append(('Wirtschaft: Umsätze und Bilanzen', 'Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), '
+                  'Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR ' + str(wi['jahr']) + ', Lieferketten nach FLQ',
+                  'C' if pr.get('uebertragen') else 'B/L',
+                  ('Kennzahlen aus Österreich übertragen; ' if pr.get('uebertragen') else '')
+                  + f"Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die "
+                  f"vom Konsum bestimmten Abteilungen: {teil}; übrige Branchen per Konstruktion 1. {pr['betriebe_mit_verlust']} von {pr['betriebe']} "
+                  'Betrieben mit Verlust'))
+        if not pr.get('uebertragen'):
+            ks = sum(g['kommunalsteuer_simuliert'] for g in wi['gemeinden'].values() if 'amtlich' in g)
+            ab_ = sum(g['amtlich']['gemeindeabgaben'] for g in wi['gemeinden'].values() if 'amtlich' in g)
+            if ab_:
+                z.append(('Gemeindefinanzen', 'Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert', 'A/L',
+                          f"simulierte Kommunalsteuer {ks / 1e6:.0f} Mio. € gegen amtliche Gemeindeabgaben insgesamt {ab_ / 1e6:.0f} Mio. € (2019, "
+                          'einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)'))
+    tp = D('touristen_pruefung.json')
+    if tp and 'fahrten' in tp:
+        z.append(('Touristenverkehr (Pkw)', f"Gäste und Ankünfte: {tp['quelle']}; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen", 'A/S',
+                  f"{tp['gaeste_je_nacht']} Gäste je Nacht, {tp['ankuenfte_je_tag']} Ankünfte je Tag, {tp['fahrten']} Pkw-Fahrten "
+                  f"(Anreise {tp.get('anreise_pkw', 0)}, Ausflüge {tp.get('ausfluege_pkw', 0)}, Tagesgäste {tp.get('tagesgaeste_pkw', 0)})"))
     n = D('netz.json')
     if n:
         m = n['meta']

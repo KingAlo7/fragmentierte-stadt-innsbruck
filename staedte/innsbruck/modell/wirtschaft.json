@@ -1,0 +1,1007 @@
+{
+ "jahr": 2025,
+ "stufe": "B/L",
+ "einwohner": 178258,
+ "summe": {
+  "umsatz": 23953800774,
+  "produktionswert": 22175663227,
+  "wertschoepfung": 10781315219,
+  "personal": 6634124337,
+  "ueberschuss": 1694692986,
+  "vorleistungen_regional": 3740052296,
+  "vorleistungen": 11394348008
+ },
+ "konsum": [
+  {
+   "gruppe": 1,
+   "name": "Nahrungsmittel",
+   "bewohner_brutto": 469103563,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 560728100,
+   "betriebe": 263
+  },
+  {
+   "gruppe": 2,
+   "name": "Alkoholfreie Getränke",
+   "bewohner_brutto": 60102401,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 65854711,
+   "betriebe": 263
+  },
+  {
+   "gruppe": 3,
+   "name": "Alkoholische Getränke",
+   "bewohner_brutto": 62781313,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 68790018,
+   "betriebe": 263
+  },
+  {
+   "gruppe": 4,
+   "name": "Tabakwaren",
+   "bewohner_brutto": 86450514,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 94724562,
+   "betriebe": 189
+  },
+  {
+   "gruppe": 6,
+   "name": "Bekleidung",
+   "bewohner_brutto": 193682420,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 212219472,
+   "betriebe": 1066
+  },
+  {
+   "gruppe": 7,
+   "name": "Schuhe",
+   "bewohner_brutto": 42692376,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 46778399,
+   "betriebe": 1066
+  },
+  {
+   "gruppe": 8,
+   "name": "Mietzahlungen inkl. Imputationen",
+   "bewohner_brutto": 912383190,
+   "lokal": 1.0,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 829439264,
+   "betriebe": 424
+  },
+  {
+   "gruppe": 9,
+   "name": "Instandhaltung, Reparatur und Sicherheit der Wohnung",
+   "bewohner_brutto": 59564684,
+   "lokal": 0.9,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 44673513,
+   "betriebe": 1734
+  },
+  {
+   "gruppe": 10,
+   "name": "Strom, Gas und andere Brennstoffe",
+   "bewohner_brutto": 227504406,
+   "lokal": 0.6,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 113752203,
+   "betriebe": 3227
+  },
+  {
+   "gruppe": 11,
+   "name": "Möbel, Einrichtungsgegenstände und lose Teppiche",
+   "bewohner_brutto": 111473677,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 122142655,
+   "betriebe": 1088
+  },
+  {
+   "gruppe": 12,
+   "name": "Heimtextilien",
+   "bewohner_brutto": 18185652,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 19926174,
+   "betriebe": 1092
+  },
+  {
+   "gruppe": 13,
+   "name": "Haushaltsgeräte",
+   "bewohner_brutto": 58545344,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 64148631,
+   "betriebe": 51
+  },
+  {
+   "gruppe": 14,
+   "name": "Glaswaren, Geschirr u.a. Gebrauchsgüter für den Haushalt",
+   "bewohner_brutto": 20835551,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 22829690,
+   "betriebe": 1092
+  },
+  {
+   "gruppe": 15,
+   "name": "Werkzeuge und Geräte für Haus und Garten",
+   "bewohner_brutto": 26578286,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 29122054,
+   "betriebe": 11
+  },
+  {
+   "gruppe": 16,
+   "name": "Waren und Dienstleistungen für den Hauhalt",
+   "bewohner_brutto": 77044342,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 84418140,
+   "betriebe": 1165
+  },
+  {
+   "gruppe": 17,
+   "name": "Arzneimittel und Gesundheitsprodukte",
+   "bewohner_brutto": 73825779,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 88245309,
+   "betriebe": 39
+  },
+  {
+   "gruppe": 18,
+   "name": "Ambulante Gesundheitsdienstleistungen",
+   "bewohner_brutto": 90630390,
+   "lokal": 0.95,
+   "umland_faktor": 0.346,
+   "umsatz_netto_gebiet": 115892260,
+   "betriebe": 703
+  },
+  {
+   "gruppe": 19,
+   "name": "Stationäre Gesundheitsdienstleistungen",
+   "bewohner_brutto": 44938020,
+   "lokal": 0.9,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 40444218,
+   "betriebe": 8
+  },
+  {
+   "gruppe": 20,
+   "name": "Kauf von Fahrzeugen",
+   "bewohner_brutto": 112206751,
+   "lokal": 0.7,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 65453938,
+   "betriebe": 24
+  },
+  {
+   "gruppe": 21,
+   "name": "Waren und Dienstleistungen f. d. Betrieb von Privatfahrzeugen",
+   "bewohner_brutto": 334260491,
+   "lokal": 0.8,
+   "umland_faktor": 0.346,
+   "umsatz_netto_gebiet": 299951312,
+   "betriebe": 121
+  },
+  {
+   "gruppe": 22,
+   "name": "Personenbeförderungsdienstleistungen",
+   "bewohner_brutto": 109858593,
+   "lokal": 0.5,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 49935724,
+   "betriebe": 4630
+  },
+  {
+   "gruppe": 23,
+   "name": "Transportdienstleistungen für Waren",
+   "bewohner_brutto": 4164402,
+   "lokal": 0.5,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 1735168,
+   "betriebe": 4630
+  },
+  {
+   "gruppe": 24,
+   "name": "Geräte der Informations- und Kommunikationstechnik",
+   "bewohner_brutto": 64413805,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 70578753,
+   "betriebe": 21
+  },
+  {
+   "gruppe": 25,
+   "name": "Software (ohne Spiele)",
+   "bewohner_brutto": 12073478,
+   "lokal": 0.2,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 2012246,
+   "betriebe": 657
+  },
+  {
+   "gruppe": 26,
+   "name": "Informations- und Kommunikationsdienstleistungen",
+   "bewohner_brutto": 94653593,
+   "lokal": 0.3,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 23663398,
+   "betriebe": 2
+  },
+  {
+   "gruppe": 27,
+   "name": "Langlebige Freizeitgüter",
+   "bewohner_brutto": 7050277,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 7725048,
+   "betriebe": 1066
+  },
+  {
+   "gruppe": 28,
+   "name": "Andere Freizeitgüter",
+   "bewohner_brutto": 98274476,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 107680178,
+   "betriebe": 1169
+  },
+  {
+   "gruppe": 29,
+   "name": "Gartenartikel und Haustiere",
+   "bewohner_brutto": 58996020,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 64642440,
+   "betriebe": 1092
+  },
+  {
+   "gruppe": 30,
+   "name": "Freizeitdienstleistungen",
+   "bewohner_brutto": 170889426,
+   "lokal": 1.0,
+   "umland_faktor": 0.398,
+   "umsatz_netto_gebiet": 211362437,
+   "betriebe": 96
+  },
+  {
+   "gruppe": 31,
+   "name": "Gebrauchsgüter für Kultur",
+   "bewohner_brutto": 2769821,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 3034916,
+   "betriebe": 1083
+  },
+  {
+   "gruppe": 32,
+   "name": "Kulturdienstleistungen",
+   "bewohner_brutto": 37876137,
+   "lokal": 1.0,
+   "umland_faktor": 0.398,
+   "umsatz_netto_gebiet": 46846624,
+   "betriebe": 133
+  },
+  {
+   "gruppe": 33,
+   "name": "Zeitungen, Bücher und Schreibwaren",
+   "bewohner_brutto": 48442849,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 57904626,
+   "betriebe": 1169
+  },
+  {
+   "gruppe": 34,
+   "name": "Pauschalreisen",
+   "bewohner_brutto": 52144969,
+   "lokal": 0.6,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 26072485,
+   "betriebe": 4
+  },
+  {
+   "gruppe": 35,
+   "name": "Frühkindliche Bildung und Grundschulbildung/Volksschulbildung",
+   "bewohner_brutto": 7079290,
+   "lokal": 1.0,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 7079290,
+   "betriebe": 309
+  },
+  {
+   "gruppe": 36,
+   "name": "Bildungseinrichtungen des Sekundarbereichs",
+   "bewohner_brutto": 7030935,
+   "lokal": 1.0,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 7030935,
+   "betriebe": 309
+  },
+  {
+   "gruppe": 37,
+   "name": "Bildungseinrichtungen des Tertiärbereichs",
+   "bewohner_brutto": 9058010,
+   "lokal": 1.0,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 9058010,
+   "betriebe": 309
+  },
+  {
+   "gruppe": 38,
+   "name": "Nicht-einstufbare Bildungseinrichtungen",
+   "bewohner_brutto": 22025103,
+   "lokal": 1.0,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 22025103,
+   "betriebe": 309
+  },
+  {
+   "gruppe": 39,
+   "name": "Gastronomiedienstleistungen",
+   "bewohner_brutto": 484374327,
+   "lokal": 1.0,
+   "umland_faktor": 0.398,
+   "umsatz_netto_gebiet": 604441333,
+   "betriebe": 784
+  },
+  {
+   "gruppe": 40,
+   "name": "Beherbergungsdienstleistungen",
+   "bewohner_brutto": 219442526,
+   "lokal": 0.1,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 19949321,
+   "betriebe": 185
+  },
+  {
+   "gruppe": 41,
+   "name": "Versicherungsdienstleistungen",
+   "bewohner_brutto": 137328561,
+   "lokal": 0.6,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 82397137,
+   "betriebe": 23
+  },
+  {
+   "gruppe": 42,
+   "name": "Finanzdienstleistungen",
+   "bewohner_brutto": 98597493,
+   "lokal": 0.6,
+   "umland_faktor": 0.346,
+   "umsatz_netto_gebiet": 79629521,
+   "betriebe": 63
+  },
+  {
+   "gruppe": 43,
+   "name": "Körperpflege",
+   "bewohner_brutto": 136545197,
+   "lokal": 1.0,
+   "umland_faktor": 0.346,
+   "umsatz_netto_gebiet": 153162399,
+   "betriebe": 1345
+  },
+  {
+   "gruppe": 44,
+   "name": "Andere persönliche Gebarauchsgegenstände",
+   "bewohner_brutto": 45814227,
+   "lokal": 1.0,
+   "umland_faktor": 0.315,
+   "umsatz_netto_gebiet": 50199037,
+   "betriebe": 1066
+  },
+  {
+   "gruppe": 45,
+   "name": "Dienstleistungen sozialer Einrichtungen",
+   "bewohner_brutto": 62210714,
+   "lokal": 1.0,
+   "umland_faktor": 0.0,
+   "umsatz_netto_gebiet": 62210714,
+   "betriebe": 139
+  },
+  {
+   "gruppe": 46,
+   "name": "Andere Dienstleistungen",
+   "bewohner_brutto": 62622706,
+   "lokal": 0.8,
+   "umland_faktor": 0.346,
+   "umsatz_netto_gebiet": 56194984,
+   "betriebe": 181
+  }
+ ],
+ "gaeste": {
+  "naechtigungen": 1969865,
+  "tagesgaeste": 1071090,
+  "ausgaben_brutto": 418841100
+ },
+ "lieferungen": {
+  "branchen": [
+   "A",
+   "B-E",
+   "F",
+   "G-I",
+   "J",
+   "K",
+   "L",
+   "M-N",
+   "O-Q",
+   "R-U"
+  ],
+  "matrix_eur": [
+   [
+    1083466,
+    14564693,
+    9711,
+    1226292,
+    0,
+    0,
+    0,
+    107199,
+    76115,
+    37629
+   ],
+   [
+    12065314,
+    1060765394,
+    138636614,
+    96053635,
+    22411488,
+    3629035,
+    39937710,
+    42243168,
+    82458307,
+    16926186
+   ],
+   [
+    688768,
+    33622578,
+    117013740,
+    24132886,
+    2838693,
+    1483513,
+    53041209,
+    5965850,
+    14959469,
+    8024598
+   ],
+   [
+    1900049,
+    194409165,
+    29113101,
+    114500810,
+    6259516,
+    4709788,
+    2909662,
+    30356347,
+    27827688,
+    9052881
+   ],
+   [
+    136566,
+    20673999,
+    1676883,
+    17112612,
+    121387241,
+    12667621,
+    2093573,
+    41877333,
+    9443187,
+    8725574
+   ],
+   [
+    1223157,
+    23710414,
+    6522946,
+    29297530,
+    4413280,
+    78769530,
+    36818717,
+    31497713,
+    15930617,
+    6960457
+   ],
+   [
+    89065,
+    18353064,
+    5930541,
+    68625621,
+    8539618,
+    4048325,
+    39082307,
+    19844841,
+    34057186,
+    13231956
+   ],
+   [
+    2143493,
+    138572306,
+    68235278,
+    90492484,
+    30077243,
+    37011872,
+    32900005,
+    212907326,
+    45087507,
+    29919411
+   ],
+   [
+    47501,
+    3675499,
+    979924,
+    2499156,
+    709197,
+    2246493,
+    135342,
+    5223354,
+    97061613,
+    1155743
+   ],
+   [
+    71252,
+    2210114,
+    417928,
+    8149711,
+    2832000,
+    514983,
+    81933,
+    1451366,
+    2420698,
+    23037825
+   ]
+  ],
+  "regionalquote": {
+   "A": 0.568,
+   "B-E": 0.327,
+   "F": 0.362,
+   "G-I": 0.345,
+   "J": 0.355,
+   "K": 0.364,
+   "L": 0.378,
+   "M-N": 0.357,
+   "O-Q": 0.3,
+   "R-U": 0.348
+  }
+ },
+ "kennzahlen_branche": {
+  "A": {
+   "produktionswert_je_arbeitsplatz": 68812,
+   "entgelt_je_arbeitsplatz": 4324,
+   "vorleistungsquote": 0.577
+  },
+  "B-E": {
+   "produktionswert_je_arbeitsplatz": 400395,
+   "entgelt_je_arbeitsplatz": 60391,
+   "vorleistungsquote": 0.726
+  },
+  "F": {
+   "produktionswert_je_arbeitsplatz": 225431,
+   "entgelt_je_arbeitsplatz": 52520,
+   "vorleistungsquote": 0.638
+  },
+  "G-I": {
+   "produktionswert_je_arbeitsplatz": 138626,
+   "entgelt_je_arbeitsplatz": 45805,
+   "vorleistungsquote": 0.458
+  },
+  "J": {
+   "produktionswert_je_arbeitsplatz": 281344,
+   "entgelt_je_arbeitsplatz": 79317,
+   "vorleistungsquote": 0.493
+  },
+  "K": {
+   "produktionswert_je_arbeitsplatz": 269997,
+   "entgelt_je_arbeitsplatz": 84051,
+   "vorleistungsquote": 0.467
+  },
+  "L": {
+   "produktionswert_je_arbeitsplatz": 887969,
+   "entgelt_je_arbeitsplatz": 37492,
+   "vorleistungsquote": 0.365
+  },
+  "M-N": {
+   "produktionswert_je_arbeitsplatz": 175164,
+   "entgelt_je_arbeitsplatz": 57625,
+   "vorleistungsquote": 0.393
+  },
+  "O-Q": {
+   "produktionswert_je_arbeitsplatz": 97824,
+   "entgelt_je_arbeitsplatz": 50872,
+   "vorleistungsquote": 0.321
+  },
+  "R-U": {
+   "produktionswert_je_arbeitsplatz": 87195,
+   "entgelt_je_arbeitsplatz": 32966,
+   "vorleistungsquote": 0.446
+  }
+ },
+ "gemeinden": {
+  "Aldrans": {
+   "arbeitsplaetze": 710,
+   "umsatz": 106485507,
+   "lohnsumme": 28211853,
+   "kommunalsteuer_simuliert": 676738,
+   "amtlich": {
+    "gkz": "70302",
+    "einwohner": 2671,
+    "einnahmen": 5858063,
+    "ausgaben": 5661986,
+    "gemeindeabgaben": 774996,
+    "ertragsanteile": 2537298,
+    "gebuehren": 707863,
+    "schulden": 587150
+   }
+  },
+  "Ampass": {
+   "arbeitsplaetze": 418,
+   "umsatz": 67118525,
+   "lohnsumme": 16234854,
+   "kommunalsteuer_simuliert": 411207,
+   "amtlich": {
+    "gkz": "70303",
+    "einwohner": 1826,
+    "einnahmen": 3238032,
+    "ausgaben": 3528539,
+    "gemeindeabgaben": 362882,
+    "ertragsanteile": 1734337,
+    "gebuehren": 341984,
+    "schulden": 207421
+   }
+  },
+  "Götzens": {
+   "arbeitsplaetze": 1091,
+   "umsatz": 244091284,
+   "lohnsumme": 45458482,
+   "kommunalsteuer_simuliert": 1293334,
+   "amtlich": {
+    "gkz": "70312",
+    "einwohner": 4039,
+    "einnahmen": 9147423,
+    "ausgaben": 9916679,
+    "gemeindeabgaben": 1057517,
+    "ertragsanteile": 3891951,
+    "gebuehren": 983249,
+    "schulden": 3914126
+   }
+  },
+  "Innsbruck": {
+   "arbeitsplaetze": 110030,
+   "umsatz": 20249139974,
+   "lohnsumme": 4692701706,
+   "kommunalsteuer_simuliert": 104923769,
+   "amtlich": {
+    "gkz": "70101",
+    "einwohner": 132224,
+    "einnahmen": 444612865,
+    "ausgaben": 432635783,
+    "gemeindeabgaben": 100270824,
+    "ertragsanteile": 205100941,
+    "gebuehren": 22559771,
+    "schulden": 119937767
+   }
+  },
+  "Lans": {
+   "arbeitsplaetze": 697,
+   "umsatz": 116378988,
+   "lohnsumme": 28048729,
+   "kommunalsteuer_simuliert": 743596,
+   "amtlich": {
+    "gkz": "70325",
+    "einwohner": 1095,
+    "einnahmen": 5441790,
+    "ausgaben": 7372457,
+    "gemeindeabgaben": 677949,
+    "ertragsanteile": 1108259,
+    "gebuehren": 402061,
+    "schulden": 1771273
+   }
+  },
+  "Mutters": {
+   "arbeitsplaetze": 711,
+   "umsatz": 118213776,
+   "lohnsumme": 32100097,
+   "kommunalsteuer_simuliert": 741299,
+   "amtlich": {
+    "gkz": "70331",
+    "einwohner": 2205,
+    "einnahmen": 6917280,
+    "ausgaben": 7177136,
+    "gemeindeabgaben": 839540,
+    "ertragsanteile": 2152379,
+    "gebuehren": 625911,
+    "schulden": 1566983
+   }
+  },
+  "Natters": {
+   "arbeitsplaetze": 926,
+   "umsatz": 149474582,
+   "lohnsumme": 38109518,
+   "kommunalsteuer_simuliert": 584677,
+   "amtlich": {
+    "gkz": "70332",
+    "einwohner": 2014,
+    "einnahmen": 4348753,
+    "ausgaben": 4399120,
+    "gemeindeabgaben": 660670,
+    "ertragsanteile": 1998204,
+    "gebuehren": 515608,
+    "schulden": 1872506
+   }
+  },
+  "Patsch": {
+   "arbeitsplaetze": 206,
+   "umsatz": 24675274,
+   "lohnsumme": 8174325,
+   "kommunalsteuer_simuliert": 145285,
+   "amtlich": {
+    "gkz": "70338",
+    "einwohner": 1011,
+    "einnahmen": 2996331,
+    "ausgaben": 2852508,
+    "gemeindeabgaben": 254710,
+    "ertragsanteile": 970140,
+    "gebuehren": 293110,
+    "schulden": 1017205
+   }
+  },
+  "Rum": {
+   "arbeitsplaetze": 5026,
+   "umsatz": 802883656,
+   "lohnsumme": 196763687,
+   "kommunalsteuer_simuliert": 5678543,
+   "amtlich": {
+    "gkz": "70346",
+    "einwohner": 9153,
+    "einnahmen": 24010221,
+    "ausgaben": 26040512,
+    "gemeindeabgaben": 4676302,
+    "ertragsanteile": 8707956,
+    "gebuehren": 2671002,
+    "schulden": 2670131
+   }
+  },
+  "Schönberg im Stubaital": {
+   "arbeitsplaetze": 523,
+   "umsatz": 62483070,
+   "lohnsumme": 21114869,
+   "kommunalsteuer_simuliert": 501596,
+   "amtlich": {
+    "gkz": "70350",
+    "einwohner": 1104,
+    "einnahmen": 3239251,
+    "ausgaben": 3325086,
+    "gemeindeabgaben": 411423,
+    "ertragsanteile": 1064003,
+    "gebuehren": 360968,
+    "schulden": 1937559
+   }
+  },
+  "Thaur": {
+   "arbeitsplaetze": 2249,
+   "umsatz": 589655941,
+   "lohnsumme": 101074368,
+   "kommunalsteuer_simuliert": 2928411,
+   "amtlich": {
+    "gkz": "70358",
+    "einwohner": 3973,
+    "einnahmen": 9591577,
+    "ausgaben": 9516131,
+    "gemeindeabgaben": 2635385,
+    "ertragsanteile": 3770166,
+    "gebuehren": 1290669,
+    "schulden": 2495824
+   }
+  },
+  "Völs": {
+   "arbeitsplaetze": 3266,
+   "umsatz": 720189399,
+   "lohnsumme": 132896177,
+   "kommunalsteuer_simuliert": 3713610,
+   "amtlich": {
+    "gkz": "70364",
+    "einwohner": 6724,
+    "einnahmen": 20610495,
+    "ausgaben": 20528106,
+    "gemeindeabgaben": 2998079,
+    "ertragsanteile": 6350664,
+    "gebuehren": 2179292,
+    "schulden": 8327918
+   }
+  },
+  "Zirl": {
+   "arbeitsplaetze": 3359,
+   "umsatz": 703010799,
+   "lohnsumme": 141858722,
+   "kommunalsteuer_simuliert": 3262059,
+   "amtlich": {
+    "gkz": "70369",
+    "einwohner": 8185,
+    "einnahmen": 25562963,
+    "ausgaben": 26106706,
+    "gemeindeabgaben": 3287981,
+    "ertragsanteile": 7767212,
+    "gebuehren": 2297410,
+    "schulden": 15248425
+   }
+  }
+ },
+ "pruefung": {
+  "jahr_vgr": 2025,
+  "jahr_io": 2021,
+  "uebertragen": false,
+  "branchen": {
+   "A": {
+    "produktionswert": 60279067,
+    "von_oben": 60279067,
+    "verhaeltnis": 1.0,
+    "arbeitsplaetze": 876,
+    "umsatz": 60279067
+   },
+   "B-E": {
+    "produktionswert": 6388708488,
+    "von_oben": 6388708488,
+    "verhaeltnis": 1.0,
+    "arbeitsplaetze": 15956,
+    "umsatz": 6388708488
+   },
+   "F": {
+    "produktionswert": 1607095804,
+    "von_oben": 1607095804,
+    "verhaeltnis": 1.0,
+    "arbeitsplaetze": 7129,
+    "umsatz": 1607095804
+   },
+   "G-I": {
+    "produktionswert": 2967910869,
+    "von_oben": 3813595095,
+    "verhaeltnis": 0.778,
+    "arbeitsplaetze": 32919,
+    "umsatz": 4722583180
+   },
+   "J": {
+    "produktionswert": 1146197285,
+    "von_oben": 1146197285,
+    "verhaeltnis": 1.0,
+    "arbeitsplaetze": 4074,
+    "umsatz": 1146197285
+   },
+   "K": {
+    "produktionswert": 934728306,
+    "von_oben": 934728306,
+    "verhaeltnis": 1.0,
+    "arbeitsplaetze": 3462,
+    "umsatz": 934728306
+   },
+   "L": {
+    "produktionswert": 1564601051,
+    "von_oben": 1564601051,
+    "verhaeltnis": 1.0,
+    "arbeitsplaetze": 1762,
+    "umsatz": 1564601051
+   },
+   "M-N": {
+    "produktionswert": 2835884925,
+    "von_oben": 2836849614,
+    "verhaeltnis": 1.0,
+    "arbeitsplaetze": 16187,
+    "umsatz": 2859350161
+   },
+   "O-Q": {
+    "produktionswert": 3955036343,
+    "von_oben": 3955036343,
+    "verhaeltnis": 1.0,
+    "arbeitsplaetze": 40430,
+    "umsatz": 3955036343
+   },
+   "R-U": {
+    "produktionswert": 715221088,
+    "von_oben": 589413709,
+    "verhaeltnis": 1.213,
+    "arbeitsplaetze": 6417,
+    "umsatz": 715221088
+   }
+  },
+  "abteilungen": {
+   "45": {
+    "betriebe": 99,
+    "arbeitsplaetze": 732,
+    "umsatz": 233416458,
+    "produktionswert": 32959661,
+    "von_oben": 105961558,
+    "verhaeltnis": 0.311
+   },
+   "47": {
+    "betriebe": 1468,
+    "arbeitsplaetze": 12524,
+    "umsatz": 2184086678,
+    "produktionswert": 629871164,
+    "von_oben": 982836586,
+    "verhaeltnis": 0.641
+   },
+   "55": {
+    "betriebe": 185,
+    "arbeitsplaetze": 3985,
+    "umsatz": 170931289,
+    "produktionswert": 170931289,
+    "von_oben": 639102806,
+    "verhaeltnis": 0.267
+   },
+   "56": {
+    "betriebe": 784,
+    "arbeitsplaetze": 5464,
+    "umsatz": 718219719,
+    "produktionswert": 718219719,
+    "von_oben": 669765109,
+    "verhaeltnis": 1.072
+   },
+   "59": {
+    "betriebe": 4,
+    "arbeitsplaetze": 40,
+    "umsatz": 17133973,
+    "produktionswert": 17133973,
+    "von_oben": 7279466,
+    "verhaeltnis": 2.354
+   },
+   "79": {
+    "betriebe": 4,
+    "arbeitsplaetze": 12,
+    "umsatz": 26072485,
+    "produktionswert": 2607248,
+    "von_oben": 3571937,
+    "verhaeltnis": 0.73
+   },
+   "90": {
+    "betriebe": 13,
+    "arbeitsplaetze": 383,
+    "umsatz": 30255637,
+    "produktionswert": 30255637,
+    "von_oben": 35166921,
+    "verhaeltnis": 0.86
+   },
+   "91": {
+    "betriebe": 74,
+    "arbeitsplaetze": 457,
+    "umsatz": 35246445,
+    "produktionswert": 35246445,
+    "von_oben": 52369769,
+    "verhaeltnis": 0.673
+   },
+   "93": {
+    "betriebe": 89,
+    "arbeitsplaetze": 637,
+    "umsatz": 188520883,
+    "produktionswert": 188520883,
+    "von_oben": 85819846,
+    "verhaeltnis": 2.197
+   },
+   "96": {
+    "betriebe": 141,
+    "arbeitsplaetze": 531,
+    "umsatz": 63110903,
+    "produktionswert": 63110903,
+    "von_oben": 27824461,
+    "verhaeltnis": 2.268
+   }
+  },
+  "konsumbetriebe_produktionswert_zu_von_oben": 0.724,
+  "handel_umsatz_je_einwohner": 13708,
+  "konsum_bewohner_brutto": 5136526085,
+  "abfluss_bewohner": 664676695,
+  "lokal_einkauf": 1.0,
+  "umland_faktor": {
+   "E": 0.315,
+   "R": 0.346,
+   "F": 0.398
+  },
+  "betriebe_mit_verlust": 1216,
+  "betriebe": 15862
+ }
+}

@@ -93,13 +93,31 @@
   "ebene": "Verkehrssimulation (Kfz)",
   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
   "stufe": "L",
-  "guete": "keine Zählstellen zur Prüfung; 539719 Fahrten, 7305525 Fz-km, mittlere Geschwindigkeit 20.6 km/h"
+  "guete": "keine Zählstellen zur Prüfung; 557625 Fahrten, 7604576 Fz-km, mittlere Geschwindigkeit 19.5 km/h"
  },
  {
   "ebene": "Wirtschaftsverkehr (Pkw, Lieferwagen)",
   "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
   "stufe": "S/L",
   "guete": "23330 Touren, 83062 Fahrten (0.516 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+ },
+ {
+  "ebene": "Lkw-Lieferverkehr",
+  "quelle": "Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, Input-Output-Tabelle); Zuladung und Leerfahrten angenommen",
+  "stufe": "B/L",
+  "guete": "12.5 Mio. t im Jahr, 7552 Lkw-Fahrten je Werktag"
+ },
+ {
+  "ebene": "Wirtschaft: Umsätze und Bilanzen",
+  "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
+  "stufe": "C",
+  "guete": "Kennzahlen aus Österreich übertragen; Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.37, 47 0.88, 55 0.21, 56 1.48; übrige Branchen per Konstruktion 1. 1001 von 14642 Betrieben mit Verlust"
+ },
+ {
+  "ebene": "Touristenverkehr (Pkw)",
+  "quelle": "Gäste und Ankünfte: Stadt Freiburg, Gemeinderatsvorlage Tourismus 2025 (Abgrenzung unklar); Ankünfte geschätzt; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen",
+  "stufe": "A/S",
+  "guete": "4137 Gäste je Nacht, 2301 Ankünfte je Tag, 3174 Pkw-Fahrten (Anreise 429, Ausflüge 517, Tagesgäste 642)"
  },
  {
   "ebene": "Verkehrsmodell (Kfz)",

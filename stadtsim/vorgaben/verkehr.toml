@@ -18,7 +18,9 @@ radius_km = 35
 zone_km = 2
 pkw_anteil = 0.65          # Anteil dieser Wege als Pkw-Lenker (Umland: deutlich autoorientierter als die Kernstadt)
 # Entfernungsabfall für Autofahrten im Regionalverkehr (je km); deutlich flacher als für Wege im Gebiet
-beta_km = { E = 0.12, R = 0.10, F = 0.08, V = 0.08 }
+beta_km = { E = 0.12, R = 0.10, F = 0.08, V = 0.08, B = 0.06 }
+# Abweichender Pkw-Anteil je Zweck: Ausbildung überwiegend mit Öffis, Auto als Lenker nur Bringen und ältere Schüler/Studenten
+pkw_anteil_zweck = { B = 0.15 }
 # Herkunft bzw. Ziel der Wege über die Gebietsgrenze (Ein- und Auspendler, sonstige Wege nach außen): Umlandzone
 # ∝ Einwohner · exp(-beta · km bis zum Ort im Gebiet); danach Ein-/Ausfahrt nach [anbindung]
 pendel_beta_km = 0.08
@@ -43,6 +45,25 @@ tempo_kmh = 30               # grobe Fahrzeit zwischen Halten (nur für die Zeit
 radius_km = 30
 # Tourbeginne je Stunde 0–23 (Tagesgang des Wirtschaftsverkehrs: früher Beginn, breiter Vormittag, wenig am Abend)
 tagesgang = [0, 0, 0, 0, 0.5, 2, 6, 10, 12, 12, 11, 9, 7, 8, 8, 6, 4, 2, 1, 0.5, 0.3, 0.2, 0, 0]
+
+[touristen]   # Pkw-Verkehr der Gäste (Schritt touristen); Mengen aus staedte/<stadt>/tourismus.toml, Verhalten Stufe S
+unterkuenfte = ["Hotel", "Pension", "Hostel", "Ferienwohnung", "Motel", "Campingplatz"]
+anreise_pkw_anteil = 0.45        # Anteil der Gäste, die mit dem Pkw anreisen (Städtetourismus; Rest Bahn, Bus, Flug)
+personen_je_pkw = 2.2            # Besetzung der Gäste-Pkw (Paare, Familien)
+pkw_ausfluege_je_gast = 0.25     # Ausflüge mit dem Pkw je Gast und Tag (in der Stadt meist zu Fuß und mit Öffis)
+ausflug_umland_anteil = 0.6      # Anteil dieser Ausflüge ins Umland (Berge, Seen, Nachbarorte)
+ausflug_dauer_h = 5.0
+tagesgaeste_je_ankunft = 1.0     # Tagesgäste je Übernachtungsankunft (Größenordnung; je Stadt sehr verschieden)
+tagesgast_pkw_anteil = 0.6
+tagesgast_dauer_h = 4.0
+attraktionen = ["Sehenswürdigkeit", "Museum", "Zoo", "Theater", "Kaufhaus"]
+attraktion_gewicht = 5.0         # Sehenswürdigkeiten ziehen Gäste stärker an als ihre Beschäftigtenzahl
+beta_km = 0.1                    # Entfernungsabfall der Ziele im Gebiet
+beta_herkunft_km = 0.01          # Herkunft außen: fast nur nach Einwohnern (Richtung der Anreise)
+beta_ausflug_km = 0.05
+ankunft_stunden = [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 4, 6, 8, 9, 10, 10, 9, 8, 6, 4, 2, 1, 0, 0]
+abreise_stunden = [0, 0, 0, 0, 0, 0, 1, 3, 6, 10, 12, 12, 9, 6, 4, 3, 2, 1, 1, 0, 0, 0, 0, 0]
+ausflug_stunden = [0, 0, 0, 0, 0, 0, 0, 2, 6, 10, 12, 10, 7, 5, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0]
 
 [verkehr_sim.kapazitaet_je_streifen]
 # Abflusskapazität im Warteschlangenmodell, Kfz/h je Fahrstreifen (Stufe L): Sättigungsverkehrsstärke abzüglich

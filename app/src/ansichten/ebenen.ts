@@ -3,6 +3,7 @@ import type { Map as Karte, MapLayerMouseEvent } from 'maplibre-gl';
 import { modellPfad, absolut, gebaeudeDetail, type ModellMeta } from '../daten';
 import { KAT, WIDMUNG } from '../farben';
 import { quelle, entfernen, unterBeschriftung, esc } from './basis';
+import { personLaden, tagesablaufHtml, tagesablaufKarte } from '../tagesablauf';
 
 export interface Overlay { id: string; titel: string; ebene: string; an: (karte: Karte, m: ModellMeta, info: (t: string, h: string) => void) => void; aus: (karte: Karte) => void }
 
@@ -31,10 +32,22 @@ export const OVERLAYS: Overlay[] = [
         const hh = await gebaeudeDetail(m.id, Number(p.id));
         if (hh === null) { info(`Gebäude ${p.id}`, kopf + '<p class="klein">Haushalte und Personen zeigt die App mit dem lokalen Server (stadtsim-server).</p>'); return; }
         const liste = hh.length ? hh.map((h) => `<div class="modell"><b>${esc(TYP[h.typ] ?? h.typ)}</b>, ${h.groesse} Pers.<div class="klein">${h.personen
-          .map((x) => `${x.geschlecht === 2 ? '♀' : '♂'} ${x.alter}${ROLLE[x.rolle] ? ' (' + esc(ROLLE[x.rolle]) + ')' : ''}`).join(' · ')}</div></div>`).join('')
+          .map((x) => `<button type="button" class="person" data-person="${x.id}" title="Tagesablauf zeigen">${x.geschlecht === 2 ? '♀' : '♂'} ${x.alter}${ROLLE[x.rolle] ? ' (' + esc(ROLLE[x.rolle]) + ')' : ''}</button>`).join(' ')}</div></div>`).join('')
           : '<p class="klein">Keine Haushalte (Nichtwohngebäude oder leerstehend).</p>';
         const frei = Number(p.wohnungen ?? 0) - hh.filter((h) => h.typ !== 'anstalt').length;
-        info(`Gebäude ${p.id}`, kopf + `<h4>Haushalte (synthetisch)</h4>${liste}${frei > 0 ? `<p class="klein">${frei} Wohnung${frei > 1 ? 'en' : ''} leer oder Nebenwohnsitz.</p>` : ''}`);
+        const gebaeudeHtml = kopf + `<h4>Haushalte (synthetisch)</h4>${liste}${frei > 0 ? `<p class="klein">${frei} Wohnung${frei > 1 ? 'en' : ''} leer oder Nebenwohnsitz.</p>` : ''}`
+          + (hh.length ? '<p class="klein">Person anklicken: Tagesablauf mit Wegen und Routen.</p>' : '');
+        const zeigen = () => {
+          info(`Gebäude ${p.id}`, gebaeudeHtml);
+          document.querySelectorAll<HTMLButtonElement>('#inspektor button.person').forEach((b) => (b.onclick = async () => {
+            const a = await personLaden(m.id, Number(b.dataset.person));
+            if (!a) { info(`Person ${b.dataset.person}`, '<p class="klein">Kein Tagesablauf (Server ohne Verkehrsdaten).</p>'); return; }
+            info(`Person ${b.dataset.person}`, '<p><button type="button" class="zurueck">← Gebäude</button></p>' + tagesablaufHtml(a));
+            tagesablaufKarte(karte, a);
+            document.querySelector<HTMLButtonElement>('#inspektor button.zurueck')!.onclick = () => { entfernen(karte, 'pers'); zeigen(); };
+          }));
+        };
+        zeigen();
       });
     },
     aus(karte) { entfernen(karte, 'ov-geb'); },

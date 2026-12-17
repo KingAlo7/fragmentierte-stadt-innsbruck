@@ -45,3 +45,27 @@ def test_simulation(stadt):
     if vp['pruefstellen']:
         assert vp['korrelation'] > 0.4
         assert 0.5 < vp['summe_simuliert_zu_gezaehlt'] < 1.3
+
+
+@pytest.mark.parametrize('stadt', ['innsbruck', 'salzburg', 'freiburg'])
+def test_export_verkehr_bin(stadt):
+    """modell/verkehr.bin.gz: Kopf und Abschnitte passen zusammen; Routen der Stichprobe verweisen auf vorhandene Strecken."""
+    import gzip
+    p = STAEDTE / stadt / 'modell' / 'verkehr.bin.gz'
+    if not p.exists(): pytest.skip('kein Export der Verkehrssimulation')
+    roh = gzip.decompress(p.read_bytes())
+    assert roh[:4] == b'SSV1'
+    kl = int(np.frombuffer(roh[4:8], '<u4')[0]); kopf = json.loads(roh[8:8 + kl])
+    o = 8 + kl; o += (-o) % 4; f = {}
+    for name, typ, n in kopf['abschnitte']:
+        a = np.frombuffer(roh, '<' + typ, n, o); f[name] = a; o += a.nbytes; o += (-o) % 4
+    assert o == len(roh)
+    n = kopf['n']
+    assert len(f['geo_off']) == n + 1 and f['geo_off'][-1] * 2 == len(f['geo'])
+    assert len(f['b']) == n * 24 and len(f['t']) == n * 24
+    if 'l' in f: assert (f['l'] <= f['b']).all()   # Lkw sind Teil aller Einfahrten
+    if kopf['m']:
+        assert len(f['f_off']) == kopf['m'] + 1 and f['f_off'][-1] == len(f['f_str'])
+        assert f['f_str'].max() < n and (np.diff(f['f_ab'].astype(np.int64)) >= 0).all()
+    for z in kopf['zaehlstellen']:
+        assert len(z['simuliert_h']) == 24

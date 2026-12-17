@@ -191,7 +191,7 @@ impl Modell {
     }
 }
 
-fn spalte<'a, T: 'static>(batch: &'a arrow::record_batch::RecordBatch, name: &str) -> Result<&'a T> {
+pub(crate) fn spalte<'a, T: 'static>(batch: &'a arrow::record_batch::RecordBatch, name: &str) -> Result<&'a T> {
     batch
         .column_by_name(name)
         .with_context(|| format!("Spalte {name} fehlt"))?
@@ -200,7 +200,7 @@ fn spalte<'a, T: 'static>(batch: &'a arrow::record_batch::RecordBatch, name: &st
         .with_context(|| format!("Spalte {name} hat einen anderen Typ"))
 }
 
-fn text(batch: &arrow::record_batch::RecordBatch, name: &str, i: usize) -> Result<String> {
+pub(crate) fn text(batch: &arrow::record_batch::RecordBatch, name: &str, i: usize) -> Result<String> {
     let c = batch.column_by_name(name).with_context(|| format!("Spalte {name} fehlt"))?;
     if let Some(a) = c.as_any().downcast_ref::<LargeStringArray>() {
         return Ok(if a.is_null(i) { String::new() } else { a.value(i).to_string() });
@@ -212,17 +212,18 @@ fn text(batch: &arrow::record_batch::RecordBatch, name: &str, i: usize) -> Resul
 }
 
 /// Parquet-Datei mit den genannten Spalten lesen (andere Spalten, etwa die Geometrie, werden übersprungen).
-fn lesen(pfad: &Path, felder: &[&str]) -> Result<parquet::arrow::arrow_reader::ParquetRecordBatchReader> {
+pub(crate) fn lesen(pfad: &Path, felder: &[&str]) -> Result<parquet::arrow::arrow_reader::ParquetRecordBatchReader> {
     let builder = ParquetRecordBatchReaderBuilder::try_new(File::open(pfad).with_context(|| format!("{} fehlt", pfad.display()))?)?;
     let schema = builder.metadata().file_metadata().schema_descr_ptr();
-    let idx: Vec<usize> = felder
-        .iter()
-        .map(|f| {
-            (0..schema.num_columns())
-                .find(|&i| schema.column(i).name() == *f)
-                .with_context(|| format!("{}: Spalte {f} fehlt", pfad.display()))
-        })
-        .collect::<Result<_>>()?;
+    // Blätter je Feld (bei Listen heißt das Blatt etwa lon.list.element: verglichen wird der erste Teil des Pfads)
+    let mut idx: Vec<usize> = Vec::new();
+    for f in felder {
+        let n0 = idx.len();
+        idx.extend((0..schema.num_columns()).filter(|&i| schema.column(i).path().parts().first().map(|x| x.as_str()) == Some(*f)));
+        if idx.len() == n0 {
+            bail!("{}: Spalte {f} fehlt", pfad.display());
+        }
+    }
     Ok(builder.with_projection(ProjectionMask::leaves(&schema, idx)).build()?)
 }
 
