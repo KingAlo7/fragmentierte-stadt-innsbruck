@@ -19,6 +19,9 @@ Aufruf: python -m stadtsim.schritte.export <stadt>   ->  staedte/<stadt>/modell/
   heat.json, netz.json, zaehlstellen.json, erreichbarkeit.json   (wie bisher, für die Ansichten)
   wirtschaft.json       Wirtschaftskreislauf (Phase E): Summen, Konsum je Zweck, Lieferungen zwischen Branchen, Gemeinden, Prüfung;
                         die Bilanz je Betrieb steht in betriebe.parquet/.pmtiles (umsatz, produktionswert, vorleistungen, personal …)
+  wohnungen.parquet     Wohnungen (id, gebaeude, flaeche_m2, haushalt, rechtsverhaeltnis, mietdauer, miete_m2, marktmiete_m2, preis_m2)
+  wohnungsmarkt.json    Wohnungsmarkt (Phase F): Kennzahlen, Prüfung, Klassengrenzen, Umzüge (Prüfung, Linien einer Stichprobe); je Gebäude in gebaeude.parquet/.pmtiles: baujahr,
+                        eigentuemer, marktmiete_m2, preis_m2 (Mittel der Wohnungen), bodenwert_m2, laerm_db, leer (Wohnungen ohne Haushalt)
   verkehr.bin.gz        Verkehrssimulation: Netz mit Belastung und Fahrzeit je Stunde, Stichprobe echter Fahrten mit Route
                         (Partikel), Zählstellen gezählt gegen simuliert (Format: stadtsim/verkehrsfluss.py)
 
@@ -77,7 +80,43 @@ if D('gebaeude_info.parquet').exists():
     g = g.merge(pd.read_parquet(D('gebaeude_info.parquet'), columns=['id'] + INFO), on='id', how='left')
     g[INFO] = g[INFO].fillna({'adresse': '', 'nutzungen': '', 'gruppe_nw': '', 'anteil_wohnen': 0, 'kategorie': ''})
     spalten = spalten[:-1] + INFO + ['geometry']
+# Wohnungsmarkt (Phase F): je Wohngebäude Baujahr, Eigentümer, Mittelwerte der Wohnungen, Bodenwert, Lärm
+MARKT = ['baujahr', 'eigentuemer', 'marktmiete_m2', 'preis_m2', 'bodenwert_m2', 'laerm_db', 'leer']
+if D('gebaeude_markt.parquet').exists() and D('wohnungen.parquet').exists():
+    import pandas as pd
+    gk = pd.read_parquet(D('gebaeude_markt.parquet'), columns=['id', 'baujahr', 'eigentuemer', 'bodenwert_m2', 'laerm_db'])
+    wg = pd.read_parquet(D('wohnungen.parquet'), columns=['gebaeude', 'flaeche_m2', 'haushalt', 'marktmiete_m2', 'preis_m2'])
+    wg['leer'] = wg['haushalt'] < 0
+    for c in ('marktmiete_m2', 'preis_m2'): wg[c + '_f'] = wg[c] * wg['flaeche_m2']
+    agg = wg.groupby('gebaeude').agg(fl=('flaeche_m2', 'sum'), mm=('marktmiete_m2_f', 'sum'), pr=('preis_m2_f', 'sum'), leer=('leer', 'sum'))
+    agg['marktmiete_m2'] = (agg['mm'] / agg['fl']).round(2); agg['preis_m2'] = (agg['pr'] / agg['fl']).round(0)
+    gk = gk.merge(agg[['marktmiete_m2', 'preis_m2', 'leer']], left_on='id', right_index=True, how='left')
+    g = g.merge(gk, on='id', how='left')
+    g['baujahr'] = g['baujahr'].fillna(0).astype('int16'); g['eigentuemer'] = g['eigentuemer'].fillna('')
+    g['leer'] = g['leer'].fillna(0).astype('int16')
+    spalten = spalten[:-1] + MARKT + ['geometry']
 g[spalten].to_parquet(Z / 'gebaeude.parquet', compression='zstd', index=False)
+wm = None
+if D('wohnungsmarkt.json').exists() and 'marktmiete_m2' in g:
+    import pandas as pd
+    wm = P.json('daten', 'wohnungsmarkt.json')
+    # Klassengrenzen für die Karte (Quintile der Wohngebäude)
+    wg_ = g[g['wohnungen'] > 0]
+    wm['stufen'] = {c: [round(float(x), 2 if c == 'marktmiete_m2' else 0) for x in np.nanpercentile(wg_[c].replace(0, np.nan).dropna(), [20, 40, 60, 80])]
+                    for c in ('marktmiete_m2', 'preis_m2', 'bodenwert_m2') if wg_[c].notna().any()}
+    if D('umzuege_pruefung.json').exists():
+        wm['umzuege'] = P.json('daten', 'umzuege_pruefung.json')
+        # Stichprobe der Umzüge des ersten Jahres innerhalb des Gebiets als Linien (von Gebäude zu Gebäude)
+        u = pd.read_parquet(D('umzuege.parquet'))
+        u = u[(u['art'] == 0) & (u['jahr'] == 1)]
+        wpos = pd.read_parquet(D('wohnungen.parquet'), columns=['id', 'gebaeude']).merge(g[['id', 'lon', 'lat']].rename(columns={'id': 'gebaeude'}), on='gebaeude')
+        wpos = wpos.set_index('id')
+        u = u.sample(min(len(u), 3000), random_state=1) if len(u) else u
+        a, bz = wpos.reindex(u['von']), wpos.reindex(u['nach'])
+        wm['umzuege_linien'] = [[round(float(x1), 5), round(float(y1), 5), round(float(x2), 5), round(float(y2), 5), int(p_)]
+                                for x1, y1, x2, y2, p_ in zip(a['lon'], a['lat'], bz['lon'], bz['lat'], u['personen']) if np.isfinite(x1) and np.isfinite(x2)]
+    json.dump(wm, open(Z / 'wohnungsmarkt.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    pd.read_parquet(D('wohnungen.parquet')).to_parquet(Z / 'wohnungen.parquet', compression='zstd', index=False)
 
 
 # --- Synthetische Bevölkerung ---
@@ -195,7 +234,7 @@ def pmtiles(gdf, name, layer, minz, maxz):
                             dataset_options={'NAME': layer, 'MINZOOM': minz, 'MAXZOOM': maxz})   # Zoombereich der Datei (GDAL-Vorgabe wäre 0–5)
 
 
-pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'wohnungen', 'einwohner', 'hoehe_quelle'] + [c for c in INFO if c in g] + ['geometry']],
+pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'wohnungen', 'einwohner', 'hoehe_quelle'] + [c for c in INFO + MARKT if c in g] + ['geometry']],
         'gebaeude.pmtiles', 'gebaeude', 13, 16)
 arb = arbeit()
 w = gdf_aus(D('widmung.geojson'))
@@ -257,6 +296,9 @@ ebenen = [
     {'id': 'heatmap', 'datei': 'heat.json', 'art': 'raster-json', 'titel': 'Dichte je Kategorie', 'quelle': 'OSM, Widmung', 'stufe': 'C'},
     {'id': 'verkehr', 'datei': 'netz.json', 'art': 'netz-json', 'titel': 'Kfz-Verkehr (Gravitationsmodell)', 'quelle': quelle('Verkehr'), 'stufe': stufe('Verkehr')},
 ]
+if wm:
+    ebenen.append({'id': 'wohnungsmarkt', 'datei': 'wohnungsmarkt.json', 'art': 'json', 'titel': 'Wohnungsmarkt: Mieten, Preise, Bodenwert',
+                   'layer': 'gebaeude', 'quelle': quelle('Wohnungsmarkt: Mieten'), 'stufe': stufe('Wohnungsmarkt: Mieten')})
 if (Z / 'widmung.pmtiles').exists():
     ebenen.append({'id': 'widmung', 'datei': 'widmung.pmtiles', 'art': 'pmtiles', 'layer': 'widmung', 'titel': 'Flächenwidmung', 'quelle': 'amtlich', 'stufe': 'A'})
 if (Z / 'zaehlstellen.json').exists():

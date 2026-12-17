@@ -1,0 +1,99 @@
+# Wohnungsmarkt (Phase F): Wohnungen, Bauperiode, Rechtsverhältnis, Mieten, Kaufpreise und Bodenwert.
+# Herkunft je Wert: A amtlich, B national, L Literatur, S Spielmechanik (eigene Annahme). Die Daten selbst kommen aus
+# staedte/_national/AT (Statistik Austria) bzw. staedte/_national/DE (Zensus 2022); hier stehen nur Modellannahmen.
+
+nutzflaeche_anteil = 0.80     # L: Wohnnutzfläche / Wohn-Bruttogeschoßfläche (übliche Verhältniszahl 0,75–0,85)
+streuung_flaeche = 0.30       # S: lognormale Streuung der Wohnungsgrößen innerhalb eines Gebäudes
+flaeche_min = 22              # S: kleinste Wohnung (m²)
+flaeche_max = 350             # S: größte Wohnung (m²); übrige Wohnfläche großer Häuser gilt als nicht als Wohnung genutzt
+seed = 20261217
+
+[bauperiode]
+# AT: Es gibt kein offenes Baujahr je Gebäude. Verteilung der Hauptwohnsitzwohnungen nach Bauperiode je Bundesland
+# und Gemeindegrößenklasse (Mikrozensus, B); welche Gebäude alt sind, entscheidet eine Ordnung (S): Abstand zum
+# historischen Kern (ältestes Drittel der OSM-Merkmale historic/heritage/start_date), dazu Zufall.
+# DE: Wohnungen nach Baujahresklassen im 100-m-Gitter (Zensus 2022, A), innerhalb der Zelle wie oben geordnet.
+grenzen = [1919, 1945, 1961, 1971, 1981, 1991, 2001, 2011, 2026]   # Obergrenzen (ausschließlich) der AT-Perioden
+streuung_rang = 0.35          # S: Gewicht des Zufalls in der Ordnung (0 = streng nach Abstand zum Kern, 1 = rein zufällig)
+historisch_bis = 1918         # OSM historic/heritage ohne Jahreszahl: vor 1919
+nutzungsdauer = 80            # L: wirtschaftliche Nutzungsdauer (Jahre) für den Gebäudewert
+
+[rechtsverhaeltnis]
+# AT: Anteile in Gebäuden mit 1–2 und mit 3+ Wohnungen je Bundesland (Mikrozensus 2025, B). Gemeinde- und
+# Genossenschaftswohnungen liegen in ganzen Häusern: Wahl der Häuser nach ihrer Bauperiode (Anteile je Periode, B).
+# Innerhalb privater Häuser: Eigentum und Miete je Haushalt nach Haushaltsgröße (Faktoren aus Tabelle 1.3, B).
+# DE: Eigentümerquote im 100-m-Gitter (Zensus 2022, A); Miete sonst privat (keine Aufteilung nach Vermieter).
+staedtischer_zuschlag = true  # Anteile nach Gemeindegrößenklasse statt nur Bundesland (Verhältnis zur Gesamtzahl)
+
+[miete]
+# AT: Nettomiete (ohne Betriebskosten) je m² nach Bundesland, Rechtsverhältnis, Bauperiode, Gemeindegröße und
+# Mietvertragsdauer (Mikrozensus 2025, B). Marktmiete (Neuvertrag) = Wert für "bis unter 2 Jahre".
+# DE: Nettokaltmiete im 100-m-Gitter (Zensus 2022, A) dient nur der Prüfung; das Niveau je Gemeinde kommt aus dem
+# Gitter (Mittel), die Lage aus dem Lagemodell.
+lage_anteil = 0.6             # L: Mieten reagieren schwächer auf die Lage als Kaufpreise (Elastizität 0,5–0,7 des Preises)
+dauer_klassen = [[0, 2], [2, 5], [5, 10], [10, 20], [20, 30], [30, 50]]   # Jahre, wie Mikrozensus
+
+[preis]
+# AT: Kaufpreise je m² Wohnfläche je Bezirk × Bauperiode × Wohnfläche (Immobilien-Durchschnittspreise 2025, A).
+# Wohnungen: Mittel aus "ohne" und "mit Außenfläche"; Häuser (1–2 Wohnungen): Grundstückskategorie B.
+# DE: keine offenen Kaufpreise; Kaufpreis = Jahresnettokaltmiete × Vervielfältiger (L, Stufe C ausgewiesen).
+vervielfaeltiger_de = 28      # L: Kaufpreisfaktor für Wohnungen in deutschen Großstädten mit angespanntem Markt (25–32)
+
+[lage]
+# Hedonisches Lagemodell (L): ln(Preis) = Basis (amtlich, je Bezirk) + Summe der Lageeffekte, je Bezirk auf Mittel 0
+# gesetzt, damit das amtliche Niveau erhalten bleibt.
+arbeitsplaetze_min = 30       # Erreichbarkeit: Arbeitsplätze in 30 min mit den Öffis (sonst Rad)
+e_arbeitsplaetze = 0.10       # L: Elastizität (Literatur 0,05–0,2; Osland und Thorsen 2008, Ahlfeldt 2011)
+versorgung_min = 10           # Einrichtungen in 10 min zu Fuß
+versorgung = ["Supermarkt", "Bäckerei", "Apotheke", "Arztpraxis", "Volksschule", "Kindergarten", "Café", "Restaurant"]
+e_versorgung = 0.03           # L: Elastizität der Zahl erreichbarer Einrichtungen
+gruen_radius_m = 300
+b_gruen = 0.12                # L: +12 % bei vollem Freiraum im Umkreis (Literatur 5–20 %; Brander und Koetse 2011)
+# Freiraum = Fläche ohne Siedlungsnutzung (Wald, Wiesen, Wasser; Realnutzung bzw. OSM) und Grünanlagen (Kategorie erholung)
+gruen_kategorien = ["erholung"]
+laerm_schwelle_db = 55        # L: ab hier Preisabschlag (Lden)
+b_laerm = -0.006              # L: je dB über der Schwelle (Noise Sensitivity Depreciation Index 0,4–0,8 %; Nelson 2004)
+laerm_konstante = 29          # S: Lden ≈ 10·lg(Kfz je Tag × 10 m / Abstand) + 29 (≈ 65 dB bei 10 000 Kfz in 25 m, RLS-19)
+laerm_radius_m = 150
+
+[bodenwert]
+# Bodenwert = Verkehrswert der Wohnungen − Gebäudewert, je m² Grund; Grund je Gebäude = Grundfläche / GRZ des Umfelds.
+# Ausbreitung über die Nachbarschaft wie in Cities: Skylines (S), Prüfung gegen Baugrundpreise je Gemeinde (A, AT).
+baukosten_m2_bgf = 3300       # L/S: Herstellungskosten je m² BGF ohne Grund, 2025 (Baukostenindex, Richtwerte 3 000–3 600)
+restwert_min = 0.30           # S: Mindestrestwert alter Gebäude (Instandhaltung)
+grz_min = 0.12                # S: Grundflächenzahl, unter der nicht mehr verdichtet gerechnet wird
+raster_m = 50
+glaettung_m = 120             # S: Ausbreitung (Gauß, Standardabweichung)
+
+[umzuege]
+# Schritt umzuege: Wohnungsmarkt über mehrere Jahre im Rechenkern (stadtsim-wohnen). Prüfung gegen die Binnenwanderung
+# (Statistik Austria, Personen je Jahr), die nicht in das Modell eingeht.
+jahre = 5
+# Umzugswunsch der Mieter aus der Mietvertragsdauer (Mikrozensus 2025, B): Jahreswahrscheinlichkeit = 1 − 2^(−1/Median),
+# Median nach Rechtsverhältnis × Bundesland / Österreich × Alter / alle (Einpersonenhaushalte nach Alter)
+rate_eigentum = 0.03          # L: Eigentümer ziehen selten um (2–4 % je Jahr in AT/DE)
+rate_sonstige = 0.06          # S: unentgeltlich Wohnende (bei Verwandten u. Ä.)
+anteil_weg = 0.30             # S: Anteil der Umziehenden, die das Gebiet verlassen (ersetzt durch Zuzug gleicher Größe)
+kandidaten = 40               # S: freie Wohnungen in der Auswahl je Haushalt
+# Logit der Wohnungswahl (L: Größenordnungen wie in UrbanSim und SILO, Moeckel 2017; hier nicht geschätzt)
+b_platz = 2.0                 # Abweichung von der Sollfläche (|ln Fläche/Soll|)
+b_kosten = 1.5                # ln(Wohnkosten / Budget)
+b_ueber_budget = 3.0          # je Budgetanteil über dem Budget
+b_lage = 1.0                  # ln(Lagefaktor)
+b_arbeit_km = 0.08            # je km Luftlinie zum Arbeitsort
+b_distanz_km = 0.15           # L: je km von der bisherigen Wohnung (Umzüge sind meist kurz; Distanzabfall z. B. Clark und Huang 2004)
+b_gemeinde = 0.8              # in der bisherigen Gemeinde bleiben
+b_bleiben = 1.0               # in der bisherigen Wohnung bleiben (Umzugskosten)
+budget_anteil = 0.35          # L: tragbare Wohnkosten in % des Nettoeinkommens
+annuitaet_monat = 0.0045      # L: Monatsrate je Euro Kaufpreis (Zins und Tilgung, 25 Jahre, ca. 3,5 %)
+m2_basis = 40                 # L: Sollfläche 40 m² + 20 m² je weitere Person
+m2_je_person = 20
+sozial_einkommen_max = 4500   # L: Einkommensgrenze für geförderte Wohnungen (Wohnbauförderung, netto je Monat, Haushalt)
+mietanpassung = 0.01          # S: Marktmiete +1 % je Prozentpunkt Leerstand unter dem Ausgangswert der Zone
+mietanpassung_max = 0.06
+zone_m = 500
+# Einkommen (netto je Monat): Erwerbstätige aus dem Personalaufwand ihres Betriebs (Phase E), sonst Pauschalen (L/S)
+lohnnebenkosten = 1.30        # L: Personalaufwand / Bruttolohn
+netto_anteil = 0.68           # L: netto / brutto (Durchschnitt)
+pension_netto = 1500          # L: mittlere Nettopension je Monat (Statistik Austria, Pensionsstatistik, gerundet)
+sonst_netto = 700             # S: Studierende, Arbeitslose u. Ä. (Beihilfen, Studienbeihilfe)

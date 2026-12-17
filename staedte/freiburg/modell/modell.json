@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-17",
- "commit": "653a1a2",
+ "commit": "55ba202",
  "ebenen": [
   {
    "id": "inseln",
@@ -77,6 +77,15 @@
    "titel": "Kfz-Verkehr (Gravitationsmodell)",
    "quelle": "verschachteltes Logit (Fahrzeug je Tour, Gehen/Öffis/Mitfahren je Weg) auf R5-Reisezeiten",
    "stufe": "S/L"
+  },
+  {
+   "id": "wohnungsmarkt",
+   "datei": "wohnungsmarkt.json",
+   "art": "json",
+   "titel": "Wohnungsmarkt: Mieten, Preise, Bodenwert",
+   "layer": "gebaeude",
+   "quelle": "Mieten: Niveau je Gemeinde aus der Zensus-Nettokaltmiete (Gitter), Lagefaktor hedonisch; Kaufpreise: Jahresmiete × Vervielfältiger (Literatur, keine offenen Kaufpreise)",
+   "stufe": "A/C"
   },
   {
    "id": "arbeit",
@@ -269,6 +278,30 @@
    "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
    "stufe": "C",
    "guete": "Kennzahlen aus Österreich übertragen; Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.37, 47 0.88, 55 0.21, 56 1.48; übrige Branchen per Konstruktion 1. 1001 von 14642 Betrieben mit Verlust"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Wohnungen und Rechtsverhältnis",
+   "quelle": "Zensus 2022: Eigentümerquote und Baujahr der Wohnungen im 100-m-Gitter",
+   "stufe": "A/S",
+   "guete": "179333 Wohnungen, 6.4 % ohne Haushalt im Modell; Eigentum 38 %, private Miete 62 %; Leerstandsquote laut Zensus (Median der Zellen) 9.2 %"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Mieten und Kaufpreise",
+   "quelle": "Mieten: Niveau je Gemeinde aus der Zensus-Nettokaltmiete (Gitter), Lagefaktor hedonisch; Kaufpreise: Jahresmiete × Vervielfältiger (Literatur, keine offenen Kaufpreise)",
+   "stufe": "A/C",
+   "guete": "Nettokaltmiete privat 9.47 € je m²; Prüfung je 100-m-Zelle gegen den Zensus: Korrelation 0.428, mittlere Abweichung 14.6 % (3947 Zellen)"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Straßenlärm",
+   "stufe": "–",
+   "guete": "62.1 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Umzüge",
+   "quelle": "Rechenkern (stadtsim-wohnen): Umzugswunsch aus der Mietvertragsdauer (Mikrozensus 2025) bzw. Literatur (Eigentümer), Wohnungswahl per Logit (Fläche, Kosten zum Einkommen, Lage, Arbeitsweg), Marktmiete nach Leerstand",
+   "stufe": "C/L/S",
+   "guete": "5 Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden 67.4, zwischen den Gemeinden des Gebiets 23.0, Wegzug 46.4 (angenommener Anteil); Umzugsweite Median 3.4 km"
   },
   {
    "ebene": "Touristenverkehr (Pkw)",

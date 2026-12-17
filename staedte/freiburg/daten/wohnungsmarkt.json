@@ -1,0 +1,33 @@
+{
+ "wohnungen": 179333,
+ "bewohnt": 167905,
+ "leer": 11428,
+ "leerstand_prozent": 6.4,
+ "rechtsverhaeltnis_prozent": {
+  "miete": 62.4,
+  "hauseigentum": 20.5,
+  "wohnungseigentum": 17.1
+ },
+ "baujahr_quelle": {
+  "zensus": 53205,
+  "zensus_gemeinde": 1100,
+  "osm": 156
+ },
+ "miete_m2_mittel": {
+  "miete": 9.47
+ },
+ "uebertragen_wohnungen": 0,
+ "marktmiete_m2_median": 9.69,
+ "preis_m2_median": 3246.0,
+ "lage": {
+  "laerm_ueber_55db_prozent": 62.1,
+  "gruen_mittel": 0.375
+ },
+ "miete_gegen_zensus": {
+  "zellen": 3947,
+  "korrelation": 0.428,
+  "rangkorrelation": 0.42,
+  "mittlere_abweichung_prozent": 14.6
+ },
+ "zensus_leerstand_prozent": 9.2
+}

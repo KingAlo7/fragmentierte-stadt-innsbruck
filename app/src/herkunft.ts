@@ -9,6 +9,7 @@ const THEMEN: [string, RegExp][] = [
   ['Bevölkerung', /^(Einwohner|Bevölkerung|Alter|Haushalte|Wohnungen|Synthetische)/],
   ['Arbeit', /^(Betriebe|Erwerbs)/],
   ['Wirtschaft', /^(Wirtschaft:|Gemeindefinanzen)/],
+  ['Wohnungsmarkt', /^Wohnungsmarkt/],
   ['Verkehr', /^(Verkehrsmittel|Verkehrssimulation|Wirtschaftsverkehr|Lkw|Linienbusse|Touristen|Erreichbarkeit|Prüfung Öffi)/],
   ['Frühere Modelle', /^Verkehrsmodell \(Kfz\)/],
 ];

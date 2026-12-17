@@ -160,6 +160,66 @@ def zeilen(P):
                 z.append(('Gemeindefinanzen', 'Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert', 'A/L',
                           f"simulierte Kommunalsteuer {ks / 1e6:.0f} Mio. € gegen amtliche Gemeindeabgaben insgesamt {ab_ / 1e6:.0f} Mio. € (2019, "
                           'einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)'))
+    wm = D('wohnungsmarkt.json')
+    if wm:
+        rv = wm['rechtsverhaeltnis_prozent']; at = 'mikrozensus_bundesland_prozent' in wm
+        eig = rv.get('hauseigentum', 0) + rv.get('wohnungseigentum', 0)
+        teil = f"Eigentum {eig:.0f} %, private Miete {rv.get('miete', 0):.0f} %" + (
+            f", Gemeinde {rv.get('gemeinde', 0):.0f} %, Genossenschaft {rv.get('genossenschaft', 0):.0f} %, sonstige {rv.get('sonstige', 0):.0f} %" if at else '')
+        if at:
+            mz = wm['mikrozensus_bundesland_prozent']
+            vgl = (f"; Bundesland laut Mikrozensus Eigentum {mz['hauseigentum'] + mz['wohnungseigentum']:.0f} %, Miete {mz['andere_hauptmiete']:.0f} %, "
+                   f"Gemeinde {mz['gemeinde']:.0f} %, Genossenschaft {mz['genossenschaft']:.0f} % (das Gebiet ist städtischer)")
+        z.append(('Wohnungsmarkt: Wohnungen und Rechtsverhältnis',
+                  'Mikrozensus Wohnen 2025 (Rechtsverhältnis nach Gebäudegröße, Bundesland, Gemeindegröße und Haushaltsgröße; Gemeinde- und '
+                  'Genossenschaftshäuser nach Bauperiode)' if at else 'Zensus 2022: Eigentümerquote und Baujahr der Wohnungen im 100-m-Gitter',
+                  'B/S' if at else 'A/S',
+                  f"{wm['wohnungen']} Wohnungen, {wm['leerstand_prozent']} % ohne Haushalt im Modell; {teil}" + (vgl if at else
+                  f"; Leerstandsquote laut Zensus (Median der Zellen) {wm.get('zensus_leerstand_prozent', '–')} %")))
+        mm = wm['miete_m2_mittel']
+        if at:
+            z.append(('Wohnungsmarkt: Mieten und Kaufpreise', 'Mieten: Mikrozensus 2025 je Bundesland nach Rechtsverhältnis, Bauperiode, '
+                      'Gemeindegröße und Mietvertragsdauer; Kaufpreise: Immobilien-Durchschnittspreise 2025 je Bezirk, Bauperiode und Wohnfläche '
+                      '(Statistik Austria); Lagefaktor hedonisch (Arbeitsplätze in 30 min, Versorgung, Freiraum, Straßenlärm)', 'A/B/L',
+                      f"Nettomiete je m²: privat {mm.get('miete', 0):.2f} €, Gemeinde {mm.get('gemeinde', 0):.2f} €, Genossenschaft "
+                      f"{mm.get('genossenschaft', 0):.2f} €; Neuvertrag (Median) {wm['marktmiete_m2_median']:.2f} €; Kaufpreis (Median) "
+                      f"{wm['preis_m2_median']:,.0f} € je m²".replace(',', ' ')))
+            bw = wm.get('bodenwert_gegen_baugrund')
+            if bw:
+                z.append(('Wohnungsmarkt: Bodenwert', 'Verkehrswert der Wohnungen minus Gebäudewert je m² Grund, über die Nachbarschaft '
+                          'ausgebreitet', 'L/S', f"Prüfung ohne Anpassung gegen die Baugrundpreise je Gemeinde (Statistik Austria, "
+                          f"{len(bw['gemeinden'])} Gemeinden, Häuser mit 1–2 Wohnungen): Rangkorrelation {bw['rangkorrelation']}, "
+                          f"Median simuliert/amtlich {bw['median_verhaeltnis']}, mittlere Abweichung {bw['mittlere_abweichung_prozent']} %"))
+            if wm.get('uebertragen_wohnungen'):
+                z.append(('Bekannte Schwäche', 'Wohnungsmarkt jenseits der Grenze', '–', f"{wm['uebertragen_wohnungen']} Wohnungen in Gemeinden "
+                          'jenseits der Staatsgrenze: österreichische Mieten und Preise des Nachbarbezirks übertragen'))
+            z.append(('Bekannte Schwäche', 'Bauperiode', '–', 'kein offenes Baujahr je Gebäude in Österreich: Verteilung je Gemeinde aus dem '
+                      'Mikrozensus, welches Gebäude alt ist, nur geschätzt (Abstand zu alten Gebäuden laut OSM)'))
+        else:
+            mz_ = wm.get('miete_gegen_zensus', {})
+            z.append(('Wohnungsmarkt: Mieten und Kaufpreise', 'Mieten: Niveau je Gemeinde aus der Zensus-Nettokaltmiete (Gitter), Lagefaktor '
+                      'hedonisch; Kaufpreise: Jahresmiete × Vervielfältiger (Literatur, keine offenen Kaufpreise)', 'A/C',
+                      f"Nettokaltmiete privat {mm.get('miete', 0):.2f} € je m²; Prüfung je 100-m-Zelle gegen den Zensus: Korrelation "
+                      f"{mz_.get('korrelation', '–')}, mittlere Abweichung {mz_.get('mittlere_abweichung_prozent', '–')} % ({mz_.get('zellen', 0)} Zellen)"))
+        z.append(('Bekannte Schwäche', 'Straßenlärm', '–', f"{wm['lage']['laerm_ueber_55db_prozent']} % der Wohnungen über 55 dB (Lden) nach einer "
+                  'einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G'))
+    uz = D('umzuege_pruefung.json')
+    if uz:
+        sj = uz['simuliert_je_1000']
+        txt = (f"{len(uz['jahre'])} Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden {sj['innerhalb_gemeinde']}, zwischen den Gemeinden "
+               f"des Gebiets {sj['zwischen_gemeinden_im_gebiet']}, Wegzug {sj['weg_aus_dem_gebiet']} (angenommener Anteil)"
+               + (f"; Umzugsweite Median {uz['umzugsweite_km']['median']} km" if 'umzugsweite_km' in uz else ''))
+        if 'amtlich' in uz:
+            aj = uz['amtlich']['je_1000']
+            txt += (f"; Prüfung ohne Anpassung gegen die Binnenwanderung ({uz['amtlich']['quelle'].split('Österreichs ')[-1]}): innerhalb "
+                    f"{aj['innerhalb_gemeinde']} (Verhältnis {uz['verhaeltnis_je_1000']['innerhalb_gemeinde']}), zwischen den Gemeinden "
+                    f"{aj['zwischen_gemeinden_im_gebiet']} (Verhältnis {uz['verhaeltnis_je_1000']['zwischen_gemeinden_im_gebiet']})")
+        z.append(('Wohnungsmarkt: Umzüge', 'Rechenkern (stadtsim-wohnen): Umzugswunsch aus der Mietvertragsdauer (Mikrozensus 2025) bzw. '
+                  'Literatur (Eigentümer), Wohnungswahl per Logit (Fläche, Kosten zum Einkommen, Lage, Arbeitsweg), Marktmiete nach Leerstand',
+                  'B/L/S' if 'amtlich' in uz else 'C/L/S', txt))
+        if 'amtlich' in uz and uz['verhaeltnis_je_1000']['zwischen_gemeinden_im_gebiet'] > 1.5:
+            z.append(('Bekannte Schwäche', 'Umzüge zwischen Gemeinden', '–', 'zu viele Umzüge zwischen den Gemeinden des Gebiets: die Bindung an '
+                      'die Gemeinde (Familie, Schule, Vereine) ist in der Wohnungswahl nur grob abgebildet; die Logit-Gewichte sind nicht geschätzt'))
     tp = D('touristen_pruefung.json')
     if tp and 'fahrten' in tp:
         z.append(('Touristenverkehr (Pkw)', f"Gäste und Ankünfte: {tp['quelle']}; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen", 'A/S',

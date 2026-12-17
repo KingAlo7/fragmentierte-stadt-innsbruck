@@ -171,6 +171,25 @@ pub struct Modell {
     pub haushalte: Vec<Haushalt>,
     pub personen: Vec<Person>,
     pub betriebe: Vec<Betrieb>,
+    /// Wohnungen mit Rechtsverhältnis, Miete und Preis (Phase F; leer, wenn das Modell keine wohnungen.parquet hat)
+    pub wohnungen: Vec<Wohnung>,
+}
+
+/// Eine Wohnung (Schritt wohnungsmarkt).
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Wohnung {
+    pub id: i64,
+    pub gebaeude: i64,
+    pub flaeche_m2: f64,
+    /// Haushalt (-1 = leer)
+    pub haushalt: i64,
+    /// hauseigentum, wohnungseigentum, gemeinde, genossenschaft, miete, sonstige oder leer
+    pub rechtsverhaeltnis: String,
+    pub mietdauer: Option<f64>,
+    /// bezahlte Nettomiete je m² (nur Mieter)
+    pub miete_m2: Option<f64>,
+    pub marktmiete_m2: f64,
+    pub preis_m2: f64,
 }
 
 impl Modell {
@@ -187,7 +206,9 @@ impl Modell {
         let haushalte = haushalte_laden(&ordner.join("haushalte.parquet"))?;
         let personen = personen_laden(&ordner.join("personen.parquet"))?;
         let betriebe = betriebe_laden(&ordner.join("betriebe.parquet"))?;
-        Ok(Modell { ordner, meta, gebaeude, haushalte, personen, betriebe })
+        let w = ordner.join("wohnungen.parquet");
+        let wohnungen = if w.exists() { wohnungen_laden(&w)? } else { Vec::new() };
+        Ok(Modell { ordner, meta, gebaeude, haushalte, personen, betriebe, wohnungen })
     }
 }
 
@@ -295,6 +316,24 @@ fn betriebe_laden(pfad: &Path) -> Result<Vec<Betrieb>> {
                 quelle: text(&b, "quelle", i)?,
                 oeffnungszeiten: text(&b, "oeffnungszeiten", i)?,
             });
+        }
+    }
+    Ok(out)
+}
+
+fn wohnungen_laden(pfad: &Path) -> Result<Vec<Wohnung>> {
+    let felder = ["id", "gebaeude", "flaeche_m2", "haushalt", "rechtsverhaeltnis", "mietdauer", "miete_m2", "marktmiete_m2", "preis_m2"];
+    let wert = |a: &Float64Array, i: usize| if a.is_null(i) || a.value(i).is_nan() { None } else { Some(a.value(i)) };
+    let mut out = Vec::new();
+    for batch in lesen(pfad, &felder)? {
+        let b = batch?;
+        let (id, geb, hh) = (spalte::<Int64Array>(&b, "id")?, spalte::<Int64Array>(&b, "gebaeude")?, spalte::<Int64Array>(&b, "haushalt")?);
+        let (fl, md, mi) = (spalte::<Float64Array>(&b, "flaeche_m2")?, spalte::<Float64Array>(&b, "mietdauer")?, spalte::<Float64Array>(&b, "miete_m2")?);
+        let (mm, pr) = (spalte::<Float64Array>(&b, "marktmiete_m2")?, spalte::<Float64Array>(&b, "preis_m2")?);
+        for i in 0..b.num_rows() {
+            out.push(Wohnung { id: id.value(i), gebaeude: geb.value(i), flaeche_m2: fl.value(i), haushalt: hh.value(i),
+                rechtsverhaeltnis: text(&b, "rechtsverhaeltnis", i)?, mietdauer: wert(md, i), miete_m2: wert(mi, i),
+                marktmiete_m2: wert(mm, i).unwrap_or(0.0), preis_m2: wert(pr, i).unwrap_or(0.0) });
         }
     }
     Ok(out)

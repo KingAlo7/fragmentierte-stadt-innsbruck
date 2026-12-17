@@ -16,7 +16,7 @@
  ],
  "epsg": 32632,
  "erstellt": "2026-12-17",
- "commit": "653a1a2",
+ "commit": "55ba202",
  "ebenen": [
   {
    "id": "inseln",
@@ -77,6 +77,15 @@
    "titel": "Kfz-Verkehr (Gravitationsmodell)",
    "quelle": "verschachteltes Logit (Fahrzeug je Tour, Gehen/Öffis/Mitfahren je Weg) auf R5-Reisezeiten",
    "stufe": "S/L"
+  },
+  {
+   "id": "wohnungsmarkt",
+   "datei": "wohnungsmarkt.json",
+   "art": "json",
+   "titel": "Wohnungsmarkt: Mieten, Preise, Bodenwert",
+   "layer": "gebaeude",
+   "quelle": "Mieten: Mikrozensus 2025 je Bundesland nach Rechtsverhältnis, Bauperiode, Gemeindegröße und Mietvertragsdauer; Kaufpreise: Immobilien-Durchschnittspreise 2025 je Bezirk, Bauperiode und Wohnfläche (Statistik Austria); Lagefaktor hedonisch (Arbeitsplätze in 30 min, Versorgung, Freiraum, Straßenlärm)",
+   "stufe": "A/B/L"
   },
   {
    "id": "widmung",
@@ -298,6 +307,48 @@
    "quelle": "Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert",
    "stufe": "A/L",
    "guete": "simulierte Kommunalsteuer 126 Mio. € gegen amtliche Gemeindeabgaben insgesamt 119 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Wohnungen und Rechtsverhältnis",
+   "quelle": "Mikrozensus Wohnen 2025 (Rechtsverhältnis nach Gebäudegröße, Bundesland, Gemeindegröße und Haushaltsgröße; Gemeinde- und Genossenschaftshäuser nach Bauperiode)",
+   "stufe": "B/S",
+   "guete": "104531 Wohnungen, 17.7 % ohne Haushalt im Modell; Eigentum 39 %, private Miete 33 %, Gemeinde 6 %, Genossenschaft 12 %, sonstige 10 %; Bundesland laut Mikrozensus Eigentum 54 %, Miete 20 %, Gemeinde 4 %, Genossenschaft 9 % (das Gebiet ist städtischer)"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Mieten und Kaufpreise",
+   "quelle": "Mieten: Mikrozensus 2025 je Bundesland nach Rechtsverhältnis, Bauperiode, Gemeindegröße und Mietvertragsdauer; Kaufpreise: Immobilien-Durchschnittspreise 2025 je Bezirk, Bauperiode und Wohnfläche (Statistik Austria); Lagefaktor hedonisch (Arbeitsplätze in 30 min, Versorgung, Freiraum, Straßenlärm)",
+   "stufe": "A/B/L",
+   "guete": "Nettomiete je m²: privat 12.55 €  Gemeinde 6.21 €  Genossenschaft 6.68 €; Neuvertrag (Median) 15.34 €; Kaufpreis (Median) 5 191 € je m²"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Bodenwert",
+   "quelle": "Verkehrswert der Wohnungen minus Gebäudewert je m² Grund, über die Nachbarschaft ausgebreitet",
+   "stufe": "L/S",
+   "guete": "Prüfung ohne Anpassung gegen die Baugrundpreise je Gemeinde (Statistik Austria, 13 Gemeinden, Häuser mit 1–2 Wohnungen): Rangkorrelation 0.654, Median simuliert/amtlich 0.94, mittlere Abweichung 28.2 %"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Bauperiode",
+   "stufe": "–",
+   "guete": "kein offenes Baujahr je Gebäude in Österreich: Verteilung je Gemeinde aus dem Mikrozensus, welches Gebäude alt ist, nur geschätzt (Abstand zu alten Gebäuden laut OSM)"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Straßenlärm",
+   "stufe": "–",
+   "guete": "69.0 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Umzüge",
+   "quelle": "Rechenkern (stadtsim-wohnen): Umzugswunsch aus der Mietvertragsdauer (Mikrozensus 2025) bzw. Literatur (Eigentümer), Wohnungswahl per Logit (Fläche, Kosten zum Einkommen, Lage, Arbeitsweg), Marktmiete nach Leerstand",
+   "stufe": "B/L/S",
+   "guete": "5 Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden 74.1, zwischen den Gemeinden des Gebiets 17.1, Wegzug 46.9 (angenommener Anteil); Umzugsweite Median 2.4 km; Prüfung ohne Anpassung gegen die Binnenwanderung (2020–2024 (Mittel je Jahr)): innerhalb 69.3 (Verhältnis 1.07), zwischen den Gemeinden 11.1 (Verhältnis 1.54)"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Umzüge zwischen Gemeinden",
+   "stufe": "–",
+   "guete": "zu viele Umzüge zwischen den Gemeinden des Gebiets: die Bindung an die Gemeinde (Familie, Schule, Vereine) ist in der Wohnungswahl nur grob abgebildet; die Logit-Gewichte sind nicht geschätzt"
   },
   {
    "ebene": "Touristenverkehr (Pkw)",

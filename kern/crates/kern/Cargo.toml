@@ -18,3 +18,7 @@ rayon.workspace = true
 [[bin]]
 name = "stadtsim-verkehr"
 path = "src/bin/verkehr.rs"
+
+[[bin]]
+name = "stadtsim-wohnen"
+path = "src/bin/wohnen.rs"

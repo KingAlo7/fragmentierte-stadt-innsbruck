@@ -11,11 +11,12 @@ import { gebaeude } from './ansichten/gebaeude';
 import { erreichbarkeit } from './ansichten/erreichbarkeit';
 import { bevoelkerung } from './ansichten/bevoelkerung';
 import { arbeit } from './ansichten/arbeit';
+import { wohnen } from './ansichten/wohnen';
 import { OVERLAYS } from './ansichten/ebenen';
 import { simPanel } from './sim';
 import { herkunftHtml } from './herkunft';
 
-const ANSICHTEN: Ansicht[] = [gebaeude, bevoelkerung, arbeit, wirtschaft, verkehrsfluss, erreichbarkeit];
+const ANSICHTEN: Ansicht[] = [gebaeude, bevoelkerung, arbeit, wirtschaft, wohnen, verkehrsfluss, erreichbarkeit];
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 
 maplibregl.addProtocol('pmtiles', new Protocol().tile);

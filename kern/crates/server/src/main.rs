@@ -6,7 +6,7 @@
 //! GET  /staedte/<id>/modell/...   Stadtmodell (statische Dateien, wie auf GitHub Pages)
 //! GET  /api/staedte               Liste der Städte mit Modell (aus modell.json)
 //! GET  /api/status                Version und Schema
-//! GET  /api/gebaeude/<id>/<nr>     ein Gebäude mit Haushalten und Personen (Inspektor)
+//! GET  /api/gebaeude/<id>/<nr>     ein Gebäude mit Haushalten, Personen und Wohnungen (Miete, Rechtsverhältnis; Inspektor)
 //! GET  /api/betrieb/<id>/<nr>      ein Betrieb mit seinen Beschäftigten aus dem Gebiet (Inspektor)
 //! GET  /api/person/<id>/<nr>       Tagesablauf einer Person: Aktivitäten, Wege, Routen der Autofahrten (Inspektor)
 //! WS   /api/sim/<id>?seed=1&dt=15  Simulationslauf: sendet nach jedem Schritt die Kennzahlen als JSON;
@@ -44,6 +44,7 @@ struct Bestand {
     pers_je_haushalt: HashMap<i64, Vec<usize>>,
     pers_je_betrieb: HashMap<i64, Vec<usize>>,
     hh_gebaeude: HashMap<i64, i64>,
+    whg_je_gebaeude: HashMap<i64, Vec<usize>>,
 }
 
 impl Bestand {
@@ -63,7 +64,11 @@ impl Bestand {
             }
         }
         let hh_gebaeude = modell.haushalte.iter().map(|h| (h.id, h.gebaeude)).collect();
-        Bestand { modell, hh_je_gebaeude, pers_je_haushalt, pers_je_betrieb, hh_gebaeude }
+        let mut whg_je_gebaeude: HashMap<i64, Vec<usize>> = HashMap::new();
+        for (i, w) in modell.wohnungen.iter().enumerate() {
+            whg_je_gebaeude.entry(w.gebaeude).or_default().push(i);
+        }
+        Bestand { modell, hh_je_gebaeude, pers_je_haushalt, pers_je_betrieb, hh_gebaeude, whg_je_gebaeude }
     }
 }
 
@@ -162,7 +167,8 @@ async fn gebaeude(Path((id, nr)): Path<(String, i64)>, State(app): State<App>) -
                 .collect()
         })
         .unwrap_or_default();
-    Json(serde_json::json!({"gebaeude": g, "haushalte": hh})).into_response()
+    let whg: Vec<&stadtsim_kern::Wohnung> = b.whg_je_gebaeude.get(&nr).map(|v| v.iter().map(|&i| &m.wohnungen[i]).collect()).unwrap_or_default();
+    Json(serde_json::json!({"gebaeude": g, "haushalte": hh, "wohnungen": whg})).into_response()
 }
 
 /// Ein Betrieb mit den Personen aus dem Gebiet, die dort arbeiten (Alter, Geschlecht, Wohngebäude).
