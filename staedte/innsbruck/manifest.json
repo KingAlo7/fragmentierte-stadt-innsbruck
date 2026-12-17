@@ -381,6 +381,8 @@
     "daten/kfz_routen.parquet": "8e71b03a1c74305df292e07eaa9f56d162debaaa09c5c93cb6d27bd38142b83d",
     "daten/betriebe_bilanz.parquet": "07591a0884f38f952af704679ff8c7a9a401dd6d94e86c7071786c9d5e5d607c",
     "daten/wirtschaft.json": "ffe1c34b1f96a09ae4931c1f24788314c5c9aa3539f38321e0cde2a82c80419c",
+    "daten/gebaeude_info.parquet": "f959691e58b16376a4debc544c5fd8e5e6c6334d1ff25cee3a454d26bc6e737f",
+    "daten/reisezeiten.npz": "419c7ae09e094a4b71eca2458d5da6d87695b704c105e03f7bc9830968dd648f",
     "daten/gebaeude.parquet": "a77c9ce357abdd7cb5ba90756b6ed5fde755fb4a01d67f21c2a34dfe3d70b99c",
     "daten/flaechen.json": "a5341f5234a96271ec09b85ef2a897c9f5b543e6e6a9b85dcb14527b34c59ad5",
     "daten/flaechen_wohnen.json": "66566be486c1a0e517c1e04aa66855d9c82a1f8099daeaf9c30c5df14005273f",
@@ -389,20 +391,22 @@
     "daten/lines.geojson": "55b88741a61e4de68483db7d380efd4eac768919422ba43bdb7f6dbbec4098ff",
     "daten/heat.json": "189ef83b81af7847e75c55f96e30cbc51b8912dcdaac53000b4e84658fb928c0",
     "daten/netz.json": "1a9397b9f8eeeb923645d78a60493729aecc21d47afb717f5caf3a2fa88f6773",
+    "/stadtsim/vorgaben/gebaeude.toml": "8b62c9ca724819c814d05a1f655fa780ba1fb0fd15ba56537a492bbc5cb867ac",
+    "/stadtsim/erreichbarkeit_export.py": "19aec008490533c092900e06ce8e3ee3ed35d5f9beadf1a472c4ad5ee53ae452",
     "/stadtsim/verkehrsfluss.py": "7995ff479336b29db642129bbc7d910ff86e2d02ceaa8237494b6b8663dc4592",
     "stadt.toml": "95bd5c4bb024b732d80e7a921d50e4c18bdf40e395810d49007cb05c948102bd",
     "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
     "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
-    "/stadtsim/schritte/export.py": "1bd7171c7928e86c9bd955043e9de1574010578a0ab98bc714b3e68d2cd95d00"
+    "/stadtsim/schritte/export.py": "d9f0ea9115a475bc7eabb61a984738e097b7d4784fea8f8ada95a013c991bed8"
    },
    "ausgaben": {
-    "modell/modell.json": "e8126b7efdb596fa7a283e084fe95ccb8291fc7572a5bb62f45c26b833d6d9d4",
-    "modell/gebaeude.parquet": "4a9192ce1734ac3f4fa9e053af7f2f8651d1c47fec9bdd50f5d2ab9c6ba682ab",
-    "modell/gebaeude.pmtiles": "5568edc7b0543d460d737995e7047985a35dd14cdf6020f485c004de407a2f5c"
+    "modell/modell.json": "2c9b5e49cb309ff4ad8baaea941bb6b6b6ca8672953e081dbe6fd03636f9dfbc",
+    "modell/gebaeude.parquet": "b2b3d0ef2a96c73f2fa19c33eb755129968483b6ec83531be0b6e0fbedb8886f",
+    "modell/gebaeude.pmtiles": "cb130568f39a9d1880b3390a3a13b3f6f0331c8a415faa2364368d5e5da27e6d"
    },
-   "commit": "fb547a9+lokal",
-   "sekunden": 25.7,
-   "zeit": "2026-12-17T08:41:37+00:00"
+   "commit": "653a1a2+lokal",
+   "sekunden": 30.4,
+   "zeit": "2026-12-17T11:25:16+00:00"
   },
   "bevoelkerung": {
    "eingaben": {
@@ -848,6 +852,28 @@
    "commit": "fb547a9+lokal",
    "sekunden": 1.3,
    "zeit": "2026-12-17T08:38:01+00:00"
+  },
+  "gebaeude_info": {
+   "eingaben": {
+    "daten/gebaeude.parquet": "a77c9ce357abdd7cb5ba90756b6ed5fde755fb4a01d67f21c2a34dfe3d70b99c",
+    "daten/gebaeude_wohnen.parquet": "636d1e5e1bae300ad9134b5d1bbc5c0af28cd26b628bd46fcdaa7f724372895e",
+    "daten/betriebe.parquet": "b057b5965eaaf82b49c4bd52af34d4c024429f3c1cbeda3878876c2d45d098c0",
+    "daten/strassen_links.parquet": "f3158e8c8f64816120bd5e95b2e78e667812a41484a8b1dc076933c8047ac5b3",
+    "roh/osm/bld.json": "f56e06012de987aa54017d19a99831710623e46019d16e47ef1e0a914f66aba5",
+    "roh/osm/poi.json": "dbacd0bd8d5075829ca37901e76f9b3d4f76d4c7222b916a06741f6f7a585fd8",
+    "roh/osm/lu.json": "06832da4c1bab5834c6d9df36cc1d79365d455910e12c3cce94cc7996850a174",
+    "/stadtsim/vorgaben/gebaeude.toml": "8b62c9ca724819c814d05a1f655fa780ba1fb0fd15ba56537a492bbc5cb867ac",
+    "stadt.toml": "95bd5c4bb024b732d80e7a921d50e4c18bdf40e395810d49007cb05c948102bd",
+    "/staedte/_vorgaben.toml": "fd452994f1309a8f5ff9bb94493b8c83a5be251ea1d12e0a2d06970663279c20",
+    "/stadtsim/profil.py": "c2dcbf2a87997d782f5bce6e092e4f8df7fe47b8bb405abd8ce4ab3982b799e2",
+    "/stadtsim/schritte/gebaeude_info.py": "755f14a86795ff55ef67428be70a93969df7b466d962c1bd432007907c52f774"
+   },
+   "ausgaben": {
+    "daten/gebaeude_info.parquet": "f959691e58b16376a4debc544c5fd8e5e6c6334d1ff25cee3a454d26bc6e737f"
+   },
+   "commit": "653a1a2+lokal",
+   "sekunden": 24.6,
+   "zeit": "2026-12-17T11:24:46+00:00"
   }
  }
 }

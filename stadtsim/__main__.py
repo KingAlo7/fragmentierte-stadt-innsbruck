@@ -109,6 +109,8 @@ def schritte(P):
         ('touristen', ['touristen'], [d('betriebe.parquet'), d('strassen_knoten.parquet'), d('strassen_links.parquet'), '?' + str(P.pfad('tourismus.toml')),
          str(CODE / 'vorgaben' / 'verkehr.toml'), str(CODE / 'vorgaben' / 'mobilitaet.toml'), str(CODE / 'umland.py'), str(CODE / 'anbindung.py')]
          + umland_raster, [d('kfz_touristen.parquet'), d('touristen_pruefung.json')], 'rechnen'),
+        ('gebaeude_info', ['gebaeude_info'], [d('gebaeude.parquet'), d('gebaeude_wohnen.parquet'), d('betriebe.parquet'), d('strassen_links.parquet'),
+         bld, poi, lu, str(CODE / 'vorgaben' / 'gebaeude.toml')], [d('gebaeude_info.parquet')], 'rechnen'),
         ('wirtschaft', ['wirtschaft'], [d('betriebe.parquet'), d('plaene.parquet'), d('personen.parquet'), '?' + d('umland_pruefung.json'),
          '?' + str(P.pfad('tourismus.toml')), '?' + d('boundaries.geojson'), str(CODE / 'vorgaben' / 'wirtschaft.toml'), str(CODE / 'vorgaben' / 'verkehr.toml')]
          + [str(STAEDTE / '_national' / 'AT' / n) for n in ('io_tabelle.parquet', 'vgr_branchen.parquet', 'konsum_coicop.parquet', 'branchen.parquet',
@@ -135,7 +137,8 @@ def schritte(P):
          '?' + d('synthese_pruefung.json'), d('flaechen.json'), d('flaechen_wohnen.json'), d('guete.json'), d('boundaries.geojson'),
          d('lines.geojson'), d('heat.json'), d('netz.json'), '?' + d('widmung.geojson'), '?' + d('traffic.json'), '?' + d('erreichbarkeit.json'),
          '?' + d('strassen_links.parquet'), '?' + d('verkehr_sim.parquet'), '?' + d('verkehr_pruefung.json'), '?' + d('kfz_routen.parquet'),
-         '?' + d('betriebe_bilanz.parquet'), '?' + d('wirtschaft.json'),
+         '?' + d('betriebe_bilanz.parquet'), '?' + d('wirtschaft.json'), '?' + d('gebaeude_info.parquet'), str(CODE / 'vorgaben' / 'gebaeude.toml'),
+         '?' + d('reisezeiten.npz'), str(CODE / 'erreichbarkeit_export.py'),
          str(CODE / 'verkehrsfluss.py')],
          ['modell/modell.json', 'modell/gebaeude.parquet', 'modell/gebaeude.pmtiles'], 'rechnen'),
         ('seite', ['seite'], [d(n) for n in ('boundaries.geojson', 'lines.geojson', 'heat.json', 'netz.json', 'flaechen.json', 'flaechen_wohnen.json')]

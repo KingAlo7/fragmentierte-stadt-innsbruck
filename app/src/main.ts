@@ -5,18 +5,17 @@ import './stil.css';
 import { staedte, modell, serverDa, type ModellMeta } from './daten';
 import { STUFE } from './farben';
 import { type Ansicht, type Kontext, esc, entfernen } from './ansichten/basis';
-import { inseln, wohnen } from './ansichten/inseln';
-import { heatmap } from './ansichten/heatmap';
-import { verkehr } from './ansichten/verkehr';
 import { verkehrsfluss } from './ansichten/verkehrsfluss';
 import { wirtschaft } from './ansichten/wirtschaft';
+import { gebaeude } from './ansichten/gebaeude';
 import { erreichbarkeit } from './ansichten/erreichbarkeit';
 import { bevoelkerung } from './ansichten/bevoelkerung';
 import { arbeit } from './ansichten/arbeit';
 import { OVERLAYS } from './ansichten/ebenen';
 import { simPanel } from './sim';
+import { herkunftHtml } from './herkunft';
 
-const ANSICHTEN: Ansicht[] = [bevoelkerung, arbeit, wirtschaft, verkehrsfluss, inseln, wohnen, heatmap, verkehr, erreichbarkeit];
+const ANSICHTEN: Ansicht[] = [gebaeude, bevoelkerung, arbeit, wirtschaft, verkehrsfluss, erreichbarkeit];
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 
 maplibregl.addProtocol('pmtiles', new Protocol().tile);
@@ -74,8 +73,7 @@ async function stadtLaden(id: string, ansicht?: string) {
   }
   OVERLAYS.forEach((o) => o.aus(karte));
   // Gütetabelle
-  $('#guete').innerHTML = '<table class="tab guete">' + m.guete.map((g) => `<tr><td>${esc(g.ebene)}</td><td><span class="stufe s-${esc(g.stufe[0])}" title="${esc(STUFE[g.stufe] ?? '')}">${esc(g.stufe)}</span></td><td>${esc(g.quelle)}<div class="klein">${esc(g.guete)}</div></td></tr>`).join('') + '</table>'
-    + `<p class="klein">Stadtmodell Schema ${m.schema}, erstellt ${esc(m.erstellt)} (${esc(m.commit)}). A amtlich · B national · C global · L Literatur · S Spielmechanik</p>`;
+  $('#guete').innerHTML = herkunftHtml(m);
   if (!$('#sim').hidden) simPanel($('#sim-inhalt'), m.id);
   await ansichtWaehlen(av.find((a) => a.id === ansicht) ?? av[0]);
 }
@@ -84,14 +82,15 @@ karte.on('load', async () => {
   const liste = await staedte();
   const sel = $<HTMLSelectElement>('#stadt');
   sel.innerHTML = liste.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
-  const [hs, ha] = location.hash.slice(1).split('/');
+  const [hs, ha0] = location.hash.slice(1).split('/');
+  const ha = ha0 === 'verkehrsfluss' ? 'verkehr' : ha0;
   const start = liste.find((s) => s.id === hs)?.id ?? (liste.find((s) => s.id === 'innsbruck') ?? liste[0]).id;
   sel.value = start; sel.onchange = () => stadtLaden(sel.value);
   if (await serverDa()) $('#sim').hidden = false;
   await stadtLaden(start, ha);
   // Links mit #stadt/ansicht (auch Zurück/Vor im Browser)
   window.addEventListener('hashchange', async () => {
-    const [s, an] = location.hash.slice(1).split('/');
+    const [s, an0] = location.hash.slice(1).split('/'); const an = an0 === 'verkehrsfluss' ? 'verkehr' : an0;
     if (s && s !== m.id && liste.some((x) => x.id === s)) { sel.value = s; await stadtLaden(s, an); }
     else if (an && an !== aktiv?.id) { const a = ANSICHTEN.find((x) => x.id === an && x.verfuegbar(m)); if (a) await ansichtWaehlen(a); }
   });

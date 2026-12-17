@@ -25,7 +25,7 @@ Aufruf: python -m stadtsim.schritte.export <stadt>   ->  staedte/<stadt>/modell/
 Die Nutzung je Gebäude ist die der Insel, in der es liegt (Kategorie und Bauform); dazu OSM-Typ, Adressen,
 Wohnanteil, Wohnungen und Einwohner (Schritte gebaeude und wohnungen, Phase B). Ab Phase C kommen die Betriebe dazu.
 """
-import datetime, json, shutil, subprocess
+import datetime, json, shutil, subprocess, tomllib
 import numpy as np
 import geopandas as gpd
 import shapely
@@ -71,6 +71,12 @@ for c in WOHN:
 g[['wohnungen', 'einwohner']] = g[['wohnungen', 'einwohner']].fillna(0).astype('int32')
 spalten = ['id', 'lon', 'lat', 'flaeche_m2', 'hoehe_m', 'geschosse', 'bgf_m2', 'nutzung', 'bauform', 'osm_typ', 'adressen',
            'wohnanteil', 'wohnungen', 'einwohner', 'hoehe_quelle', 'quelle', 'geometry']
+INFO = ['adresse', 'nutzungen', 'gruppe_nw', 'anteil_wohnen', 'kategorie']   # Schritt gebaeude_info: Adresse und Mischnutzung
+if D('gebaeude_info.parquet').exists():
+    import pandas as pd
+    g = g.merge(pd.read_parquet(D('gebaeude_info.parquet'), columns=['id'] + INFO), on='id', how='left')
+    g[INFO] = g[INFO].fillna({'adresse': '', 'nutzungen': '', 'gruppe_nw': '', 'anteil_wohnen': 0, 'kategorie': ''})
+    spalten = spalten[:-1] + INFO + ['geometry']
 g[spalten].to_parquet(Z / 'gebaeude.parquet', compression='zstd', index=False)
 
 
@@ -189,7 +195,8 @@ def pmtiles(gdf, name, layer, minz, maxz):
                             dataset_options={'NAME': layer, 'MINZOOM': minz, 'MAXZOOM': maxz})   # Zoombereich der Datei (GDAL-Vorgabe wäre 0–5)
 
 
-pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'wohnungen', 'einwohner', 'hoehe_quelle', 'geometry']], 'gebaeude.pmtiles', 'gebaeude', 13, 16)
+pmtiles(g[['id', 'hoehe_m', 'geschosse', 'nutzung', 'bauform', 'wohnungen', 'einwohner', 'hoehe_quelle'] + [c for c in INFO if c in g] + ['geometry']],
+        'gebaeude.pmtiles', 'gebaeude', 13, 16)
 arb = arbeit()
 w = gdf_aus(D('widmung.geojson'))
 if w is not None: pmtiles(w, 'widmung.pmtiles', 'widmung', 11, 15)
@@ -215,6 +222,23 @@ vf = None
 if D('verkehr_pruefung.json').exists() and D('verkehr_sim.parquet').exists():
     from stadtsim import verkehrsfluss
     vf = verkehrsfluss.export(P, Z / 'verkehr.bin.gz')
+
+# Gebäude je Kategorie (für Filter und Legende der Ansicht Gebäude): Kategorie -> [Gruppe, Anzahl Gebäude]
+kat_zaehlung = {}
+if 'nutzungen' in g:
+    _G = tomllib.load(open(WURZEL / 'stadtsim' / 'vorgaben' / 'gebaeude.toml', 'rb'))
+    _gruppe = {v[0]: v[1] for v in _G['kategorien'].values()} | {'Wohnen': 'wohnen'} | {v: _G['branche_gruppe'][k] for k, v in _G['ohne_osm'].items()}
+    for teil in g['nutzungen'].str.split(' · ').explode().dropna():
+        k = teil.rsplit(' ', 2)[0] if teil.endswith('%') else teil
+        if k: kat_zaehlung.setdefault(k, [_gruppe.get(k, 'dienst'), 0])[1] += 1
+
+# --- Erreichbarkeit: Reisezeiten zwischen Verkehrszellen und Einrichtungen (Ansicht Erreichbarkeit vom Gebäude aus) ---
+ez = None
+if D('reisezeiten.npz').exists() and D('betriebe.parquet').exists():
+    from stadtsim import erreichbarkeit_export
+    ez = erreichbarkeit_export.export(P, Z / 'reisezeiten.bin.gz', ['Supermarkt', 'Bäckerei', 'Volksschule', 'Mittelschule', 'Gymnasium (AHS)',
+        'Kindergarten', 'Arztpraxis', 'Zahnarzt', 'Apotheke', 'Krankenhaus', 'Post', 'Bank', 'Restaurant', 'Café', 'Sportanlage', 'Bibliothek',
+        'Universität', 'Fachhochschule, Kolleg', 'Berufsschule', 'Berufsbildende höhere Schule', 'Pflegeheim'])
 
 # --- modell.json ---
 hk = P.json('daten', 'herkunft.json') if D('herkunft.json').exists() else {}
@@ -253,6 +277,9 @@ if (Z / 'wirtschaft.json').exists():
 if vf:
     ebenen.append({'id': 'verkehrsfluss', 'datei': 'verkehr.bin.gz', 'art': 'verkehr-bin', 'titel': 'Verkehrssimulation (Kfz-Fahrten, Belastung je Stunde)',
                    'anzahl': vf['fahrten'], 'quelle': quelle('Verkehrssimulation'), 'stufe': stufe('Verkehrssimulation')})
+if ez:
+    ebenen.append({'id': 'reisezeiten', 'datei': 'reisezeiten.bin.gz', 'art': 'reisezeiten-bin', 'titel': 'Reisezeiten zwischen Verkehrszellen (R5)',
+                   'anzahl': ez['zellen'], 'quelle': quelle('Erreichbarkeit'), 'stufe': stufe('Erreichbarkeit')})
 if (Z / 'erreichbarkeit.json').exists():
     ebenen.append({'id': 'erreichbarkeit', 'datei': 'erreichbarkeit.json', 'art': 'erreichbarkeit-json', 'titel': 'Erreichbarkeit der Inseln',
                    'quelle': quelle('Erreichbarkeit'), 'stufe': stufe('Erreichbarkeit')})
@@ -263,6 +290,8 @@ meta = {'schema': SCHEMA, 'id': P.id, 'name': P['name'], 'kernstadt': P['kernsta
         'bbox': [w_, s, e, n], 'mitte': kern_mitte or [(w_ + e) / 2, (s + n) / 2], 'epsg': P.proj.epsg,
         'erstellt': datetime.date.today().isoformat(), 'commit': commit,
         'ebenen': ebenen, 'guete': guete, 'herkunft': hk,
+        'gebaeude_gruppen': {k: {'titel': v[0], 'farbe': v[1]} for k, v in tomllib.load(open(WURZEL / 'stadtsim' / 'vorgaben' / 'gebaeude.toml', 'rb'))['gruppen'].items()},
+        'gebaeude_kategorien': kat_zaehlung,
         'kennzahlen': {'gebaeude': len(g), 'inseln': n_inseln, 'wohn_teilflaechen': n_wohnen,
                        'bgf_m2': int(g['bgf_m2'].sum()), 'anteil_hoehe_gemessen': round(float((g['hoehe_quelle'] == 'gemessen').mean()), 3),
                        'wohnungen': int(g['wohnungen'].sum()), 'einwohner': int(g['einwohner'].sum()),

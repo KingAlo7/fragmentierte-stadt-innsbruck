@@ -16,7 +16,7 @@
  ],
  "epsg": 32633,
  "erstellt": "2026-12-17",
- "commit": "fb547a9",
+ "commit": "653a1a2",
  "ebenen": [
   {
    "id": "inseln",
@@ -136,6 +136,15 @@
    "anzahl": 33819,
    "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
    "stufe": "L"
+  },
+  {
+   "id": "reisezeiten",
+   "datei": "reisezeiten.bin.gz",
+   "art": "reisezeiten-bin",
+   "titel": "Reisezeiten zwischen Verkehrszellen (R5)",
+   "anzahl": 692,
+   "quelle": "R5 auf OSM-Netz + Fahrplan salzburgverkehr.zip, bahn.zip",
+   "stufe": "A"
   },
   {
    "id": "erreichbarkeit",
@@ -343,6 +352,514 @@
    "quelle": "OpenStreetMap: Baublöcke aus dem Straßennetz, Nutzung aus landuse/leisure/Gebäuden",
    "stufe": "C (global)"
   }
+ },
+ "gebaeude_gruppen": {
+  "bildung": {
+   "titel": "Bildung",
+   "farbe": "#257de0"
+  },
+  "handel": {
+   "titel": "Handel",
+   "farbe": "#f47230"
+  },
+  "dienst": {
+   "titel": "Büro, Dienstleistung",
+   "farbe": "#00b894"
+  },
+  "wohnen": {
+   "titel": "Wohnen",
+   "farbe": "#f2a600"
+  },
+  "gastro": {
+   "titel": "Gastronomie, Beherbergung",
+   "farbe": "#ee7fac"
+  },
+  "oeffentlich": {
+   "titel": "Verwaltung, Kultur, Freizeit",
+   "farbe": "#008a17"
+  },
+  "produktion": {
+   "titel": "Gewerbe, Produktion",
+   "farbe": "#6a4ce2"
+  },
+  "gesundheit": {
+   "titel": "Gesundheit, Soziales",
+   "farbe": "#ec4647"
+  }
+ },
+ "gebaeude_kategorien": {
+  "Wohnen": [
+   "wohnen",
+   56948
+  ],
+  "Landwirtschaft": [
+   "produktion",
+   388
+  ],
+  "Tankstelle": [
+   "handel",
+   60
+  ],
+  "Restaurant": [
+   "gastro",
+   401
+  ],
+  "Bauernhof": [
+   "produktion",
+   231
+  ],
+  "Büro": [
+   "dienst",
+   206
+  ],
+  "Supermarkt": [
+   "handel",
+   125
+  ],
+  "Hotel": [
+   "gastro",
+   156
+  ],
+  "Autohaus": [
+   "handel",
+   47
+  ],
+  "Bäckerei": [
+   "handel",
+   75
+  ],
+  "Büro, Dienstleistung": [
+   "dienst",
+   1252
+  ],
+  "Freizeit, sonstige Dienste": [
+   "oeffentlich",
+   498
+  ],
+  "Öffentliche Dienste": [
+   "oeffentlich",
+   520
+  ],
+  "Information, Kommunikation": [
+   "dienst",
+   601
+  ],
+  "Finanzen, Versicherung": [
+   "dienst",
+   239
+  ],
+  "Bau, Handwerk": [
+   "produktion",
+   1060
+  ],
+  "Immobilien": [
+   "dienst",
+   389
+  ],
+  "Kirche": [
+   "oeffentlich",
+   131
+  ],
+  "Museum": [
+   "oeffentlich",
+   33
+  ],
+  "Café": [
+   "gastro",
+   141
+  ],
+  "Sportanlage": [
+   "oeffentlich",
+   53
+  ],
+  "Kindergarten": [
+   "bildung",
+   81
+  ],
+  "Tierarzt": [
+   "gesundheit",
+   13
+  ],
+  "Kfz-Werkstatt": [
+   "handel",
+   61
+  ],
+  "Imbiss": [
+   "gastro",
+   115
+  ],
+  "Lebensmittelgeschäft": [
+   "handel",
+   50
+  ],
+  "Klinik, Ambulatorium": [
+   "gesundheit",
+   20
+  ],
+  "Polizei": [
+   "oeffentlich",
+   21
+  ],
+  "Gewerbe, Industrie": [
+   "produktion",
+   1247
+  ],
+  "Handel, Verkehr, Gastgewerbe": [
+   "handel",
+   1059
+  ],
+  "Einkaufszentrum": [
+   "handel",
+   3
+  ],
+  "Post": [
+   "oeffentlich",
+   26
+  ],
+  "Friseur": [
+   "dienst",
+   103
+  ],
+  "Geschäft": [
+   "handel",
+   825
+  ],
+  "Waschanlage": [
+   "handel",
+   33
+  ],
+  "Soziale Einrichtung": [
+   "gesundheit",
+   55
+  ],
+  "Sehenswürdigkeit": [
+   "oeffentlich",
+   52
+  ],
+  "Fleischerei": [
+   "handel",
+   22
+  ],
+  "Bildungseinrichtung": [
+   "bildung",
+   9
+  ],
+  "Gemeinschaftszentrum": [
+   "oeffentlich",
+   26
+  ],
+  "Schule": [
+   "bildung",
+   77
+  ],
+  "Berufsschule": [
+   "bildung",
+   10
+  ],
+  "Mittelschule": [
+   "bildung",
+   30
+  ],
+  "IT-Büro": [
+   "dienst",
+   22
+  ],
+  "Fahrschule": [
+   "bildung",
+   8
+  ],
+  "Gesundheitspraxis": [
+   "gesundheit",
+   92
+  ],
+  "Baumarkt": [
+   "handel",
+   20
+  ],
+  "Versicherung": [
+   "dienst",
+   27
+  ],
+  "Busbahnhof": [
+   "oeffentlich",
+   3
+  ],
+  "Amt": [
+   "oeffentlich",
+   33
+  ],
+  "Eissalon": [
+   "gastro",
+   17
+  ],
+  "Apotheke": [
+   "gesundheit",
+   41
+  ],
+  "Arztpraxis": [
+   "gesundheit",
+   227
+  ],
+  "Bar": [
+   "gastro",
+   70
+  ],
+  "Zahnarzt": [
+   "gesundheit",
+   108
+  ],
+  "Fitnessstudio": [
+   "oeffentlich",
+   30
+  ],
+  "Kosmetik": [
+   "dienst",
+   38
+  ],
+  "Verein": [
+   "oeffentlich",
+   14
+  ],
+  "Gastgarten": [
+   "gastro",
+   8
+  ],
+  "Lokal": [
+   "gastro",
+   40
+  ],
+  "Kaufhaus": [
+   "handel",
+   7
+  ],
+  "Bank": [
+   "dienst",
+   93
+  ],
+  "Zeitung, Verlag": [
+   "dienst",
+   2
+  ],
+  "Ingenieurbüro": [
+   "dienst",
+   9
+  ],
+  "Autovermietung": [
+   "dienst",
+   6
+  ],
+  "Tourismusschule": [
+   "dienst",
+   6
+  ],
+  "Markt": [
+   "handel",
+   9
+  ],
+  "Volksschule": [
+   "bildung",
+   49
+  ],
+  "Feuerwehr": [
+   "oeffentlich",
+   25
+  ],
+  "Kino": [
+   "oeffentlich",
+   5
+  ],
+  "Bibliothek": [
+   "oeffentlich",
+   12
+  ],
+  "Forschungseinrichtung": [
+   "bildung",
+   3
+  ],
+  "Möbelhaus": [
+   "handel",
+   29
+  ],
+  "Rechtsanwalt": [
+   "dienst",
+   28
+  ],
+  "Werk": [
+   "produktion",
+   18
+  ],
+  "Elektronikhandel": [
+   "handel",
+   15
+  ],
+  "Metallbau": [
+   "produktion",
+   7
+  ],
+  "Handwerk": [
+   "produktion",
+   111
+  ],
+  "Industriebetrieb": [
+   "produktion",
+   15
+  ],
+  "Kinderbetreuung": [
+   "bildung",
+   6
+  ],
+  "Gemeindeamt": [
+   "oeffentlich",
+   6
+  ],
+  "Steuerberatung": [
+   "dienst",
+   9
+  ],
+  "Zoo": [
+   "oeffentlich",
+   2
+  ],
+  "Krankenhaus": [
+   "gesundheit",
+   116
+  ],
+  "Privatschule": [
+   "bildung",
+   11
+  ],
+  "Pension": [
+   "gastro",
+   18
+  ],
+  "Fachhochschule, Kolleg": [
+   "bildung",
+   7
+  ],
+  "Buchhaltung": [
+   "dienst",
+   4
+  ],
+  "Immobilienbüro": [
+   "dienst",
+   31
+  ],
+  "Stadion": [
+   "oeffentlich",
+   5
+  ],
+  "Sonderschule": [
+   "bildung",
+   2
+  ],
+  "Gymnasium (AHS)": [
+   "bildung",
+   51
+  ],
+  "Arbeitsvermittlung": [
+   "dienst",
+   4
+  ],
+  "Forschung": [
+   "bildung",
+   4
+  ],
+  "Architekturbüro": [
+   "dienst",
+   16
+  ],
+  "Religionsgemeinschaft": [
+   "oeffentlich",
+   6
+  ],
+  "Hostel": [
+   "gastro",
+   13
+  ],
+  "Ferienwohnung": [
+   "gastro",
+   12
+  ],
+  "Partei": [
+   "oeffentlich",
+   6
+  ],
+  "Brauerei": [
+   "produktion",
+   1
+  ],
+  "Kulturzentrum": [
+   "oeffentlich",
+   12
+  ],
+  "Theater": [
+   "oeffentlich",
+   22
+  ],
+  "Universität": [
+   "bildung",
+   41
+  ],
+  "Organisation": [
+   "oeffentlich",
+   5
+  ],
+  "Nachtlokal": [
+   "gastro",
+   4
+  ],
+  "Notar": [
+   "dienst",
+   2
+  ],
+  "Polytechnische Schule": [
+   "bildung",
+   1
+  ],
+  "Gericht": [
+   "oeffentlich",
+   4
+  ],
+  "Tischlerei": [
+   "produktion",
+   3
+  ],
+  "BAfEP": [
+   "dienst",
+   1
+  ],
+  "Pflegeheim": [
+   "gesundheit",
+   3
+  ],
+  "Berufsbildende höhere Schule": [
+   "bildung",
+   5
+  ],
+  "Hausverwaltung": [
+   "dienst",
+   3
+  ],
+  "Logistik": [
+   "produktion",
+   6
+  ],
+  "HAK/HAS": [
+   "dienst",
+   1
+  ],
+  "Finanzdienstleister": [
+   "dienst",
+   3
+  ],
+  "HTL": [
+   "dienst",
+   6
+  ],
+  "Campingplatz": [
+   "gastro",
+   3
+  ]
  },
  "kennzahlen": {
   "gebaeude": 78845,
