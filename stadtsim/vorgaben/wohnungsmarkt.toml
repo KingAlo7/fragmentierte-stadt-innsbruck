@@ -64,3 +64,36 @@ restwert_min = 0.30           # S: Mindestrestwert alter Gebäude (Instandhaltun
 grz_min = 0.12                # S: Grundflächenzahl, unter der nicht mehr verdichtet gerechnet wird
 raster_m = 50
 glaettung_m = 120             # S: Ausbreitung (Gauß, Standardabweichung)
+
+[umzuege]
+# Schritt umzuege: Wohnungsmarkt über mehrere Jahre im Rechenkern (stadtsim-wohnen). Prüfung gegen die Binnenwanderung
+# (Statistik Austria, Personen je Jahr), die nicht in das Modell eingeht.
+jahre = 5
+# Umzugswunsch der Mieter aus der Mietvertragsdauer (Mikrozensus 2025, B): Jahreswahrscheinlichkeit = 1 − 2^(−1/Median),
+# Median nach Rechtsverhältnis × Bundesland / Österreich × Alter / alle (Einpersonenhaushalte nach Alter)
+rate_eigentum = 0.03          # L: Eigentümer ziehen selten um (2–4 % je Jahr in AT/DE)
+rate_sonstige = 0.06          # S: unentgeltlich Wohnende (bei Verwandten u. Ä.)
+anteil_weg = 0.30             # S: Anteil der Umziehenden, die das Gebiet verlassen (ersetzt durch Zuzug gleicher Größe)
+kandidaten = 40               # S: freie Wohnungen in der Auswahl je Haushalt
+# Logit der Wohnungswahl (L: Größenordnungen wie in UrbanSim und SILO, Moeckel 2017; hier nicht geschätzt)
+b_platz = 2.0                 # Abweichung von der Sollfläche (|ln Fläche/Soll|)
+b_kosten = 1.5                # ln(Wohnkosten / Budget)
+b_ueber_budget = 3.0          # je Budgetanteil über dem Budget
+b_lage = 1.0                  # ln(Lagefaktor)
+b_arbeit_km = 0.08            # je km Luftlinie zum Arbeitsort
+b_distanz_km = 0.15           # L: je km von der bisherigen Wohnung (Umzüge sind meist kurz; Distanzabfall z. B. Clark und Huang 2004)
+b_gemeinde = 0.8              # in der bisherigen Gemeinde bleiben
+b_bleiben = 1.0               # in der bisherigen Wohnung bleiben (Umzugskosten)
+budget_anteil = 0.35          # L: tragbare Wohnkosten in % des Nettoeinkommens
+annuitaet_monat = 0.0045      # L: Monatsrate je Euro Kaufpreis (Zins und Tilgung, 25 Jahre, ca. 3,5 %)
+m2_basis = 40                 # L: Sollfläche 40 m² + 20 m² je weitere Person
+m2_je_person = 20
+sozial_einkommen_max = 4500   # L: Einkommensgrenze für geförderte Wohnungen (Wohnbauförderung, netto je Monat, Haushalt)
+mietanpassung = 0.01          # S: Marktmiete +1 % je Prozentpunkt Leerstand unter dem Ausgangswert der Zone
+mietanpassung_max = 0.06
+zone_m = 500
+# Einkommen (netto je Monat): Erwerbstätige aus dem Personalaufwand ihres Betriebs (Phase E), sonst Pauschalen (L/S)
+lohnnebenkosten = 1.30        # L: Personalaufwand / Bruttolohn
+netto_anteil = 0.68           # L: netto / brutto (Durchschnitt)
+pension_netto = 1500          # L: mittlere Nettopension je Monat (Statistik Austria, Pensionsstatistik, gerundet)
+sonst_netto = 700             # S: Studierende, Arbeitslose u. Ä. (Beihilfen, Studienbeihilfe)

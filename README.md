@@ -175,6 +175,32 @@ Jeder Betrieb ist ein Agent mit Branche (ÖNACE/WZ A*10), Arbeitsplätzen, Gebä
 
 Für Deutschland sind die Beschäftigten am Arbeitsort nicht offen abrufbar. Sie werden aus den Erwerbstätigen am Wohnort geschätzt, deshalb sind Einpendler in die Kernstadt unterschätzt.
 
+### Wohnungsmarkt (Phase F)
+
+Jede Wohnung ist ein Datensatz mit Fläche, Haushalt, Rechtsverhältnis, Miete und Kaufpreis. Die Vorgaben stehen in `stadtsim/vorgaben/wohnungsmarkt.toml`.
+
+1. `wohnungsmarkt`:
+   - Wohnungen je Gebäude aus Phase B; die Haushalte werden nach Größe auf die Wohnungen verteilt, der Rest steht leer.
+   - Bauperiode: Deutschland aus dem Zensus-Gitter; Österreich hat kein offenes Baujahr je Gebäude, daher Verteilung je Gemeinde aus dem Mikrozensus, zugeteilt nach dem Abstand zu alten Gebäuden (geschätzt, ausgewiesen).
+   - Rechtsverhältnis: Österreich nach Mikrozensus Wohnen 2025 (Gebäudegröße, Bundesland, Gemeindegröße, Haushaltsgröße; Gemeinde- und Genossenschaftshäuser nach Bauperiode), Deutschland nach der Eigentümerquote im Zensus-Gitter.
+   - Mieten nach Mikrozensus (Rechtsverhältnis, Bauperiode, Gemeindegröße, Mietvertragsdauer) bzw. Zensus-Nettokaltmiete; Kaufpreise nach den Immobilien-Durchschnittspreisen je Bezirk (Statistik Austria).
+   - Lagefaktor hedonisch aus der Literatur: Arbeitsplätze in 30 min, Versorgung zu Fuß, Freiraum, Straßenlärm aus der Verkehrssimulation. Das amtliche Niveau je Bezirk bleibt erhalten.
+   - Bodenwert = Verkehrswert minus Gebäudewert je m² Grund, über die Nachbarschaft ausgebreitet.
+2. `umzuege` (Rechenkern `stadtsim-wohnen`, mehrere Jahre):
+   - Umzugswunsch der Mieter aus der Mietvertragsdauer des Mikrozensus, der Eigentümer aus der Literatur.
+   - Wohnungswahl per Logit nach Fläche, Kosten im Verhältnis zum Einkommen, Lage, Arbeitsweg und Abstand zur bisherigen Wohnung.
+   - Marktmieten folgen dem Leerstand je Zone.
+
+Prüfung ohne Anpassung:
+- Bodenwert gegen die Baugrundpreise je Gemeinde (Statistik Austria):
+  - Innsbruck: 13 Gemeinden, Rangkorrelation 0,65, Median-Verhältnis 0,94.
+  - Salzburg: 8 Gemeinden, Rangkorrelation 0,93, Median-Verhältnis 0,72.
+- Umzüge innerhalb der Gemeinden gegen die Binnenwanderung 2020–2024: Verhältnis 1,07 (Innsbruck) und 1,04 (Salzburg).
+- Umzüge zwischen den Gemeinden des Gebiets: zu viele, Faktor 1,5–1,7 (bekannte Schwäche).
+- Freiburg, Mieten je 100-m-Zelle gegen den Zensus: Korrelation 0,43.
+
+Die App zeigt das in der Ansicht **Wohnen**. Mit dem lokalen Server listet der Inspektor die einzelnen Wohnungen eines Gebäudes.
+
 ## Neu bauen
 
 Die Werkzeuge sind das Python-Paket `stadtsim/`. Alles, was an einer Stadt besonders ist, steht im Stadtordner `staedte/<stadt>/`, nicht im Code:

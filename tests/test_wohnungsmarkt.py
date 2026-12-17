@@ -54,3 +54,24 @@ def test_wohnungen(stadt):
         assert 0.5 < bw['median_verhaeltnis'] < 2 and bw['rangkorrelation'] > 0.4
     if 'miete_gegen_zensus' in pr:
         assert pr['miete_gegen_zensus']['korrelation'] > 0.2
+
+
+@pytest.mark.parametrize('stadt', ['innsbruck', 'salzburg', 'freiburg'])
+def test_umzuege(stadt):
+    d = STAEDTE / stadt / 'daten'
+    if not (d / 'umzuege.parquet').exists(): pytest.skip('Umzüge nicht gerechnet')
+    u = pd.read_parquet(d / 'umzuege.parquet')
+    w = pd.read_parquet(d / 'wohnungen.parquet', columns=['id'])
+    ende = pd.read_parquet(d / 'wohnungen_ende.parquet')
+    ids = set(w['id'])
+    assert set(u.loc[u['von'] >= 0, 'von']) <= ids and set(u.loc[u['nach'] >= 0, 'nach']) <= ids
+    assert len(ende) == len(w)
+    bew = ende[ende['haushalt'] >= 0]
+    assert bew['haushalt'].is_unique                                     # am Ende wohnt jeder Haushalt in genau einer Wohnung
+    assert (ende['haushalt'] < 0).sum() == (pd.read_parquet(d / 'wohnungen.parquet', columns=['haushalt'])['haushalt'] < 0).sum()
+    pr = json.load(open(d / 'umzuege_pruefung.json', encoding='utf8'))
+    j = pr['jahre'][0]
+    assert 0.05 < j['umzuege'] / len(bew) < 0.4
+    assert 0.5 < pr['umzugsweite_km']['median'] < 10
+    if 'verhaeltnis_je_1000' in pr:                                      # Prüfung ohne Anpassung: Größenordnung
+        assert 0.5 < pr['verhaeltnis_je_1000']['innerhalb_gemeinde'] < 2

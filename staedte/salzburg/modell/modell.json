@@ -16,7 +16,7 @@
  ],
  "epsg": 32633,
  "erstellt": "2026-12-17",
- "commit": "c1c53f6",
+ "commit": "55ba202",
  "ebenen": [
   {
    "id": "inseln",
@@ -338,6 +338,18 @@
    "quelle": "Straßenlärm",
    "stufe": "–",
    "guete": "69.6 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
+  },
+  {
+   "ebene": "Wohnungsmarkt: Umzüge",
+   "quelle": "Rechenkern (stadtsim-wohnen): Umzugswunsch aus der Mietvertragsdauer (Mikrozensus 2025) bzw. Literatur (Eigentümer), Wohnungswahl per Logit (Fläche, Kosten zum Einkommen, Lage, Arbeitsweg), Marktmiete nach Leerstand",
+   "stufe": "B/L/S",
+   "guete": "5 Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden 63.3, zwischen den Gemeinden des Gebiets 18.3, Wegzug 43.3 (angenommener Anteil); Umzugsweite Median 3.0 km; Prüfung ohne Anpassung gegen die Binnenwanderung (2020–2024 (Mittel je Jahr)): innerhalb 60.7 (Verhältnis 1.04), zwischen den Gemeinden 11.0 (Verhältnis 1.66)"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Umzüge zwischen Gemeinden",
+   "stufe": "–",
+   "guete": "zu viele Umzüge zwischen den Gemeinden des Gebiets: die Bindung an die Gemeinde (Familie, Schule, Vereine) ist in der Wohnungswahl nur grob abgebildet; die Logit-Gewichte sind nicht geschätzt"
   },
   {
    "ebene": "Touristenverkehr (Pkw)",

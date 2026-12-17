@@ -4,7 +4,7 @@ Aufruf: python -m stadtsim.schritte.wohnungsmarkt <stadt>
     -> daten/wohnungen.parquet       je Wohnung: id, gebaeude, flaeche_m2, haushalt (-1 = leer), rechtsverhaeltnis,
                                      mietdauer (Jahre, nur Mieter), miete_m2 (bezahlte Nettomiete), marktmiete_m2 (Neuvertrag),
                                      preis_m2 (Verkehrswert je m² Wohnfläche)
-    -> daten/gebaeude_markt.parquet  je Wohngebäude: id, baujahr, bauperiode_quelle, eigentuemer (privat | gemeinde |
+    -> daten/gebaeude_markt.parquet  je Wohngebäude: id, gemeinde, baujahr, bauperiode_quelle, eigentuemer (privat | gemeinde |
                                      genossenschaft), lage (Lagefaktor), jobs_30, versorgung, gruen, laerm_db, bodenwert_m2
     -> daten/wohnungsmarkt.json      Kennzahlen und Prüfung
 
@@ -414,7 +414,7 @@ for c in ('miete_m2', 'marktmiete_m2'): aus[c] = aus[c].astype(float).round(2)
 aus['preis_m2'] = aus['preis_m2'].astype(float).round(0)
 aus.to_parquet(P.daten('wohnungen.parquet'), index=False)
 lage_f = np.exp(lage_ln - np.average(lage_ln[wohn], weights=n_whg[wohn]))
-gk = pd.DataFrame({'id': g['id'].to_numpy()[wohn], 'baujahr': baujahr[wohn].astype(np.int16), 'bauperiode_quelle': quelle_bj[wohn],
+gk = pd.DataFrame({'id': g['id'].to_numpy()[wohn], 'gemeinde': gemeinde[wohn], 'baujahr': baujahr[wohn].astype(np.int16), 'bauperiode_quelle': quelle_bj[wohn],
                    'eigentuemer': eigentuemer[wohn], 'lage': lage_f[wohn].round(3), 'jobs_30': jobs_30[z_geb][wohn].round(0).astype(np.int32),
                    'versorgung': versorgung[z_geb][wohn].astype(np.int32), 'gruen': gruen[wohn].round(2), 'laerm_db': laerm[wohn].round(0),
                    'bodenwert_m2': np.round(bodenwert[wohn], 0)})

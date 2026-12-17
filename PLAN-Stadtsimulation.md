@@ -174,7 +174,7 @@ Die App wächst mit jeder Phase mit, statt am Ende in einem Block zu kommen.
 
 ## 6. Phasen (neu)
 
-Fertig sind Phase 0 (Umbau), 1 (Datenadapter, Teststädte) und 2 (echte Reisezeiten; Echtzeit fehlt, kein offener Feed), dazu Phase A (Architektur, 15.12.2026) und Phase B (Bevölkerung, 15.12.2026; Ergebnis im README, Abschnitt „Synthetische Bevölkerung“) und Phase C (Betriebe und Arbeitsmarkt, 16.12.2026; README, Abschnitt „Betriebe und Arbeitsmarkt“).
+Fertig sind Phase 0 (Umbau), 1 (Datenadapter, Teststädte) und 2 (echte Reisezeiten; Echtzeit fehlt, kein offener Feed), dazu Phase A (Architektur, 15.12.2026) und Phase B (Bevölkerung, 15.12.2026; Ergebnis im README, Abschnitt „Synthetische Bevölkerung“) und Phase C (Betriebe und Arbeitsmarkt, 16.12.2026; README, Abschnitt „Betriebe und Arbeitsmarkt“), Phase D (Tagesabläufe und Verkehr, 16./17.12.2026), Phase E (Wirtschaftskreislauf, 17.12.2026) und Phase F (Wohnungsmarkt, Bodenwert, Umzüge, 17.12.2026; README, Abschnitt „Wohnungsmarkt“).
 
 | Phase | Inhalt | Fertig, wenn … | Aufwand (grob) |
 |---|---|---|---|

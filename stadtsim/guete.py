@@ -203,6 +203,23 @@ def zeilen(P):
                       f"{mz_.get('korrelation', '–')}, mittlere Abweichung {mz_.get('mittlere_abweichung_prozent', '–')} % ({mz_.get('zellen', 0)} Zellen)"))
         z.append(('Bekannte Schwäche', 'Straßenlärm', '–', f"{wm['lage']['laerm_ueber_55db_prozent']} % der Wohnungen über 55 dB (Lden) nach einer "
                   'einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G'))
+    uz = D('umzuege_pruefung.json')
+    if uz:
+        sj = uz['simuliert_je_1000']
+        txt = (f"{len(uz['jahre'])} Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden {sj['innerhalb_gemeinde']}, zwischen den Gemeinden "
+               f"des Gebiets {sj['zwischen_gemeinden_im_gebiet']}, Wegzug {sj['weg_aus_dem_gebiet']} (angenommener Anteil)"
+               + (f"; Umzugsweite Median {uz['umzugsweite_km']['median']} km" if 'umzugsweite_km' in uz else ''))
+        if 'amtlich' in uz:
+            aj = uz['amtlich']['je_1000']
+            txt += (f"; Prüfung ohne Anpassung gegen die Binnenwanderung ({uz['amtlich']['quelle'].split('Österreichs ')[-1]}): innerhalb "
+                    f"{aj['innerhalb_gemeinde']} (Verhältnis {uz['verhaeltnis_je_1000']['innerhalb_gemeinde']}), zwischen den Gemeinden "
+                    f"{aj['zwischen_gemeinden_im_gebiet']} (Verhältnis {uz['verhaeltnis_je_1000']['zwischen_gemeinden_im_gebiet']})")
+        z.append(('Wohnungsmarkt: Umzüge', 'Rechenkern (stadtsim-wohnen): Umzugswunsch aus der Mietvertragsdauer (Mikrozensus 2025) bzw. '
+                  'Literatur (Eigentümer), Wohnungswahl per Logit (Fläche, Kosten zum Einkommen, Lage, Arbeitsweg), Marktmiete nach Leerstand',
+                  'B/L/S' if 'amtlich' in uz else 'C/L/S', txt))
+        if 'amtlich' in uz and uz['verhaeltnis_je_1000']['zwischen_gemeinden_im_gebiet'] > 1.5:
+            z.append(('Bekannte Schwäche', 'Umzüge zwischen Gemeinden', '–', 'zu viele Umzüge zwischen den Gemeinden des Gebiets: die Bindung an '
+                      'die Gemeinde (Familie, Schule, Vereine) ist in der Wohnungswahl nur grob abgebildet; die Logit-Gewichte sind nicht geschätzt'))
     tp = D('touristen_pruefung.json')
     if tp and 'fahrten' in tp:
         z.append(('Touristenverkehr (Pkw)', f"Gäste und Ankünfte: {tp['quelle']}; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen", 'A/S',

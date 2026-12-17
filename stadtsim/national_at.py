@@ -34,7 +34,8 @@ immopreise Immobilien-Durchschnittspreise (Transaktionen der letzten fünf Jahre
 wohnkosten Mikrozensus Wohnen (Tabellenband): Mieten der Hauptmietwohnungen je Bundesland nach Merkmalen (Rechtsverhältnis,
            Bauperiode, Gemeindegröße, Haushalt, Mietvertragsdauer) -> mieten.parquet; Rechtsverhältnis und Bauperiode der
            Hauptwohnsitzwohnungen nach Merkmalen (Österreich) -> rechtsverhaeltnis.parquet, bauperiode.parquet (Anteile in %);
-           Rechtsverhältnis getrennt nach Gebäuden mit 1–2 und 3+ Wohnungen -> rechtsverhaeltnis_1_2_whg.parquet, _3_whg.parquet
+           Rechtsverhältnis getrennt nach Gebäuden mit 1–2 und 3+ Wohnungen -> rechtsverhaeltnis_1_2_whg.parquet, _3_whg.parquet;
+           Mietvertragsdauer der Hauptmietwohnungen nach Merkmalen (Anteile in %, Mittel und Median in Jahren) -> mietdauer.parquet
 binnenwanderung  Wanderungen innerhalb Österreichs je Gemeindepaar und Jahr (Summe über Staatsangehörigkeit und Geschlecht),
            letzte fünf Jahre, nur Paare mit Gemeinden der Bundesländer in BINNEN_BL -> binnenwanderung.parquet
            (jahr, von, nach, n); von = nach: Umzüge innerhalb der Gemeinde
@@ -436,6 +437,8 @@ def wohnkosten(roh):
                           ('Tab1_3a', 'rechtsverhaeltnis_1_2_whg.parquet', ['insgesamt_1000', 'eigentum', 'hauptmiete', 'sonstige']),
                           ('Tab1_3b', 'rechtsverhaeltnis_3_whg.parquet', ['insgesamt_1000', 'eigentum', 'gemeinde', 'genossenschaft',
                                                                           'andere_hauptmiete', 'sonstige']),
+                          ('Tab1_12', 'mietdauer.parquet', ['wohnungen_1000', 'bis_2', 'a2_5', 'a5_10', 'a10_20', 'a20_30', 'ab_30', 'mittel_jahre',
+                                                             'median_jahre']),
                           ('Tab1_1', 'bauperiode.parquet', ['insgesamt_1000', 'vor_1919', 'a1919_1944', 'a1945_1960', 'a1961_1970', 'a1971_1980',
                                                             'a1981_1990', 'a1991_2000', 'a2001_2010', 'a2011_spaeter'])):
         aus = {k: [] for k in ['gruppe', 'merkmal'] + sp}

@@ -156,6 +156,18 @@
   "guete": "69.0 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
  },
  {
+  "ebene": "Wohnungsmarkt: Umzüge",
+  "quelle": "Rechenkern (stadtsim-wohnen): Umzugswunsch aus der Mietvertragsdauer (Mikrozensus 2025) bzw. Literatur (Eigentümer), Wohnungswahl per Logit (Fläche, Kosten zum Einkommen, Lage, Arbeitsweg), Marktmiete nach Leerstand",
+  "stufe": "B/L/S",
+  "guete": "5 Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden 74.1, zwischen den Gemeinden des Gebiets 17.1, Wegzug 46.9 (angenommener Anteil); Umzugsweite Median 2.4 km; Prüfung ohne Anpassung gegen die Binnenwanderung (2020–2024 (Mittel je Jahr)): innerhalb 69.3 (Verhältnis 1.07), zwischen den Gemeinden 11.1 (Verhältnis 1.54)"
+ },
+ {
+  "ebene": "Bekannte Schwäche",
+  "quelle": "Umzüge zwischen Gemeinden",
+  "stufe": "–",
+  "guete": "zu viele Umzüge zwischen den Gemeinden des Gebiets: die Bindung an die Gemeinde (Familie, Schule, Vereine) ist in der Wohnungswahl nur grob abgebildet; die Logit-Gewichte sind nicht geschätzt"
+ },
+ {
   "ebene": "Touristenverkehr (Pkw)",
   "quelle": "Gäste und Ankünfte: Stadt Innsbruck, Beherbergungsstatistik 2025; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen",
   "stufe": "A/S",

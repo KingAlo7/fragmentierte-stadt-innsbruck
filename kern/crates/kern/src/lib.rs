@@ -9,8 +9,9 @@ pub mod modell;
 pub mod tagesablauf;
 pub mod verkehr;
 pub mod welt;
+pub mod wohnen;
 pub mod zeit;
 
-pub use modell::{Betrieb, Gebaeude, Haushalt, HaushaltsTyp, Modell, ModellMeta, Person, Rolle, SCHEMA};
+pub use modell::{Betrieb, Gebaeude, Haushalt, HaushaltsTyp, Modell, ModellMeta, Person, Rolle, Wohnung, SCHEMA};
 pub use welt::{Kennzahlen, System, Welt, WeltZustand};
 pub use zeit::Zeit;

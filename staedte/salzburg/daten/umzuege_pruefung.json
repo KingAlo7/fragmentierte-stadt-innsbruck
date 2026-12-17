@@ -1,0 +1,105 @@
+{
+ "jahre": [
+  {
+   "geblieben": 1598,
+   "innerhalb_gemeinde": 7480,
+   "jahr": 1,
+   "leer": 18819,
+   "marktmiete_mittel": 13.87640380859375,
+   "miete_mittel": 10.424951553344727,
+   "personen_umgezogen": 27046,
+   "umzuege": 14342,
+   "umzugswunsch": 15940,
+   "weg_und_zuzug": 4803,
+   "zwischen_gemeinden": 2059
+  },
+  {
+   "geblieben": 1870,
+   "innerhalb_gemeinde": 7404,
+   "jahr": 2,
+   "leer": 18819,
+   "marktmiete_mittel": 13.746230125427246,
+   "miete_mittel": 10.74295425415039,
+   "personen_umgezogen": 27154,
+   "umzuege": 14229,
+   "umzugswunsch": 16099,
+   "weg_und_zuzug": 4817,
+   "zwischen_gemeinden": 2008
+  },
+  {
+   "geblieben": 2057,
+   "innerhalb_gemeinde": 7157,
+   "jahr": 3,
+   "leer": 18819,
+   "marktmiete_mittel": 13.650181770324707,
+   "miete_mittel": 10.927796363830566,
+   "personen_umgezogen": 27013,
+   "umzuege": 14123,
+   "umzugswunsch": 16180,
+   "weg_und_zuzug": 4947,
+   "zwischen_gemeinden": 2019
+  },
+  {
+   "geblieben": 2199,
+   "innerhalb_gemeinde": 7071,
+   "jahr": 4,
+   "leer": 18819,
+   "marktmiete_mittel": 13.593708038330078,
+   "miete_mittel": 11.038241386413574,
+   "personen_umgezogen": 26482,
+   "umzuege": 13761,
+   "umzugswunsch": 15960,
+   "weg_und_zuzug": 4710,
+   "zwischen_gemeinden": 1980
+  },
+  {
+   "geblieben": 2206,
+   "innerhalb_gemeinde": 6938,
+   "jahr": 5,
+   "leer": 18819,
+   "marktmiete_mittel": 13.570201873779297,
+   "miete_mittel": 11.093938827514648,
+   "personen_umgezogen": 26401,
+   "umzuege": 13747,
+   "umzugswunsch": 15953,
+   "weg_und_zuzug": 4718,
+   "zwischen_gemeinden": 2091
+  }
+ ],
+ "personen_im_modell": 214901,
+ "gemeinden": 10,
+ "simuliert_personen_je_jahr": {
+  "innerhalb_gemeinde": 13600,
+  "zwischen_gemeinden_im_gebiet": 3924,
+  "weg_aus_dem_gebiet": 9295
+ },
+ "simuliert_je_1000": {
+  "innerhalb_gemeinde": 63.3,
+  "zwischen_gemeinden_im_gebiet": 18.3,
+  "weg_aus_dem_gebiet": 43.3
+ },
+ "umzugswunsch_mittel": 0.152,
+ "umzugsweite_km": {
+  "median": 3.0,
+  "p90": 6.5
+ },
+ "amtlich": {
+  "quelle": "Statistik Austria, Wanderungen innerhalb Österreichs 2020–2024 (Mittel je Jahr)",
+  "einwohner": 202885,
+  "personen_je_jahr": {
+   "innerhalb_gemeinde": 12319,
+   "zwischen_gemeinden_im_gebiet": 2230,
+   "weg_aus_dem_gebiet": 8823
+  },
+  "je_1000": {
+   "innerhalb_gemeinde": 60.7,
+   "zwischen_gemeinden_im_gebiet": 11.0,
+   "weg_aus_dem_gebiet": 43.5
+  }
+ },
+ "verhaeltnis_je_1000": {
+  "innerhalb_gemeinde": 1.04,
+  "zwischen_gemeinden_im_gebiet": 1.66,
+  "weg_aus_dem_gebiet": 1.0
+ }
+}
