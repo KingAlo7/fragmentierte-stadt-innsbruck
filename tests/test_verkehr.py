@@ -69,3 +69,18 @@ def test_export_verkehr_bin(stadt):
         assert f['f_str'].max() < n and (np.diff(f['f_ab'].astype(np.int64)) >= 0).all()
     for z in kopf['zaehlstellen']:
         assert len(z['simuliert_h']) == 24
+
+
+@pytest.mark.parametrize('stadt', ['innsbruck', 'salzburg', 'freiburg'])
+def test_busse(stadt):
+    """Linienbusse aus dem Fahrplan: Abschnitte zwischen Haltestellen, schwere Fahrzeuge, Abfahrten im Tagesverlauf."""
+    d = STAEDTE / stadt / 'daten'
+    if not (d / 'busse_pruefung.json').exists(): pytest.skip('Busse nicht gebaut')
+    bp = json.load(open(d / 'busse_pruefung.json', encoding='utf8'))
+    f = pd.read_parquet(d / 'kfz_bus.parquet')
+    if not bp['feeds']:
+        assert len(f) == 0; return
+    assert bp['fahrten_bus'] > 500 and len(f) > 10 * bp['fahrten_bus'] / 2
+    assert (f['lkw'] == 1).all() and (f['art'] == 'bus').all() and (f['von'] != f['nach']).all()
+    stunden = np.bincount((f['abfahrt_s'] // 3600).clip(0, 29), minlength=30)
+    assert stunden[7] > stunden[2]                      # Morgenspitze statt Nacht

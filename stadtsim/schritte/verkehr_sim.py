@@ -29,8 +29,8 @@ if shutil.which('cargo'):   # baut nur neu, wenn sich der Kern geändert hat
     subprocess.run(['cargo', 'build', '--release', '--quiet', '--bin', 'stadtsim-verkehr'], cwd=WURZEL / 'kern', check=True)
 K = pd.read_parquet(P.daten('strassen_knoten.parquet')); L = pd.read_parquet(P.daten('strassen_links.parquet'))
 F = pd.read_parquet(P.daten('kfz_fahrten.parquet'))
-# Regionalverkehr der Umlandbewohner (umland_nachfrage), Wirtschaftsverkehr, Touristen und Lkw-Lieferverkehr, soweit gebaut
-for zusatz in ('kfz_umland.parquet', 'kfz_wirtschaft.parquet', 'kfz_touristen.parquet', 'kfz_lkw.parquet'):
+# Regionalverkehr der Umlandbewohner (umland_nachfrage), Wirtschaftsverkehr, Touristen, Lkw-Lieferverkehr und Linienbusse, soweit gebaut
+for zusatz in ('kfz_umland.parquet', 'kfz_wirtschaft.parquet', 'kfz_touristen.parquet', 'kfz_lkw.parquet', 'kfz_bus.parquet'):
     if P.daten(zusatz).exists():
         F = pd.concat([F, pd.read_parquet(P.daten(zusatz))], ignore_index=True)
 F['id'] = np.arange(len(F), dtype=np.int64)
@@ -153,7 +153,7 @@ def durchgang(luecke, art, lkw, gang):
 
 # Pkw: Tagesgang wie der Verkehr über die Gebietsgrenze; Lkw: Tagesgang des Lieferverkehrs (bzw. ebenso, wenn keiner da ist)
 ue = F[F['art'].isin(['ein', 'aus'])]['abfahrt_s'].to_numpy()
-gang_lkw = F[F['lkw'] == 1]['abfahrt_s'].to_numpy()
+gang_lkw = F[F['art'] == 'lkw']['abfahrt_s'].to_numpy()
 luecke = {k: max(0.0, float(s['pkw']) - float(dtv1[s['strecken']].sum())) for k, s in kordon.items()}
 luecke_lkw = {k: max(0.0, float(s['lkw']) - float(lkw1[s['strecken']].sum())) for k, s in kordon.items() if s['lkw']}
 zeilen = durchgang(luecke, 'durch', 0, ue) + durchgang(luecke_lkw, 'durch', 1, gang_lkw if len(gang_lkw) else ue)
@@ -208,7 +208,7 @@ out = {'fahrten': int(len(F2)), 'durchgang': int(len(durch)), 'lkw': lkw_pruef, 
        'pruefstellen': len(pr), 'r2': round(r2, 3) if r2 is not None else None, 'korrelation': round(korr, 3) if korr is not None else None,
        'mittlere_abweichung': round(mape, 3) if mape is not None else None, 'summe_simuliert_zu_gezaehlt': round(float(m.sum() / g.sum()), 3) if len(g) else None,
        'simulation': {k: info2[k] for k in ('angekommen', 'nicht_angekommen', 'durchgelassen', 'fahrzeug_km', 'fahrzeug_h', 'v_mittel_kmh', 'sekunden', 'durchlaeufe')},
-       'vergleich': vergleich, 'stufe': 'L', 'hinweis': 'Pkw je Werktag (Kfz ohne Lkw; Lieferwagen bis 3,5 t im Wirtschaftsverkehr), Lkw über 3,5 t getrennt; simuliert = Median der Querschnitte entlang des Zählabschnitts; Kordonstellen sind Randbedingung, nicht Prüfung'}
+       'vergleich': vergleich, 'stufe': 'L', 'hinweis': 'Pkw je Werktag (Kfz ohne Lkw; Lieferwagen bis 3,5 t im Wirtschaftsverkehr), Lkw über 3,5 t (mit Linienbussen) getrennt; simuliert = Median der Querschnitte entlang des Zählabschnitts; Kordonstellen sind Randbedingung, nicht Prüfung'}
 json.dump(out, open(P.daten('verkehr_pruefung.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print(f"Prüfung an {len(pr)} Zählstellen ohne Anpassung: R² {out['r2']}, Korrelation {out['korrelation']}, mittlere Abweichung "
       f"{100 * (mape or 0):.0f} %, Summe simuliert/gezählt {out['summe_simuliert_zu_gezaehlt']}")

@@ -51,7 +51,7 @@ export function verkehrLaden(m: ModellMeta): Promise<Daten> {
 const GRUPPEN: { titel: string; farbe: [number, number, number]; arten: string[] }[] = [
   { titel: 'Bewohner und Pendler', farbe: [0x25, 0x7d, 0xe0], arten: ['binnen', 'ein', 'aus'] },
   { titel: 'Umland, Gäste, Durchgang', farbe: [0xf4, 0x72, 0x30], arten: ['umland', 'tourist', 'durch'] },
-  { titel: 'Wirtschaft und Lkw', farbe: [0x00, 0xb8, 0x94], arten: ['wirtschaft', 'lkw'] },
+  { titel: 'Wirtschaft, Lkw, Busse', farbe: [0x00, 0xb8, 0x94], arten: ['wirtschaft', 'lkw', 'bus'] },
 ];
 const hex = (c: [number, number, number]) => '#' + c.map((x) => x.toString(16).padStart(2, '0')).join('');
 // Belastung und Stau: ein warmer Farbton, hell = wenig (wie die bisherige Verkehrsansicht)
@@ -277,7 +277,7 @@ export const verkehrsfluss: Ansicht = {
       k.inspektor(z.name, `<p class="lage">${esc(z.road)}</p>
         <table class="tab"><tr><td>gezählt (Pkw, Werktag)</td><td><b>${zahl(z.gezaehlt)}</b></td></tr>
         <tr><td>simuliert</td><td><b>${zahl(z.simuliert)}</b> (${abw >= 0 ? '+' : ''}${Math.round(100 * abw)} %)</td></tr>
-        ${z.gezaehlt_lkw ? `<tr><td>Lkw gezählt / simuliert</td><td>${zahl(z.gezaehlt_lkw)} / ${zahl(z.simuliert_lkw ?? 0)}</td></tr>` : ''}</table>
+        ${z.gezaehlt_lkw ? `<tr><td>über 3,5 t (Lkw, Busse) gezählt / simuliert</td><td>${zahl(z.gezaehlt_lkw)} / ${zahl(z.simuliert_lkw ?? 0)}</td></tr>` : ''}</table>
         ${z.kordon ? '<p class="klein">Kordonstelle: Hier wird der Durchgangsverkehr auf die Zählung ergänzt. Sie ist Randbedingung, keine Prüfung.</p>' : ''}
         <h4>Tagesgang</h4><div class="leg-reihe"><span><i style="background:#257de0"></i>gezählt</span><span><i style="background:#f47230"></i>simuliert</span></div>
         ${tagesgang(z.gezaehlt_h, z.simuliert_h)}
@@ -288,7 +288,7 @@ export const verkehrsfluss: Ansicht = {
         <div class="rampe" style="background:linear-gradient(90deg,${WARM.join(',')})"></div>
         <div class="rampe-text">${modus === 'belastung' ? '<span>0</span><span>600</span><span>1500</span><span>3000+</span>' : '<span>×1</span><span>×2</span><span>×3</span><span>×5</span>'}</div>
         ${pt ? `<div class="leg-reihe">${GRUPPEN.map((g) => `<span><i style="background:${hex(g.farbe)}"></i>${esc(g.titel)}</span>`).join('')}</div>` : ''}
-        <div class="leg-notiz">Punkte: jede ${Math.round(1 / kopf.anteil)}. simulierte Kfz-Fahrt auf ihrer Route (Lkw in der Gruppe Wirtschaft). Weiße Kreise: Zählstellen (dünn = Kordon).</div>`;
+        <div class="leg-notiz">Punkte: jede ${Math.round(1 / kopf.anteil)}. simulierte Kfz-Fahrt auf ihrer Route (Lkw und Linienbusse in der Gruppe Wirtschaft). Weiße Kreise: Zählstellen (dünn = Kordon).</div>`;
     };
     legende(); zeichnen();
   },

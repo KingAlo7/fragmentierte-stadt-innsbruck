@@ -99,7 +99,7 @@
   "ebene": "Verkehrssimulation (Kfz)",
   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
   "stufe": "L",
-  "guete": "keine Zählstellen zur Prüfung; 463315 Fahrten, 5729673 Fz-km, mittlere Geschwindigkeit 30.8 km/h"
+  "guete": "keine Zählstellen zur Prüfung; 574916 Fahrten, 5817125 Fz-km, mittlere Geschwindigkeit 29.5 km/h"
  },
  {
   "ebene": "Bekannte Schwäche",
@@ -118,6 +118,12 @@
   "quelle": "Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, Input-Output-Tabelle); Zuladung und Leerfahrten angenommen",
   "stufe": "B/L",
   "guete": "12.5 Mio. t im Jahr, 7362 Lkw-Fahrten je Werktag"
+ },
+ {
+  "ebene": "Linienbusse",
+  "quelle": "Fahrplan (GTFS) salzburgverkehr.zip, Stichtag 2027-01-19; Abschnitte zwischen Haltestellen im Netz",
+  "stufe": "A",
+  "guete": "4811 Busfahrten im Gebiet, 111601 Abschnitte; zählen wie die Zählstellen zu den Fahrzeugen über 3,5 t"
  },
  {
   "ebene": "Wirtschaft: Umsätze und Bilanzen",
