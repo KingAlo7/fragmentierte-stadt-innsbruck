@@ -58,3 +58,26 @@ def test_lieferverkehr(stadt):
     if vp.get('lkw', {}).get('pruefstellen'):
         assert vp['lkw']['korrelation'] > 0.5
         assert all('simuliert_lkw' in v for v in vp['vergleich'])
+
+
+@pytest.mark.parametrize('stadt', ['innsbruck', 'salzburg'])
+def test_stichprobe_hotels_und_kennzahlen(stadt):
+    """Reality check (Dezember 2026): Hotels nach Zimmern, Kennzahlen je Beschäftigtem in plausibler Größe."""
+    d = STAEDTE / stadt / 'daten'
+    if not (d / 'wirtschaft.json').exists(): pytest.skip('Wirtschaft nicht gebaut')
+    b = pd.read_parquet(d / 'betriebe.parquet').merge(pd.read_parquet(d / 'betriebe_bilanz.parquet'), on='id')
+    if 'zimmer' not in b: pytest.skip('alte Betriebe ohne Zimmer')
+    h = b[b['typ'] == 'Hotel']
+    assert (h['arbeitsplaetze'] <= h['zimmer'].clip(lower=1) * 1.0 + 2).all()        # nie mehr als ein Beschäftigter je Zimmer
+    assert (h['ueberschuss'] < 0).mean() < 0.5                                       # Hotels sind nicht systematisch im Verlust
+    w = json.load(open(d / 'wirtschaft.json', encoding='utf8'))
+    kz = w['kennzahlen']
+    assert 25_000 < kz['55']['personal_je_arbeitsplatz'] < 50_000                    # LSE 2024: 35 800 €
+    if '85' in kz: assert 40_000 < kz['85']['personal_je_arbeitsplatz'] < 75_000     # öffentliche Bildung, nicht LSE (private Anbieter)
+    for k, v in kz.items():
+        assert v['umsatz_je_arbeitsplatz'] >= v['produktionswert_je_arbeitsplatz'] * 0.99, k
+    if stadt == 'innsbruck':
+        sp = {x['name']: x for x in w.get('stichproben', [])}
+        assert sp['Hilton Garden Inn Innsbruck Tivoli']['verhaeltnis']['zimmer'] == 1.0
+        uni = sp['Universität Innsbruck']['modell']
+        assert 40_000 < uni['personal'] / uni['beschaeftigte'] < 70_000                # real 51 600 € je Kopf

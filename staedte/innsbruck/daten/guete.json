@@ -69,13 +69,13 @@
   "ebene": "Betriebe",
   "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
   "stufe": "A/S",
-  "guete": "15862 Betriebe (5317 aus OSM), 129212 Arbeitsplätze; Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort); Branchenmix weicht 7.0 % vom Landesmix ab"
+  "guete": "16154 Betriebe (5317 aus OSM), 129212 Arbeitsplätze; Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort); Branchenmix weicht 6.9 % vom Landesmix ab"
  },
  {
   "ebene": "Erwerbsstatus und Jobvergabe",
   "quelle": "Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness)",
   "stufe": "B/L",
-  "guete": "91317 Erwerbstätige (Abweichung 0.4 %), Arbeitsweg Median 2.7 km, 43605 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.44 Prozentpunkte zum amtlichen Wert"
+  "guete": "91317 Erwerbstätige (Abweichung 0.4 %), Arbeitsweg Median 2.69 km, 43605 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.44 Prozentpunkte zum amtlichen Wert"
  },
  {
   "ebene": "Verkehrsmittelwahl",
@@ -87,25 +87,25 @@
   "ebene": "Verkehrssimulation (Kfz)",
   "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
   "stufe": "L",
-  "guete": "Prüfung ohne Anpassung an 17 Zählstellen (Pkw, Median der Querschnitte entlang des Zählabschnitts): R² 0.764, Korrelation 0.885, mittlere Abweichung 20 %, Summe simuliert/gezählt 0.913; 417344 Fahrten, 3818418 Fz-km, mittlere Geschwindigkeit 36.8 km/h"
+  "guete": "Prüfung ohne Anpassung an 17 Zählstellen (Pkw, Median der Querschnitte entlang des Zählabschnitts): R² 0.751, Korrelation 0.88, mittlere Abweichung 20 %, Summe simuliert/gezählt 0.899; 420011 Fahrten, 3880708 Fz-km, mittlere Geschwindigkeit 35.1 km/h"
+ },
+ {
+  "ebene": "Bekannte Schwäche",
+  "quelle": "Verkehrsmenge",
+  "stufe": "–",
+  "guete": "die simulierte Menge liegt unter den Zählungen, am stärksten auf den Hauptachsen; Raten des Wirtschafts- und Touristenverkehrs sind angenommen"
  },
  {
   "ebene": "Wirtschaftsverkehr (Pkw, Lieferwagen)",
   "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
   "stufe": "S/L",
-  "guete": "19382 Touren, 69157 Fahrten (0.535 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+  "guete": "19157 Touren, 68386 Fahrten (0.529 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
  },
  {
   "ebene": "Lkw-Lieferverkehr",
   "quelle": "Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, Input-Output-Tabelle); Zuladung und Leerfahrten angenommen",
   "stufe": "B/L",
-  "guete": "8.7 Mio. t im Jahr, 5289 Lkw-Fahrten je Werktag; Prüfung ohne Anpassung an 17 Zählstellen (Lkw): Korrelation 0.718, Summe simuliert/gezählt 0.612"
- },
- {
-  "ebene": "Bekannte Schwäche",
-  "quelle": "Lkw-Menge",
-  "stufe": "–",
-  "guete": "Reisebusse fehlen; ausländische Lkw fehlen in der Tonnenstatistik, Baustellen- und Entsorgungsverkehr sind über den Güterwert schlecht abgebildet"
+  "guete": "11.6 Mio. t im Jahr, 6996 Lkw-Fahrten je Werktag; Prüfung ohne Anpassung an 17 Zählstellen (Lkw): Korrelation 0.721, Summe simuliert/gezählt 0.724"
  },
  {
   "ebene": "Linienbusse",
@@ -117,31 +117,31 @@
   "ebene": "Wirtschaft: Umsätze und Bilanzen",
   "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
   "stufe": "B/L",
-  "guete": "Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.31, 47 0.64, 55 0.27, 56 1.07; übrige Branchen per Konstruktion 1. 1216 von 15862 Betrieben mit Verlust"
+  "guete": "Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.34, 47 0.61, 55 1.54, 56 1.36; übrige Branchen per Konstruktion 1. 2147 von 16154 Betrieben mit Verlust"
  },
  {
   "ebene": "Gemeindefinanzen",
   "quelle": "Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert",
   "stufe": "A/L",
-  "guete": "simulierte Kommunalsteuer 126 Mio. € gegen amtliche Gemeindeabgaben insgesamt 119 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
+  "guete": "simulierte Kommunalsteuer 123 Mio. € gegen amtliche Gemeindeabgaben insgesamt 119 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
  },
  {
   "ebene": "Wohnungsmarkt: Wohnungen und Rechtsverhältnis",
   "quelle": "Mikrozensus Wohnen 2025 (Rechtsverhältnis nach Gebäudegröße, Bundesland, Gemeindegröße und Haushaltsgröße; Gemeinde- und Genossenschaftshäuser nach Bauperiode)",
   "stufe": "B/S",
-  "guete": "104531 Wohnungen, 17.7 % ohne Haushalt im Modell; Eigentum 39 %, private Miete 33 %, Gemeinde 6 %, Genossenschaft 12 %, sonstige 10 %; Bundesland laut Mikrozensus Eigentum 54 %, Miete 20 %, Gemeinde 4 %, Genossenschaft 9 % (das Gebiet ist städtischer)"
+  "guete": "104531 Wohnungen, 17.7 % ohne Haushalt im Modell; Eigentum 39 %, private Miete 33 %, Gemeinde 6 %, Genossenschaft 13 %, sonstige 10 %; Bundesland laut Mikrozensus Eigentum 54 %, Miete 20 %, Gemeinde 4 %, Genossenschaft 9 % (das Gebiet ist städtischer)"
  },
  {
   "ebene": "Wohnungsmarkt: Mieten und Kaufpreise",
   "quelle": "Mieten: Mikrozensus 2025 je Bundesland nach Rechtsverhältnis, Bauperiode, Gemeindegröße und Mietvertragsdauer; Kaufpreise: Immobilien-Durchschnittspreise 2025 je Bezirk, Bauperiode und Wohnfläche (Statistik Austria); Lagefaktor hedonisch (Arbeitsplätze in 30 min, Versorgung, Freiraum, Straßenlärm)",
   "stufe": "A/B/L",
-  "guete": "Nettomiete je m²: privat 12.55 €  Gemeinde 6.21 €  Genossenschaft 6.68 €; Neuvertrag (Median) 15.34 €; Kaufpreis (Median) 5 191 € je m²"
+  "guete": "Nettomiete je m²: privat 12.55 €  Gemeinde 6.22 €  Genossenschaft 6.68 €; Neuvertrag (Median) 15.34 €; Kaufpreis (Median) 5 189 € je m²"
  },
  {
   "ebene": "Wohnungsmarkt: Bodenwert",
   "quelle": "Verkehrswert der Wohnungen minus Gebäudewert je m² Grund, über die Nachbarschaft ausgebreitet",
   "stufe": "L/S",
-  "guete": "Prüfung ohne Anpassung gegen die Baugrundpreise je Gemeinde (Statistik Austria, 13 Gemeinden, Häuser mit 1–2 Wohnungen): Rangkorrelation 0.654, Median simuliert/amtlich 0.94, mittlere Abweichung 28.2 %"
+  "guete": "Prüfung ohne Anpassung gegen die Baugrundpreise je Gemeinde (Statistik Austria, 13 Gemeinden, Häuser mit 1–2 Wohnungen): Rangkorrelation 0.654, Median simuliert/amtlich 0.94, mittlere Abweichung 28.4 %"
  },
  {
   "ebene": "Bekannte Schwäche",
@@ -153,19 +153,49 @@
   "ebene": "Bekannte Schwäche",
   "quelle": "Straßenlärm",
   "stufe": "–",
-  "guete": "69.0 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
+  "guete": "69.5 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
  },
  {
   "ebene": "Wohnungsmarkt: Umzüge",
   "quelle": "Rechenkern (stadtsim-wohnen): Umzugswunsch aus der Mietvertragsdauer (Mikrozensus 2025) bzw. Literatur (Eigentümer), Wohnungswahl per Logit (Fläche, Kosten zum Einkommen, Lage, Arbeitsweg), Marktmiete nach Leerstand",
   "stufe": "B/L/S",
-  "guete": "5 Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden 74.1, zwischen den Gemeinden des Gebiets 17.1, Wegzug 46.9 (angenommener Anteil); Umzugsweite Median 2.4 km; Prüfung ohne Anpassung gegen die Binnenwanderung (2020–2024 (Mittel je Jahr)): innerhalb 69.3 (Verhältnis 1.07), zwischen den Gemeinden 11.1 (Verhältnis 1.54)"
+  "guete": "5 Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden 74.7, zwischen den Gemeinden des Gebiets 17.5, Wegzug 47.1 (angenommener Anteil); Umzugsweite Median 2.5 km; Prüfung ohne Anpassung gegen die Binnenwanderung (2020–2024 (Mittel je Jahr)): innerhalb 69.3 (Verhältnis 1.08), zwischen den Gemeinden 11.1 (Verhältnis 1.58)"
  },
  {
   "ebene": "Bekannte Schwäche",
   "quelle": "Umzüge zwischen Gemeinden",
   "stufe": "–",
   "guete": "zu viele Umzüge zwischen den Gemeinden des Gebiets: die Bindung an die Gemeinde (Familie, Schule, Vereine) ist in der Wohnungswahl nur grob abgebildet; die Logit-Gewichte sind nicht geschätzt"
+ },
+ {
+  "ebene": "Stichprobe: Wohnungen je Gebäude",
+  "quelle": "OpenStreetMap building:flats (nicht im Modell verwendet)",
+  "stufe": "–",
+  "guete": "87 Gebäude: Rangkorrelation 0.39, Median Modell/OSM 1.17, 32 % innerhalb ±30 %; 1–2 Wohnungen: Modell 4.0 gegen 1.5, 3–6 Wohnungen: Modell 8.3 gegen 5.2, 7–12 Wohnungen: Modell 14.4 gegen 9.3, 13 und mehr Wohnungen: Modell 15.8 gegen 23.4"
+ },
+ {
+  "ebene": "Bekannte Schwäche",
+  "quelle": "Wohnungen je Gebäude",
+  "stufe": "–",
+  "guete": "innerhalb einer Rasterzelle werden Wohnungen und Einwohner nach Fläche verteilt: mittlere Häuser bekommen zu viele, große Wohnanlagen zu wenige Wohnungen"
+ },
+ {
+  "ebene": "Bekannte Schwäche",
+  "quelle": "Familien je Stadtteil",
+  "stufe": "–",
+  "guete": "der Anteil unter 15 Jahren liegt in allen Stadtteilen zwischen 10.3 und 12.6 %; die Stadtstatistik zeigt deutliche Unterschiede (Zentrum niedrig, große Wohnanlagen hoch). In Österreich gibt es kein offenes kleinräumiges Alter; die Lage der Haushaltstypen ist aus Freiburg übertragen"
+ },
+ {
+  "ebene": "Stichprobe: Einrichtungen (Wirtschaft)",
+  "quelle": "öffentliche Zahlen einzelner Einrichtungen (stichproben.toml, nicht im Modell)",
+  "stufe": "–",
+  "guete": "Modell/real: Universität Innsbruck: beschaeftigte 1.34, umsatz 1.47, personal 1.43; Hilton Garden Inn Innsbruck Tivoli: zimmer 1.0"
+ },
+ {
+  "ebene": "Stichprobe: Region laut LSE",
+  "quelle": "Leistungs- und Strukturstatistik 2024, NUTS 3 AT332",
+  "stufe": "–",
+  "guete": "Umsatz je Arbeitsplatz Modell/LSE je Abschnitt: C 1.84, F 0.88, G 0.78, I 1.22, J 1.33, Q 1.19 (C: österreichisches Mittel der Industrie, in der Region kleinere Betriebe)"
  },
  {
   "ebene": "Touristenverkehr (Pkw)",

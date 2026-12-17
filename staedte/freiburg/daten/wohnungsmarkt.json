@@ -5,8 +5,8 @@
  "leerstand_prozent": 6.4,
  "rechtsverhaeltnis_prozent": {
   "miete": 62.4,
-  "hauseigentum": 20.5,
-  "wohnungseigentum": 17.1
+  "hauseigentum": 20.6,
+  "wohnungseigentum": 17.0
  },
  "baujahr_quelle": {
   "zensus": 53205,
@@ -18,16 +18,16 @@
  },
  "uebertragen_wohnungen": 0,
  "marktmiete_m2_median": 9.69,
- "preis_m2_median": 3246.0,
+ "preis_m2_median": 3248.0,
  "lage": {
-  "laerm_ueber_55db_prozent": 62.1,
+  "laerm_ueber_55db_prozent": 61.6,
   "gruen_mittel": 0.375
  },
  "miete_gegen_zensus": {
-  "zellen": 3947,
-  "korrelation": 0.428,
+  "zellen": 3954,
+  "korrelation": 0.429,
   "rangkorrelation": 0.42,
-  "mittlere_abweichung_prozent": 14.6
+  "mittlere_abweichung_prozent": 14.5
  },
  "zensus_leerstand_prozent": 9.2
 }

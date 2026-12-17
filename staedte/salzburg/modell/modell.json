@@ -16,7 +16,7 @@
  ],
  "epsg": 32633,
  "erstellt": "2026-12-17",
- "commit": "55ba202",
+ "commit": "747f4be",
  "ebenen": [
   {
    "id": "inseln",
@@ -102,7 +102,7 @@
    "art": "pmtiles",
    "layer": "betriebe",
    "titel": "Betriebe",
-   "anzahl": 21684,
+   "anzahl": 22604,
    "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
    "stufe": "A/S"
   },
@@ -142,7 +142,7 @@
    "datei": "verkehr.bin.gz",
    "art": "verkehr-bin",
    "titel": "Verkehrssimulation (Kfz-Fahrten, Belastung je Stunde)",
-   "anzahl": 33819,
+   "anzahl": 34181,
    "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
    "stufe": "L"
   },
@@ -247,25 +247,25 @@
    "ebene": "Betriebe",
    "quelle": "OSM-Betriebe als Anker, übrige Arbeitsplätze auf der Nichtwohnfläche (Betriebssynthese nach Le et al. 2016)",
    "stufe": "A/S",
-   "guete": "21684 Betriebe (5722 aus OSM), 164749 Arbeitsplätze; Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort), geschätzt für Freilassing; Branchenmix weicht 2.8 % vom Landesmix ab"
+   "guete": "22604 Betriebe (5722 aus OSM), 164749 Arbeitsplätze; Summe je Gemeinde amtlich (Beschäftigte am Arbeitsort), geschätzt für Freilassing; Branchenmix weicht 2.7 % vom Landesmix ab"
   },
   {
    "ebene": "Erwerbsstatus und Jobvergabe",
    "quelle": "Erwerbsquoten nach Alter × Geschlecht, auf die amtliche Zahl je Gemeinde skaliert; doppelt beschränktes Gravitationsmodell der Pendler (Furness)",
    "stufe": "B/L",
-   "guete": "110658 Erwerbstätige (Abweichung 0.5 %), Arbeitsweg Median 3.27 km, 61483 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.12 Prozentpunkte zum amtlichen Wert"
+   "guete": "110658 Erwerbstätige (Abweichung 0.5 %), Arbeitsweg Median 3.29 km, 61482 Arbeitsplätze durch Einpendler von außerhalb; Auspendleranteil je Gemeinde ±0.12 Prozentpunkte zum amtlichen Wert"
   },
   {
    "ebene": "Verkehrsmittelwahl",
    "quelle": "verschachteltes Logit (Fahrzeug je Tour, Gehen/Öffis/Mitfahren je Weg) auf R5-Reisezeiten",
    "stufe": "S/L",
-   "guete": "Modal Split (Wege der Einwohner) auto 27 %, rad 25 %, oev 24 %, fuss 15 %, mitfahrer 9 %; Pkw je 1 000 Einwohner 370 (Annahme); Konstanten geschätzt, noch nicht an einem amtlichen Modal Split der Stadt geprüft"
+   "guete": "Modal Split (Wege der Einwohner) auto 28 %, rad 25 %, oev 24 %, fuss 15 %, mitfahrer 9 %; Pkw je 1 000 Einwohner 370 (Annahme); Konstanten geschätzt, noch nicht an einem amtlichen Modal Split der Stadt geprüft"
   },
   {
    "ebene": "Verkehrssimulation (Kfz)",
    "quelle": "Warteschlangenmodell im Rust-Kern auf dem OSM-Netz, Routen im Gleichgewicht (MSA); Nachfrage aus den Tagesplänen, Regionalverkehr des Umlands, Wirtschaftsverkehr (Touren der Betriebe), Durchgangsverkehr aus Kordonzählstellen",
    "stufe": "L",
-   "guete": "keine Zählstellen zur Prüfung; 574916 Fahrten, 5817125 Fz-km, mittlere Geschwindigkeit 29.5 km/h"
+   "guete": "keine Zählstellen zur Prüfung; 581071 Fahrten, 5942816 Fz-km, mittlere Geschwindigkeit 29.5 km/h"
   },
   {
    "ebene": "Bekannte Schwäche",
@@ -277,13 +277,13 @@
    "ebene": "Wirtschaftsverkehr (Pkw, Lieferwagen)",
    "quelle": "Tourenmodell nach WIVER, Fahrten je Arbeitsplatz nach Branche (Größenordnung KiD 2010)",
    "stufe": "S/L",
-   "guete": "25686 Touren, 92457 Fahrten (0.561 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
+   "guete": "25996 Touren, 93531 Fahrten (0.568 je Arbeitsplatz); Raten je Branche angenommen, nicht an einer Erhebung der Stadt geprüft"
   },
   {
    "ebene": "Lkw-Lieferverkehr",
    "quelle": "Güterströme der Betriebe (Schritt wirtschaft) × Tonnen je Euro (Straßengüterverkehrsstatistik, Input-Output-Tabelle); Zuladung und Leerfahrten angenommen",
    "stufe": "B/L",
-   "guete": "12.5 Mio. t im Jahr, 7362 Lkw-Fahrten je Werktag"
+   "guete": "16.0 Mio. t im Jahr, 9639 Lkw-Fahrten je Werktag"
   },
   {
    "ebene": "Linienbusse",
@@ -295,13 +295,13 @@
    "ebene": "Wirtschaft: Umsätze und Bilanzen",
    "quelle": "Konsum der Haushalte und Gäste über die Besuche der Tagespläne (VGR-Konsum je Kopf), Bilanz je Betrieb nach Input-Output-Tabelle 2021 und VGR 2025, Lieferketten nach FLQ",
    "stufe": "B/L",
-   "guete": "Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.25, 47 0.70, 55 0.21, 56 1.22; übrige Branchen per Konstruktion 1. 1164 von 21684 Betrieben mit Verlust"
+   "guete": "Prüfung gegen die Gesamtrechnung (Produktionswert simuliert / Arbeitsplätze × Produktionswert je Arbeitsplatz) für die vom Konsum bestimmten Abteilungen: 45 0.27, 47 0.66, 55 1.34, 56 1.59; übrige Branchen per Konstruktion 1. 1899 von 22604 Betrieben mit Verlust"
   },
   {
    "ebene": "Gemeindefinanzen",
    "quelle": "Statistik Austria, Gemeindefinanzen (amtlich, 2019); Kommunalsteuer (3 % der Bruttolohnsumme) simuliert",
    "stufe": "A/L",
-   "guete": "simulierte Kommunalsteuer 172 Mio. € gegen amtliche Gemeindeabgaben insgesamt 169 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
+   "guete": "simulierte Kommunalsteuer 167 Mio. € gegen amtliche Gemeindeabgaben insgesamt 169 Mio. € (2019, einschließlich Grundsteuer und sonstiger Abgaben; die Kommunalsteuer allein ist offen nicht ausgewiesen)"
   },
   {
    "ebene": "Wohnungsmarkt: Wohnungen und Rechtsverhältnis",
@@ -313,13 +313,13 @@
    "ebene": "Wohnungsmarkt: Mieten und Kaufpreise",
    "quelle": "Mieten: Mikrozensus 2025 je Bundesland nach Rechtsverhältnis, Bauperiode, Gemeindegröße und Mietvertragsdauer; Kaufpreise: Immobilien-Durchschnittspreise 2025 je Bezirk, Bauperiode und Wohnfläche (Statistik Austria); Lagefaktor hedonisch (Arbeitsplätze in 30 min, Versorgung, Freiraum, Straßenlärm)",
    "stufe": "A/B/L",
-   "guete": "Nettomiete je m²: privat 11.71 €  Gemeinde 6.88 €  Genossenschaft 7.37 €; Neuvertrag (Median) 13.85 €; Kaufpreis (Median) 5 034 € je m²"
+   "guete": "Nettomiete je m²: privat 11.69 €  Gemeinde 6.90 €  Genossenschaft 7.37 €; Neuvertrag (Median) 13.86 €; Kaufpreis (Median) 5 040 € je m²"
   },
   {
    "ebene": "Wohnungsmarkt: Bodenwert",
    "quelle": "Verkehrswert der Wohnungen minus Gebäudewert je m² Grund, über die Nachbarschaft ausgebreitet",
    "stufe": "L/S",
-   "guete": "Prüfung ohne Anpassung gegen die Baugrundpreise je Gemeinde (Statistik Austria, 8 Gemeinden, Häuser mit 1–2 Wohnungen): Rangkorrelation 0.929, Median simuliert/amtlich 0.72, mittlere Abweichung 33.2 %"
+   "guete": "Prüfung ohne Anpassung gegen die Baugrundpreise je Gemeinde (Statistik Austria, 8 Gemeinden, Häuser mit 1–2 Wohnungen): Rangkorrelation 0.929, Median simuliert/amtlich 0.71, mittlere Abweichung 33.2 %"
   },
   {
    "ebene": "Bekannte Schwäche",
@@ -337,19 +337,37 @@
    "ebene": "Bekannte Schwäche",
    "quelle": "Straßenlärm",
    "stufe": "–",
-   "guete": "69.6 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
+   "guete": "70.2 % der Wohnungen über 55 dB (Lden) nach einer einfachen Ausbreitungsformel auf allen simulierten Straßen; amtliche Lärmkarten erfassen nur Hauptstraßen, Prüfung folgt in Phase G"
   },
   {
    "ebene": "Wohnungsmarkt: Umzüge",
    "quelle": "Rechenkern (stadtsim-wohnen): Umzugswunsch aus der Mietvertragsdauer (Mikrozensus 2025) bzw. Literatur (Eigentümer), Wohnungswahl per Logit (Fläche, Kosten zum Einkommen, Lage, Arbeitsweg), Marktmiete nach Leerstand",
    "stufe": "B/L/S",
-   "guete": "5 Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden 63.3, zwischen den Gemeinden des Gebiets 18.3, Wegzug 43.3 (angenommener Anteil); Umzugsweite Median 3.0 km; Prüfung ohne Anpassung gegen die Binnenwanderung (2020–2024 (Mittel je Jahr)): innerhalb 60.7 (Verhältnis 1.04), zwischen den Gemeinden 11.0 (Verhältnis 1.66)"
+   "guete": "5 Jahre; je 1 000 Einwohner und Jahr: innerhalb der Gemeinden 64.4, zwischen den Gemeinden des Gebiets 18.2, Wegzug 43.5 (angenommener Anteil); Umzugsweite Median 3.0 km; Prüfung ohne Anpassung gegen die Binnenwanderung (2020–2024 (Mittel je Jahr)): innerhalb 60.7 (Verhältnis 1.06), zwischen den Gemeinden 11.0 (Verhältnis 1.65)"
   },
   {
    "ebene": "Bekannte Schwäche",
    "quelle": "Umzüge zwischen Gemeinden",
    "stufe": "–",
    "guete": "zu viele Umzüge zwischen den Gemeinden des Gebiets: die Bindung an die Gemeinde (Familie, Schule, Vereine) ist in der Wohnungswahl nur grob abgebildet; die Logit-Gewichte sind nicht geschätzt"
+  },
+  {
+   "ebene": "Stichprobe: Wohnungen je Gebäude",
+   "quelle": "OpenStreetMap building:flats (nicht im Modell verwendet)",
+   "stufe": "–",
+   "guete": "14 Gebäude: Rangkorrelation 0.59, Median Modell/OSM 1.26, 36 % innerhalb ±30 %; 1–2 Wohnungen: Modell 4.5 gegen 2.0, 3–6 Wohnungen: Modell 6.2 gegen 4.0, 7–12 Wohnungen: Modell 12.5 gegen 8.8, 13 und mehr Wohnungen: Modell 17.0 gegen 16.0"
+  },
+  {
+   "ebene": "Bekannte Schwäche",
+   "quelle": "Wohnungen je Gebäude",
+   "stufe": "–",
+   "guete": "innerhalb einer Rasterzelle werden Wohnungen und Einwohner nach Fläche verteilt: mittlere Häuser bekommen zu viele, große Wohnanlagen zu wenige Wohnungen"
+  },
+  {
+   "ebene": "Stichprobe: Region laut LSE",
+   "quelle": "Leistungs- und Strukturstatistik 2024, NUTS 3 AT323",
+   "stufe": "–",
+   "guete": "Umsatz je Arbeitsplatz Modell/LSE je Abschnitt: C 0.77, F 0.91, G 0.43, I 1.31, J 0.85, Q 1.19 (C: österreichisches Mittel der Industrie, in der Region kleinere Betriebe)"
   },
   {
    "ebene": "Touristenverkehr (Pkw)",
@@ -447,11 +465,11 @@
  "gebaeude_kategorien": {
   "Wohnen": [
    "wohnen",
-   56948
+   56959
   ],
   "Landwirtschaft": [
    "produktion",
-   388
+   418
   ],
   "Tankstelle": [
    "handel",
@@ -459,7 +477,7 @@
   ],
   "Restaurant": [
    "gastro",
-   401
+   402
   ],
   "Bauernhof": [
    "produktion",
@@ -475,7 +493,7 @@
   ],
   "Hotel": [
    "gastro",
-   156
+   155
   ],
   "Autohaus": [
    "handel",
@@ -483,39 +501,35 @@
   ],
   "Bäckerei": [
    "handel",
-   75
-  ],
-  "Büro, Dienstleistung": [
-   "dienst",
-   1252
-  ],
-  "Freizeit, sonstige Dienste": [
-   "oeffentlich",
-   498
+   74
   ],
   "Öffentliche Dienste": [
    "oeffentlich",
-   520
+   506
   ],
-  "Information, Kommunikation": [
+  "Büro, Dienstleistung": [
    "dienst",
-   601
+   1229
   ],
   "Finanzen, Versicherung": [
    "dienst",
-   239
+   230
   ],
-  "Bau, Handwerk": [
-   "produktion",
-   1060
+  "Freizeit, sonstige Dienste": [
+   "oeffentlich",
+   469
   ],
   "Immobilien": [
    "dienst",
-   389
+   368
+  ],
+  "Information, Kommunikation": [
+   "dienst",
+   573
   ],
   "Kirche": [
    "oeffentlich",
-   131
+   129
   ],
   "Museum": [
    "oeffentlich",
@@ -523,7 +537,7 @@
   ],
   "Café": [
    "gastro",
-   141
+   139
   ],
   "Sportanlage": [
    "oeffentlich",
@@ -531,7 +545,11 @@
   ],
   "Kindergarten": [
    "bildung",
-   81
+   82
+  ],
+  "Handel, Verkehr, Gastgewerbe": [
+   "handel",
+   1382
   ],
   "Tierarzt": [
    "gesundheit",
@@ -543,11 +561,11 @@
   ],
   "Imbiss": [
    "gastro",
-   115
+   114
   ],
   "Lebensmittelgeschäft": [
    "handel",
-   50
+   49
   ],
   "Klinik, Ambulatorium": [
    "gesundheit",
@@ -559,15 +577,11 @@
   ],
   "Gewerbe, Industrie": [
    "produktion",
-   1247
-  ],
-  "Handel, Verkehr, Gastgewerbe": [
-   "handel",
-   1059
+   1219
   ],
   "Einkaufszentrum": [
    "handel",
-   3
+   2
   ],
   "Post": [
    "oeffentlich",
@@ -579,7 +593,7 @@
   ],
   "Geschäft": [
    "handel",
-   825
+   823
   ],
   "Waschanlage": [
    "handel",
@@ -588,6 +602,10 @@
   "Soziale Einrichtung": [
    "gesundheit",
    55
+  ],
+  "Bau, Handwerk": [
+   "produktion",
+   1063
   ],
   "Sehenswürdigkeit": [
    "oeffentlich",
@@ -655,11 +673,11 @@
   ],
   "Arztpraxis": [
    "gesundheit",
-   227
+   228
   ],
   "Bar": [
    "gastro",
-   70
+   69
   ],
   "Zahnarzt": [
    "gesundheit",
@@ -667,7 +685,7 @@
   ],
   "Fitnessstudio": [
    "oeffentlich",
-   30
+   29
   ],
   "Kosmetik": [
    "dienst",
@@ -683,7 +701,7 @@
   ],
   "Lokal": [
    "gastro",
-   40
+   39
   ],
   "Kaufhaus": [
    "handel",
@@ -691,7 +709,7 @@
   ],
   "Bank": [
    "dienst",
-   93
+   91
   ],
   "Zeitung, Verlag": [
    "dienst",
@@ -703,15 +721,11 @@
   ],
   "Autovermietung": [
    "dienst",
-   6
+   7
   ],
   "Tourismusschule": [
    "dienst",
    6
-  ],
-  "Markt": [
-   "handel",
-   9
   ],
   "Volksschule": [
    "bildung",
@@ -727,7 +741,7 @@
   ],
   "Bibliothek": [
    "oeffentlich",
-   12
+   13
   ],
   "Forschungseinrichtung": [
    "bildung",
@@ -736,6 +750,10 @@
   "Möbelhaus": [
    "handel",
    29
+  ],
+  "Markt": [
+   "handel",
+   8
   ],
   "Rechtsanwalt": [
    "dienst",
@@ -831,7 +849,7 @@
   ],
   "Hostel": [
    "gastro",
-   13
+   14
   ],
   "Ferienwohnung": [
    "gastro",
@@ -929,7 +947,7 @@
   "wohngebaeude": 30276,
   "personen": 220382,
   "haushalte": 105640,
-  "betriebe": 21684,
+  "betriebe": 22604,
   "arbeitsplaetze": 164749
  }
 }

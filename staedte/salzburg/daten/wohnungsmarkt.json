@@ -4,27 +4,27 @@
  "leer": 18819,
  "leerstand_prozent": 15.1,
  "rechtsverhaeltnis_prozent": {
-  "miete": 32.2,
-  "wohnungseigentum": 21.8,
+  "miete": 32.1,
+  "wohnungseigentum": 21.9,
   "genossenschaft": 20.2,
   "hauseigentum": 15.5,
-  "sonstige": 8.4,
-  "gemeinde": 1.9
+  "sonstige": 8.3,
+  "gemeinde": 2.0
  },
  "baujahr_quelle": {
   "mikrozensus": 30216,
   "osm": 60
  },
  "miete_m2_mittel": {
-  "gemeinde": 6.88,
+  "gemeinde": 6.9,
   "genossenschaft": 7.37,
-  "miete": 11.71
+  "miete": 11.69
  },
  "uebertragen_wohnungen": 9200,
- "marktmiete_m2_median": 13.85,
- "preis_m2_median": 5034.0,
+ "marktmiete_m2_median": 13.86,
+ "preis_m2_median": 5040.0,
  "lage": {
-  "laerm_ueber_55db_prozent": 69.6,
+  "laerm_ueber_55db_prozent": 70.2,
   "gruen_mittel": 0.371
  },
  "mikrozensus_bundesland_prozent": {
@@ -41,7 +41,7 @@
     "gemeinde": "Anif",
     "gkz": "50301",
     "haeuser": 934,
-    "bodenwert_sim": 648.0,
+    "bodenwert_sim": 653.0,
     "baugrund_amtlich": 1850.8,
     "verhaeltnis": 0.35
    },
@@ -49,15 +49,15 @@
     "gemeinde": "Bergheim",
     "gkz": "50303",
     "haeuser": 949,
-    "bodenwert_sim": 515.0,
+    "bodenwert_sim": 517.0,
     "baugrund_amtlich": 739.0,
     "verhaeltnis": 0.7
    },
    {
     "gemeinde": "Elsbethen",
     "gkz": "50309",
-    "haeuser": 1044,
-    "bodenwert_sim": 547.0,
+    "haeuser": 1043,
+    "bodenwert_sim": 554.0,
     "baugrund_amtlich": 1056.2,
     "verhaeltnis": 0.52
    },
@@ -65,7 +65,7 @@
     "gemeinde": "Grödig",
     "gkz": "50314",
     "haeuser": 1010,
-    "bodenwert_sim": 487.0,
+    "bodenwert_sim": 490.0,
     "baugrund_amtlich": 611.7,
     "verhaeltnis": 0.8
    },
@@ -73,9 +73,9 @@
     "gemeinde": "Hallwang",
     "gkz": "50316",
     "haeuser": 942,
-    "bodenwert_sim": 471.0,
+    "bodenwert_sim": 477.0,
     "baugrund_amtlich": 620.9,
-    "verhaeltnis": 0.76
+    "verhaeltnis": 0.77
    },
    {
     "gemeinde": "Koppl",
@@ -88,8 +88,8 @@
    {
     "gemeinde": "Salzburg",
     "gkz": "50101",
-    "haeuser": 10574,
-    "bodenwert_sim": 1184.0,
+    "haeuser": 10575,
+    "bodenwert_sim": 1183.0,
     "baugrund_amtlich": 1345.4,
     "verhaeltnis": 0.88
    },
@@ -97,13 +97,13 @@
     "gemeinde": "Wals-Siezenheim",
     "gkz": "50338",
     "haeuser": 1615,
-    "bodenwert_sim": 620.0,
+    "bodenwert_sim": 618.0,
     "baugrund_amtlich": 840.9,
-    "verhaeltnis": 0.74
+    "verhaeltnis": 0.73
    }
   ],
   "rangkorrelation": 0.929,
-  "median_verhaeltnis": 0.72,
+  "median_verhaeltnis": 0.71,
   "mittlere_abweichung_prozent": 33.2
  }
 }

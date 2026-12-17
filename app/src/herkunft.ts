@@ -12,6 +12,7 @@ const THEMEN: [string, RegExp][] = [
   ['Wohnungsmarkt', /^Wohnungsmarkt/],
   ['Verkehr', /^(Verkehrsmittel|Verkehrssimulation|Wirtschaftsverkehr|Lkw|Linienbusse|Touristen|Erreichbarkeit|Prüfung Öffi)/],
   ['Frühere Modelle', /^Verkehrsmodell \(Kfz\)/],
+  ['Stichproben', /^Stichprobe/],
 ];
 const NOTIZ: Record<string, string> = { 'Frühere Modelle': 'Wird in keiner Ansicht mehr gezeigt; abgelöst durch die Verkehrssimulation.' };
 

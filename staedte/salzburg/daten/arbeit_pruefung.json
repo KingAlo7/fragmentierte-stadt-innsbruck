@@ -10,12 +10,12 @@
   "kleinkind": 5368
  },
  "erwerbstaetige": 110658,
- "mit_betrieb_im_gebiet": 103266,
- "auspendler_nach_aussen": 7392,
+ "mit_betrieb_im_gebiet": 103267,
+ "auspendler_nach_aussen": 7391,
  "arbeitsplaetze": 164749,
- "einpendler_von_aussen": 61483,
- "arbeitsweg_km_median": 3.27,
- "arbeitsweg_km_mittel": 3.84,
+ "einpendler_von_aussen": 61482,
+ "arbeitsweg_km_median": 3.29,
+ "arbeitsweg_km_mittel": 3.85,
  "gemeinden": {
   "Salzburg": {
    "erwerbstaetige": 78935,

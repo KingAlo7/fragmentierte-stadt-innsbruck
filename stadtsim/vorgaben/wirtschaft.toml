@@ -45,6 +45,51 @@ konsumgetrieben = ["LEBENSMITTEL", "EINZELHANDEL", "GASTRO", "BEHERBERGUNG", "M�
 "59" = ["Kino"]
 "79" = ["Reisebüro"]
 
+[abteilung_typ]
+# ÖNACE-Abteilung (Gut der Input-Output-Tabelle) der übrigen Betriebsarten: Kennzahlen je Beschäftigtem dieser Abteilung statt
+# im Mittel der Branche (A*10). Betriebe ohne Eintrag (auch die synthetischen) rechnen mit ihrer Branche.
+"85" = ["BILDUNG"]
+"86" = ["Krankenhaus", "Klinik/Ambulatorium", "Arztpraxis", "Zahnarzt", "Gesundheitspraxis"]
+"87" = ["Pflegeheim"]
+"88" = ["Soziale Einrichtung", "Kinderbetreuung"]
+"84" = ["Amt", "Gemeindeamt", "Gericht", "Polizei", "Feuerwehr"]
+"72" = ["Forschung", "Forschungseinrichtung"]
+"64" = ["Bank"]
+"65" = ["Versicherung"]
+"62" = ["IT-Büro"]
+"61" = ["Telekommunikation"]
+"58" = ["Zeitung"]
+"52" = ["Logistik"]
+"53" = ["Postamt"]
+"69" = ["Rechtsanwalt", "Notar", "Steuerberatung", "Buchhaltung"]
+"71" = ["Architekturbüro", "Ingenieurbüro"]
+"68" = ["Immobilienbüro", "Hausverwaltung"]
+"75" = ["Tierarzt"]
+"78" = ["Arbeitsvermittlung"]
+"77" = ["Autovermietung"]
+"91" = ["Bibliothek"]
+"94" = ["Verein/Verband", "Partei", "Religionsgemeinschaft", "Kirche/Glaubensstätte", "Organisation"]
+"43" = ["Handwerk", "Tischlerei", "Metallbau"]
+"18" = ["Druckerei"]
+"10" = ["Backstube"]
+
+[konsum.gebietsfremd]
+# Die Konsumausgaben je Zweck der VGR folgen dem Inlandskonzept: Sie enthalten die Ausgaben der Gäste aus dem Ausland
+# (Gruppe 47, 22,6 Mrd. €). Für die Ausgaben je Bewohner werden diese abgezogen, verteilt auf die Zwecke nach der Struktur
+# der Ausgaben ausländischer Gäste (Stufe L: Tourismus-Satellitenkonto, Größenordnung Beherbergung 37 %, Gastronomie 30 %,
+# Einkäufe 15 %, Verkehr 8 %, Freizeit und Kultur 10 %). Ohne diesen Abzug zählten die Gäste doppelt (Stichprobe: Umsatz
+# je Beschäftigtem der Gastronomie 1,5-mal so hoch wie in der LSE für die Region Innsbruck).
+"40" = 0.37
+"39" = 0.30
+"1" = 0.04
+"6" = 0.05
+"28" = 0.03
+"33" = 0.01
+"44" = 0.02
+"22" = 0.08
+"30" = 0.06
+"32" = 0.04
+
 [konsum.zuordnung]
 1 = ["LEBENSMITTEL", 0.10, 0.25, "plaene"]
 2 = ["LEBENSMITTEL", 0.20, 0.25, "plaene"]
@@ -100,9 +145,11 @@ grundgewicht = 0.25
 [gaeste]
 # Ausgaben der Übernachtungsgäste je Nacht und der Tagesgäste je Besuch (Stufe L/S: Größenordnung der Gästebefragung
 # T-MONA für Städte) und ihre Aufteilung
-je_naechtigung_eur = 180
+# Beherbergung: Umsatz der Beherbergungsbetriebe je gewerblicher Nächtigung in Österreich (LSE 2024 Abteilung 55 durch die
+# gewerblichen Nächtigungen laut Tourismusstatistik, Stufe B), verteilt nach Zimmern; übrige Ausgaben je Nacht (Stufe L/S)
+je_naechtigung_eur = 100
 je_tagesgast_eur = 60
-aufteilung = { BEHERBERGUNG = 0.45, GASTRO = 0.25, EINZELHANDEL = 0.15, KULTUR = 0.10, "branche:G-I" = 0.05 }
+aufteilung = { GASTRO = 0.45, EINZELHANDEL = 0.27, KULTUR = 0.18, "branche:G-I" = 0.10 }
 aufteilung_tagesgast = { GASTRO = 0.40, EINZELHANDEL = 0.35, KULTUR = 0.20, "branche:G-I" = 0.05 }
 
 [bilanz]

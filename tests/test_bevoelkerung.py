@@ -43,3 +43,18 @@ def test_synthese_abnahme(stadt):
     n = p.groupby('haushalt').size()
     assert (h.set_index('id')['groesse'].reindex(n.index) == n).all()
     assert p['alter'].between(0, 100).all() and p['geschlecht'].isin([1, 2]).all()
+
+
+@pytest.mark.parametrize('stadt', ['innsbruck', 'salzburg', 'freiburg'])
+def test_stichproben_bevoelkerung(stadt):
+    """Reality check: Wohnungen je Gebäude gegen OSM building:flats; Freiburg Haushaltstypen gegen das Zensus-Gitter."""
+    import json
+    d = STAEDTE / stadt / 'daten'
+    if not (d / 'stichproben_bevoelkerung.json').exists(): pytest.skip('Stichproben nicht gerechnet')
+    s = json.load(open(d / 'stichproben_bevoelkerung.json', encoding='utf8'))
+    w = s.get('wohnungen_je_gebaeude')
+    if w: assert 0.5 < w['median_modell_zu_osm'] < 2 and w['rangkorrelation'] > 0.2
+    z = s.get('zensus_zellen')
+    if z:
+        assert z['typen']['paar_kinder']['korrelation'] > 0.4 and z['typen']['allein']['korrelation'] > 0.4
+        assert z['unter_18']['korrelation'] > 0.15

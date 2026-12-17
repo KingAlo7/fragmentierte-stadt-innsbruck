@@ -3,7 +3,7 @@
 import type { MapLayerMouseEvent } from 'maplibre-gl';
 import { laden, modellPfad, absolut, serverDa } from '../daten';
 import { type Ansicht, entfernen, quelle, auswahl, esc } from './basis';
-import { bilanzHtml } from '../bilanz';
+import { bilanzHtml, herleitungLaden } from '../bilanz';
 
 interface GemArbeit {
   arbeitsplaetze: number; betriebe: number; betriebe_osm: number; branchen: Record<string, number>;
@@ -62,6 +62,7 @@ export const arbeit: Ansicht = {
   verfuegbar: (m) => m.ebenen.some((e) => e.id === 'arbeit'),
   async an(k) {
     const a = await laden<Arbeit>(k.m, 'arbeit.json');
+    const herl = await herleitungLaden(k.m);
     // Pendlerströme als Linien zwischen den Schwerpunkten der Arbeitsplätze
     const linien = a.stroeme.filter((s) => a.mitte[s.von] && a.mitte[s.nach]).map((s) => ({ type: 'Feature' as const,
       properties: { personen: s.personen, text: `${s.von} → ${s.nach}: ${zahl(s.personen)}` },
@@ -101,7 +102,7 @@ export const arbeit: Ansicht = {
         <tr><td>Arbeitsplätze</td><td>${p.arbeitsplaetze}: ${p.besetzt} aus dem Gebiet, ${p.einpendler} Einpendler von außen</td></tr>
         ${p.oeffnungszeiten ? `<tr><td>Öffnungszeiten</td><td>${esc(p.oeffnungszeiten)}</td></tr>` : ''}
         <tr><td>Gemeinde</td><td>${esc(p.gemeinde)}</td></tr><tr><td>Herkunft</td><td>${p.quelle === 'osm' ? 'OpenStreetMap' : 'synthetisch (Nichtwohnfläche)'}</td></tr></table>`
-        + bilanzHtml(p);
+        + bilanzHtml(p, herl);
       k.inspektor(p.name || p.typ, kopf);
       if (!(await serverDa())) { k.inspektor(p.name || p.typ, kopf + '<p class="klein">Die Beschäftigten zeigt die App mit dem lokalen Server (stadtsim-server).</p>'); return; }
       const r = await fetch(`api/betrieb/${encodeURIComponent(k.m.id)}/${p.id}`);

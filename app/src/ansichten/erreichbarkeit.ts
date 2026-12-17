@@ -3,9 +3,10 @@
 // Daten: reisezeiten.bin.gz (Format: stadtsim/erreichbarkeit_export.py).
 import type { MapMouseEvent, GeoJSONSource } from 'maplibre-gl';
 import { modellPfad, absolut, type ModellMeta } from '../daten';
-import { BLAU5, UNERREICHT } from '../farben';
+import { BLAU5 } from '../farben';
 import { titel as gebaeudeTitel } from '../gebaeude';
 import { type Ansicht, quelle, entfernen, unterBeschriftung, legendeKategorien, knoepfe, esc } from './basis';
+import { isochronen } from '../isochronen';
 
 interface Reisezeiten {
   zellen: [number, number][]; quadrate?: [number, number][][]; raster_m: number; stichtag: string; modi: [string, string][];
@@ -45,20 +46,14 @@ export const erreichbarkeit: Ansicht = {
   verfuegbar: (m) => m.ebenen.some((e) => e.id === 'reisezeiten'),
   async an(k) {
     const d = await reisezeiten(k.m);
-    const n = d.zellen.length;
-    const h = d.raster_m / 2;
-    const feats = d.zellen.map(([lo, la], i) => {
-      const q = d.quadrate?.[i];
-      if (q) return { type: 'Feature' as const, id: i, properties: { i }, geometry: { type: 'Polygon' as const, coordinates: [[...q, q[0]]] } };
-      const dy = h / 111320, dx = h / (111320 * Math.cos(la * Math.PI / 180));
-      return { type: 'Feature' as const, id: i, properties: { i }, geometry: { type: 'Polygon' as const, coordinates: [[[lo - dx, la - dy], [lo + dx, la - dy], [lo + dx, la + dy], [lo - dx, la + dy], [lo - dx, la - dy]]] } };
-    });
     const vor = unterBeschriftung(k.karte);
-    quelle(k.karte, 'ans-er', { type: 'geojson', data: { type: 'FeatureCollection', features: feats } });
-    const stufe = ['step', ['feature-state', 'v'], BLAU6[0], ...STUFEN.slice(0, -1).flatMap((s, i) => [s + 0.5, BLAU6[i + 1]]), STUFEN.at(-1)! + 0.5, UNERREICHT];
-    k.karte.addLayer({ id: 'ans-er', type: 'fill', source: 'ans-er', paint: {
-      'fill-color': ['case', ['<', ['coalesce', ['feature-state', 'v'], -1], 0], 'rgba(0,0,0,0)', stufe] as never,
-      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.75, 15, 0.45], 'fill-outline-color': 'rgba(255,255,255,0.6)' } }, vor);
+    // Isochronen: Flächen „erreichbar in höchstens t Minuten“, innen dunkler; dazu die Linien mit Beschriftung
+    quelle(k.karte, 'ans-er', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    const farbe = ['step', ['get', 't'], BLAU6[5], STUFEN[0] + 0.5, BLAU6[4], STUFEN[1] + 0.5, BLAU6[3], STUFEN[2] + 0.5, BLAU6[2], STUFEN[3] + 0.5, BLAU6[1], STUFEN[4] + 0.5, BLAU6[0]];
+    k.karte.addLayer({ id: 'ans-er', type: 'fill', source: 'ans-er', paint: { 'fill-color': farbe as never, 'fill-opacity': 0.32 } }, vor);
+    k.karte.addLayer({ id: 'ans-er-linie', type: 'line', source: 'ans-er', paint: { 'line-color': farbe as never, 'line-width': 1.6, 'line-opacity': 0.9 } }, vor);
+    k.karte.addLayer({ id: 'ans-er-text', type: 'symbol', source: 'ans-er', layout: { 'symbol-placement': 'line', 'text-field': ['concat', ['to-string', ['get', 't']], ' min'],
+      'text-size': 11, 'symbol-spacing': 320 }, paint: { 'text-color': '#0e3d7e', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } });
     // Gebäude flach zum Anklicken (Adresse als Ausgangspunkt)
     k.karte.addSource('ans-er-geb', { type: 'vector', url: 'pmtiles://' + absolut(modellPfad(k.m.id, 'gebaeude.pmtiles')) });
     k.karte.addLayer({ id: 'ans-er-geb', type: 'fill', source: 'ans-er-geb', 'source-layer': 'gebaeude', minzoom: 14,
@@ -83,12 +78,14 @@ export const erreichbarkeit: Ansicht = {
       return best;
     };
 
+    // Luftlinien-Geschwindigkeiten (m/min) auf dem letzten Stück und direkt vom Start: Netzgeschwindigkeit / Umwegfaktor 1,3
+    const ZUGANG: Record<string, number> = { fuss: 60, oev: 60, rad: 190, auto: 300 };
     const setzen = () => {
       if (!start) return;
-      for (let i = 0; i < n; i++) {
-        const v = minuten(d, modus, start.zelle, i);
-        k.karte.setFeatureState({ source: 'ans-er', id: i }, { v: v >= NIE ? 999 : v });
-      }
+      const s0 = start;
+      const iso = isochronen({ zellen: d.zellen, start: [s0.lon, s0.lat], stufen: STUFEN, zugang_m_je_min: ZUGANG[modus] ?? 60, direkt_m_je_min: ZUGANG[modus] ?? 60,
+        zeit: (c) => (c === s0.zelle ? 0 : d.matrix[modus][s0.zelle * d.zellen.length + c]) });
+      (k.karte.getSource('ans-er') as GeoJSONSource).setData(iso);
       const je = Object.fromEntries(modi.map((md) => [md, naechste(start!.zelle, md)]));
       const pkt = [{ type: 'Feature' as const, properties: { art: 'start' }, geometry: { type: 'Point' as const, coordinates: [start.lon, start.lat] } },
         ...[...je[modus].values()].filter(([v]) => v < NIE).map(([, j]) => ({ type: 'Feature' as const, properties: { art: 'ziel', name: d.einrichtungen[j][1] || d.einrichtungen[j][0] },
@@ -123,8 +120,8 @@ export const erreichbarkeit: Ansicht = {
     const hinweis = document.createElement('p'); hinweis.className = 'klein';
     hinweis.textContent = 'Gebäude oder Punkt auf der Karte anklicken: Reisezeiten von dort und die nächsten Einrichtungen.';
     k.steuerung.append(knoepfe(d.modi.map(([m, t]) => [m, t]), modus, (v) => { modus = v; setzen(); }), hinweis);
-    legendeKategorien(k.legende, [...STUFEN.map((s, i) => [BLAU6[i], `bis ${s}`] as [string, string]), [UNERREICHT, `über ${STUFEN.at(-1)}`]],
-      `Minuten vom gewählten Ausgangspunkt. R5 auf dem OSM-Netz${d.stichtag ? ', Öffis nach Fahrplan (' + esc(d.stichtag) + ')' : ''}; Auto ohne Stau.`);
+    legendeKategorien(k.legende, STUFEN.map((s, i) => [BLAU6[5 - i], `bis ${s} min`] as [string, string]),
+      `Isochronen: erreichbar in höchstens so vielen Minuten vom gewählten Ausgangspunkt. Zwischen den Haltestellen und Zellmitten (500 m) zu Fuß bzw. mit dem Verkehrsmittel ergänzt. R5 auf dem OSM-Netz${d.stichtag ? ', Öffis nach Fahrplan (' + esc(d.stichtag) + ')' : ''}; Auto ohne Stau.`);
     erKlick = klick;
     // Startpunkt: Stadtmitte
     const [lo, la] = k.m.mitte; const z0 = zelleBei(lo, la);

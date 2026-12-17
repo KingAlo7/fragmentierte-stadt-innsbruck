@@ -1,18 +1,18 @@
 {
- "betriebe": 15862,
+ "betriebe": 16154,
  "arbeitsplaetze": 129212,
  "aus_osm": 5317,
  "branchen": {
-  "A": 0.0068,
-  "B-E": 0.1235,
-  "F": 0.0552,
-  "G-I": 0.2548,
-  "J": 0.0315,
-  "K": 0.0268,
-  "L": 0.0136,
-  "M-N": 0.1253,
-  "O-Q": 0.3129,
-  "R-U": 0.0497
+  "A": 0.007,
+  "B-E": 0.1255,
+  "F": 0.056,
+  "G-I": 0.2486,
+  "J": 0.0321,
+  "K": 0.027,
+  "L": 0.0134,
+  "M-N": 0.1276,
+  "O-Q": 0.3135,
+  "R-U": 0.0491
  },
  "branchen_ziel": {
   "A": 0.0367,
@@ -26,7 +26,7 @@
   "O-Q": 0.2453,
   "R-U": 0.05
  },
- "branchen_abweichung": 0.0704,
+ "branchen_abweichung": 0.0686,
  "gemeinden": {
   "Völs": {
    "arbeitsplaetze_ziel": 3266,
@@ -41,7 +41,7 @@
    "arbeitsplaetze_ziel": 1091,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 101,
-   "anker_arbeitsplaetze": 688,
+   "anker_arbeitsplaetze": 649,
    "arbeitsstaetten_amtlich": 349,
    "arbeitsplaetze": 1091,
    "betriebe": 260
@@ -50,28 +50,28 @@
    "arbeitsplaetze_ziel": 5026,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 164,
-   "anker_arbeitsplaetze": 3370,
+   "anker_arbeitsplaetze": 3217,
    "arbeitsstaetten_amtlich": 645,
    "arbeitsplaetze": 5026,
-   "betriebe": 564
+   "betriebe": 575
   },
   "Innsbruck": {
    "arbeitsplaetze_ziel": 110030,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 4116,
-   "anker_arbeitsplaetze": 74008,
+   "anker_arbeitsplaetze": 71966,
    "arbeitsstaetten_amtlich": 14661,
    "arbeitsplaetze": 110030,
-   "betriebe": 12751
+   "betriebe": 13011
   },
   "Schönberg im Stubaital": {
    "arbeitsplaetze_ziel": 523,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 58,
-   "anker_arbeitsplaetze": 350,
+   "anker_arbeitsplaetze": 425,
    "arbeitsstaetten_amtlich": 108,
    "arbeitsplaetze": 523,
-   "betriebe": 97
+   "betriebe": 98
   },
   "Patsch": {
    "arbeitsplaetze_ziel": 206,
@@ -86,28 +86,28 @@
    "arbeitsplaetze_ziel": 697,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 42,
-   "anker_arbeitsplaetze": 458,
+   "anker_arbeitsplaetze": 396,
    "arbeitsstaetten_amtlich": 158,
    "arbeitsplaetze": 697,
-   "betriebe": 156
+   "betriebe": 154
   },
   "Aldrans": {
    "arbeitsplaetze_ziel": 710,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 72,
-   "anker_arbeitsplaetze": 554,
+   "anker_arbeitsplaetze": 584,
    "arbeitsstaetten_amtlich": 301,
    "arbeitsplaetze": 710,
-   "betriebe": 136
+   "betriebe": 144
   },
   "Zirl": {
    "arbeitsplaetze_ziel": 3359,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort), 89% im Gebiet",
    "anker": 195,
-   "anker_arbeitsplaetze": 2062,
+   "anker_arbeitsplaetze": 1978,
    "arbeitsstaetten_amtlich": 773,
    "arbeitsplaetze": 3359,
-   "betriebe": 598
+   "betriebe": 621
   },
   "Scharnitz": {
    "arbeitsplaetze_ziel": 0,
@@ -122,37 +122,37 @@
    "arbeitsplaetze_ziel": 926,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 72,
-   "anker_arbeitsplaetze": 564,
+   "anker_arbeitsplaetze": 582,
    "arbeitsstaetten_amtlich": 205,
    "arbeitsplaetze": 926,
-   "betriebe": 145
+   "betriebe": 147
   },
   "Mutters": {
    "arbeitsplaetze_ziel": 711,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 110,
-   "anker_arbeitsplaetze": 225,
+   "anker_arbeitsplaetze": 254,
    "arbeitsstaetten_amtlich": 239,
    "arbeitsplaetze": 711,
-   "betriebe": 163
+   "betriebe": 155
   },
   "Thaur": {
    "arbeitsplaetze_ziel": 2249,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 85,
-   "anker_arbeitsplaetze": 945,
+   "anker_arbeitsplaetze": 923,
    "arbeitsstaetten_amtlich": 511,
    "arbeitsplaetze": 2249,
-   "betriebe": 463
+   "betriebe": 464
   },
   "Ampass": {
    "arbeitsplaetze_ziel": 418,
    "herkunft": "amtlich (Beschäftigte am Arbeitsort)",
    "anker": 55,
-   "anker_arbeitsplaetze": 314,
+   "anker_arbeitsplaetze": 345,
    "arbeitsstaetten_amtlich": 172,
    "arbeitsplaetze": 418,
-   "betriebe": 93
+   "betriebe": 89
   }
  }
 }

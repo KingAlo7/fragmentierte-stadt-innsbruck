@@ -40,7 +40,15 @@ def eintrag(t, lat, lon, typ, osm_id, flaeche=None):
     if groesse <= 0 and je_m2 <= 0: return None
     return {'osm': f'{typ}/{osm_id}', 'lat': round(lat, 7), 'lon': round(lon, 7), 'art': a, 'branche': br, 'typ': name,
             'groesse': groesse, 'je_m2': je_m2, 'name': t.get('name', ''), 'oeffnungszeiten': t.get('opening_hours', ''),
-            'beschaeftigte_osm': t.get('employees', ''), 'flaeche': flaeche}
+            'beschaeftigte_osm': t.get('employees', ''), 'flaeche': flaeche, 'zimmer': zimmer(t)}
+
+
+def zimmer(t):
+    """Zimmer eines Beherbergungsbetriebs laut OSM (rooms, sonst beds / 2); 0 = unbekannt."""
+    for k, f in (('rooms', 1), ('beds', 0.5)):
+        try: return max(0, round(float(str(t.get(k, '')).split(';')[0]) * f))
+        except ValueError: pass
+    return 0
 
 
 class H(osmium.SimpleHandler):

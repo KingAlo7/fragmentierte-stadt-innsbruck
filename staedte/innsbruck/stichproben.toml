@@ -1,0 +1,54 @@
+# Stichproben: einzelne Einrichtungen, für die es öffentliche Zahlen gibt (mehr Daten, als das Modell verwendet). Sie gehen
+# NICHT in das Modell ein, sondern dienen nur dem Vergleich (Gütetabelle, App). Abgerufen am 17.12.2026.
+nuts3 = "AT332"   # NUTS-3-Region Innsbruck: Vergleich mit der Leistungs- und Strukturstatistik je Abschnitt
+
+# muster = regulärer Ausdruck auf den Namen der Betriebe (OSM), typ = Betriebsart; Werte in Euro bzw. Personen.
+
+[[wirtschaft]]
+name = "Universität Innsbruck"
+muster = "Universität Innsbruck|^SoWi$|Georg-Trakl-Turm|Universitäre Weiterbildung|Fakultät für"
+typ = ["Universität/Hochschule"]
+beschaeftigte = 5629
+umsatz = 406.6e6
+personal = 290.5e6
+hinweis = "Umsatz = Gesamtbudget 2024 (Globalbudget, Drittmittel, eigene Erlöse); Beschäftigte = Köpfe"
+quelle = "Universität Innsbruck, Auf einen Blick 2024; Personalabteilung (Personalaufwand 2024)"
+url = "https://www.uibk.ac.at/media/filer_public/43/b6/43b6bb2b-cebd-4947-b138-49c12efe1eb3/auf_einen_blick_2024.pdf"
+
+[[wirtschaft]]
+name = "Medizinische Universität Innsbruck"
+muster = "Medizinische Universität|^Anatomie$|^Pathologie$|^Pharmakologie$"
+typ = ["Universität/Hochschule"]
+umsatz_mindestens = 264.4e6
+hinweis = "nur Globalbudget des Bundes 2024 (Umsatzerlöse ohne Drittmittel), daher Untergrenze"
+quelle = "Medizinische Universität Innsbruck, Rechnungsabschluss 2024 (Mitteilungsblatt 2024/37)"
+url = "https://www.i-med.ac.at/mitteilungsblatt/2024/37.pdf"
+
+[[wirtschaft]]
+name = "Landeskrankenhaus (Universitätskliniken) Innsbruck"
+muster = "Universitätsklinik"
+typ = ["Krankenhaus"]
+beschaeftigte_hoechstens = 9140
+betten = 1423
+hinweis = "9 140 Beschäftigte hat die tirol kliniken GmbH an allen Standorten (Innsbruck, Hall, Natters, Hochzirl, Münster); Obergrenze"
+quelle = "Land Tirol, Beteiligungsbericht 2025 (tirol kliniken 2024); Krankenanstalten-Statistik 2024 (Betten)"
+url = "https://www.tirol.gv.at/fileadmin/themen/statistik-budget/budget/downloads/Beteiligungsbericht_2025/25_Tirol_Kliniken_GmbH_2024.pdf"
+
+[[wirtschaft]]
+name = "Hilton Garden Inn Innsbruck Tivoli"
+muster = "Hilton Garden Inn"
+typ = ["Hotel"]
+zimmer = 159
+quelle = "Cvent Venue-Eintrag (159 Zimmer)"
+url = "https://cvent.com/venues/innsbruck/hotel/hilton-garden-inn-innsbruck-tivoli/venue-7a374ef2-61b5-493f-8241-ba3ced5840db"
+
+[bevoelkerung]
+# Stadtstatistik Innsbruck (laut MeinBezirk-Bericht über die Quartalsblätter): niedrigster Anteil Kinder/Jugendlicher
+# (unter 14 %) in Innenstadt, Mariahilf-St. Nikolaus, Wilten, Hötting und Höttinger Au; höchster im Olympischen Dorf.
+# Einpersonenhaushalte 2023: 48,4 % (Stadt Innsbruck, Faktenblatt 2024). Die 20 statistischen Stadtteile der Stadt sind
+# nicht dieselben wie die 9 Katastralgemeinden-Stadtteile des Modells.
+einpersonen_prozent = 48.4
+niedrigster_jugendanteil = ["Innenstadt", "Mariahilf-St. Nikolaus", "Wilten", "Hötting", "Höttinger Au"]
+hoechster_jugendanteil = ["Olympisches Dorf"]
+quelle = "Stadt Innsbruck, Statistik (Quartalsblätter; Faktenblatt 2024), über meinbezirk.at"
+url = "https://www.meinbezirk.at/innsbruck/c-lokales/innsbruck-ist-alt-und-altert-immer-weiter_a7235575"

@@ -1,0 +1,220 @@
+{
+ "wohnungen_je_gebaeude": {
+  "quelle": "OpenStreetMap building:flats",
+  "gebaeude": 54,
+  "summe_osm": 729,
+  "summe_modell": 558,
+  "rangkorrelation": 0.48,
+  "median_modell_zu_osm": 0.96,
+  "innerhalb_30_prozent": 0.41,
+  "klassen": [
+   {
+    "klasse": "1–2",
+    "gebaeude": 2,
+    "modell_mittel": 0.0,
+    "osm_mittel": 2.0
+   },
+   {
+    "klasse": "3–6",
+    "gebaeude": 17,
+    "modell_mittel": 4.8,
+    "osm_mittel": 4.6
+   },
+   {
+    "klasse": "7–12",
+    "gebaeude": 15,
+    "modell_mittel": 7.7,
+    "osm_mittel": 8.5
+   },
+   {
+    "klasse": "13 und mehr",
+    "gebaeude": 20,
+    "modell_mittel": 18.1,
+    "osm_mittel": 26.0
+   }
+  ]
+ },
+ "zensus_zellen": {
+  "quelle": "Zensus 2022, 100-m-Gitter (Haushaltstypen, Anteil unter 18 Jahren)",
+  "zellen": 1758,
+  "typen": {
+   "allein": {
+    "anteil_modell": 0.479,
+    "anteil_zensus": 0.474,
+    "korrelation": 0.53
+   },
+   "paar": {
+    "anteil_modell": 0.222,
+    "anteil_zensus": 0.23,
+    "korrelation": 0.33
+   },
+   "paar_kinder": {
+    "anteil_modell": 0.191,
+    "anteil_zensus": 0.195,
+    "korrelation": 0.54
+   },
+   "alleinerziehend": {
+    "anteil_modell": 0.064,
+    "anteil_zensus": 0.091,
+    "korrelation": 0.49
+   },
+   "mehrpersonen": {
+    "anteil_modell": 0.045,
+    "anteil_zensus": 0.085,
+    "korrelation": 0.39
+   }
+  },
+  "unter_18": {
+   "zellen": 2453,
+   "korrelation": 0.28,
+   "mittel_modell": 17.0,
+   "mittel_zensus": 17.4
+  },
+  "hinweis": "Haushaltstypen und -größen der Zelle steuern die Verteilung; der Anteil unter 18 Jahren ist unabhängig"
+ },
+ "stadtteile": {
+  "zeilen": [
+   {
+    "stadtteil": "Mundenhof",
+    "personen": 46,
+    "unter_15_prozent": 4.3,
+    "einpersonen_prozent": 78.3,
+    "paare_mit_kindern_prozent": 8.7
+   },
+   {
+    "stadtteil": "Landwasser",
+    "personen": 7142,
+    "unter_15_prozent": 7.1,
+    "einpersonen_prozent": 74.6,
+    "paare_mit_kindern_prozent": 4.9
+   },
+   {
+    "stadtteil": "Betzenhausen",
+    "personen": 15105,
+    "unter_15_prozent": 10.5,
+    "einpersonen_prozent": 44.1,
+    "paare_mit_kindern_prozent": 12.9
+   },
+   {
+    "stadtteil": "Herdern",
+    "personen": 12904,
+    "unter_15_prozent": 10.5,
+    "einpersonen_prozent": 53.2,
+    "paare_mit_kindern_prozent": 13.7
+   },
+   {
+    "stadtteil": "Neuburg",
+    "personen": 5742,
+    "unter_15_prozent": 10.6,
+    "einpersonen_prozent": 45.9,
+    "paare_mit_kindern_prozent": 15.2
+   },
+   {
+    "stadtteil": "Zähringen",
+    "personen": 9378,
+    "unter_15_prozent": 11.0,
+    "einpersonen_prozent": 71.3,
+    "paare_mit_kindern_prozent": 11.0
+   },
+   {
+    "stadtteil": "Brühl",
+    "personen": 13091,
+    "unter_15_prozent": 11.2,
+    "einpersonen_prozent": 50.7,
+    "paare_mit_kindern_prozent": 14.0
+   },
+   {
+    "stadtteil": "Sankt Georgen",
+    "personen": 12667,
+    "unter_15_prozent": 11.6,
+    "einpersonen_prozent": 33.4,
+    "paare_mit_kindern_prozent": 16.8
+   },
+   {
+    "stadtteil": "Mooswald",
+    "personen": 9260,
+    "unter_15_prozent": 11.9,
+    "einpersonen_prozent": 43.8,
+    "paare_mit_kindern_prozent": 17.2
+   },
+   {
+    "stadtteil": "Oberau",
+    "personen": 6893,
+    "unter_15_prozent": 11.9,
+    "einpersonen_prozent": 78.8,
+    "paare_mit_kindern_prozent": 10.5
+   },
+   {
+    "stadtteil": "Weingarten",
+    "personen": 11546,
+    "unter_15_prozent": 13.5,
+    "einpersonen_prozent": 27.3,
+    "paare_mit_kindern_prozent": 21.1
+   },
+   {
+    "stadtteil": "Haslach",
+    "personen": 22015,
+    "unter_15_prozent": 14.4,
+    "einpersonen_prozent": 39.9,
+    "paare_mit_kindern_prozent": 21.7
+   },
+   {
+    "stadtteil": "Rieselfeld",
+    "personen": 9670,
+    "unter_15_prozent": 14.6,
+    "einpersonen_prozent": 23.5,
+    "paare_mit_kindern_prozent": 26.6
+   },
+   {
+    "stadtteil": "Stühlinger",
+    "personen": 15993,
+    "unter_15_prozent": 14.7,
+    "einpersonen_prozent": 51.3,
+    "paare_mit_kindern_prozent": 19.8
+   },
+   {
+    "stadtteil": "Altstadt",
+    "personen": 7783,
+    "unter_15_prozent": 16.3,
+    "einpersonen_prozent": 54.9,
+    "paare_mit_kindern_prozent": 21.8
+   },
+   {
+    "stadtteil": "Wiehre",
+    "personen": 25319,
+    "unter_15_prozent": 16.3,
+    "einpersonen_prozent": 48.7,
+    "paare_mit_kindern_prozent": 21.4
+   },
+   {
+    "stadtteil": "Vauban",
+    "personen": 5180,
+    "unter_15_prozent": 17.6,
+    "einpersonen_prozent": 16.6,
+    "paare_mit_kindern_prozent": 31.0
+   },
+   {
+    "stadtteil": "Günterstal",
+    "personen": 2170,
+    "unter_15_prozent": 18.4,
+    "einpersonen_prozent": 44.0,
+    "paare_mit_kindern_prozent": 21.6
+   },
+   {
+    "stadtteil": "Littenweiler",
+    "personen": 8673,
+    "unter_15_prozent": 20.7,
+    "einpersonen_prozent": 72.9,
+    "paare_mit_kindern_prozent": 19.3
+   },
+   {
+    "stadtteil": "Waldsee",
+    "personen": 5924,
+    "unter_15_prozent": 21.0,
+    "einpersonen_prozent": 63.2,
+    "paare_mit_kindern_prozent": 23.5
+   }
+  ],
+  "vergleich": {}
+ }
+}

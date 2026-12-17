@@ -220,6 +220,39 @@ def zeilen(P):
         if 'amtlich' in uz and uz['verhaeltnis_je_1000']['zwischen_gemeinden_im_gebiet'] > 1.5:
             z.append(('Bekannte Schwäche', 'Umzüge zwischen Gemeinden', '–', 'zu viele Umzüge zwischen den Gemeinden des Gebiets: die Bindung an '
                       'die Gemeinde (Familie, Schule, Vereine) ist in der Wohnungswahl nur grob abgebildet; die Logit-Gewichte sind nicht geschätzt'))
+    sb = D('stichproben_bevoelkerung.json')
+    if sb:
+        w = sb.get('wohnungen_je_gebaeude')
+        if w:
+            z.append(('Stichprobe: Wohnungen je Gebäude', 'OpenStreetMap building:flats (nicht im Modell verwendet)', '–',
+                      f"{w['gebaeude']} Gebäude: Rangkorrelation {w['rangkorrelation']}, Median Modell/OSM {w['median_modell_zu_osm']}, "
+                      f"{round(100 * w['innerhalb_30_prozent'])} % innerhalb ±30 %; " + ', '.join(
+                          f"{k['klasse']} Wohnungen: Modell {k['modell_mittel']} gegen {k['osm_mittel']}" for k in w['klassen'])))
+            if w['rangkorrelation'] < 0.6:
+                z.append(('Bekannte Schwäche', 'Wohnungen je Gebäude', '–', 'innerhalb einer Rasterzelle werden Wohnungen und Einwohner nach '
+                          'Fläche verteilt: mittlere Häuser bekommen zu viele, große Wohnanlagen zu wenige Wohnungen'))
+        zz = sb.get('zensus_zellen')
+        if zz:
+            t = zz['typen']
+            z.append(('Stichprobe: Haushalte je 100-m-Zelle', zz['quelle'], '–',
+                      f"Korrelation je Zelle ({zz['zellen']} Zellen): Paare mit Kindern {t.get('paar_kinder', {}).get('korrelation')}, "
+                      f"Alleinlebende {t.get('allein', {}).get('korrelation')}, Alleinerziehende {t.get('alleinerziehend', {}).get('korrelation')}; "
+                      f"Anteil unter 18 Jahren (unabhängig) {zz['unter_18']['korrelation']}. {zz['hinweis']}"))
+        stt = sb.get('stadtteile')
+        if stt and stt['zeilen'] and P.cfg.get('land') == 'AT':
+            u = [r['unter_15_prozent'] for r in stt['zeilen'] if r['personen'] > 2000]
+            if u and max(u) - min(u) < 3:
+                z.append(('Bekannte Schwäche', 'Familien je Stadtteil', '–', f"der Anteil unter 15 Jahren liegt in allen Stadtteilen zwischen "
+                          f"{min(u)} und {max(u)} %; die Stadtstatistik zeigt deutliche Unterschiede (Zentrum niedrig, große Wohnanlagen hoch). "
+                          'In Österreich gibt es kein offenes kleinräumiges Alter; die Lage der Haushaltstypen ist aus Freiburg übertragen'))
+    if wi and wi.get('stichproben'):
+        t = '; '.join(f"{x['name']}: " + ', '.join(f"{k} {v}" for k, v in x['verhaeltnis'].items()) for x in wi['stichproben'] if x['verhaeltnis'])
+        z.append(('Stichprobe: Einrichtungen (Wirtschaft)', 'öffentliche Zahlen einzelner Einrichtungen (stichproben.toml, nicht im Modell)', '–',
+                  'Modell/real: ' + t))
+    if wi and wi.get('regional_lse', {}).get('abschnitte'):
+        t = ', '.join(f"{k} {v['modell_umsatz_je_arbeitsplatz'] / max(v['lse_umsatz_je_beschaeftigtem'], 1):.2f}" for k, v in wi['regional_lse']['abschnitte'].items())
+        z.append(('Stichprobe: Region laut LSE', f"Leistungs- und Strukturstatistik 2024, NUTS 3 {wi['regional_lse']['nuts3']}", '–',
+                  'Umsatz je Arbeitsplatz Modell/LSE je Abschnitt: ' + t + ' (C: österreichisches Mittel der Industrie, in der Region kleinere Betriebe)'))
     tp = D('touristen_pruefung.json')
     if tp and 'fahrten' in tp:
         z.append(('Touristenverkehr (Pkw)', f"Gäste und Ankünfte: {tp['quelle']}; Verhalten (Pkw-Anteil, Ausflüge, Tagesgäste) angenommen", 'A/S',

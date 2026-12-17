@@ -1,8 +1,9 @@
-// Ansicht Bevölkerung: synthetische Bevölkerung (Phase B) im 100-m-Raster, Alterspyramide und Haushalte je Gebiet.
-import type { MapLayerMouseEvent } from 'maplibre-gl';
-import { laden } from '../daten';
-import { BLAU5 } from '../farben';
-import { type Ansicht, entfernen, quelle, unterBeschriftung, auswahl, esc } from './basis';
+// Ansicht Bevölkerung: synthetische Bevölkerung (Phase B) je Gebäude (kein Raster), Alterspyramide und Haushalte je Gebiet.
+import type { ExpressionSpecification } from 'maplibre-gl';
+import { laden, modellPfad, absolut } from '../daten';
+import { BLAU5, UNERREICHT } from '../farben';
+import { gebaeudeKlick } from '../gebaeude';
+import { type Ansicht, entfernen, unterBeschriftung, auswahl, esc } from './basis';
 
 interface Auswertung {
   personen: number; haushalte: number; anstalt: number; alter_mittel: number | null;
@@ -10,7 +11,6 @@ interface Auswertung {
 }
 interface Bev {
   gesamt: Auswertung; gemeinden: Record<string, Auswertung>; stadtteile: Record<string, Auswertung>;
-  raster: { spalten: string[]; zellen: [number, number, number, number, number, number][] };
   pruefung?: Record<string, number>;
 }
 
@@ -20,12 +20,15 @@ const TYPEN: [string, string][] = [['allein', 'Alleinlebend'], ['paar', 'Paar oh
 const zahl = (x: number) => Math.round(x).toLocaleString('de-AT');
 const proz = (x: number) => (100 * x).toLocaleString('de-AT', { maximumFractionDigits: 1 }) + ' %';
 
-// Merkmal je Zelle: [Titel, Wert aus der Zelle, Klassengrenzen (5 Klassen), Format]
-const MERKMALE: Record<string, [string, (z: number[]) => number, number[], (x: number) => string]> = {
-  dichte: ['Einwohner je ha', (z) => z[2], [10, 40, 80, 150], (x) => zahl(x)],
-  unter18: ['Anteil unter 18', (z) => z[3] / z[2], [0.1, 0.15, 0.2, 0.25], proz],
-  ab65: ['Anteil ab 65', (z) => z[4] / z[2], [0.1, 0.17, 0.24, 0.32], proz],
-  alter: ['Durchschnittsalter', (z) => z[5], [36, 40, 44, 48], (x) => x.toLocaleString('de-AT', { maximumFractionDigits: 1 }) + ' J.'],
+// Merkmal je Gebäude: [Titel, Ausdruck (MapLibre), Klassengrenzen (5 Klassen), Format, Mindestzahl Personen]
+const anteil = (f: string, n: string) => ['/', ['coalesce', ['get', f], 0], ['max', ['coalesce', ['get', n], 0], 1]];
+const MERKMALE: Record<string, [string, unknown, number[], (x: number) => string, number]> = {
+  personen: ['Einwohner je Gebäude', ['coalesce', ['get', 'personen'], 0], [3, 10, 25, 60], (x) => zahl(x), 1],
+  kinder: ['Haushalte mit Kindern', anteil('hh_kinder', 'hh'), [0.1, 0.2, 0.3, 0.45], proz, 3],
+  allein: ['Alleinlebende', anteil('hh_allein', 'hh'), [0.3, 0.45, 0.6, 0.75], proz, 3],
+  unter18: ['Anteil unter 18', anteil('u18', 'personen'), [0.1, 0.15, 0.2, 0.25], proz, 5],
+  ab65: ['Anteil ab 65', anteil('ab65', 'personen'), [0.1, 0.17, 0.24, 0.32], proz, 5],
+  alter: ['Durchschnittsalter', ['coalesce', ['get', 'alter_mittel'], 0], [36, 40, 44, 48], (x) => x.toLocaleString('de-AT', { maximumFractionDigits: 1 }) + ' J.', 5],
 };
 
 /** Alterspyramide (5-Jahres-Gruppen) als SVG; Männer links, Frauen rechts, gemeinsame Skala. */
@@ -66,23 +69,22 @@ export const bevoelkerung: Ansicht = {
   verfuegbar: (m) => m.ebenen.some((e) => e.id === 'bevoelkerung'),
   async an(k) {
     const b = await laden<Bev>(k.m, 'bevoelkerung.json');
-    const kacheln = b.raster.zellen.map((z) => {
-      const dy = 50 / 111320, dx = 50 / (111320 * Math.cos((z[1] * Math.PI) / 180));
-      return { type: 'Feature' as const, properties: { z: JSON.stringify(z) }, geometry: { type: 'Polygon' as const,
-        coordinates: [[[z[0] - dx, z[1] - dy], [z[0] + dx, z[1] - dy], [z[0] + dx, z[1] + dy], [z[0] - dx, z[1] + dy], [z[0] - dx, z[1] - dy]]] } };
-    });
-    let merkmal = 'dichte';
+    k.karte.addSource('ans-bev', { type: 'vector', url: 'pmtiles://' + absolut(modellPfad(k.m.id, 'gebaeude.pmtiles')) });
+    const vor = unterBeschriftung(k.karte);
+    k.karte.addLayer({ id: 'ans-bev-leer', type: 'fill', source: 'ans-bev', 'source-layer': 'gebaeude', minzoom: 11,
+      paint: { 'fill-color': '#e4e2dd', 'fill-opacity': 0.7 } }, vor);
+    k.karte.addLayer({ id: 'ans-bev', type: 'fill', source: 'ans-bev', 'source-layer': 'gebaeude', minzoom: 11,
+      paint: { 'fill-color': UNERREICHT, 'fill-opacity': 0.92, 'fill-outline-color': 'rgba(255,255,255,0.4)' } }, vor);
+    if (k.karte.getPitch() > 10) k.karte.easeTo({ pitch: 0 });
+    if (k.karte.getZoom() < 12.5) k.karte.easeTo({ zoom: 13, center: k.m.mitte });
+    let merkmal = 'personen';
     const zeigen = () => {
-      const [titel, wert, grenzen, fmt] = MERKMALE[merkmal];
-      for (const f of kacheln) { const z = JSON.parse(f.properties.z); (f.properties as Record<string, unknown>).v = z[2] >= 5 || merkmal === 'dichte' ? wert(z) : null; }
-      entfernen(k.karte, 'ans-bev');
-      quelle(k.karte, 'ans-bev', { type: 'geojson', data: { type: 'FeatureCollection', features: kacheln } });
-      k.karte.addLayer({ id: 'ans-bev', type: 'fill', source: 'ans-bev', filter: ['!=', ['get', 'v'], null],
-        paint: { 'fill-color': ['step', ['get', 'v'], BLAU5[0], grenzen[0], BLAU5[1], grenzen[1], BLAU5[2], grenzen[2], BLAU5[3], grenzen[3], BLAU5[4]] as never,
-          'fill-opacity': 0.8, 'fill-outline-color': 'rgba(255,255,255,0.6)' } }, unterBeschriftung(k.karte));
+      const [titel, wert, grenzen, fmt, min] = MERKMALE[merkmal];
+      k.karte.setFilter('ans-bev', ['>=', ['coalesce', ['get', 'personen'], 0], min] as ExpressionSpecification);
+      k.karte.setPaintProperty('ans-bev', 'fill-color', ['step', wert, BLAU5[0], grenzen[0], BLAU5[1], grenzen[1], BLAU5[2], grenzen[2], BLAU5[3], grenzen[3], BLAU5[4]] as never);
       const st = ['< ' + fmt(grenzen[0]), ...grenzen.slice(0, 3).map((g, i) => `${fmt(g)}–${fmt(grenzen[i + 1])}`), '≥ ' + fmt(grenzen[3])];
-      k.legende.innerHTML = `<div><b>${esc(titel)}</b> je 100-m-Zelle</div><div class="leg-reihe">${st.map((t, i) => `<span><i style="background:${BLAU5[i]}"></i>${esc(t)}</span>`).join('')}</div>
-        <div class="leg-notiz">Synthetische Bevölkerung (Startzustand der Simulation), aus amtlichem 100-m-Raster und Gemeindestatistik.${merkmal !== 'dichte' ? ' Zellen unter 5 Personen ausgeblendet.' : ''}</div>`;
+      k.legende.innerHTML = `<div><b>${esc(titel)}</b> je Gebäude</div><div class="leg-reihe">${st.map((t, i) => `<span><i style="background:${BLAU5[i]}"></i>${esc(t)}</span>`).join('')}</div>
+        <div class="leg-notiz">Synthetische Bevölkerung (Startzustand der Simulation) aus amtlichem 100-m-Raster und Gemeindestatistik; je Gebäude geschätzt, nicht gezählt.${min > 1 ? ` Gebäude mit weniger als ${min} Bewohnern grau.` : ''}</div>`;
     };
     k.steuerung.appendChild(auswahl('Merkmal', Object.entries(MERKMALE).map(([id, v]) => [id, v[0]] as [string, string]), merkmal, (v) => { merkmal = v; zeigen(); }));
     const panel = document.createElement('div');
@@ -96,12 +98,7 @@ export const bevoelkerung: Ansicht = {
     k.steuerung.appendChild(auswahl('Gebiet', gebiete, 'gesamt', gebiet));
     k.steuerung.appendChild(panel);
     gebiet('gesamt'); zeigen();
-    k.karte.on('click', 'ans-bev', (e: MapLayerMouseEvent) => {
-      const z = JSON.parse(String(e.features?.[0]?.properties?.z ?? 'null')); if (!z) return;
-      k.inspektor('100-m-Zelle', `<table class="tab"><tr><td>Einwohner</td><td>${zahl(z[2])}</td></tr><tr><td>unter 18</td><td>${zahl(z[3])} (${proz(z[3] / z[2])})</td></tr>
-        <tr><td>ab 65</td><td>${zahl(z[4])} (${proz(z[4] / z[2])})</td></tr><tr><td>Durchschnittsalter</td><td>${z[5]} J.</td></tr></table>
-        <p class="klein">Für Haushalte und Personen einzelner Gebäude die Ebene „Gebäude (3D)“ einschalten und ein Gebäude anklicken.</p>`);
-    });
+    gebaeudeKlick(k.karte, k.m, k.inspektor, ['ans-bev']);
   },
   aus(k) { entfernen(k.karte, 'ans-bev'); },
 };

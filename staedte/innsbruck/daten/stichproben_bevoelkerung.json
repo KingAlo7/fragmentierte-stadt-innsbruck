@@ -1,0 +1,119 @@
+{
+ "wohnungen_je_gebaeude": {
+  "quelle": "OpenStreetMap building:flats",
+  "gebaeude": 87,
+  "summe_osm": 802,
+  "summe_modell": 1026,
+  "rangkorrelation": 0.39,
+  "median_modell_zu_osm": 1.17,
+  "innerhalb_30_prozent": 0.32,
+  "klassen": [
+   {
+    "klasse": "1–2",
+    "gebaeude": 2,
+    "modell_mittel": 4.0,
+    "osm_mittel": 1.5
+   },
+   {
+    "klasse": "3–6",
+    "gebaeude": 36,
+    "modell_mittel": 8.3,
+    "osm_mittel": 5.2
+   },
+   {
+    "klasse": "7–12",
+    "gebaeude": 38,
+    "modell_mittel": 14.4,
+    "osm_mittel": 9.3
+   },
+   {
+    "klasse": "13 und mehr",
+    "gebaeude": 11,
+    "modell_mittel": 15.8,
+    "osm_mittel": 23.4
+   }
+  ]
+ },
+ "stadtteile": {
+  "zeilen": [
+   {
+    "stadtteil": "Vill",
+    "personen": 489,
+    "unter_15_prozent": 7.4,
+    "einpersonen_prozent": 46.8,
+    "paare_mit_kindern_prozent": 11.3
+   },
+   {
+    "stadtteil": "Mühlau",
+    "personen": 5742,
+    "unter_15_prozent": 10.3,
+    "einpersonen_prozent": 43.8,
+    "paare_mit_kindern_prozent": 17.1
+   },
+   {
+    "stadtteil": "Igls",
+    "personen": 2735,
+    "unter_15_prozent": 11.0,
+    "einpersonen_prozent": 49.0,
+    "paare_mit_kindern_prozent": 17.8
+   },
+   {
+    "stadtteil": "Arzl",
+    "personen": 11260,
+    "unter_15_prozent": 11.4,
+    "einpersonen_prozent": 42.8,
+    "paare_mit_kindern_prozent": 17.8
+   },
+   {
+    "stadtteil": "Hötting",
+    "personen": 34968,
+    "unter_15_prozent": 11.5,
+    "einpersonen_prozent": 47.4,
+    "paare_mit_kindern_prozent": 19.9
+   },
+   {
+    "stadtteil": "Innsbruck",
+    "personen": 19950,
+    "unter_15_prozent": 11.6,
+    "einpersonen_prozent": 44.7,
+    "paare_mit_kindern_prozent": 19.3
+   },
+   {
+    "stadtteil": "Pradl",
+    "personen": 34538,
+    "unter_15_prozent": 11.6,
+    "einpersonen_prozent": 44.8,
+    "paare_mit_kindern_prozent": 20.1
+   },
+   {
+    "stadtteil": "Wilten",
+    "personen": 17465,
+    "unter_15_prozent": 12.0,
+    "einpersonen_prozent": 48.7,
+    "paare_mit_kindern_prozent": 21.9
+   },
+   {
+    "stadtteil": "Amras",
+    "personen": 5561,
+    "unter_15_prozent": 12.6,
+    "einpersonen_prozent": 51.2,
+    "paare_mit_kindern_prozent": 22.6
+   }
+  ],
+  "vergleich": {
+   "einpersonen_prozent": 48.4,
+   "niedrigster_jugendanteil": [
+    "Innenstadt",
+    "Mariahilf-St. Nikolaus",
+    "Wilten",
+    "Hötting",
+    "Höttinger Au"
+   ],
+   "hoechster_jugendanteil": [
+    "Olympisches Dorf"
+   ],
+   "quelle": "Stadt Innsbruck, Statistik (Quartalsblätter; Faktenblatt 2024), über meinbezirk.at",
+   "url": "https://www.meinbezirk.at/innsbruck/c-lokales/innsbruck-ist-alt-und-altert-immer-weiter_a7235575"
+  }
+ }
+}
