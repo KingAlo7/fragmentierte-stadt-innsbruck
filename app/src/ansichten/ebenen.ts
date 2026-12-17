@@ -1,54 +1,20 @@
 // Zuschaltbare Ebenen über jeder Ansicht: Gebäude (3D), Grenzen, Barrieren, Widmung.
 import type { Map as Karte, MapLayerMouseEvent } from 'maplibre-gl';
-import { modellPfad, absolut, gebaeudeDetail, type ModellMeta } from '../daten';
-import { KAT, WIDMUNG } from '../farben';
+import { modellPfad, absolut, type ModellMeta } from '../daten';
+import { gebaeudeEbenen, gebaeudeKlick } from '../gebaeude';
+import { WIDMUNG } from '../farben';
 import { quelle, entfernen, unterBeschriftung, esc } from './basis';
-import { personLaden, tagesablaufHtml, tagesablaufKarte } from '../tagesablauf';
 
 export interface Overlay { id: string; titel: string; ebene: string; an: (karte: Karte, m: ModellMeta, info: (t: string, h: string) => void) => void; aus: (karte: Karte) => void }
 
 const pm = (m: ModellMeta, datei: string) => 'pmtiles://' + absolut(modellPfad(m.id, datei));
-const NUTZFARBE = ['match', ['get', 'nutzung'], ...Object.entries(KAT).flatMap(([k, v]) => [k, v.farbe]), '#b8b8b8'];
-const TYP: Record<string, string> = { allein: 'Alleinlebend', paar: 'Paar', paar_kinder: 'Paar mit Kindern', alleinerziehend: 'Alleinerziehend',
-  mehrpersonen: 'Mehrpersonenhaushalt', anstalt: 'Anstalt (Heim)' };
-const ROLLE: Record<string, string> = { elternteil: 'Elternteil', kind: 'Kind', partner: 'Partner/in', angehoerig: 'Angehörige/r', mitglied: 'Mitglied', allein: '', anstalt: '' };
-const HQ: Record<string, string> = { gemessen: 'gemessen (Laserscan/Overture)', geschosse: 'aus Geschoßangabe', geschaetzt: 'aus der Grundfläche geschätzt', fehlt: 'unbekannt' };
 
 export const OVERLAYS: Overlay[] = [
   {
     id: 'gebaeude', titel: 'Gebäude (3D)', ebene: 'gebaeude',
     an(karte, m, info) {
       karte.addSource('ov-geb', { type: 'vector', url: pm(m, 'gebaeude.pmtiles') });
-      karte.addLayer({ id: 'ov-geb', type: 'fill-extrusion', source: 'ov-geb', 'source-layer': 'gebaeude', minzoom: 13,
-        paint: { 'fill-extrusion-color': NUTZFARBE as never, 'fill-extrusion-height': ['coalesce', ['get', 'hoehe_m'], 3], 'fill-extrusion-opacity': 0.85 } });
-      karte.on('click', 'ov-geb', async (e: MapLayerMouseEvent) => {
-        const p = e.features?.[0]?.properties; if (!p) return;
-        const kopf = `<table class="tab">
-          <tr><td>Höhe</td><td>${Number(p.hoehe_m).toFixed(1)} m (${esc(HQ[p.hoehe_quelle] ?? p.hoehe_quelle)})</td></tr>
-          <tr><td>Geschoße</td><td>${p.geschosse}</td></tr>
-          <tr><td>Nutzung</td><td>${esc(KAT[p.nutzung]?.titel ?? (p.nutzung || '–'))}${p.bauform ? ', ' + esc(KAT[p.bauform]?.titel ?? p.bauform) : ''}</td></tr>
-          <tr><td>Wohnungen</td><td>${p.wohnungen ?? 0}</td></tr><tr><td>Einwohner</td><td>${p.einwohner ?? 0}</td></tr></table>`;
-        info(`Gebäude ${p.id}`, kopf + '<p class="klein">Haushalte werden geladen …</p>');
-        const hh = await gebaeudeDetail(m.id, Number(p.id));
-        if (hh === null) { info(`Gebäude ${p.id}`, kopf + '<p class="klein">Haushalte und Personen zeigt die App mit dem lokalen Server (stadtsim-server).</p>'); return; }
-        const liste = hh.length ? hh.map((h) => `<div class="modell"><b>${esc(TYP[h.typ] ?? h.typ)}</b>, ${h.groesse} Pers.<div class="klein">${h.personen
-          .map((x) => `<button type="button" class="person" data-person="${x.id}" title="Tagesablauf zeigen">${x.geschlecht === 2 ? '♀' : '♂'} ${x.alter}${ROLLE[x.rolle] ? ' (' + esc(ROLLE[x.rolle]) + ')' : ''}</button>`).join(' ')}</div></div>`).join('')
-          : '<p class="klein">Keine Haushalte (Nichtwohngebäude oder leerstehend).</p>';
-        const frei = Number(p.wohnungen ?? 0) - hh.filter((h) => h.typ !== 'anstalt').length;
-        const gebaeudeHtml = kopf + `<h4>Haushalte (synthetisch)</h4>${liste}${frei > 0 ? `<p class="klein">${frei} Wohnung${frei > 1 ? 'en' : ''} leer oder Nebenwohnsitz.</p>` : ''}`
-          + (hh.length ? '<p class="klein">Person anklicken: Tagesablauf mit Wegen und Routen.</p>' : '');
-        const zeigen = () => {
-          info(`Gebäude ${p.id}`, gebaeudeHtml);
-          document.querySelectorAll<HTMLButtonElement>('#inspektor button.person').forEach((b) => (b.onclick = async () => {
-            const a = await personLaden(m.id, Number(b.dataset.person));
-            if (!a) { info(`Person ${b.dataset.person}`, '<p class="klein">Kein Tagesablauf (Server ohne Verkehrsdaten).</p>'); return; }
-            info(`Person ${b.dataset.person}`, '<p><button type="button" class="zurueck">← Gebäude</button></p>' + tagesablaufHtml(a));
-            tagesablaufKarte(karte, a);
-            document.querySelector<HTMLButtonElement>('#inspektor button.zurueck')!.onclick = () => { entfernen(karte, 'pers'); zeigen(); };
-          }));
-        };
-        zeigen();
-      });
+      gebaeudeKlick(karte, m, info, gebaeudeEbenen(karte, m, 'ov-geb', 'ov-geb'));
     },
     aus(karte) { entfernen(karte, 'ov-geb'); },
   },

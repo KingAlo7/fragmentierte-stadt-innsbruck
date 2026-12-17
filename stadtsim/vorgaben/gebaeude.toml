@@ -1,0 +1,176 @@
+# Gebäude: Adressen und Nutzungen (Schritt gebaeude_info). Eigene Datei, damit Änderungen nur diesen Schritt neu rechnen.
+
+adresse_m = 10          # Adresspunkt außerhalb des Grundrisses: nächstes Gebäude bis zu dieser Entfernung
+strasse_m = 80          # ohne Adresse: "nahe <Straße>" bis zu dieser Entfernung
+m2_je_arbeitsplatz = 30 # Fläche der Betriebe für die Darstellung der Mischnutzung (Größenordnung Büro, Laden, Praxis)
+erdgeschoss_gruppen = ["handel", "gastro", "gesundheit", "dienst"]   # belegen mindestens das Erdgeschoss
+
+# Gelände von Einrichtungen (OSM amenity bzw. landuse=education): Gebäude darauf ohne eigenen Betrieb erben die Kategorie
+gelaende = ["school", "university", "college", "kindergarten", "hospital", "clinic"]
+gelaende_gruppen = ["bildung", "gesundheit"]
+
+# Schulen ohne genaue Art im Typ: fein nach dem Namen (erster Treffer)
+fein_fuer = ["Schule", "Schule: Berufsbildende höhere Schule", "Bildungseinrichtung"]
+schulen_fein = [
+  ["(\\bhtl\\b|höhere technische|technische lehranstalt)", "HTL"],
+  ["(\\bhak\\b|\\bhas\\b|handelsakademie|handelsschule)", "HAK/HAS"],
+  ["(\\bhlw\\b|wirtschaftliche berufe|\\bhbla\\b|\\bhlfs\\b|land- und forst)", "HLW/HBLA"],
+  ["(\\bhlt\\b|tourismus|villa blanka)", "Tourismusschule"],
+  ["(bafep|kindergartenpädagogik|elementarpädagogik|sozialpädagogik)", "BAfEP"],
+  ["(gymnasium|\\bbrg\\b|\\bbg\\b|borg|\\bahs\\b)", "Gymnasium (AHS)"],
+  ["(mittelschule|\\bnms\\b|\\bms\\b|realschule)", "Mittelschule"],
+  ["(volksschule|grundschule|\\bvs\\b)", "Volksschule"],
+  ["(berufsschule)", "Berufsschule"],
+]
+
+# Gruppen (Farbe auf der Karte, feste Reihenfolge) und ihre Namen
+[gruppen]
+# Farben: die acht Plätze der geprüften Kategorienpalette in fester Reihenfolge. Auf der Karte stehen viele Gruppen
+# nebeneinander; Gruppe und Kategorie stehen deshalb auch in Legende, Filter und Inspektor (nicht nur Farbe).
+bildung = ["Bildung", "#257de0"]
+handel = ["Handel", "#f47230"]
+dienst = ["Büro, Dienstleistung", "#00b894"]
+wohnen = ["Wohnen", "#f2a600"]
+gastro = ["Gastronomie, Beherbergung", "#ee7fac"]
+oeffentlich = ["Verwaltung, Kultur, Freizeit", "#008a17"]
+produktion = ["Gewerbe, Produktion", "#6a4ce2"]
+gesundheit = ["Gesundheit, Soziales", "#ec4647"]
+
+# Betriebe ohne OSM-Eintrag (synthetisch): Bezeichnung nach Branche
+[ohne_osm]
+"A" = "Landwirtschaft"
+"B-E" = "Gewerbe, Industrie"
+"F" = "Bau, Handwerk"
+"G-I" = "Handel, Verkehr, Gastgewerbe"
+"J" = "Information, Kommunikation"
+"K" = "Finanzen, Versicherung"
+"L" = "Immobilien"
+"M-N" = "Büro, Dienstleistung"
+"O-Q" = "Öffentliche Dienste"
+"R-U" = "Freizeit, sonstige Dienste"
+
+[branche_gruppe]
+"A" = "produktion"
+"B-E" = "produktion"
+"F" = "produktion"
+"G-I" = "handel"
+"J" = "dienst"
+"K" = "dienst"
+"L" = "dienst"
+"M-N" = "dienst"
+"O-Q" = "oeffentlich"
+"R-U" = "oeffentlich"
+
+# Betriebsart -> [Kategorie (Anzeige), Gruppe]
+[kategorien]
+"Amt" = ["Amt", "oeffentlich"]
+"Gemeindeamt" = ["Gemeindeamt", "oeffentlich"]
+"Gericht" = ["Gericht", "oeffentlich"]
+"Polizei" = ["Polizei", "oeffentlich"]
+"Feuerwehr" = ["Feuerwehr", "oeffentlich"]
+"Postamt" = ["Post", "oeffentlich"]
+"Busbahnhof" = ["Busbahnhof", "oeffentlich"]
+"Bibliothek" = ["Bibliothek", "oeffentlich"]
+"Museum" = ["Museum", "oeffentlich"]
+"Theater" = ["Theater", "oeffentlich"]
+"Kino" = ["Kino", "oeffentlich"]
+"Kulturzentrum" = ["Kulturzentrum", "oeffentlich"]
+"Gemeinschaftszentrum" = ["Gemeinschaftszentrum", "oeffentlich"]
+"Sehenswürdigkeit" = ["Sehenswürdigkeit", "oeffentlich"]
+"Zoo" = ["Zoo", "oeffentlich"]
+"Sportzentrum" = ["Sportanlage", "oeffentlich"]
+"Stadion" = ["Stadion", "oeffentlich"]
+"Fitnessstudio" = ["Fitnessstudio", "oeffentlich"]
+"Kirche/Glaubensstätte" = ["Kirche", "oeffentlich"]
+"Religionsgemeinschaft" = ["Religionsgemeinschaft", "oeffentlich"]
+"Verein/Verband" = ["Verein", "oeffentlich"]
+"Organisation" = ["Organisation", "oeffentlich"]
+"Partei" = ["Partei", "oeffentlich"]
+"Kindergarten" = ["Kindergarten", "bildung"]
+"Kinderbetreuung" = ["Kinderbetreuung", "bildung"]
+"Schule" = ["Schule", "bildung"]
+"Schule: Volksschule" = ["Volksschule", "bildung"]
+"Schule: Mittelschule" = ["Mittelschule", "bildung"]
+"Schule: Polytechnische Schule" = ["Polytechnische Schule", "bildung"]
+"Schule: Gymnasium (AHS)" = ["Gymnasium (AHS)", "bildung"]
+"Schule: Berufsbildende höhere Schule" = ["Berufsbildende höhere Schule", "bildung"]
+"Schule: Berufsschule" = ["Berufsschule", "bildung"]
+"Schule: Sonderschule" = ["Sonderschule", "bildung"]
+"Schule: Abendschule" = ["Abendschule", "bildung"]
+"Schule: Privatschule" = ["Privatschule", "bildung"]
+"Schule: Musik-/Volkshochschule" = ["Musik-/Volkshochschule", "bildung"]
+"Fachhochschule/Kolleg" = ["Fachhochschule, Kolleg", "bildung"]
+"Universität/Hochschule" = ["Universität", "bildung"]
+"Bildungseinrichtung" = ["Bildungseinrichtung", "bildung"]
+"Fahrschule" = ["Fahrschule", "bildung"]
+"Forschung" = ["Forschung", "bildung"]
+"Forschungseinrichtung" = ["Forschungseinrichtung", "bildung"]
+"Krankenhaus" = ["Krankenhaus", "gesundheit"]
+"Klinik/Ambulatorium" = ["Klinik, Ambulatorium", "gesundheit"]
+"Arztpraxis" = ["Arztpraxis", "gesundheit"]
+"Zahnarzt" = ["Zahnarzt", "gesundheit"]
+"Gesundheitspraxis" = ["Gesundheitspraxis", "gesundheit"]
+"Apotheke" = ["Apotheke", "gesundheit"]
+"Tierarzt" = ["Tierarzt", "gesundheit"]
+"Pflegeheim" = ["Pflegeheim", "gesundheit"]
+"Soziale Einrichtung" = ["Soziale Einrichtung", "gesundheit"]
+"Supermarkt" = ["Supermarkt", "handel"]
+"Lebensmittel klein" = ["Lebensmittelgeschäft", "handel"]
+"Bäckerei" = ["Bäckerei", "handel"]
+"Fleischerei" = ["Fleischerei", "handel"]
+"Markt" = ["Markt", "handel"]
+"Kaufhaus" = ["Kaufhaus", "handel"]
+"Einzelhandel" = ["Geschäft", "handel"]
+"Möbelhandel" = ["Möbelhaus", "handel"]
+"Elektronikhandel" = ["Elektronikhandel", "handel"]
+"Baumarkt" = ["Baumarkt", "handel"]
+"Autohandel" = ["Autohaus", "handel"]
+"Tankstelle" = ["Tankstelle", "handel"]
+"Kfz-Werkstatt" = ["Kfz-Werkstatt", "handel"]
+"Waschanlage" = ["Waschanlage", "handel"]
+"Einkaufszentrum (Verwaltung)" = ["Einkaufszentrum", "handel"]
+"Logistik" = ["Logistik", "produktion"]
+"Restaurant" = ["Restaurant", "gastro"]
+"Café" = ["Café", "gastro"]
+"Imbiss" = ["Imbiss", "gastro"]
+"Bar" = ["Bar", "gastro"]
+"Lokal" = ["Lokal", "gastro"]
+"Nachtlokal" = ["Nachtlokal", "gastro"]
+"Eissalon" = ["Eissalon", "gastro"]
+"Gastgarten" = ["Gastgarten", "gastro"]
+"Hotel" = ["Hotel", "gastro"]
+"Pension" = ["Pension", "gastro"]
+"Hostel" = ["Hostel", "gastro"]
+"Motel" = ["Motel", "gastro"]
+"Ferienwohnung" = ["Ferienwohnung", "gastro"]
+"Campingplatz" = ["Campingplatz", "gastro"]
+"Friseur" = ["Friseur", "dienst"]
+"Kosmetik" = ["Kosmetik", "dienst"]
+"Büro" = ["Büro", "dienst"]
+"IT-Büro" = ["IT-Büro", "dienst"]
+"Architekturbüro" = ["Architekturbüro", "dienst"]
+"Ingenieurbüro" = ["Ingenieurbüro", "dienst"]
+"Rechtsanwalt" = ["Rechtsanwalt", "dienst"]
+"Notar" = ["Notar", "dienst"]
+"Steuerberatung" = ["Steuerberatung", "dienst"]
+"Buchhaltung" = ["Buchhaltung", "dienst"]
+"Bank" = ["Bank", "dienst"]
+"Versicherung" = ["Versicherung", "dienst"]
+"Finanzdienstleister" = ["Finanzdienstleister", "dienst"]
+"Immobilienbüro" = ["Immobilienbüro", "dienst"]
+"Hausverwaltung" = ["Hausverwaltung", "dienst"]
+"Reisebüro" = ["Reisebüro", "dienst"]
+"Autovermietung" = ["Autovermietung", "dienst"]
+"Arbeitsvermittlung" = ["Arbeitsvermittlung", "dienst"]
+"Telekommunikation" = ["Telekommunikation", "dienst"]
+"Zeitung" = ["Zeitung, Verlag", "dienst"]
+"Industriebetrieb" = ["Industriebetrieb", "produktion"]
+"Werk" = ["Werk", "produktion"]
+"Metallbau" = ["Metallbau", "produktion"]
+"Tischlerei" = ["Tischlerei", "produktion"]
+"Druckerei" = ["Druckerei", "produktion"]
+"Brauerei" = ["Brauerei", "produktion"]
+"Backstube" = ["Backstube", "produktion"]
+"Handwerk" = ["Handwerk", "produktion"]
+"Bauernhof" = ["Bauernhof", "produktion"]
+"Weingut" = ["Weingut", "produktion"]

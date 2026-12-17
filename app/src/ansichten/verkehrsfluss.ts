@@ -168,7 +168,7 @@ function niceMax(v: number) { const p = 10 ** Math.floor(Math.log10(v)); for (co
 let stopp: (() => void) | null = null;
 
 export const verkehrsfluss: Ansicht = {
-  id: 'verkehrsfluss', titel: 'Verkehrsfluss', ebenen: ['verkehrsfluss'],
+  id: 'verkehr', titel: 'Verkehr', ebenen: ['verkehrsfluss'],
   verfuegbar: (m: ModellMeta) => m.ebenen.some((e) => e.id === 'verkehrsfluss'),
   async an(k) {
     k.legende.innerHTML = '<div class="leg-notiz">Verkehrssimulation wird geladen …</div>';
